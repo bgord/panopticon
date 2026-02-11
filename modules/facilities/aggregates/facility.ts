@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as z from "zod/v4";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
+import * as Invariants from "+facilities/invariants";
 import type * as VO from "+facilities/value-objects";
 
 export type FacilityEvent = (typeof Facility)["events"][number];
@@ -61,6 +62,8 @@ export class Facility {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
+    Invariants.FacilitiesIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
+
     const event = Events.FacilityDeletedEvent.parse({
       ...bg.createEventEnvelope(Facility.getStream(this.id), this.deps),
       name: Events.FACILITY_DELETED_EVENT,

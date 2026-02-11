@@ -2,6 +2,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Aggregates from "+facilities/aggregates";
+import * as Invariants from "+facilities/invariants";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
@@ -39,5 +40,25 @@ describe("Facility", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => facility.delete(mocks.userId));
 
     expect(facility.pullEvents()).toEqual([mocks.GenericFacilityDeletedEvent]);
+  });
+
+  test("delete - FacilitiesIsOwnedByRequester", async () => {
+    const facility = Aggregates.Facility.build(
+      mocks.facilityId,
+      [mocks.GenericFacilityCreatedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilitiesIsOwnedByRequester.error);
+  });
+
+  test("delete - FacilitiesIsOwnedByRequester - already deleted", async () => {
+    const facility = Aggregates.Facility.build(
+      mocks.facilityId,
+      [mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilitiesIsOwnedByRequester.error);
   });
 });
