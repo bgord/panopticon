@@ -1,0 +1,23 @@
+# Changelog
+- 2026-02-11 14:51 72622b5 **refactor: cleanup adapters**
+## 2026-02-11 14:51 
+- 2026-02-11 14:45 8377419 **step: cleanup tests**
+- 2026-02-11 14:40 8dd9975 **refactor: cleanup web**
+- 2026-02-11 14:37 04307b3 **step: setup server**
+- 2026-02-11 14:36 d592790 **step: setup index**
+- 2026-02-11 14:36 1a7386d **refactor: cleanup adapters**
+- 2026-02-11 14:34 f2c5bf9 **refactor: cleanup modules**
+- 2026-02-11 14:33 c7d12d8 **step: adjust app**
+- 2026-02-11 14:33 4e4198c **refactor: adjust scripts**
+- 2026-02-11 14:30 7f34766 **step: copy source code**
+- 2026-02-11 14:29 8a131b8 **step: setup drizzle**
+- 2026-02-11 14:26 1c2e6f5 **step: setup db**
+- 2026-02-11 14:23 bb9823c **step: setup tsconfig**
+- 2026-02-11 14:23 56d5430 **step: setup public**
+- 2026-02-11 14:22 9121a8d **step: setup packages**
+- 2026-02-11 14:22 6a84610 **step: setup playwright**
+- 2026-02-11 14:22 05c7330 **step: setup lefthook**
+- 2026-02-10 20:37 ecbc932 **step: setup bgord scripts**
+- 2026-02-10 20:37 373f7f6 **step: setup gh workflows**
+- 2026-02-10 20:36 3a10b0f **step: setup env**
+- 2025-12-03 20:09 dc1b24f **step: setup gitignore**
