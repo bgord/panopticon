@@ -23,6 +23,6 @@ describe("FacilityName", () => {
   });
 
   test("rejects too short", () => {
-    expect(() => Facilities.VO.FacilityName.parse("f".repeat(63))).toThrow("facility.name.invalid");
+    expect(() => Facilities.VO.FacilityName.parse("f".repeat(2))).toThrow("facility.name.invalid");
   });
 });

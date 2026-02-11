@@ -4,6 +4,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import type * as Auth from "+auth";
+import * as Facilities from "+facilities";
 import { SupportedLanguages } from "+languages";
 import type * as Preferences from "+preferences";
 
@@ -13,6 +14,9 @@ export const correlationId = "00000000-0000-0000-0000-000000000000";
 export const userId = bg.UUID.parse("60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = bg.UUID.parse("cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = bg.UUID.parse("8d79bd87-1709-4c15-b40c-cd0fafaa0113");
+export const facilityId = bg.UUID.parse("00000000-1709-4c15-b40c-cd0fafaa0113");
+
+export const facilityName = Facilities.VO.FacilityName.parse("house");
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
@@ -49,6 +53,16 @@ export const head = {
 };
 
 export const objectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
+
+export const GenericFacilityCreatedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `facility_${facilityId}`,
+  version: 1,
+  name: "FACILITY_CREATED_EVENT",
+  payload: { facilityId, facilityName, creatorId: userId },
+} satisfies Facilities.Events.FacilityCreatedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,

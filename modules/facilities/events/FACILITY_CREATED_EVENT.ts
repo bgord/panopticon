@@ -8,7 +8,7 @@ export const FACILITY_CREATED_EVENT = "FACILITY_CREATED_EVENT";
 export const FacilityCreatedEvent = z.object({
   ...bg.EventEnvelopeSchema,
   name: z.literal(FACILITY_CREATED_EVENT),
-  payload: z.object({ userId: Auth.VO.UserId, facilityName: VO.FacilityName }),
+  payload: z.object({ facilityId: VO.FacilityId, facilityName: VO.FacilityName, creatorId: Auth.VO.UserId }),
 });
 
 export type FacilityCreatedEventType = z.infer<typeof FacilityCreatedEvent>;

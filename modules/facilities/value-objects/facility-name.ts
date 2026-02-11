@@ -5,8 +5,8 @@ export const FacilityNameError = {
   Invalid: "facility.name.invalid",
 } as const;
 
-// 64 letters or digits, or underscores allowed
-const CHARS_WHITELIST = /^[a-zA-Z0-9_]{64}$/;
+// 3 to 64 letters or digits, or underscores allowed
+const CHARS_WHITELIST = /^[a-zA-Z0-9_]{3,64}$/;
 
 // Stryker disable all
 export const FacilityName = z
