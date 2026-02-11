@@ -23,13 +23,13 @@ step_start "Generate build info"
 step_end "Generate build info"
 
 step_start "Clean public"
-ssh production "cd /var/www/journal && rm -rf public/"
+ssh production "cd /var/www/panopticon && rm -rf public/"
 step_end "Clean public"
 
 step_start "Sync source code"
-rsync -azP output/ production:/var/www/journal
+rsync -azP output/ production:/var/www/panopticon
 step_end "Sync source code"
 
 step_start "Restart server"
-ssh production sudo systemctl restart journal.service
+ssh production sudo systemctl restart panopticon.service
 step_end "Restart server"
