@@ -3,12 +3,9 @@ import { Separator } from "../components";
 import { rootRoute } from "../router";
 import {
   ProfileAccountDelete,
-  ProfileAiUsage,
   ProfileAvatarChange,
-  ProfileDataExport,
   ProfileLanguageSelector,
   ProfilePasswordChange,
-  ProfileShareableLinkList,
 } from "../sections";
 
 /** @public */
@@ -38,13 +35,7 @@ export function Profile() {
       <Separator />
       <ProfileAvatarChange />
       <Separator />
-      <ProfileAiUsage />
-      <Separator />
-      <ProfileShareableLinkList />
-      <Separator />
       <ProfileLanguageSelector />
-      <Separator />
-      <ProfileDataExport />
       <Separator />
       <ProfilePasswordChange />
       <Separator />

@@ -12,15 +12,9 @@ export function Navigation() {
 }
 
 function NavigationDesktop() {
-  const t = useTranslations();
-
   return (
     <nav data-stack="x" data-cross="center" data-gap="6" data-p="2" style={{ height: "70px" }}>
       <Logo />
-
-      <Link to="/dashboard" className="c-link" data-transform="uppercase" data-ml="auto">
-        {t("app.dashboard")}
-      </Link>
 
       <Link to="/profile" className="c-link" data-focus-ring="neutral" data-fw="medium">
         <Avatar size={AvatarSize.md} />
@@ -95,10 +89,6 @@ function NavigationMobile() {
           >
             <Link to="/profile" onClick={navigation.disable} data-fs="base" data-fw="medium">
               <Avatar size={AvatarSize.sm} />
-            </Link>
-
-            <Link to="/dashboard" onClick={navigation.disable} className="c-link" data-transform="uppercase">
-              {t("app.dashboard")}
             </Link>
 
             <Link to="/profile" onClick={navigation.disable} className="c-link" data-transform="uppercase">
