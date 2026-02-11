@@ -9,12 +9,12 @@ type Dependencies = {
 
 export const handleFacilityCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
-    const entry = Facilities.Aggregates.Facility.create(
+    const facility = Facilities.Aggregates.Facility.create(
       command.payload.facilityId,
       command.payload.facilityname,
       command.payload.creatorId,
       deps,
     );
 
-    await deps.repo.save(entry);
+    await deps.repo.save(facility);
   };

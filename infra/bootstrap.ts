@@ -1,4 +1,5 @@
 import { createAuthAdapters } from "+infra/adapters/auth";
+import { createFacilitiesAdapters } from "+infra/adapters/facilities";
 import { createHistoryAdapters } from "+infra/adapters/history";
 import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createSystemAdapters } from "+infra/adapters/system";
@@ -16,10 +17,11 @@ export async function bootstrap() {
   const Auth = createAuthAdapters();
   const History = createHistoryAdapters(deps);
   const Preferences = createPreferencesAdapters();
+  const Facilities = createFacilitiesAdapters(deps);
 
   return {
     Env,
-    Adapters: { Auth, History, Preferences, System },
+    Adapters: { Auth, Facilities, History, Preferences, System },
     Tools,
   };
 }
