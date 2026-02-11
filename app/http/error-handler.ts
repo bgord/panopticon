@@ -15,6 +15,7 @@ const validationErrors = [
 
 const invariants = Object.values({
   ...bg.Preferences.Invariants,
+  ...Facilities.Invariants,
   ...Preferences.Invariants,
 });
 

@@ -6,6 +6,7 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
+import * as testcases from "./testcases";
 
 const url = "/api/facilities/create";
 
@@ -39,6 +40,33 @@ describe(`POST ${url}`, async () => {
     expect(json).toEqual({ message: "facility.name.invalid", _known: true });
   });
 
+  test("FacilitiesPerUserLimit", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementationOnce(jest.fn());
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.facilityId]);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValueOnce(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementationOnce(() => mocks.revision));
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
+    spies.use(
+      spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
+        tools.IntegerNonNegative.parse(6),
+      ),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        body: JSON.stringify({ facilityName: mocks.facilityName }),
+        headers: mocks.correlationIdHeaders,
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "facilities.per.user.limit");
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementationOnce(jest.fn());
     const ids = new bg.IdProviderDeterministicAdapter([mocks.facilityId]);
@@ -46,6 +74,11 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValueOnce(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementationOnce(() => mocks.revision));
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
+    spies.use(
+      spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
+        tools.IntegerNonNegative.parse(5),
+      ),
+    );
 
     const response = await server.request(
       url,
