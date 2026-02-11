@@ -22,7 +22,9 @@
       "+system": ["./modules/system/index"],
       "+system/*": ["./modules/system/*"],
       "+preferences": ["./modules/preferences/index"],
-      "+preferences/*": ["./modules/preferences/*"]
+      "+preferences/*": ["./modules/preferences/*"],
+      "+facilities": ["./modules/facilities/index"],
+      "+facilities/*": ["./modules/facilities/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
