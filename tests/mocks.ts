@@ -64,6 +64,16 @@ export const GenericFacilityCreatedEvent = {
   payload: { facilityId, facilityName, creatorId: userId },
 } satisfies Facilities.Events.FacilityCreatedEventType;
 
+export const GenericFacilityDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `facility_${facilityId}`,
+  version: 1,
+  name: "FACILITY_DELETED_EVENT",
+  payload: { facilityId, requesterId: userId },
+} satisfies Facilities.Events.FacilityDeletedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,

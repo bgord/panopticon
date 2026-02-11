@@ -12,7 +12,7 @@ type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Facility {
   // Stryker disable all
-  static readonly events = [Events.FacilityCreatedEvent];
+  static readonly events = [Events.FacilityCreatedEvent, Events.FacilityDeletedEvent];
   // Stryker restore all
 
   readonly id: VO.FacilityIdType;
@@ -60,6 +60,16 @@ export class Facility {
     return facility;
   }
 
+  delete(requesterId: Auth.VO.UserIdType) {
+    const event = Events.FacilityDeletedEvent.parse({
+      ...bg.createEventEnvelope(Facility.getStream(this.id), this.deps),
+      name: Events.FACILITY_DELETED_EVENT,
+      payload: { facilityId: this.id, requesterId },
+    } satisfies Events.FacilityDeletedEventType);
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<FacilityEventType> {
     const events = [...this.pending];
 
@@ -79,6 +89,13 @@ export class Facility {
         this.creatorId = event.payload.creatorId;
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.facilityName;
+        break;
+      }
+
+      case Events.FACILITY_DELETED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.name = undefined;
+
         break;
       }
     }

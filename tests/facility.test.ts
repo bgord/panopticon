@@ -28,4 +28,16 @@ describe("Facility", async () => {
       expect(facility.pullEvents()).toEqual([mocks.GenericFacilityCreatedEvent]);
     });
   });
+
+  test("delete", async () => {
+    const facility = Aggregates.Facility.build(
+      mocks.facilityId,
+      [mocks.GenericFacilityCreatedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => facility.delete(mocks.userId));
+
+    expect(facility.pullEvents()).toEqual([mocks.GenericFacilityDeletedEvent]);
+  });
 });
