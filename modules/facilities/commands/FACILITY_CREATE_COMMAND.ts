@@ -12,7 +12,7 @@ export const FacilityCreateCommand = z.object({
   name: z.literal(FACILITY_CREATE_COMMAND),
   payload: z.object({
     facilityId: VO.FacilityId,
-    facilityname: VO.FacilityName,
+    facilityName: VO.FacilityName,
     creatorId: Auth.VO.UserId,
   }),
 });

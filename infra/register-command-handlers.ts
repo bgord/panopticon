@@ -11,7 +11,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
 
   Tools.CommandBus.on(
     FacilitiesCommands.FACILITY_CREATE_COMMAND,
-    FacilitiesCommandHandlers.handleFacilityCreateCommand(deps),
+    FacilitiesCommandHandlers.handleFacilityCreateCommand({
+      ...deps,
+      repo: Adapters.Facilities.FacilityRepository,
+    }),
   );
 
   Tools.CommandBus.on(

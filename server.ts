@@ -54,6 +54,13 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   // =============================
 
+  // Facilities
+  const facilities = new Hono();
+
+  facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  facilities.post("/create", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityCreate(deps));
+  server.route("/facilities", facilities);
+
   //Preferences =================
   server.post(
     "/preferences/user-language/update",

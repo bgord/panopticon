@@ -17,14 +17,14 @@ export class Facility {
 
   readonly id: VO.FacilityIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private creatorId?: Auth.VO.UserIdType;
-  private name?: VO.FacilityNameType;
+  creatorId?: Auth.VO.UserIdType;
+  name?: VO.FacilityNameType;
 
   private readonly pending: Array<FacilityEventType> = [];
 
   private constructor(
     id: VO.FacilityIdType,
-    private readonly deps: Dependencies,
+    readonly deps: Dependencies,
   ) {
     this.id = id;
   }

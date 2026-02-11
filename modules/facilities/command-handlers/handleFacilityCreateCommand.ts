@@ -11,7 +11,7 @@ export const handleFacilityCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
     const facility = Facilities.Aggregates.Facility.create(
       command.payload.facilityId,
-      command.payload.facilityname,
+      command.payload.facilityName,
       command.payload.creatorId,
       deps,
     );
