@@ -1,0 +1,20 @@
+import type * as bg from "@bgord/bun";
+import * as Facilities from "+facilities";
+
+type Dependencies = {
+  repo: Facilities.Ports.FacilityRepositoryPort;
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+};
+
+export const handleFacilityCreateCommand =
+  (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
+    const entry = Facilities.Aggregates.Facility.create(
+      command.payload.facilityId,
+      command.payload.facilityname,
+      command.payload.creatorId,
+      deps,
+    );
+
+    await deps.repo.save(entry);
+  };

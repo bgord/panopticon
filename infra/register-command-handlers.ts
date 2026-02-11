@@ -1,11 +1,18 @@
 import * as bg from "@bgord/bun";
 import { SUPPORTED_LANGUAGES } from "+languages";
+import * as FacilitiesCommandHandlers from "+facilities/command-handlers";
+import * as FacilitiesCommands from "+facilities/commands";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as PreferencesCommandHandlers from "+preferences/command-handlers";
 import * as PreferencesCommands from "+preferences/commands";
 
 export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
+
+  Tools.CommandBus.on(
+    FacilitiesCommands.FACILITY_CREATE_COMMAND,
+    FacilitiesCommandHandlers.handleFacilityCreateCommand(deps),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,

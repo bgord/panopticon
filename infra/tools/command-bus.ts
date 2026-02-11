@@ -1,10 +1,12 @@
 import * as bg from "@bgord/bun";
 import Emittery from "emittery";
+import type * as FacilitiesCommands from "+facilities/commands";
 import type * as PreferencesCommands from "+preferences/commands";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
 type AcceptedCommand =
+  | FacilitiesCommands.FacilityCreateCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType;
