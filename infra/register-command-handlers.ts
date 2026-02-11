@@ -17,6 +17,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       GetFacilityCountPerUser: Adapters.Facilities.GetFacilityCounterPerUserQuery,
     }),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.FACILITY_DELETE_COMMAND,
+    FacilitiesCommandHandlers.handleFacilityDeleteCommand(Adapters.Facilities.FacilityRepository),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,
