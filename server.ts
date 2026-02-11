@@ -59,6 +59,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   facilities.post("/create", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityCreate(deps));
+  facilities.delete("/:facilityId/delete", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityDelete(deps));
   server.route("/facilities", facilities);
 
   //Preferences =================

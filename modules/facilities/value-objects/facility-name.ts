@@ -1,9 +1,6 @@
 import * as z from "zod/v4";
 
-export const FacilityNameError = {
-  Type: "facility.name.type",
-  Invalid: "facility.name.invalid",
-} as const;
+export const FacilityNameError = { Type: "facility.name.type", Invalid: "facility.name.invalid" };
 
 // 3 to 64 letters or digits, or underscores allowed
 const CHARS_WHITELIST = /^[a-zA-Z0-9_]{3,64}$/;
