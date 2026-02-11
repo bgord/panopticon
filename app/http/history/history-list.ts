@@ -13,4 +13,5 @@ export const HistoryList = (deps: Dependencies) => async (c: hono.Context<infra.
   return c.json(list.map((item) => ({ ...item, createdAt: tools.DateFormatters.datetime(item.createdAt) })));
 };
 
+/** @public */
 export type HistoryType = Omit<bg.History.VO.HistoryType, "createdAt"> & { createdAt: string };

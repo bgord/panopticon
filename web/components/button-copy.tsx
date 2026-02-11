@@ -2,6 +2,7 @@ import { Clipboard, MutationState } from "@bgord/ui";
 import { Check, Copy } from "iconoir-react";
 import { useState } from "react";
 
+/** @public */
 export function ButtonCopy(props: { text: string }) {
   const [state, setState] = useState<MutationState>(MutationState.idle);
 

@@ -2,38 +2,17 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import type * as z from "zod/v4";
-import type { AiQuotaExceededEvent, AiRequestRegisteredEvent } from "+ai/events";
 import type { AccountCreatedEvent, AccountDeletedEvent } from "+auth/events";
-import type { AlarmEvent, EntryEvent, WeeklyReviewEvent } from "+emotions/aggregates";
-import type {
-  TimeCapsuleEntryScheduledEvent,
-  WeeklyReviewExportByEmailFailedEvent,
-  WeeklyReviewExportByEmailRequestedEvent,
-} from "+emotions/events";
-import type { PatternDetectionEvent } from "+emotions/services/patterns";
 import { db } from "+infra/db";
 import * as schema from "+infra/schema";
 import type { EventBusType } from "+infra/tools/event-bus";
 import type { ProfileAvatarRemovedEvent, ProfileAvatarUpdatedEvent } from "+preferences/events";
-import type { ShareableLinkEvent } from "+publishing/aggregates";
-import type { ShareableLinkAccessedEvent } from "+publishing/events";
 
 type Dependencies = { EventBus: EventBusType };
 
 export type AcceptedEvent =
-  | EntryEvent
-  | PatternDetectionEvent
-  | AlarmEvent
-  | WeeklyReviewEvent
-  | typeof WeeklyReviewExportByEmailRequestedEvent
-  | typeof WeeklyReviewExportByEmailFailedEvent
-  | typeof TimeCapsuleEntryScheduledEvent
-  | ShareableLinkEvent
-  | typeof ShareableLinkAccessedEvent
   | typeof bg.System.Events.HourHasPassedEvent
   | typeof bg.System.Events.SecurityViolationDetectedEvent
-  | typeof AiRequestRegisteredEvent
-  | typeof AiQuotaExceededEvent
   | typeof AccountCreatedEvent
   | typeof AccountDeletedEvent
   | typeof bg.History.Events.HistoryClearedEvent

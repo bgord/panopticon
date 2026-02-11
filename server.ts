@@ -14,7 +14,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const CacheRepository = new bg.CacheRepositoryNodeCacheAdapter({ type: "infinite" });
   const CacheResolver = new bg.CacheResolverSimpleStrategy({ CacheRepository });
 
-  const origin = ["http://localhost:3000", "https://journal.bgord.dev"];
+  const origin = ["http://localhost:3000", "https://panopticon.bgord.dev"];
 
   const server = new Hono<infra.Config>()
     .basePath("/api")

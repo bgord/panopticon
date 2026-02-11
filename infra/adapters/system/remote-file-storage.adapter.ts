@@ -27,7 +27,7 @@ export function createRemoteFileStorage(Env: EnvironmentType, deps: Dependencies
     [bg.NodeEnvironmentEnum.test]: new bg.RemoteFileStorageNoopAdapter(config, deps),
     [bg.NodeEnvironmentEnum.staging]: RemoteFileStorageTmp,
     [bg.NodeEnvironmentEnum.production]: new bg.RemoteFileStorageDiskAdapter(
-      { root: tools.DirectoryPathAbsoluteSchema.parse("/var/www/journal/infra/avatars") },
+      { root: tools.DirectoryPathAbsoluteSchema.parse("/var/www/panopticon/infra/avatars") },
       { ...deps, FileCopier, DirectoryEnsurer },
     ),
   }[Env.type];

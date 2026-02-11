@@ -11,7 +11,7 @@ describe("PasswordResetNotificationComposer", () => {
     const notification = composer.compose(url);
 
     expect(notification).toEqual({
-      subject: bg.MailerSubject.parse("Reset your Journal password"),
+      subject: bg.MailerSubject.parse("Reset your Panopticon password"),
       html: bg.MailerContentHtml.parse(
         `<p>Click to reset your password: <a href="${url}">Reset password</a></p>`,
       ),

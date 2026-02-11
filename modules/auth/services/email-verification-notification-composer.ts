@@ -9,7 +9,7 @@ export class EmailVerificationNotificationComposer {
     callbackUrl.searchParams.set("callbackURL", `${this.BETTER_AUTH_URL}/auth/login`);
 
     return {
-      subject: bg.MailerSubject.parse("Verify your Journal account"),
+      subject: bg.MailerSubject.parse("Verify your Panopticon account"),
       html: bg.MailerContentHtml.parse(
         `<p>Click to verify: <a href="${callbackUrl.toString()}">Verify</a></p>`,
       ),

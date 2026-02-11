@@ -14,7 +14,7 @@ type RouterContext = { request: Request | null; nonce: string };
 
 export const rootRoute = createRootRouteWithContext<RouterContext>()({
   head: () => ({
-    meta: [...META, { title: "Journal" }],
+    meta: [...META, { title: "panopticon" }],
     links: [...CSS("/public/main.min.css"), ...CSS("/public/custom.css")],
     scripts: [JS("/public/entry-client.js")],
   }),
@@ -33,12 +33,14 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   notFoundComponent: NotFound,
 });
 
+/** @public */
 export const homeRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
 });
 
+/** @public */
 export const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,

@@ -16,7 +16,7 @@ function NavigationDesktop() {
     <nav data-stack="x" data-cross="center" data-gap="6" data-p="2" style={{ height: "70px" }}>
       <Logo />
 
-      <Link to="/profile" className="c-link" data-focus-ring="neutral" data-fw="medium">
+      <Link to="/profile" className="c-link" data-ml="auto" data-focus-ring="neutral" data-fw="medium">
         <Avatar size={AvatarSize.md} />
       </Link>
 
