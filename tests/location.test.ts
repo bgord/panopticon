@@ -1,0 +1,32 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as Aggregates from "+facilities/aggregates";
+import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
+
+describe("Location", async () => {
+  const di = await bootstrap();
+
+  test("build new aggregate", () => {
+    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+
+    expect(location.pullEvents()).toEqual([]);
+  });
+
+  test("create", async () => {
+    using _ = spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => {
+      const location = Aggregates.Location.register(
+        mocks.locationId,
+        mocks.locationName,
+        mocks.facilityId,
+        mocks.userId,
+        di.Adapters.System,
+      );
+
+      expect(location.pullEvents()).toEqual([mocks.GenericLocationRegisteredEvent]);
+    });
+  });
+});

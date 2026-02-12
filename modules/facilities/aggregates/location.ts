@@ -1,0 +1,92 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import type * as z from "zod/v4";
+import type * as Auth from "+auth";
+import * as Events from "+facilities/events";
+import type * as VO from "+facilities/value-objects";
+
+export type LocationEvent = (typeof Location)["events"][number];
+type LocationEventType = z.infer<LocationEvent>;
+
+type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+
+export class Location {
+  // Stryker disable all
+  static readonly events = [Events.LocationRegisteredEvent];
+  // Stryker restore all
+
+  readonly id: VO.LocationIdType;
+  public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  creatorId?: Auth.VO.UserIdType;
+  facilityId?: VO.FacilityIdType;
+  name?: VO.LocationNameType;
+
+  private readonly pending: Array<LocationEventType> = [];
+
+  private constructor(
+    id: VO.LocationIdType,
+    readonly deps: Dependencies,
+  ) {
+    this.id = id;
+  }
+
+  static build(
+    id: VO.LocationIdType,
+    events: ReadonlyArray<LocationEventType>,
+    deps: Dependencies,
+  ): Location {
+    const location = new Location(id, deps);
+    events.forEach((event) => location.apply(event));
+
+    return location;
+  }
+
+  static register(
+    locationId: VO.LocationIdType,
+    locationName: VO.LocationNameType,
+    facilityId: VO.FacilityIdType,
+    creatorId: Auth.VO.UserIdType,
+    deps: Dependencies,
+  ) {
+    const location = new Location(locationId, deps);
+
+    const LocationRegisteredEvent = Events.LocationRegisteredEvent.parse({
+      ...bg.createEventEnvelope(Location.getStream(locationId), deps),
+      name: Events.LOCATION_REGISTERED_EVENT,
+      payload: { locationId, locationName, facilityId, creatorId },
+    } satisfies Events.LocationRegisteredEventType);
+
+    location.record(LocationRegisteredEvent);
+
+    return location;
+  }
+
+  pullEvents(): ReadonlyArray<LocationEventType> {
+    const events = [...this.pending];
+
+    this.pending.length = 0;
+
+    return events;
+  }
+
+  private record(event: LocationEventType): void {
+    this.apply(event);
+    this.pending.push(event);
+  }
+
+  private apply(event: LocationEventType): void {
+    switch (event.name) {
+      case Events.LOCATION_REGISTERED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.name = event.payload.locationName;
+        this.facilityId = event.payload.facilityId;
+        this.creatorId = event.payload.creatorId;
+        break;
+      }
+    }
+  }
+
+  static getStream(id: VO.LocationIdType) {
+    return `location_${id}`;
+  }
+}

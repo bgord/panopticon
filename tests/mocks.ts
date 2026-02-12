@@ -15,8 +15,10 @@ export const userId = bg.UUID.parse("60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = bg.UUID.parse("cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = bg.UUID.parse("8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = bg.UUID.parse("00000000-1709-4c15-b40c-cd0fafaa0113");
+export const locationId = bg.UUID.parse("11111111-1709-4c15-b40c-cd0fafaa0113");
 
 export const facilityName = Facilities.VO.FacilityName.parse("house");
+export const locationName = Facilities.VO.LocationName.parse("entrance");
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
@@ -73,6 +75,16 @@ export const GenericFacilityDeletedEvent = {
   name: "FACILITY_DELETED_EVENT",
   payload: { facilityId, requesterId: userId },
 } satisfies Facilities.Events.FacilityDeletedEventType;
+
+export const GenericLocationRegisteredEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_REGISTERED_EVENT",
+  payload: { locationId, locationName, facilityId, creatorId: userId },
+} satisfies Facilities.Events.LocationRegisteredEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
