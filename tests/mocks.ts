@@ -86,6 +86,16 @@ export const GenericLocationRegisteredEvent = {
   payload: { locationId, locationName, facilityId, creatorId: userId },
 } satisfies Facilities.Events.LocationRegisteredEventType;
 
+export const GenericLocationDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_DELETED_EVENT",
+  payload: { locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationDeletedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,

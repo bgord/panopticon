@@ -12,7 +12,7 @@ type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Location {
   // Stryker disable all
-  static readonly events = [Events.LocationRegisteredEvent];
+  static readonly events = [Events.LocationRegisteredEvent, Events.LocationDeletedEvent];
   // Stryker restore all
 
   readonly id: VO.LocationIdType;
