@@ -2,7 +2,6 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Aggregates from "+facilities/aggregates";
-import * as Invariants from "+facilities/invariants";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
@@ -41,25 +40,5 @@ describe("Location", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () => location.delete(mocks.userId));
 
     expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
-  });
-
-  test("delete - LocationIsOwnedByRequester", async () => {
-    const location = Aggregates.Location.build(
-      mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent],
-      di.Adapters.System,
-    );
-
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationIsOwnedByRequester.error);
-  });
-
-  test("delete - LocationIsOwnedByRequester - already deleted", async () => {
-    const location = Aggregates.Location.build(
-      mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
-      di.Adapters.System,
-    );
-
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationIsOwnedByRequester.error);
   });
 });

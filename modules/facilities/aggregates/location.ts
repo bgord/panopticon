@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import type * as z from "zod/v4";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
-import * as Invariants from "+facilities/invariants";
 import type * as VO from "+facilities/value-objects";
 
 export type LocationEvent = (typeof Location)["events"][number];
@@ -18,7 +17,6 @@ export class Location {
 
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  creatorId?: Auth.VO.UserIdType;
   facilityId?: VO.FacilityIdType;
   name?: VO.LocationNameType;
 
@@ -63,8 +61,6 @@ export class Location {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
-    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
-
     const event = Events.LocationDeletedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_DELETED_EVENT,
@@ -93,7 +89,6 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.locationName;
         this.facilityId = event.payload.facilityId;
-        this.creatorId = event.payload.creatorId;
         break;
       }
     }
