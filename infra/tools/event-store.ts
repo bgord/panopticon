@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import type * as z from "zod/v4";
 import type { AccountCreatedEvent, AccountDeletedEvent } from "+auth/events";
-import type { FacilityEvent } from "+facilities/aggregates";
+import type { FacilityEvent, LocationEvent } from "+facilities/aggregates";
 import { db } from "+infra/db";
 import * as schema from "+infra/schema";
 import type { EventBusType } from "+infra/tools/event-bus";
@@ -13,6 +13,7 @@ type Dependencies = { EventBus: EventBusType };
 
 export type AcceptedEvent =
   | FacilityEvent
+  | LocationEvent
   | typeof bg.System.Events.HourHasPassedEvent
   | typeof bg.System.Events.SecurityViolationDetectedEvent
   | typeof AccountCreatedEvent
