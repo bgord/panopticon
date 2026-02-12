@@ -38,7 +38,7 @@ describe(`DELETE ${url}`, async () => {
     expect(json).toEqual({ message: "payload.invalid.error", _known: true });
   });
 
-  test("validation - FacilitiesIsOwnedByRequester", async () => {
+  test("validation - FacilityIsOwnedByRequester", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -53,7 +53,7 @@ describe(`DELETE ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
   });
 
-  test("validation - FacilitiesIsOwnedByRequester - already deleted", async () => {
+  test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));

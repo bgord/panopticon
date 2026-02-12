@@ -43,19 +43,19 @@ describe("Location", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
   });
 
-  test("delete - LocationIsNotDeleted - draft", async () => {
+  test("delete - LocationCanBeDeleted - draft", async () => {
     const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationIsNotDeleted.error);
+    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
   });
 
-  test("delete - LocationIsNotDeleted - deleted", async () => {
+  test("delete - LocationCanBeDeleted - deleted", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
     );
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationIsNotDeleted.error);
+    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
   });
 });

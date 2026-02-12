@@ -42,7 +42,7 @@ describe("Facility", async () => {
     expect(facility.pullEvents()).toEqual([mocks.GenericFacilityDeletedEvent]);
   });
 
-  test("delete - FacilitiesIsOwnedByRequester", async () => {
+  test("delete - FacilityIsOwnedByRequester", async () => {
     const facility = Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent],
@@ -52,7 +52,7 @@ describe("Facility", async () => {
     expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilityIsOwnedByRequester.error);
   });
 
-  test("delete - FacilitiesIsOwnedByRequester - already deleted", async () => {
+  test("delete - FacilityIsOwnedByRequester - already deleted", async () => {
     const facility = Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent],

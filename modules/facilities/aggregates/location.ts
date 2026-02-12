@@ -63,7 +63,7 @@ export class Location {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
-    Invariants.LocationIsNotDeleted.enforce({ status: this.status });
+    Invariants.LocationCanBeDeleted.enforce({ status: this.status });
 
     const event = Events.LocationDeletedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
