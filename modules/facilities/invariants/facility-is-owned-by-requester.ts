@@ -2,28 +2,28 @@ import * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 
 // Stryker disable all
-class FacilitiesIsOwnedByRequesterError extends Error {
+class FacilityIsOwnedByRequesterError extends Error {
   constructor() {
     super();
-    Object.setPrototypeOf(this, FacilitiesIsOwnedByRequesterError.prototype);
+    Object.setPrototypeOf(this, FacilityIsOwnedByRequesterError.prototype);
   }
 }
 // Stryker restore all
 
-type FacilitiesIsOwnedByRequesterConfigType = {
+type FacilityIsOwnedByRequesterConfigType = {
   creatorId?: Auth.VO.UserIdType;
   requesterId: Auth.VO.UserIdType;
 };
 
-class FacilityIsOwnedByRequesterFactory extends bg.Invariant<FacilitiesIsOwnedByRequesterConfigType> {
-  passes(config: FacilitiesIsOwnedByRequesterConfigType) {
+class FacilityIsOwnedByRequesterFactory extends bg.Invariant<FacilityIsOwnedByRequesterConfigType> {
+  passes(config: FacilityIsOwnedByRequesterConfigType) {
     return config.creatorId === config.requesterId;
   }
 
   // Stryker disable all
   message = "facility.is.owned.by.requester";
   // Stryker restore all
-  error = FacilitiesIsOwnedByRequesterError;
+  error = FacilityIsOwnedByRequesterError;
   kind = bg.InvariantFailureKind.forbidden;
 }
 
