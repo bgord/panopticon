@@ -12,7 +12,7 @@ export const handleFacilityCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
     const count = await deps.GetFacilityCountPerUser.execute(command.payload.creatorId);
 
-    Facilities.Invariants.FacilitiesPerUserLimit.enforce({ count, userId: command.payload.creatorId });
+    Facilities.Invariants.FacilitiesPerUserLimit.enforce({ count });
 
     const facility = Facilities.Aggregates.Facility.create(
       command.payload.facilityId,

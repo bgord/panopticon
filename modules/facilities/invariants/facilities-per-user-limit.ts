@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
-import type * as Auth from "+auth";
 
 // Stryker disable all
 class FacilitiesPerUserLimitError extends Error {
@@ -11,7 +10,7 @@ class FacilitiesPerUserLimitError extends Error {
 }
 // Stryker restore all
 
-type FacilitiesPerUserLimitConfigType = { count: tools.IntegerNonNegativeType; userId: Auth.VO.UserIdType };
+type FacilitiesPerUserLimitConfigType = { count: tools.IntegerNonNegativeType };
 
 class FacilitiesPerUserLimitFactory extends bg.Invariant<FacilitiesPerUserLimitConfigType> {
   passes(config: FacilitiesPerUserLimitConfigType) {
