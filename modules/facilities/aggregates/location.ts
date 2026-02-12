@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as z from "zod/v4";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
+import * as Invariants from "+facilities/invariants";
 import * as VO from "+facilities/value-objects";
 
 export type LocationEvent = (typeof Location)["events"][number];
@@ -62,6 +63,8 @@ export class Location {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationIsNotDeleted.enforce({ status: this.status });
+
     const event = Events.LocationDeletedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_DELETED_EVENT,
