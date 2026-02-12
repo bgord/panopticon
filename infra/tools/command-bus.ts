@@ -9,6 +9,7 @@ type AcceptedCommand =
   | FacilitiesCommands.FacilityCreateCommandType
   | FacilitiesCommands.FacilityDeleteCommandType
   | FacilitiesCommands.LocationRegisterCommandType
+  | FacilitiesCommands.LocationDeleteCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType;
