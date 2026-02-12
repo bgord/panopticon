@@ -21,6 +21,15 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     FacilitiesCommands.FACILITY_DELETE_COMMAND,
     FacilitiesCommandHandlers.handleFacilityDeleteCommand(Adapters.Facilities.FacilityRepository),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.LOCATION_REGISTER_COMMAND,
+    FacilitiesCommandHandlers.handleLocationRegisterCommand({
+      ...deps,
+      FacilityRepo: Adapters.Facilities.FacilityRepository,
+      LocationRepo: Adapters.Facilities.LocationRepository,
+      GetLocationCountPerFacility: Adapters.Facilities.GetLocationCountPerFacilityQuery,
+    }),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,

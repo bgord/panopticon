@@ -8,6 +8,7 @@ type Dependencies = { Logger: bg.LoggerPort };
 type AcceptedCommand =
   | FacilitiesCommands.FacilityCreateCommandType
   | FacilitiesCommands.FacilityDeleteCommandType
+  | FacilitiesCommands.LocationRegisterCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType;
