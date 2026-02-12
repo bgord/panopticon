@@ -15,16 +15,16 @@ type FacilitiesIsOwnedByRequesterConfigType = {
   requesterId: Auth.VO.UserIdType;
 };
 
-class FacilitiesIsOwnedByRequesterFactory extends bg.Invariant<FacilitiesIsOwnedByRequesterConfigType> {
+class FacilityIsOwnedByRequesterFactory extends bg.Invariant<FacilitiesIsOwnedByRequesterConfigType> {
   passes(config: FacilitiesIsOwnedByRequesterConfigType) {
     return config.creatorId === config.requesterId;
   }
 
   // Stryker disable all
-  message = "facilities.per.user.limit";
+  message = "facility.is.owned.by.requester";
   // Stryker restore all
   error = FacilitiesIsOwnedByRequesterError;
   kind = bg.InvariantFailureKind.forbidden;
 }
 
-export const FacilitiesIsOwnedByRequester = new FacilitiesIsOwnedByRequesterFactory();
+export const FacilityIsOwnedByRequester = new FacilityIsOwnedByRequesterFactory();

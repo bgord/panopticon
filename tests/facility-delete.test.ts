@@ -50,7 +50,7 @@ describe(`DELETE ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "facilities.per.user.limit");
+    await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
   });
 
   test("validation - FacilitiesIsOwnedByRequester - already deleted", async () => {
@@ -70,7 +70,7 @@ describe(`DELETE ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "facilities.per.user.limit");
+    await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
   });
 
   test("happy path", async () => {

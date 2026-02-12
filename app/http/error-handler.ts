@@ -11,6 +11,8 @@ type Dependencies = { Logger: bg.LoggerPort };
 const validationErrors = [
   Facilities.VO.FacilityNameError.Invalid,
   Facilities.VO.FacilityNameError.Type,
+  Facilities.VO.LocationNameError.Invalid,
+  Facilities.VO.LocationNameError.Type,
 ] as Array<string>;
 
 const invariants = Object.values({

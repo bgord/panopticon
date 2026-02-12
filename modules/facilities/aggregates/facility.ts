@@ -74,7 +74,7 @@ export class Facility {
   }
 
   ensureOwnedBy(requesterId: Auth.VO.UserIdType) {
-    Invariants.FacilitiesIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
+    Invariants.FacilityIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
   }
 
   pullEvents(): ReadonlyArray<FacilityEventType> {

@@ -49,7 +49,7 @@ describe("Facility", async () => {
       di.Adapters.System,
     );
 
-    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilitiesIsOwnedByRequester.error);
+    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilityIsOwnedByRequester.error);
   });
 
   test("delete - FacilitiesIsOwnedByRequester - already deleted", async () => {
@@ -59,7 +59,7 @@ describe("Facility", async () => {
       di.Adapters.System,
     );
 
-    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilitiesIsOwnedByRequester.error);
+    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilityIsOwnedByRequester.error);
   });
 
   test("ensureOwnedBy", () => {
@@ -71,7 +71,7 @@ describe("Facility", async () => {
 
     expect(() => facility.ensureOwnedBy(mocks.userId)).not.toThrow();
     expect(() => facility.ensureOwnedBy(mocks.anotherUserId)).toThrow(
-      Invariants.FacilitiesIsOwnedByRequester.error,
+      Invariants.FacilityIsOwnedByRequester.error,
     );
   });
 });
