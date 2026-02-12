@@ -61,4 +61,17 @@ describe("Facility", async () => {
 
     expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilitiesIsOwnedByRequester.error);
   });
+
+  test("ensureOwnedBy", () => {
+    const facility = Aggregates.Facility.build(
+      mocks.facilityId,
+      [mocks.GenericFacilityCreatedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => facility.ensureOwnedBy(mocks.userId)).not.toThrow();
+    expect(() => facility.ensureOwnedBy(mocks.anotherUserId)).toThrow(
+      Invariants.FacilitiesIsOwnedByRequester.error,
+    );
+  });
 });

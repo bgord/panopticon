@@ -62,7 +62,7 @@ export class Facility {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
-    Invariants.FacilitiesIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
+    this.ensureOwnedBy(requesterId);
 
     const event = Events.FacilityDeletedEvent.parse({
       ...bg.createEventEnvelope(Facility.getStream(this.id), this.deps),
@@ -71,6 +71,10 @@ export class Facility {
     } satisfies Events.FacilityDeletedEventType);
 
     this.record(event);
+  }
+
+  ensureOwnedBy(requesterId: Auth.VO.UserIdType) {
+    Invariants.FacilitiesIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
   }
 
   pullEvents(): ReadonlyArray<FacilityEventType> {
