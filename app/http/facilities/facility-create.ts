@@ -13,7 +13,7 @@ export const FacilityCreate = (deps: Dependencies) => async (c: hono.Context<inf
   const userId = c.get("user").id;
   const body = await c.req.json();
 
-  const facilityId = deps.IdProvider.generate();
+  const facilityId = Facilities.VO.FacilityId.parse(deps.IdProvider.generate());
   const facilityName = Facilities.VO.FacilityName.parse(body.facilityName);
 
   const command = Facilities.Commands.FacilityCreateCommand.parse({

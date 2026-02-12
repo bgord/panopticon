@@ -14,7 +14,7 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
   const body = await c.req.json();
 
   const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
-  const locationId = deps.IdProvider.generate();
+  const locationId = Facilities.VO.LocationId.parse(deps.IdProvider.generate());
   const locationName = Facilities.VO.LocationName.parse(body.locationName);
 
   const command = Facilities.Commands.LocationRegisterCommand.parse({
