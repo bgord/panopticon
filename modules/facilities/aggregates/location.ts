@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as z from "zod/v4";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
-import type * as VO from "+facilities/value-objects";
+import * as VO from "+facilities/value-objects";
 
 export type LocationEvent = (typeof Location)["events"][number];
 type LocationEventType = z.infer<LocationEvent>;
@@ -17,6 +17,7 @@ export class Location {
 
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
   facilityId?: VO.FacilityIdType;
   name?: VO.LocationNameType;
 
@@ -89,6 +90,17 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.locationName;
         this.facilityId = event.payload.facilityId;
+        this.status = VO.LocationStatusEnum.registered;
+        break;
+      }
+    }
+
+    switch (event.name) {
+      case Events.LOCATION_DELETED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.name = undefined;
+        this.facilityId = undefined;
+        this.status = VO.LocationStatusEnum.deleted;
         break;
       }
     }
