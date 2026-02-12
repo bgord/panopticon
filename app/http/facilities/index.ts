@@ -1,3 +1,4 @@
 export * from "./facility-create";
 export * from "./facility-delete";
+export * from "./location-delete";
 export * from "./location-register";

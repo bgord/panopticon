@@ -65,6 +65,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationRegister(deps),
   );
+  facilities.delete(
+    "/:facilityId/locations/:locationId/delete",
+    Tools.ShieldCaptcha.verify,
+    HTTP.Facilities.LocationDelete(deps),
+  );
   server.route("/facilities", facilities);
 
   //Preferences =================
