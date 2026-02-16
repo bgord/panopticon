@@ -14,7 +14,7 @@ export const Schema = z
     TZ: bg.TimezoneUtc,
     BASIC_AUTH_USERNAME: bg.BasicAuthUsername,
     BASIC_AUTH_PASSWORD: bg.BasicAuthPassword,
-    BETTER_AUTH_SECRET: z.string().length(32).trim(),
+    BETTER_AUTH_SECRET: z.string().length(32),
     BETTER_AUTH_URL: tools.UrlWithoutSlash,
     SIGNUP_ENABLED: tools.FeatureFlagValue,
   })

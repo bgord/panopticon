@@ -16,9 +16,11 @@ export const anotherUserId = bg.UUID.parse("cd74d060-d5de-4a81-8ffb-b2dc46cd4451
 export const historyId = bg.UUID.parse("8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = Facilities.VO.FacilityId.parse("00000000-1709-4c15-b40c-cd0fafaa0113");
 export const locationId = Facilities.VO.LocationId.parse("11111111-1709-4c15-b40c-cd0fafaa0113");
+export const anotherLocationId = Facilities.VO.LocationId.parse("22222222-1709-4c15-b40c-cd0fafaa0113");
 
 export const facilityName = Facilities.VO.FacilityName.parse("house");
 export const locationName = Facilities.VO.LocationName.parse("entrance");
+export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
@@ -86,6 +88,21 @@ export const GenericLocationRegisteredEvent = {
   payload: { locationId, locationName, facilityId, creatorId: userId },
 } satisfies Facilities.Events.LocationRegisteredEventType;
 
+export const GenericAnotherLocationRegisteredEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${anotherLocationId}`,
+  version: 1,
+  name: "LOCATION_REGISTERED_EVENT",
+  payload: {
+    locationId: anotherLocationId,
+    locationName: anotherLocationName,
+    facilityId,
+    creatorId: userId,
+  },
+} satisfies Facilities.Events.LocationRegisteredEventType;
+
 export const GenericLocationDeletedEvent = {
   id: expectAnyId,
   correlationId,
@@ -94,6 +111,16 @@ export const GenericLocationDeletedEvent = {
   version: 1,
   name: "LOCATION_DELETED_EVENT",
   payload: { locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationDeletedEventType;
+
+export const GenericAnotherLocationDeletedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${anotherLocationId}`,
+  version: 1,
+  name: "LOCATION_DELETED_EVENT",
+  payload: { locationId: anotherLocationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDeletedEventType;
 
 export const GenericHourHasPassedEvent = {

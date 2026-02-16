@@ -12,12 +12,11 @@ export async function bootstrap() {
 
   const System = await createSystemAdapters(Env);
   const Tools = createTools(Env, System);
-  const deps = { ...System, ...Tools };
 
   const Auth = createAuthAdapters();
-  const History = createHistoryAdapters(deps);
+  const History = createHistoryAdapters({ ...System, ...Tools });
   const Preferences = createPreferencesAdapters();
-  const Facilities = createFacilitiesAdapters(deps);
+  const Facilities = createFacilitiesAdapters({ ...System, ...Tools });
 
   return {
     Env,
