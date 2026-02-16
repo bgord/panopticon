@@ -3,6 +3,7 @@ import type { EventStoreType } from "+infra/tools/event-store";
 import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
+import { ListFacilityLocationIds } from "./list-facility-location-ids.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort; EventStore: EventStoreType };
@@ -13,5 +14,6 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     LocationRepository: createLocationRepository(deps),
     GetFacilityCounterPerUserQuery,
     GetLocationCountPerFacilityQuery,
+    ListFacilityLocationIds,
   };
 }
