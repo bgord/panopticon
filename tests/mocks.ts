@@ -22,6 +22,8 @@ export const facilityName = Facilities.VO.FacilityName.parse("house");
 export const locationName = Facilities.VO.LocationName.parse("entrance");
 export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 
+export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
+
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
 
