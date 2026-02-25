@@ -8,3 +8,5 @@ export const FrameCaptureInterval = z
   .gte(FrameCaptureIntervalMin, FrameCaptureIntervalErrors.MinMax)
   .lte(FrameCaptureIntervalMax, FrameCaptureIntervalErrors.MinMax)
   .brand("FrameCaptureInterval");
+
+export type FrameCaptureIntervalType = z.infer<typeof FrameCaptureInterval>;

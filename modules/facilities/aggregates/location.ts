@@ -13,7 +13,11 @@ type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Location {
   // Stryker disable all
-  static readonly events = [Events.LocationRegisteredEvent, Events.LocationDeletedEvent];
+  static readonly events = [
+    Events.LocationRegisteredEvent,
+    Events.LocationDeletedEvent,
+    Events.LocationFrameCaptureIntervalChangedEvent,
+  ];
   // Stryker restore all
 
   readonly id: VO.LocationIdType;
@@ -61,6 +65,19 @@ export class Location {
     location.record(LocationRegisteredEvent);
 
     return location;
+  }
+
+  changeFrameCaptureInterval(
+    frameCaptureInterval: VO.FrameCaptureIntervalType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    const event = Events.LocationFrameCaptureIntervalChangedEvent.parse({
+      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
+      name: Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT,
+      payload: { frameCaptureInterval, locationId: this.id, requesterId },
+    } satisfies Events.LocationFrameCaptureIntervalChangedEventType);
+
+    this.record(event);
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
