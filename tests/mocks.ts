@@ -23,6 +23,7 @@ export const locationName = Facilities.VO.LocationName.parse("entrance");
 export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 
 export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
+export const anotherFrameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(10);
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
@@ -124,6 +125,16 @@ export const GenericAnotherLocationDeletedEvent = {
   name: "LOCATION_DELETED_EVENT",
   payload: { locationId: anotherLocationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDeletedEventType;
+
+export const GenericLocationFrameCaptureIntervalChangedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT",
+  payload: { frameCaptureInterval: anotherFrameCaptureInterval, locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationFrameCaptureIntervalChangedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,

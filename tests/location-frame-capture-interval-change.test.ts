@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
@@ -165,5 +165,53 @@ describe(`PATCH ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "location.can.be.changed");
+  });
+
+  test("validation - LocationFrameCaptureIntervalHasChanged - deleted", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.has.changed");
+  });
+
+  test("happy path", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
   });
 });
