@@ -20,6 +20,7 @@ export class Location {
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
   facilityId?: VO.FacilityIdType;
+  frameCaptureInterval?: tools.Duration;
   name?: VO.LocationNameType;
 
   private readonly pending: Array<LocationEventType> = [];
@@ -93,6 +94,7 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.locationName;
         this.facilityId = event.payload.facilityId;
+        this.frameCaptureInterval = tools.Duration.Minutes(5);
         this.status = VO.LocationStatusEnum.registered;
         break;
       }
