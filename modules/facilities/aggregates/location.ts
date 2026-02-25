@@ -96,9 +96,7 @@ export class Location {
         this.status = VO.LocationStatusEnum.registered;
         break;
       }
-    }
 
-    switch (event.name) {
       case Events.LOCATION_DELETED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = undefined;
