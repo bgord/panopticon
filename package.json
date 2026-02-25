@@ -40,7 +40,7 @@
     "@bgord/bun": "1.10.17",
     "@bgord/design": "1.6.7",
     "@bgord/ui": "0.8.23",
-    "@tanstack/react-router": "1.162.8",
+    "@tanstack/react-router": "1.163.2",
     "better-auth": "1.4.19",
     "better-sqlite3": "12.6.2",
     "croner": "10.0.1",
