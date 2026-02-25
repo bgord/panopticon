@@ -13,6 +13,7 @@ type Dependencies = {
 export const LocationDelete = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const userId = c.get("user").id;
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+
   const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
   const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
 

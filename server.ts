@@ -70,6 +70,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationDelete(deps),
   );
+  facilities.patch(
+    "/:facilityId/locations/:locationId/frame-capture-interval-change",
+    Tools.ShieldCaptcha.verify,
+    HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
+  );
   server.route("/facilities", facilities);
 
   //Preferences =================

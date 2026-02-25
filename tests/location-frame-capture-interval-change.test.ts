@@ -1,0 +1,102 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
+import { bootstrap } from "+infra/bootstrap";
+import { registerCommandHandlers } from "+infra/register-command-handlers";
+import { registerEventHandlers } from "+infra/register-event-handlers";
+import { createServer } from "../server";
+import * as mocks from "./mocks";
+
+const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture-interval-change`;
+
+describe(`PATCH ${url}`, async () => {
+  const di = await bootstrap();
+  registerEventHandlers(di);
+  registerCommandHandlers(di);
+  const server = createServer(di);
+
+  test("validation - AccessDeniedAuthShieldError", async () => {
+    const response = await server.request(url, { method: "PATCH" }, mocks.ip);
+    const json = await response.json();
+
+    expect(response.status).toEqual(403);
+    expect(json).toEqual({ message: bg.ShieldAuthError.message, _known: true });
+  });
+
+  test("validation - incorrect facility id", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      `/api/facilities/id/locations/${mocks.locationId}/frame-capture-interval-change`,
+      { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
+  });
+
+  test("validation - incorrect location id", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      `/api/facilities/${mocks.facilityId}/locations/id/frame-capture-interval-change`,
+      { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
+  });
+
+  test("validation - frame capture interval - empty", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+  });
+
+  test("validation - frame capture interval - too small", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.revisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: 0 }),
+      },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+  });
+
+  test("validation - frame capture interval - too big", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.revisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: 61 }),
+      },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+  });
+});

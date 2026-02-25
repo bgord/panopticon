@@ -13,6 +13,7 @@ type Dependencies = {
 export const FacilityDelete = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const userId = c.get("user").id;
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+
   const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
 
   const command = Facilities.Commands.FacilityDeleteCommand.parse({
