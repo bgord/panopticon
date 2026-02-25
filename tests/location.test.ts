@@ -43,6 +43,26 @@ describe("Location", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
   });
 
+  test("changeFrameCaptureInterval - LocationCanBeDeleted - draft", async () => {
+    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+
+    expect(() => location.changeFrameCaptureInterval(mocks.frameCaptureInterval, mocks.userId)).toThrow(
+      Invariants.LocationCanBeChanged.error,
+    );
+  });
+
+  test("changeFrameCaptureInterval - LocationCanBeDeleted - deleted", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => location.changeFrameCaptureInterval(mocks.frameCaptureInterval, mocks.userId)).toThrow(
+      Invariants.LocationCanBeChanged.error,
+    );
+  });
+
   test("delete - LocationCanBeDeleted - draft", async () => {
     const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 

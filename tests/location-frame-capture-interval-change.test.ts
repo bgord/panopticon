@@ -120,4 +120,50 @@ describe(`PATCH ${url}`, async () => {
 
     await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
   });
+
+  test("validation - LocationCanBeChanged - draft", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "location.can.be.changed");
+  });
+
+  test("validation - LocationCanBeChanged - deleted", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "location.can.be.changed");
+  });
 });

@@ -71,6 +71,8 @@ export class Location {
     frameCaptureInterval: VO.FrameCaptureIntervalType,
     requesterId: Auth.VO.UserIdType,
   ) {
+    Invariants.LocationCanBeChanged.enforce({ status: this.status });
+
     const event = Events.LocationFrameCaptureIntervalChangedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT,

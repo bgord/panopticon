@@ -10,4 +10,10 @@ export const handlehandleLocationFrameCaptureIntervalChangeCommand =
   async (command: Facilities.Commands.LocationFrameCaptureIntervalChangeCommandType) => {
     const facility = await deps.FacilityRepo.load(command.payload.facilityId);
     facility.ensureOwnedBy(command.payload.requesterId);
+
+    const location = await deps.LocationRepo.load(command.payload.locationId);
+    command.revision.validate(location.revision.value);
+    location.changeFrameCaptureInterval(command.payload.frameCaptureInterval, command.payload.requesterId);
+
+    await deps.LocationRepo.save(location);
   };
