@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { HTTP } from "+app";
+import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 import * as Preferences from "+preferences";
 import type { BootstrapType } from "+infra/bootstrap";
@@ -55,7 +56,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   // =============================
 
   // Facilities
-  const facilities = new Hono();
+  const facilities = new Hono<infra.Config>();
 
   facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   facilities.post("/create", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityCreate(deps));
@@ -74,6 +75,15 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/:facilityId/locations/:locationId/frame-capture-interval-change",
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
+  );
+  facilities.post(
+    "/:facilityId/locations/:locationId/frame-capture",
+    Tools.ShieldCaptcha.verify,
+    ...bg.FileUploader.validate({
+      MimeRegistry: Facilities.VO.FrameMimeRegistry,
+      maxFilesSize: Facilities.VO.FrameMaxSize,
+    }),
+    HTTP.Facilities.LocationFrameCapture(deps),
   );
   server.route("/facilities", facilities);
 
