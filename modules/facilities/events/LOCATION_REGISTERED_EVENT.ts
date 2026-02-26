@@ -11,8 +11,9 @@ export const LocationRegisteredEvent = z.object({
   payload: z.object({
     locationId: VO.LocationId,
     locationName: VO.LocationName,
-    creatorId: Auth.VO.UserId,
     facilityId: VO.FacilityId,
+    ingestionKeyHash: bg.HashValue,
+    creatorId: Auth.VO.UserId,
   }),
 });
 

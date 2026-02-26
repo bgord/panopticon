@@ -25,6 +25,7 @@ export class Location {
   private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
   facilityId?: VO.FacilityIdType;
   frameCaptureInterval?: VO.FrameCaptureIntervalType;
+  ingestionKeyHash?: bg.Hash;
   name?: VO.LocationNameType;
 
   private readonly pending: Array<LocationEventType> = [];
@@ -51,6 +52,7 @@ export class Location {
     locationId: VO.LocationIdType,
     locationName: VO.LocationNameType,
     facilityId: VO.FacilityIdType,
+    ingestionKeyHash: bg.HashValueType,
     creatorId: Auth.VO.UserIdType,
     deps: Dependencies,
   ) {
@@ -59,7 +61,7 @@ export class Location {
     const LocationRegisteredEvent = Events.LocationRegisteredEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(locationId), deps),
       name: Events.LOCATION_REGISTERED_EVENT,
-      payload: { locationId, locationName, facilityId, creatorId },
+      payload: { locationId, locationName, facilityId, ingestionKeyHash, creatorId },
     } satisfies Events.LocationRegisteredEventType);
 
     location.record(LocationRegisteredEvent);
@@ -118,6 +120,7 @@ export class Location {
         this.name = event.payload.locationName;
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = VO.FrameCaptureInterval.parse(5);
+        this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.status = VO.LocationStatusEnum.registered;
         break;
       }

@@ -25,7 +25,10 @@ export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
 export const anotherFrameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(10);
 
-export const ingestionKeyRaw = "3030303030303030303030303030303030303030303030303030303030303030";
+export const ingestionKeyRaw = "30".repeat(32);
+export const ingestionKeyHash = bg.HashValue.parse(
+  "854793720f2f4689265d3ac27abf926e2b67742801b8208687ed5ff4beb31f43",
+);
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
@@ -93,7 +96,7 @@ export const GenericLocationRegisteredEvent = {
   stream: `location_${locationId}`,
   version: 1,
   name: "LOCATION_REGISTERED_EVENT",
-  payload: { locationId, locationName, facilityId, creatorId: userId },
+  payload: { locationId, locationName, facilityId, ingestionKeyHash, creatorId: userId },
 } satisfies Facilities.Events.LocationRegisteredEventType;
 
 export const GenericAnotherLocationRegisteredEvent = {
@@ -107,6 +110,7 @@ export const GenericAnotherLocationRegisteredEvent = {
     locationId: anotherLocationId,
     locationName: anotherLocationName,
     facilityId,
+    ingestionKeyHash,
     creatorId: userId,
   },
 } satisfies Facilities.Events.LocationRegisteredEventType;

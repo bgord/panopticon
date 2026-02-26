@@ -21,6 +21,7 @@ export const handleLocationRegisterCommand =
       command.payload.locationId,
       command.payload.locationName,
       command.payload.facilityId,
+      command.payload.ingestionKeyHash,
       command.payload.creatorId,
       deps,
     );

@@ -15,7 +15,7 @@ describe("Location", async () => {
     expect(location.pullEvents()).toEqual([]);
   });
 
-  test("create", async () => {
+  test("register", async () => {
     using _ = spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
@@ -23,6 +23,7 @@ describe("Location", async () => {
         mocks.locationId,
         mocks.locationName,
         mocks.facilityId,
+        mocks.ingestionKeyHash,
         mocks.userId,
         di.Adapters.System,
       );
