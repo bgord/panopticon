@@ -64,7 +64,8 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.post(
     "/:facilityId/locations/register",
     Tools.ShieldCaptcha.verify,
-    HTTP.Facilities.LocationRegister(deps),
+    // TODO extract
+    HTTP.Facilities.LocationRegister({ ...deps, HashContent: new bg.HashContentSha256Strategy() }),
   );
   facilities.delete(
     "/:facilityId/locations/:locationId/delete",

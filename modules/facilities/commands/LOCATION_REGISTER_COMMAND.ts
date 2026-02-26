@@ -14,6 +14,7 @@ export const LocationRegisterCommand = z.object({
     locationId: VO.LocationId,
     locationName: VO.LocationName,
     facilityId: VO.FacilityId,
+    ingestionKeyHash: bg.HashValue,
     creatorId: Auth.VO.UserId,
   }),
 });
