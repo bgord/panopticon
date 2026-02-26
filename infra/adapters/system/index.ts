@@ -15,6 +15,7 @@ import { createLogger } from "./logger.adapter";
 import { createMailer } from "./mailer.adapter";
 import { NonceProvider } from "./nonce-provider.adapter";
 import { createRemoteFileStorage } from "./remote-file-storage.adapter";
+import { createSecureKeyGenerator } from "./secure-key-generator";
 import { createSleeper } from "./sleeper.adapter";
 import { createTemporaryFile } from "./temporary-file.adapter";
 import { createTimekeeper } from "./timekeeper.adapter";
@@ -48,6 +49,7 @@ export async function createSystemAdapters(Env: EnvironmentType) {
     ImageProcessor: await createImageProcessor(Env, { FileCleaner, FileRenamer, FileReaderJson }),
     Sleeper: createSleeper(Env),
     TimeoutRunner: createTimeoutRunner(Env),
+    SecureKeyGenerator: createSecureKeyGenerator(Env),
     RemoteFileStorage: createRemoteFileStorage(Env, { HashFile, FileCleaner, FileRenamer, Logger, Clock }),
     FileInspection,
   };
