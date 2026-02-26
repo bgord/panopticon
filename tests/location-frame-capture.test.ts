@@ -11,6 +11,10 @@ const url = `/api/ingest/facilities/${mocks.facilityId}/locations/${mocks.locati
 const boundary = "----bun-test-boundary";
 const content = [
   `--${boundary}`,
+  'Content-Disposition: form-data; name="ingestionKey"',
+  "",
+  mocks.ingestionKeyRaw,
+  `--${boundary}`,
   'Content-Disposition: form-data; name="file"; filename="image.png"',
   "Content-Type: image/png",
   "",
@@ -18,8 +22,8 @@ const content = [
   `--${boundary}--`,
   "",
 ].join("\r\n");
-const form = { "Content-Type": `multipart/form-data; boundary=${boundary}` };
-const file = new TextEncoder().encode(content);
+const form = new TextEncoder().encode(content);
+const headers = { "Content-Type": `multipart/form-data; boundary=${boundary}` };
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
@@ -30,7 +34,7 @@ describe(`POST ${url}`, async () => {
   test("validation - incorrect facility id", async () => {
     const response = await server.request(
       `/api/ingest/facilities/id/locations/${mocks.locationId}/frame-capture`,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -42,7 +46,7 @@ describe(`POST ${url}`, async () => {
   test("validation - incorrect location id", async () => {
     const response = await server.request(
       `/api/ingest/facilities/${mocks.facilityId}/locations/id/frame-capture`,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -55,6 +59,33 @@ describe(`POST ${url}`, async () => {
     const response = await server.request(url, { method: "POST" }, mocks.ip);
 
     expect(response.status).toEqual(500);
+  });
+
+  test("validation - ingestion key - invalid", async () => {
+    const content = [
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="ingestionKey"',
+      "",
+      "abc",
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="image.png"',
+      "Content-Type: image/png",
+      "",
+      "dummy-content",
+      `--${boundary}--`,
+      "",
+    ].join("\r\n");
+    const form = new TextEncoder().encode(content);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
   });
 
   test("FrameConstraints - maxSide - width", async () => {
@@ -72,7 +103,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
 
@@ -96,7 +127,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
 
@@ -120,7 +151,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
 
@@ -144,7 +175,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
       mocks.ip,
     );
 

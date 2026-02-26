@@ -19,6 +19,8 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
   const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
   const file = body.get("file") as File;
 
+  const ingestionKey = bg.HashValue.parse(body.get("ingestionKey"));
+
   const filename = tools.Filename.fromString(file.name).withBasename(tools.Basename.parse(locationId));
 
   const temporary = await deps.TemporaryFile.write(filename, file);
