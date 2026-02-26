@@ -1,7 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as z from "zod/v4";
-import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
 // Stryker disable all
@@ -15,7 +14,6 @@ export const LocationFrameCaptureCommand = z.object({
   payload: z.object({
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
-    requesterId: Auth.VO.UserId,
     absoluteFilePath: z.string().min(1),
   }),
 });

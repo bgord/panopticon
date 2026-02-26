@@ -1,5 +1,4 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -8,7 +7,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture`;
+const url = `/api/ingest/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture`;
 const boundary = "----bun-test-boundary";
 const content = [
   `--${boundary}`,
@@ -28,19 +27,9 @@ describe(`POST ${url}`, async () => {
   registerCommandHandlers(di);
   const server = createServer(di);
 
-  test("validation - AccessDeniedAuthShieldError", async () => {
-    const response = await server.request(url, { method: "POST" }, mocks.ip);
-    const json = await response.json();
-
-    expect(response.status).toEqual(403);
-    expect(json).toEqual({ message: bg.ShieldAuthError.message, _known: true });
-  });
-
   test("validation - incorrect facility id", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-
     const response = await server.request(
-      `/api/facilities/id/locations/${mocks.locationId}/frame-capture`,
+      `/api/ingest/facilities/id/locations/${mocks.locationId}/frame-capture`,
       { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
       mocks.ip,
     );
@@ -51,10 +40,8 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - incorrect location id", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-
     const response = await server.request(
-      `/api/facilities/${mocks.facilityId}/locations/id/frame-capture`,
+      `/api/ingest/facilities/${mocks.facilityId}/locations/id/frame-capture`,
       { method: "POST", headers: { ...mocks.revisionHeaders(), ...form }, body: file },
       mocks.ip,
     );
@@ -65,8 +52,6 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - empty payload", async () => {
-    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-
     const response = await server.request(url, { method: "POST" }, mocks.ip);
 
     expect(response.status).toEqual(500);
@@ -84,7 +69,6 @@ describe(`POST ${url}`, async () => {
         size: tools.Size.fromKb(100),
       }),
     );
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
 
     const response = await server.request(
       url,
@@ -109,7 +93,6 @@ describe(`POST ${url}`, async () => {
         size: tools.Size.fromKb(100),
       }),
     );
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
 
     const response = await server.request(
       url,
@@ -134,7 +117,6 @@ describe(`POST ${url}`, async () => {
         size: tools.Size.fromMB(100),
       }),
     );
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
 
     const response = await server.request(
       url,
@@ -159,7 +141,6 @@ describe(`POST ${url}`, async () => {
         size: tools.Size.fromKb(100),
       }),
     );
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
 
     const response = await server.request(
       url,

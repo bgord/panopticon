@@ -12,7 +12,6 @@ type Dependencies = {
 };
 
 export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
   const body = await c.req.raw.clone().formData();
 
@@ -28,7 +27,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
     ...bg.createCommandEnvelope(deps),
     revision,
     name: Facilities.Commands.LOCATION_FRAME_CAPTURE_COMMAND,
-    payload: { facilityId, locationId, requesterId: userId, absoluteFilePath: temporary.get() },
+    payload: { facilityId, locationId, absoluteFilePath: temporary.get() },
   } satisfies Facilities.Commands.LocationFrameCaptureCommandType);
 
   await deps.CommandBus.emit(command.name, command);

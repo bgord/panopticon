@@ -80,8 +80,8 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.route("/facilities", facilities);
 
-  facilities.post(
-    "/facilities/:facilityId/locations/:locationId/frame-capture",
+  server.post(
+    "/ingest/facilities/:facilityId/locations/:locationId/frame-capture",
     Tools.ShieldCaptcha.verify,
     ...bg.FileUploader.validate({
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
