@@ -154,6 +154,7 @@ describe(`POST ${url}`, async () => {
     );
 
     expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ ingestionKey: mocks.ingestionKeyRaw });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationRegisteredEvent]);
   });
 });

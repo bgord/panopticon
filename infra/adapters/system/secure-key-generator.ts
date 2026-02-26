@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
 import type { EnvironmentType } from "+infra/env";
 
-export async function createSecureKeyGenerator(Env: EnvironmentType): Promise<bg.SecureKeyGeneratorPort> {
+export function createSecureKeyGenerator(Env: EnvironmentType): bg.SecureKeyGeneratorPort {
   const SecureKeyGenerator = new bg.SecureKeyGeneratorNoopAdapter();
 
   return {

@@ -25,6 +25,8 @@ export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
 export const anotherFrameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(10);
 
+export const ingestionKeyRaw = "3030303030303030303030303030303030303030303030303030303030303030";
+
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
 
