@@ -37,6 +37,6 @@ describe(`DELETE ${url}`, async () => {
 
     expect(response.status);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericProfileAvatarRemovedEvent]);
-    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.objectKey);
+    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.profileAvatarObjectKey);
   });
 });

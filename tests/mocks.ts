@@ -59,7 +59,7 @@ export const head = {
   mime: tools.Mimes.webp.mime,
 };
 
-export const objectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
+export const profileAvatarObjectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
 
 export const GenericFacilityCreatedEvent = {
   id: expectAnyId,
@@ -233,7 +233,7 @@ export const GenericProfileAvatarUpdatedEvent = {
   stream: `preferences_${userId}`,
   version: 1,
   name: "PROFILE_AVATAR_UPDATED_EVENT",
-  payload: { userId, key: objectKey, etag: etag.get() },
+  payload: { userId, key: profileAvatarObjectKey, etag: etag.get() },
 } satisfies Preferences.Events.ProfileAvatarUpdatedEventType;
 
 export const GenericProfileAvatarRemovedEvent = {

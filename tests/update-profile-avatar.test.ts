@@ -159,7 +159,7 @@ describe(`POST ${url}`, async () => {
       input: expect.any(tools.FilePathAbsolute),
     });
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
-      key: mocks.objectKey,
+      key: mocks.profileAvatarObjectKey,
       // @ts-expect-error
       path: expect.any(tools.FilePathAbsolute),
     });
