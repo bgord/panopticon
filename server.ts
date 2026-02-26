@@ -77,8 +77,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
   );
+
+  server.route("/facilities", facilities);
+
   facilities.post(
-    "/:facilityId/locations/:locationId/frame-capture",
+    "/facilities/:facilityId/locations/:locationId/frame-capture",
     Tools.ShieldCaptcha.verify,
     ...bg.FileUploader.validate({
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
@@ -86,7 +89,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }),
     HTTP.Facilities.LocationFrameCapture(deps),
   );
-  server.route("/facilities", facilities);
 
   //Preferences =================
   server.post(
