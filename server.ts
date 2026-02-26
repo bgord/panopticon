@@ -64,8 +64,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.post(
     "/:facilityId/locations/register",
     Tools.ShieldCaptcha.verify,
-    // TODO extract
-    HTTP.Facilities.LocationRegister({ ...deps, HashContent: new bg.HashContentSha256Strategy() }),
+    HTTP.Facilities.LocationRegister({ ...deps, HashContent }),
   );
   facilities.delete(
     "/:facilityId/locations/:locationId/delete",
@@ -87,7 +86,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
       maxFilesSize: Facilities.VO.FrameMaxSize,
     }),
-    HTTP.Facilities.LocationFrameCapture(deps),
+    HTTP.Facilities.LocationFrameCapture({ ...deps, HashContent }),
   );
 
   //Preferences =================

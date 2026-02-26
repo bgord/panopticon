@@ -9,6 +9,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   CommandBus: bg.CommandBusLike<Facilities.Commands.LocationFrameCaptureCommandType>;
   TemporaryFile: bg.TemporaryFilePort;
+  HashContent: bg.HashContentStrategy;
 };
 
 export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
@@ -20,6 +21,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
   const file = body.get("file") as File;
 
   const ingestionKey = bg.HashValue.parse(body.get("ingestionKey"));
+  const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
   const filename = tools.Filename.fromString(file.name).withBasename(tools.Basename.parse(locationId));
 
@@ -29,7 +31,12 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
     ...bg.createCommandEnvelope(deps),
     revision,
     name: Facilities.Commands.LOCATION_FRAME_CAPTURE_COMMAND,
-    payload: { facilityId, locationId, absoluteFilePath: temporary.get() },
+    payload: {
+      facilityId,
+      locationId,
+      ingestionKeyHash: ingestionKeyHash.get(),
+      absoluteFilePath: temporary.get(),
+    },
   } satisfies Facilities.Commands.LocationFrameCaptureCommandType);
 
   await deps.CommandBus.emit(command.name, command);
