@@ -60,6 +60,9 @@ export const head = {
 };
 
 export const profileAvatarObjectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
+export const frameObjectKey = tools.ObjectKey.parse(
+  `users/${userId}/facility/${facilityId}/location/${locationId}/${T0.ms.toString()}.webp`,
+);
 
 export const GenericFacilityCreatedEvent = {
   id: expectAnyId,
