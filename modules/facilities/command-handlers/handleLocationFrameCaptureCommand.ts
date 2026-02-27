@@ -26,13 +26,6 @@ export const handleLocationFrameCaptureCommand =
       throw new Facilities.Invariants.FrameConstraints.error();
     }
 
-    const location = await deps.LocationRepo.load(command.payload.locationId);
-
-    if (!location.authorize(command.payload.ingestionKeyHash)) {
-      await deps.TemporaryFile.cleanup(temporary.getFilename());
-      throw new Facilities.Invariants.LocationFrameCaptureAuthorization.error();
-    }
-
     const final = await deps.ImageProcessor.process({
       strategy: "in_place",
       input: temporary,
@@ -40,6 +33,7 @@ export const handleLocationFrameCaptureCommand =
       maxSide: Facilities.VO.FrameSide,
     });
 
+    const location = await deps.LocationRepo.load(command.payload.locationId);
     const key = Facilities.VO.FrameKeyFactory.stable(
       location.creatorId!,
       command.payload.facilityId,
@@ -48,13 +42,18 @@ export const handleLocationFrameCaptureCommand =
     );
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
 
-    command.revision.validate(location.revision.value);
-    location.captureFrame(
-      command.payload.ingestionKeyHash,
-      command.payload.timestamp,
-      key,
-      object.etag.get(),
-    );
+    try {
+      command.revision.validate(location.revision.value);
+      location.captureFrame(
+        command.payload.ingestionKeyHash,
+        command.payload.timestamp,
+        key,
+        object.etag.get(),
+      );
 
-    await deps.LocationRepo.save(location);
+      await deps.LocationRepo.save(location);
+    } catch (error) {
+      await deps.RemoteFileStorage.delete(key);
+      throw error;
+    }
   };

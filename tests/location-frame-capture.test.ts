@@ -220,8 +220,9 @@ describe(`POST ${url}`, async () => {
   });
 
   test("LocationFrameCaptureAuthorization - draft", async () => {
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
-    using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
@@ -235,17 +236,32 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(), ...mocks.correlationIdHeaders, ...headers },
+        body: form,
+      },
       mocks.ip,
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.authorization");
     expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
-    expect(temporaryFileCleanup.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStorageDelete).toHaveBeenCalled();
   });
 
   test("LocationFrameCaptureAuthorization - different", async () => {
     const content = [
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="timestamp"',
+      "",
+      mocks.T0.ms,
       `--${boundary}`,
       'Content-Disposition: form-data; name="ingestionKey"',
       "",
@@ -259,8 +275,9 @@ describe(`POST ${url}`, async () => {
       "",
     ].join("\r\n");
     const form = new TextEncoder().encode(content);
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
-    using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
@@ -270,17 +287,70 @@ describe(`POST ${url}`, async () => {
         size: tools.Size.fromKb(100),
       }),
     );
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders, ...headers },
+        body: form,
+      },
       mocks.ip,
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.authorization");
     expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
-    expect(temporaryFileCleanup.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
+  });
+
+  test("LocationCanBeChanged - deleted", async () => {
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
+    using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
+        width: tools.ImageWidth.parse(100),
+        height: tools.ImageHeight.parse(100),
+        mime: tools.Mimes.png.mime,
+        size: tools.Size.fromKb(100),
+      }),
+    );
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationDeletedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders, ...headers },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    testcases.assertInvariantError(response, 403, "location.can.be.changed");
+    expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
   });
 
   test("happy path", async () => {

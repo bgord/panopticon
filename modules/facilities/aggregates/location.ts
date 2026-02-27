@@ -113,6 +113,7 @@ export class Location {
       requestedIngestionKeyHash,
       ingestionKeyHash: this.ingestionKeyHash,
     });
+    Invariants.LocationCanBeChanged.enforce({ status: this.status });
 
     const event = Events.LocationFrameCapturedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
@@ -121,13 +122,6 @@ export class Location {
     } satisfies Events.LocationFrameCapturedEventType);
 
     this.record(event);
-  }
-
-  authorize(requestedIngestionKeyHash: bg.HashValueType): boolean {
-    return Invariants.LocationFrameCaptureAuthorization.passes({
-      requestedIngestionKeyHash,
-      ingestionKeyHash: this.ingestionKeyHash,
-    });
   }
 
   pullEvents(): ReadonlyArray<LocationEventType> {

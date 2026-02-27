@@ -136,4 +136,16 @@ describe("Location", async () => {
       ),
     ).toThrow(Invariants.LocationFrameCaptureAuthorization.error);
   });
+
+  test("captureFrame - LocationCanBeChanged - deleted", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+    ).toThrow(Invariants.LocationCanBeChanged.error);
+  });
 });
