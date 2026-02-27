@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -284,6 +284,7 @@ describe(`POST ${url}`, async () => {
   });
 
   test("happy path", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
@@ -299,7 +300,11 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders, ...headers },
+        body: form,
+      },
       mocks.ip,
     );
 
@@ -316,5 +321,6 @@ describe(`POST ${url}`, async () => {
       // @ts-expect-error
       path: expect.any(tools.FilePathAbsolute),
     });
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedEvent]);
   });
 });

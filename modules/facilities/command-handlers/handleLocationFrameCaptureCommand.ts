@@ -48,11 +48,8 @@ export const handleLocationFrameCaptureCommand =
     );
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
 
-    // const event = Preferences.Events.ProfileAvatarUpdatedEvent.parse({
-    //   ...bg.createEventEnvelope(`preferences_${command.payload.userId}`, deps),
-    //   name: Preferences.Events.PROFILE_AVATAR_UPDATED_EVENT,
-    //   payload: { userId: command.payload.userId, key, etag: object.etag.get() },
-    // } satisfies Preferences.Events.ProfileAvatarUpdatedEventType);
+    command.revision.validate(location.revision.value);
+    location.captureFrame(command.payload.timestamp, key, object.etag.get());
 
-    // await deps.EventStore.save([event]);
+    await deps.LocationRepo.save(location);
   };
