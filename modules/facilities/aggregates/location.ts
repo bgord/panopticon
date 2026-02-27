@@ -27,6 +27,7 @@ export class Location {
   facilityId?: VO.FacilityIdType;
   frameCaptureInterval?: VO.FrameCaptureIntervalType;
   ingestionKeyHash?: bg.Hash;
+  lastFrameCapturedAt?: tools.Timestamp;
   name?: VO.LocationNameType;
   creatorId?: Auth.VO.UserIdType;
 
@@ -160,6 +161,18 @@ export class Location {
         this.name = undefined;
         this.facilityId = undefined;
         this.status = VO.LocationStatusEnum.deleted;
+        break;
+      }
+
+      case Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.frameCaptureInterval = event.payload.frameCaptureInterval;
+        break;
+      }
+
+      case Events.LOCATION_FRAME_CAPTURED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.lastFrameCapturedAt = tools.Timestamp.fromValue(event.payload.timestamp);
         break;
       }
     }
