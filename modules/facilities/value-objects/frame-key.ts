@@ -8,9 +8,9 @@ export class FrameKeyFactory {
     userId: Auth.VO.UserIdType,
     facilityId: FacilityIdType,
     locationId: LocationIdType,
-    timestamp: tools.Timestamp,
+    timestamp: tools.TimestampValueType,
   ): tools.ObjectKeyType {
-    const filename = tools.Filename.fromParts(timestamp.ms.toString(), "webp");
+    const filename = tools.Filename.fromParts(timestamp.toString(), "webp");
 
     return tools.ObjectKey.parse(
       `users/${userId}/facility/${facilityId}/location/${locationId}/${filename.get()}`,
