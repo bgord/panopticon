@@ -8,26 +8,13 @@ import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
 const url = `/api/ingest/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture`;
-const boundary = "----bun-test-boundary";
-const content = [
-  `--${boundary}`,
-  'Content-Disposition: form-data; name="ingestionKey"',
-  "",
-  mocks.ingestionKeyRaw,
-  `--${boundary}`,
-  'Content-Disposition: form-data; name="timestamp"',
-  "",
-  mocks.T0.ms,
-  `--${boundary}`,
-  'Content-Disposition: form-data; name="file"; filename="image.png"',
-  "Content-Type: image/png",
-  "",
-  "dummy-content",
-  `--${boundary}--`,
-  "",
-].join("\r\n");
-const form = new TextEncoder().encode(content);
-const headers = { "Content-Type": `multipart/form-data; boundary=${boundary}` };
+
+const png = new File(["image"], "image.png");
+
+const form = new FormData();
+form.append("file", png);
+form.append("ingestionKey", mocks.ingestionKeyRaw);
+form.append("timestamp", mocks.T0.ms.toString());
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
@@ -36,9 +23,12 @@ describe(`POST ${url}`, async () => {
   const server = createServer(di);
 
   test("validation - incorrect facility id", async () => {
+    const form = new FormData();
+    form.append("file", png);
+
     const response = await server.request(
       `/api/ingest/facilities/id/locations/${mocks.locationId}/frame-capture`,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -48,9 +38,12 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - incorrect location id", async () => {
+    const form = new FormData();
+    form.append("file", png);
+
     const response = await server.request(
       `/api/ingest/facilities/${mocks.facilityId}/locations/id/frame-capture`,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -66,28 +59,14 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - timestamp - invalid", async () => {
-    const content = [
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="ingestionKey"',
-      "",
-      mocks.ingestionKeyRaw,
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="timestamp"',
-      "",
-      "abc",
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="file"; filename="image.png"',
-      "Content-Type: image/png",
-      "",
-      "dummy-content",
-      `--${boundary}--`,
-      "",
-    ].join("\r\n");
-    const form = new TextEncoder().encode(content);
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", mocks.ingestionKeyRaw);
+    form.append("timestamp", "abc");
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -97,24 +76,14 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - ingestion key - invalid", async () => {
-    const content = [
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="ingestionKey"',
-      "",
-      "abc",
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="file"; filename="image.png"',
-      "Content-Type: image/png",
-      "",
-      "dummy-content",
-      `--${boundary}--`,
-      "",
-    ].join("\r\n");
-    const form = new TextEncoder().encode(content);
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", "abc");
+    form.append("timestamp", mocks.T0.ms.toString());
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
     const json = await response.json();
@@ -138,7 +107,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: { ...mocks.revisionHeaders() }, body: form },
       mocks.ip,
     );
 
@@ -162,7 +131,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
 
@@ -186,7 +155,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
 
@@ -210,7 +179,7 @@ describe(`POST ${url}`, async () => {
 
     const response = await server.request(
       url,
-      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      { method: "POST", headers: mocks.revisionHeaders(), body: form },
       mocks.ip,
     );
 
@@ -238,7 +207,7 @@ describe(`POST ${url}`, async () => {
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(), ...mocks.correlationIdHeaders, ...headers },
+        headers: { ...mocks.revisionHeaders(), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
@@ -257,24 +226,11 @@ describe(`POST ${url}`, async () => {
   });
 
   test("LocationFrameCaptureAuthorization - different", async () => {
-    const content = [
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="timestamp"',
-      "",
-      mocks.T0.ms,
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="ingestionKey"',
-      "",
-      mocks.anotherIngestionKeyRaw,
-      `--${boundary}`,
-      'Content-Disposition: form-data; name="file"; filename="image.png"',
-      "Content-Type: image/png",
-      "",
-      "dummy-content",
-      `--${boundary}--`,
-      "",
-    ].join("\r\n");
-    const form = new TextEncoder().encode(content);
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", mocks.anotherIngestionKeyRaw);
+    form.append("timestamp", mocks.T0.ms.toString());
+
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
@@ -293,7 +249,7 @@ describe(`POST ${url}`, async () => {
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders, ...headers },
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
@@ -335,7 +291,7 @@ describe(`POST ${url}`, async () => {
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders, ...headers },
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
@@ -372,7 +328,7 @@ describe(`POST ${url}`, async () => {
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders, ...headers },
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
