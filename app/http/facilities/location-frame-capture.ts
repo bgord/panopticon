@@ -18,7 +18,9 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
 
   const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
   const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
+
   const file = body.get("file") as File;
+  const timestamp = tools.TimestampValue.parse(Number(body.get("timestamp")));
 
   const ingestionKey = bg.HashValue.parse(body.get("ingestionKey"));
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
@@ -34,6 +36,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
     payload: {
       facilityId,
       locationId,
+      timestamp,
       ingestionKeyHash: ingestionKeyHash.get(),
       absoluteFilePath: temporary.get(),
     },

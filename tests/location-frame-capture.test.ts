@@ -15,6 +15,10 @@ const content = [
   "",
   mocks.ingestionKeyRaw,
   `--${boundary}`,
+  'Content-Disposition: form-data; name="timestamp"',
+  "",
+  mocks.T0.ms,
+  `--${boundary}`,
   'Content-Disposition: form-data; name="file"; filename="image.png"',
   "Content-Type: image/png",
   "",
@@ -40,7 +44,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
+    expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
   test("validation - incorrect location id", async () => {
@@ -52,13 +56,44 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
+    expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
   test("validation - empty payload", async () => {
     const response = await server.request(url, { method: "POST" }, mocks.ip);
 
     expect(response.status).toEqual(500);
+  });
+
+  test("validation - timestamp - invalid", async () => {
+    const content = [
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="ingestionKey"',
+      "",
+      mocks.ingestionKeyRaw,
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="timestamp"',
+      "",
+      "abc",
+      `--${boundary}`,
+      'Content-Disposition: form-data; name="file"; filename="image.png"',
+      "Content-Type: image/png",
+      "",
+      "dummy-content",
+      `--${boundary}--`,
+      "",
+    ].join("\r\n");
+    const form = new TextEncoder().encode(content);
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(400);
+    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
   });
 
   test("validation - ingestion key - invalid", async () => {

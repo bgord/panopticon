@@ -14,6 +14,7 @@ export const LocationFrameCaptureCommand = z.object({
   payload: z.object({
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
+    timestamp: tools.TimestampValue,
     ingestionKeyHash: bg.HashValue,
     absoluteFilePath: z.string().min(1),
   }),
