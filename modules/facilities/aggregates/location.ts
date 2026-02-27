@@ -17,6 +17,7 @@ export class Location {
     Events.LocationRegisteredEvent,
     Events.LocationDeletedEvent,
     Events.LocationFrameCaptureIntervalChangedEvent,
+    Events.LocationFrameCapturedEvent,
   ];
   // Stryker restore all
 
