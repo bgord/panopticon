@@ -33,15 +33,20 @@ export const handleLocationFrameCaptureCommand =
       throw new Facilities.Invariants.LocationFrameCaptureAuthorization.error();
     }
 
-    // const final = await deps.ImageProcessor.process({
-    //   strategy: "in_place",
-    //   input: temporary,
-    //   to: tools.Extension.parse("webp"),
-    //   maxSide: Preferences.VO.ProfileAvatarSide,
-    // });
+    const final = await deps.ImageProcessor.process({
+      strategy: "in_place",
+      input: temporary,
+      to: tools.Extension.parse("webp"),
+      maxSide: Facilities.VO.FrameSide,
+    });
 
-    // const key = Preferences.VO.ProfileAvatarKeyFactory.stable(command.payload.userId);
-    // const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
+    const key = Facilities.VO.FrameKeyFactory.stable(
+      location.creatorId!,
+      command.payload.facilityId,
+      command.payload.locationId,
+      command.payload.timestamp,
+    );
+    const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
 
     // const event = Preferences.Events.ProfileAvatarUpdatedEvent.parse({
     //   ...bg.createEventEnvelope(`preferences_${command.payload.userId}`, deps),

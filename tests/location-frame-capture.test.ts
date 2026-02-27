@@ -244,7 +244,7 @@ describe(`POST ${url}`, async () => {
     expect(temporaryFileCleanup.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
   });
 
-  test.only("LocationFrameCaptureAuthorization - different", async () => {
+  test("LocationFrameCaptureAuthorization - different", async () => {
     const content = [
       `--${boundary}`,
       'Content-Disposition: form-data; name="ingestionKey"',
@@ -281,5 +281,40 @@ describe(`POST ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "location.frame.capture.authorization");
     expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
     expect(temporaryFileCleanup.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+  });
+
+  test("happy path", async () => {
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
+        width: tools.ImageWidth.parse(100),
+        height: tools.ImageHeight.parse(100),
+        mime: tools.Mimes.png.mime,
+        size: tools.Size.fromKb(100),
+      }),
+    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.revisionHeaders(), ...headers }, body: form },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.frameObjectKey,
+      // @ts-expect-error
+      path: expect.any(tools.FilePathAbsolute),
+    });
   });
 });
