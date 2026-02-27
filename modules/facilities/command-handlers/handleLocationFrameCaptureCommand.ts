@@ -49,7 +49,12 @@ export const handleLocationFrameCaptureCommand =
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
 
     command.revision.validate(location.revision.value);
-    location.captureFrame(command.payload.timestamp, key, object.etag.get());
+    location.captureFrame(
+      command.payload.ingestionKeyHash,
+      command.payload.timestamp,
+      key,
+      object.etag.get(),
+    );
 
     await deps.LocationRepo.save(location);
   };

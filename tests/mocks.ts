@@ -30,6 +30,9 @@ export const anotherIngestionKeyRaw = "40".repeat(32);
 export const ingestionKeyHash = bg.HashValue.parse(
   "854793720f2f4689265d3ac27abf926e2b67742801b8208687ed5ff4beb31f43",
 );
+export const anotherIngestionKeyHash = bg.HashValue.parse(
+  "7ba4f2a69dc1dc97b3cddedee7004cc07b8371e89501d4e501c9c83178099309",
+);
 
 // Timestamps
 export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));

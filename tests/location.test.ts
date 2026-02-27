@@ -114,9 +114,26 @@ describe("Location", async () => {
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
-      location.captureFrame(mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+      location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
     );
 
     expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedEvent]);
+  });
+
+  test("captureFrame - LocationFrameCaptureAuthorization", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.captureFrame(
+        mocks.anotherIngestionKeyHash,
+        mocks.T0.ms,
+        mocks.frameObjectKey,
+        mocks.etag.get(),
+      ),
+    ).toThrow(Invariants.LocationFrameCaptureAuthorization.error);
   });
 });
