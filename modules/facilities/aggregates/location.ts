@@ -27,6 +27,7 @@ export class Location {
   frameCaptureInterval?: VO.FrameCaptureIntervalType;
   ingestionKeyHash?: bg.Hash;
   name?: VO.LocationNameType;
+  creatorId?: Auth.VO.UserIdType;
 
   private readonly pending: Array<LocationEventType> = [];
 
@@ -128,6 +129,7 @@ export class Location {
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = VO.FrameCaptureInterval.parse(5);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
+        this.creatorId = event.payload.creatorId;
         this.status = VO.LocationStatusEnum.registered;
         break;
       }
