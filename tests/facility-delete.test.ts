@@ -35,7 +35,7 @@ describe(`DELETE ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "payload.invalid.error", _known: true });
+    expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
   test("validation - FacilityIsOwnedByRequester", async () => {

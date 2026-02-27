@@ -9,6 +9,7 @@ import * as Preferences from "+preferences";
 type Dependencies = { Logger: bg.LoggerPort };
 
 const validationErrors = [
+  bg.UUIDError.Type,
   Facilities.VO.FacilityNameError.Invalid,
   Facilities.VO.FacilityNameError.Type,
   Facilities.VO.LocationNameError.Invalid,
