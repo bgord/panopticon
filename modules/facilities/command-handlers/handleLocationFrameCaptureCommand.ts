@@ -12,6 +12,7 @@ type Dependencies = {
   ImageProcessor: bg.ImageProcessorPort;
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
+  LocationRepo: Facilities.Ports.LocationRepositoryPort;
 };
 
 export const handleLocationFrameCaptureCommand =
@@ -25,6 +26,8 @@ export const handleLocationFrameCaptureCommand =
       await deps.TemporaryFile.cleanup(temporary.getFilename());
       throw new Facilities.Invariants.FrameConstraints.error();
     }
+
+    const location = await deps.LocationRepo.load(command.payload.locationId);
 
     // const final = await deps.ImageProcessor.process({
     //   strategy: "in_place",
