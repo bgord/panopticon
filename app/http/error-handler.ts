@@ -10,6 +10,8 @@ type Dependencies = { Logger: bg.LoggerPort };
 
 const validationErrors = [
   bg.UUIDError.Type,
+  tools.TimestampValueError.Invalid,
+  bg.HashValueError.InvalidHex,
   Facilities.VO.FacilityNameError.Invalid,
   Facilities.VO.FacilityNameError.Type,
   Facilities.VO.LocationNameError.Invalid,
