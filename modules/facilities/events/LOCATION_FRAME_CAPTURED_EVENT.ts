@@ -9,6 +9,7 @@ export const LocationFrameCapturedEvent = z.object({
   ...bg.EventEnvelopeSchema,
   name: z.literal(LOCATION_FRAME_CAPTURED_EVENT),
   payload: z.object({
+    facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     timestamp: tools.TimestampValue,
     key: tools.ObjectKey,
