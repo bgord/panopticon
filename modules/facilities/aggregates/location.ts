@@ -100,6 +100,13 @@ export class Location {
     this.record(event);
   }
 
+  authorize(requestedIngestionKeyHash: bg.HashValueType): boolean {
+    return Invariants.LocationFrameCaptureAuthorization.passes({
+      requestedIngestionKeyHash,
+      ingestionKeyHash: this.ingestionKeyHash,
+    });
+  }
+
   pullEvents(): ReadonlyArray<LocationEventType> {
     const events = [...this.pending];
 

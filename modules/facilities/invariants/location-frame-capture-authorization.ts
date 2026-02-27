@@ -11,12 +11,12 @@ class LocationsFrameCaptureAuthorizationError extends Error {
 
 type LocationFrameCaptureAuthorizationConfigType = {
   ingestionKeyHash?: bg.Hash;
-  requestedIngestionKeyHash: bg.Hash;
+  requestedIngestionKeyHash: bg.HashValueType;
 };
 
 class LocationFrameCaptureAuthorizationFactory extends bg.Invariant<LocationFrameCaptureAuthorizationConfigType> {
   passes(config: LocationFrameCaptureAuthorizationConfigType) {
-    return config.ingestionKeyHash?.matches(config.requestedIngestionKeyHash) ?? false;
+    return config.ingestionKeyHash?.matches(bg.Hash.fromValue(config.requestedIngestionKeyHash)) ?? false;
   }
 
   // Stryker disable all

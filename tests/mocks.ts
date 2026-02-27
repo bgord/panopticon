@@ -26,6 +26,7 @@ export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
 export const anotherFrameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(10);
 
 export const ingestionKeyRaw = "30".repeat(32);
+export const anotherIngestionKeyRaw = "40".repeat(32);
 export const ingestionKeyHash = bg.HashValue.parse(
   "854793720f2f4689265d3ac27abf926e2b67742801b8208687ed5ff4beb31f43",
 );

@@ -17,7 +17,6 @@ type Dependencies = {
 
 export const handleLocationFrameCaptureCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.LocationFrameCaptureCommandType) => {
-    // const extension = tools.Extension.parse("webp");
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
 
     const info = await deps.ImageInfo.inspect(temporary);
@@ -29,10 +28,15 @@ export const handleLocationFrameCaptureCommand =
 
     const location = await deps.LocationRepo.load(command.payload.locationId);
 
+    if (!location.authorize(command.payload.ingestionKeyHash)) {
+      await deps.TemporaryFile.cleanup(temporary.getFilename());
+      throw new Facilities.Invariants.LocationFrameCaptureAuthorization.error();
+    }
+
     // const final = await deps.ImageProcessor.process({
     //   strategy: "in_place",
     //   input: temporary,
-    //   to: extension,
+    //   to: tools.Extension.parse("webp"),
     //   maxSide: Preferences.VO.ProfileAvatarSide,
     // });
 
