@@ -105,4 +105,18 @@ describe("Location", async () => {
 
     expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
   });
+
+  test("captureFrame", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.captureFrame(mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedEvent]);
+  });
 });

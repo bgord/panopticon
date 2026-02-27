@@ -102,6 +102,16 @@ export class Location {
     this.record(event);
   }
 
+  captureFrame(timestamp: tools.TimestampValueType, key: tools.ObjectKeyType, etag: bg.HashValueType) {
+    const event = Events.LocationFrameCapturedEvent.parse({
+      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
+      name: Events.LOCATION_FRAME_CAPTURED_EVENT,
+      payload: { locationId: this.id, timestamp, key, etag },
+    } satisfies Events.LocationFrameCapturedEventType);
+
+    this.record(event);
+  }
+
   authorize(requestedIngestionKeyHash: bg.HashValueType): boolean {
     return Invariants.LocationFrameCaptureAuthorization.passes({
       requestedIngestionKeyHash,

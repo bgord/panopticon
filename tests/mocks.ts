@@ -55,7 +55,7 @@ export const correlationIdAndRevisionHeaders = (revision: tools.RevisionValueTyp
   "x-correlation-id": correlationId,
 });
 
-const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
+export const etag = bg.Hash.fromString("0000000000000000000000000000000000000000000000000000000000000000");
 
 export const head = {
   exists: true,
@@ -145,6 +145,16 @@ export const GenericLocationFrameCaptureIntervalChangedEvent = {
   name: "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT",
   payload: { frameCaptureInterval: anotherFrameCaptureInterval, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationFrameCaptureIntervalChangedEventType;
+
+export const GenericLocationFrameCapturedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_FRAME_CAPTURED_EVENT",
+  payload: { locationId, timestamp: T0.ms, key: frameObjectKey, etag: etag.get() },
+} satisfies Facilities.Events.LocationFrameCapturedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
