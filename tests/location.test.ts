@@ -106,7 +106,7 @@ describe("Location", async () => {
     expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
   });
 
-  test("captureFrame", async () => {
+  test("captureFrame - first", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
@@ -118,6 +118,25 @@ describe("Location", async () => {
     );
 
     expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedEvent]);
+  });
+
+  test("captureFrame - second", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationFrameCapturedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.captureFrame(
+        mocks.ingestionKeyHash,
+        mocks.secondFrameCaptureInterval.ms,
+        mocks.frameObjectKey,
+        mocks.etag.get(),
+      ),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedSecondEvent]);
   });
 
   test("captureFrame - LocationFrameCaptureAuthorization", async () => {
@@ -147,5 +166,17 @@ describe("Location", async () => {
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
     ).toThrow(Invariants.LocationCanBeChanged.error);
+  });
+
+  test("captureFrame - LocationFrameCaptureIntervalElapsed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationFrameCapturedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+    ).toThrow(Invariants.LocationFrameCaptureIntervalElapsed.error);
   });
 });
