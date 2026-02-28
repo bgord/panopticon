@@ -114,6 +114,11 @@ export class Location {
       ingestionKeyHash: this.ingestionKeyHash,
     });
     Invariants.LocationCanBeChanged.enforce({ status: this.status });
+    Invariants.LocationFrameCaptureIntervalElapsed.enforce({
+      timestamp,
+      lastFrameCapturedAt: this.lastFrameCapturedAt,
+      frameCaptureInterval: this.frameCaptureInterval!,
+    });
 
     const event = Events.LocationFrameCapturedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),

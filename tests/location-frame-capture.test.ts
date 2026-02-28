@@ -309,7 +309,7 @@ describe(`POST ${url}`, async () => {
     expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
   });
 
-  test("happy path", async () => {
+  test("happy path - first frame", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
