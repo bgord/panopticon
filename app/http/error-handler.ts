@@ -17,7 +17,7 @@ const validationErrors = [
   Facilities.VO.LocationNameError.Invalid,
   Facilities.VO.LocationNameError.Type,
   Facilities.VO.FrameCaptureIntervalMinutesErrors.MinMax,
-  Facilities.VO.FrameRetentionDurationErrors.MinMax,
+  Facilities.VO.FrameRetentionDurationDaysErrors.MinMax,
 ] as Array<string>;
 
 const invariants = Object.values({

@@ -1,2 +1,2 @@
-export const FrameRetentionDurationMin = 1;
-export const FrameRetentionDurationMax = 7;
+export const FrameRetentionDurationDaysMin = 1;
+export const FrameRetentionDurationDaysMax = 7;

@@ -1,12 +1,15 @@
 import * as z from "zod/v4";
-import { FrameRetentionDurationMax, FrameRetentionDurationMin } from "./frame-retention-duration.validation";
+import {
+  FrameRetentionDurationDaysMax,
+  FrameRetentionDurationDaysMin,
+} from "./frame-retention-duration.validation";
 
-export const FrameRetentionDurationErrors = { MinMax: "frame.retention.duration.min.max" };
+export const FrameRetentionDurationDaysErrors = { MinMax: "frame.retention.duration.days.min.max" };
 
-export const FrameRetentionDuration = z
-  .int(FrameRetentionDurationErrors.MinMax)
-  .gte(FrameRetentionDurationMin, FrameRetentionDurationErrors.MinMax)
-  .lte(FrameRetentionDurationMax, FrameRetentionDurationErrors.MinMax)
-  .brand("FrameRetentionDuration");
+export const FrameRetentionDurationDays = z
+  .int(FrameRetentionDurationDaysErrors.MinMax)
+  .gte(FrameRetentionDurationDaysMin, FrameRetentionDurationDaysErrors.MinMax)
+  .lte(FrameRetentionDurationDaysMax, FrameRetentionDurationDaysErrors.MinMax)
+  .brand("FrameRetentionDurationDays");
 
-export type FrameRetentionDurationType = z.infer<typeof FrameRetentionDuration>;
+export type FrameRetentionDurationDaysType = z.infer<typeof FrameRetentionDurationDays>;
