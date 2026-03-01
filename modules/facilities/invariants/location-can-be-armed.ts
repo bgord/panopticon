@@ -14,7 +14,7 @@ type LocationCanBeArmedConfigType = { status: VO.LocationStatusEnum };
 
 class LocationCanBeArmedFactory extends bg.Invariant<LocationCanBeArmedConfigType> {
   passes(config: LocationCanBeArmedConfigType) {
-    return [VO.LocationStatusEnum.registered].includes(config.status);
+    return [VO.LocationStatusEnum.disarmed].includes(config.status);
   }
 
   // Stryker disable all

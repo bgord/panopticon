@@ -1,6 +1,6 @@
 export enum LocationStatusEnum {
   draft = "draft",
-  registered = "registered",
+  disarmed = "disarmed",
   armed = "armed",
   deleted = "deleted",
 }
