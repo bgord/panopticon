@@ -181,6 +181,16 @@ export const GenericLocationFrameCapturedSecondEvent = {
   },
 } satisfies Facilities.Events.LocationFrameCapturedEventType;
 
+export const GenericLocationArmedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_ARMED_EVENT",
+  payload: { facilityId, locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationArmedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
