@@ -14,6 +14,7 @@ type AcceptedCommand =
   | FacilitiesCommands.LocationFrameCaptureCommandType
   | FacilitiesCommands.LocationArmCommandType
   | FacilitiesCommands.LocationDisarmCommandType
+  | FacilitiesCommands.LocationFrameRetentionDurationChangeCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
   | PreferencesCommands.UpdateProfileAvatarCommandType
   | PreferencesCommands.RemoveProfileAvatarCommandType;
