@@ -32,10 +32,24 @@ describe("Location", async () => {
     });
   });
 
-  test("changeFrameCaptureInterval", async () => {
+  test("changeFrameCaptureInterval - registered", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.changeFrameCaptureInterval(mocks.anotherFrameCaptureInterval, mocks.userId),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
+  });
+
+  test("changeFrameCaptureInterval - armed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
     );
 

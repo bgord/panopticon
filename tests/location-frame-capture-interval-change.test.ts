@@ -190,7 +190,7 @@ describe(`PATCH ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.has.changed");
   });
 
-  test("happy path", async () => {
+  test("happy path - registered", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
@@ -199,6 +199,31 @@ describe(`PATCH ${url}`, async () => {
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
+  });
+
+  test("happy path - armed", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
     );
 
     const response = await server.request(
