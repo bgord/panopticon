@@ -5,6 +5,8 @@ export * from "./frame-key";
 export * from "./frame-max-side";
 export * from "./frame-max-size";
 export * from "./frame-mime-registry";
+export * from "./frame-retention-duration";
+export * from "./frame-retention-duration.validation";
 export * from "./frame-side";
 export * from "./location-id";
 export * from "./location-name";
