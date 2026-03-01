@@ -119,6 +119,21 @@ export class Location {
     this.record(event);
   }
 
+  changeFrameRetentionDuration(
+    frameRetentionDurationDays: VO.FrameRetentionDurationDaysType,
+    requesterId: Auth.VO.UserIdType,
+  ) {
+    Invariants.LocationCanBeChanged.enforce({ status: this.status });
+
+    const event = Events.LocationFrameRetentionDurationChangedEvent.parse({
+      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
+      name: Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT,
+      payload: { frameRetentionDurationDays, locationId: this.id, requesterId },
+    } satisfies Events.LocationFrameRetentionDurationChangedEventType);
+
+    this.record(event);
+  }
+
   delete(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDeleted.enforce({ status: this.status });
 

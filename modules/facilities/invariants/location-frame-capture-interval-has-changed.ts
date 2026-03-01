@@ -17,7 +17,6 @@ type LocationFrameCaptureIntervalhasChangedConfigType = {
 
 class LocationFrameCaptureIntervalHasChangedFactory extends bg.Invariant<LocationFrameCaptureIntervalhasChangedConfigType> {
   passes(config: LocationFrameCaptureIntervalhasChangedConfigType) {
-    console.log(config);
     return config.current !== config.incoming;
   }
 

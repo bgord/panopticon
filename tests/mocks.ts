@@ -25,6 +25,9 @@ export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 export const frameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(5);
 export const anotherFrameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(10);
 
+export const frameRetentionDurationDays = Facilities.VO.FrameRetentionDurationDays.parse(1);
+export const anotherFrameRetentionDurationDays = Facilities.VO.FrameRetentionDurationDays.parse(2);
+
 export const ingestionKeyRaw = "30".repeat(32);
 export const anotherIngestionKeyRaw = "40".repeat(32);
 export const ingestionKeyHash = bg.HashValue.parse(
@@ -158,6 +161,16 @@ export const GenericLocationFrameCaptureIntervalChangedEvent = {
     requesterId: userId,
   },
 } satisfies Facilities.Events.LocationFrameCaptureIntervalChangedEventType;
+
+export const GenericLocationFrameRetentionDurationChangedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT",
+  payload: { frameRetentionDurationDays: anotherFrameRetentionDurationDays, locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationFrameRetentionDurationChangedEventType;
 
 export const GenericLocationFrameCapturedEvent = {
   id: expectAnyId,

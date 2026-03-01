@@ -355,4 +355,70 @@ describe("Location", async () => {
 
     expect(() => location.disarm(mocks.userId)).toThrow(Invariants.LocationCanBeDisarmed.error);
   });
+
+  test("changeFrameRetentionDuration - registered", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameRetentionDurationChangedEvent]);
+  });
+
+  test("changeFrameRetentionDuration - armed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameRetentionDurationChangedEvent]);
+  });
+
+  test("changeFrameRetentionDuration - disarmed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDisarmedEvent,
+      ],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameRetentionDurationChangedEvent]);
+  });
+
+  test("changeFrameRetentionDuration - LocationCanBeChanged - draft", async () => {
+    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+
+    expect(() =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
+    ).toThrow(Invariants.LocationCanBeChanged.error);
+  });
+
+  test("changeFrameRetentionDuration - LocationCanBeChanged - deleted", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
+    ).toThrow(Invariants.LocationCanBeChanged.error);
+  });
 });
