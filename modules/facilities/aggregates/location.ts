@@ -28,6 +28,7 @@ export class Location {
   private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
   facilityId?: VO.FacilityIdType;
   frameCaptureInterval?: VO.FrameCaptureIntervalType;
+  frameRetentionDuration?: VO.FrameRetentionDurationType;
   ingestionKeyHash?: bg.Hash;
   lastFrameCapturedAt?: tools.Timestamp;
   name?: VO.LocationNameType;
@@ -175,6 +176,7 @@ export class Location {
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = VO.FrameCaptureInterval.parse(5);
+        this.frameRetentionDuration = VO.FrameRetentionDuration.parse(1);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
         this.status = VO.LocationStatusEnum.disarmed;
