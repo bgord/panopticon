@@ -51,6 +51,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.LOCATION_ARM_COMMAND,
+    FacilitiesCommandHandlers.handleLocationArmCommand({
+      ...deps,
+      FacilityRepo: Adapters.Facilities.FacilityRepository,
+      LocationRepo: Adapters.Facilities.LocationRepository,
+    }),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,
