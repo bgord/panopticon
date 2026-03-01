@@ -78,10 +78,22 @@ describe("Location", async () => {
     );
   });
 
-  test("delete", async () => {
+  test("delete - registered", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.delete(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
+  });
+
+  test("delete - armed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
     );
 

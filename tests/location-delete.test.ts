@@ -126,7 +126,7 @@ describe(`DELETE ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "location.can.be.deleted");
   });
 
-  test("happy path", async () => {
+  test("happy path - registered", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
@@ -134,6 +134,27 @@ describe(`DELETE ${url}`, async () => {
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
+    );
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDeletedEvent]);
+  });
+
+  test("happy path - armed", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
