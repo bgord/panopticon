@@ -20,6 +20,7 @@ export class Location {
     Events.LocationFrameCapturedEvent,
     Events.LocationArmedEvent,
     Events.LocationDisarmedEvent,
+    Events.LocationFrameRetentionDurationChangedEvent,
   ];
   // Stryker restore all
 
@@ -206,6 +207,12 @@ export class Location {
       case Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.frameCaptureInterval = event.payload.frameCaptureIntervalMinutes;
+        break;
+      }
+
+      case Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.frameRetentionDuration = event.payload.frameRetentionDurationDays;
         break;
       }
 
