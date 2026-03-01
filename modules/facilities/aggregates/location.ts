@@ -146,19 +146,19 @@ export class Location {
     switch (event.name) {
       case Events.LOCATION_REGISTERED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.name = event.payload.locationName;
+        this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = VO.FrameCaptureInterval.parse(5);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
-        this.creatorId = event.payload.creatorId;
+        this.name = event.payload.locationName;
         this.status = VO.LocationStatusEnum.registered;
         break;
       }
 
       case Events.LOCATION_DELETED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.name = undefined;
         this.facilityId = undefined;
+        this.name = undefined;
         this.status = VO.LocationStatusEnum.deleted;
         break;
       }

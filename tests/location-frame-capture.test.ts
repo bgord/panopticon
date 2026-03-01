@@ -16,6 +16,13 @@ form.append("file", png);
 form.append("ingestionKey", mocks.ingestionKeyRaw);
 form.append("timestamp", mocks.T0.ms.toString());
 
+const inspection = {
+  width: tools.ImageWidth.parse(100),
+  height: tools.ImageHeight.parse(100),
+  mime: tools.Mimes.png.mime,
+  size: tools.Size.fromKb(100),
+};
+
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
   registerEventHandlers(di);
@@ -23,9 +30,6 @@ describe(`POST ${url}`, async () => {
   const server = createServer(di);
 
   test("validation - incorrect facility id", async () => {
-    const form = new FormData();
-    form.append("file", png);
-
     const response = await server.request(
       `/api/ingest/facilities/id/locations/${mocks.locationId}/frame-capture`,
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
@@ -38,9 +42,6 @@ describe(`POST ${url}`, async () => {
   });
 
   test("validation - incorrect location id", async () => {
-    const form = new FormData();
-    form.append("file", png);
-
     const response = await server.request(
       `/api/ingest/facilities/${mocks.facilityId}/locations/id/frame-capture`,
       { method: "POST", headers: mocks.revisionHeaders(), body: form },
@@ -93,17 +94,10 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - maxSide - width", async () => {
+    const width = tools.ImageWidth.parse(4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
-    using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(4100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width });
 
     const response = await server.request(
       url,
@@ -117,17 +111,10 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - maxSide - height", async () => {
+    const height = tools.ImageHeight.parse(4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
-    using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(4100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, height });
 
     const response = await server.request(
       url,
@@ -141,17 +128,10 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - size", async () => {
+    const size = tools.Size.fromMB(100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
-    using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromMB(100),
-      }),
-    );
+    using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, size });
 
     const response = await server.request(
       url,
@@ -165,17 +145,10 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - mime", async () => {
+    const mime = tools.Mimes.text.mime;
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
-    using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.text.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, mime });
 
     const response = await server.request(
       url,
@@ -193,14 +166,7 @@ describe(`POST ${url}`, async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
 
     const response = await server.request(
@@ -235,14 +201,7 @@ describe(`POST ${url}`, async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -272,14 +231,7 @@ describe(`POST ${url}`, async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -309,19 +261,47 @@ describe(`POST ${url}`, async () => {
     expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
   });
 
+  test("LocationFrameCaptureIntervalElapsed", async () => {
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
+    using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
+    expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
+  });
+
   test("happy path - first frame", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -360,14 +340,7 @@ describe(`POST ${url}`, async () => {
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
-    spies.use(
-      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
-        width: tools.ImageWidth.parse(100),
-        height: tools.ImageHeight.parse(100),
-        mime: tools.Mimes.png.mime,
-        size: tools.Size.fromKb(100),
-      }),
-    );
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
