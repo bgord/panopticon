@@ -319,12 +319,40 @@ describe("Location", async () => {
   test("disarm", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent],
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => location.disarm(mocks.userId));
 
     expect(location.pullEvents()).toEqual([mocks.GenericLocationDisarmedEvent]);
+  });
+
+  test("disarm - LocationCanBeDisarmed - disarmed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDisarmedEvent,
+      ],
+      di.Adapters.System,
+    );
+
+    expect(() => location.disarm(mocks.userId)).toThrow(Invariants.LocationCanBeDisarmed.error);
+  });
+
+  test("disarm - LocationCanBeDisarmed - deleted", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDeletedEvent,
+      ],
+      di.Adapters.System,
+    );
+
+    expect(() => location.disarm(mocks.userId)).toThrow(Invariants.LocationCanBeDisarmed.error);
   });
 });

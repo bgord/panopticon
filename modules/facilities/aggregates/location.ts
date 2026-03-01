@@ -87,6 +87,8 @@ export class Location {
   }
 
   disarm(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationCanBeDisarmed.enforce({ status: this.status });
+
     const event = Events.LocationDisarmedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_DISARMED_EVENT,

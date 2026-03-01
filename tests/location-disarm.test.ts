@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
@@ -85,5 +85,68 @@ describe(`POST ${url}`, async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
+  });
+
+  test("validation - LocationCanBeDisarmed - disarmed", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([
+          mocks.GenericLocationRegisteredEvent,
+          mocks.GenericLocationArmedEvent,
+          mocks.GenericLocationDisarmedEvent,
+        ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "location.can.be.disarmed");
+  });
+
+  test("validation - LocationCanBeDisarmed - deleted", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "location.can.be.disarmed");
+  });
+
+  test("happy path", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
+    );
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDisarmedEvent]);
   });
 });
