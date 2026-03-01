@@ -14,7 +14,7 @@ class LocationsFrameCaptureIntervalElapsedError extends Error {
 type LocationFrameCaptureIntervalElapsedConfigType = {
   lastFrameCapturedAt?: tools.Timestamp;
   timestamp: tools.TimestampValueType;
-  frameCaptureInterval: VO.FrameCaptureIntervalType;
+  frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutesType;
 };
 
 class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFrameCaptureIntervalElapsedConfigType> {
@@ -22,7 +22,7 @@ class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFr
     if (!config.lastFrameCapturedAt) return true;
 
     return tools.Timestamp.fromValue(config.timestamp)
-      .subtract(tools.Duration.Minutes(config.frameCaptureInterval))
+      .subtract(tools.Duration.Minutes(config.frameCaptureIntervalMinutes))
       .isAfterOrEqual(config.lastFrameCapturedAt);
   }
 

@@ -10,6 +10,8 @@ import * as testcases from "./testcases";
 
 const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture-interval-change`;
 
+const body = JSON.stringify({ frameCaptureIntervalMinutes: mocks.anotherFrameCaptureIntervalMinutes });
+
 describe(`PATCH ${url}`, async () => {
   const di = await bootstrap();
   registerEventHandlers(di);
@@ -63,7 +65,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.capture.interval.minutes.min.max", _known: true });
   });
 
   test("validation - frame capture interval - too small", async () => {
@@ -81,7 +83,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.capture.interval.minutes.min.max", _known: true });
   });
 
   test("validation - frame capture interval - too big", async () => {
@@ -99,7 +101,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.capture.interval.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.capture.interval.minutes.min.max", _known: true });
   });
 
   test("validation - FacilityIsOwnedByRequester", async () => {
@@ -110,11 +112,7 @@ describe(`PATCH ${url}`, async () => {
 
     const response = await server.request(
       url,
-      {
-        method: "PATCH",
-        headers: mocks.revisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
-      },
+      { method: "PATCH", headers: mocks.revisionHeaders(), body },
       mocks.ip,
     );
 
@@ -133,11 +131,7 @@ describe(`PATCH ${url}`, async () => {
 
     const response = await server.request(
       url,
-      {
-        method: "PATCH",
-        headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
-      },
+      { method: "PATCH", headers: mocks.correlationIdAndRevisionHeaders(), body },
       mocks.ip,
     );
 
@@ -156,11 +150,7 @@ describe(`PATCH ${url}`, async () => {
 
     const response = await server.request(
       url,
-      {
-        method: "PATCH",
-        headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
-      },
+      { method: "PATCH", headers: mocks.correlationIdAndRevisionHeaders(), body },
       mocks.ip,
     );
 
@@ -182,7 +172,7 @@ describe(`PATCH ${url}`, async () => {
       {
         method: "PATCH",
         headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.frameCaptureInterval }),
+        body: JSON.stringify({ frameCaptureIntervalMinutes: mocks.frameCaptureIntervalMinutes }),
       },
       mocks.ip,
     );
@@ -203,11 +193,7 @@ describe(`PATCH ${url}`, async () => {
 
     const response = await server.request(
       url,
-      {
-        method: "PATCH",
-        headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
-      },
+      { method: "PATCH", headers: mocks.correlationIdAndRevisionHeaders(), body },
       mocks.ip,
     );
 
@@ -228,11 +214,7 @@ describe(`PATCH ${url}`, async () => {
 
     const response = await server.request(
       url,
-      {
-        method: "PATCH",
-        headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
-      },
+      { method: "PATCH", headers: mocks.correlationIdAndRevisionHeaders(), body },
       mocks.ip,
     );
 
@@ -260,7 +242,7 @@ describe(`PATCH ${url}`, async () => {
       {
         method: "PATCH",
         headers: mocks.correlationIdAndRevisionHeaders(),
-        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
+        body: JSON.stringify({ frameCaptureIntervalMinutes: mocks.anotherFrameCaptureIntervalMinutes }),
       },
       mocks.ip,
     );

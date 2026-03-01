@@ -27,7 +27,7 @@ export class Location {
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
   facilityId?: VO.FacilityIdType;
-  frameCaptureInterval?: VO.FrameCaptureIntervalType;
+  frameCaptureInterval?: VO.FrameCaptureIntervalMinutesType;
   frameRetentionDuration?: VO.FrameRetentionDurationType;
   ingestionKeyHash?: bg.Hash;
   lastFrameCapturedAt?: tools.Timestamp;
@@ -100,19 +100,19 @@ export class Location {
   }
 
   changeFrameCaptureInterval(
-    frameCaptureInterval: VO.FrameCaptureIntervalType,
+    frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutesType,
     requesterId: Auth.VO.UserIdType,
   ) {
     Invariants.LocationCanBeChanged.enforce({ status: this.status });
     Invariants.LocationFrameCaptureIntervalHasChanged.enforce({
       current: this.frameCaptureInterval,
-      incoming: frameCaptureInterval,
+      incoming: frameCaptureIntervalMinutes,
     });
 
     const event = Events.LocationFrameCaptureIntervalChangedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT,
-      payload: { frameCaptureInterval, locationId: this.id, requesterId },
+      payload: { frameCaptureIntervalMinutes, locationId: this.id, requesterId },
     } satisfies Events.LocationFrameCaptureIntervalChangedEventType);
 
     this.record(event);
@@ -144,7 +144,7 @@ export class Location {
     Invariants.LocationFrameCaptureIntervalElapsed.enforce({
       timestamp,
       lastFrameCapturedAt: this.lastFrameCapturedAt,
-      frameCaptureInterval: this.frameCaptureInterval!,
+      frameCaptureIntervalMinutes: this.frameCaptureInterval!,
     });
 
     const event = Events.LocationFrameCapturedEvent.parse({
@@ -175,7 +175,7 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
-        this.frameCaptureInterval = VO.FrameCaptureInterval.parse(5);
+        this.frameCaptureInterval = VO.FrameCaptureIntervalMinutes.parse(5);
         this.frameRetentionDuration = VO.FrameRetentionDuration.parse(1);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
@@ -205,7 +205,7 @@ export class Location {
 
       case Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.frameCaptureInterval = event.payload.frameCaptureInterval;
+        this.frameCaptureInterval = event.payload.frameCaptureIntervalMinutes;
         break;
       }
 

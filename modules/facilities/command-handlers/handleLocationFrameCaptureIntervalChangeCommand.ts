@@ -13,7 +13,10 @@ export const handlehandleLocationFrameCaptureIntervalChangeCommand =
 
     const location = await deps.LocationRepo.load(command.payload.locationId);
     command.revision.validate(location.revision.value);
-    location.changeFrameCaptureInterval(command.payload.frameCaptureInterval, command.payload.requesterId);
+    location.changeFrameCaptureInterval(
+      command.payload.frameCaptureIntervalMinutes,
+      command.payload.requesterId,
+    );
 
     await deps.LocationRepo.save(location);
   };

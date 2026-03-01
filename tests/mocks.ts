@@ -22,8 +22,8 @@ export const facilityName = Facilities.VO.FacilityName.parse("house");
 export const locationName = Facilities.VO.LocationName.parse("entrance");
 export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
 
-export const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(5);
-export const anotherFrameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(10);
+export const frameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(5);
+export const anotherFrameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(10);
 
 export const ingestionKeyRaw = "30".repeat(32);
 export const anotherIngestionKeyRaw = "40".repeat(32);
@@ -43,7 +43,7 @@ export const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
 );
 
-export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureInterval));
+export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureIntervalMinutes));
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
@@ -152,7 +152,11 @@ export const GenericLocationFrameCaptureIntervalChangedEvent = {
   stream: `location_${locationId}`,
   version: 1,
   name: "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT",
-  payload: { frameCaptureInterval: anotherFrameCaptureInterval, locationId, requesterId: userId },
+  payload: {
+    frameCaptureIntervalMinutes: anotherFrameCaptureIntervalMinutes,
+    locationId,
+    requesterId: userId,
+  },
 } satisfies Facilities.Events.LocationFrameCaptureIntervalChangedEventType;
 
 export const GenericLocationFrameCapturedEvent = {

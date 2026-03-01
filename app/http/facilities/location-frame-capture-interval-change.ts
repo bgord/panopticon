@@ -18,13 +18,15 @@ export const LocationFrameCaptureIntervalChange =
 
     const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
     const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
-    const frameCaptureInterval = Facilities.VO.FrameCaptureInterval.parse(body.frameCaptureInterval);
+    const frameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(
+      body.frameCaptureIntervalMinutes,
+    );
 
     const command = Facilities.Commands.LocationFrameCaptureIntervalChangeCommand.parse({
       ...bg.createCommandEnvelope(deps),
       name: Facilities.Commands.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND,
       revision,
-      payload: { facilityId, locationId, frameCaptureInterval, requesterId: userId },
+      payload: { facilityId, locationId, frameCaptureIntervalMinutes, requesterId: userId },
     } satisfies Facilities.Commands.LocationFrameCaptureIntervalChangeCommandType);
 
     await deps.CommandBus.emit(command.name, command);

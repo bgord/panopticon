@@ -14,7 +14,7 @@ export const LocationFrameCaptureIntervalChangeCommand = z.object({
   name: z.literal(LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND),
   revision: z.instanceof(tools.Revision),
   payload: z.object({
-    frameCaptureInterval: VO.FrameCaptureInterval,
+    frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutes,
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     requesterId: Auth.VO.UserId,

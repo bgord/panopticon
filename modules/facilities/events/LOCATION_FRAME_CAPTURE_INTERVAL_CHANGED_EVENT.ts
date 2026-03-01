@@ -9,7 +9,7 @@ export const LocationFrameCaptureIntervalChangedEvent = z.object({
   ...bg.EventEnvelopeSchema,
   name: z.literal(LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT),
   payload: z.object({
-    frameCaptureInterval: VO.FrameCaptureInterval,
+    frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutes,
     locationId: VO.LocationId,
     requesterId: Auth.VO.UserId,
   }),
