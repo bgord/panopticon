@@ -81,6 +81,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationArm(deps),
   );
+  facilities.post(
+    "/:facilityId/locations/:locationId/disarm",
+    Tools.ShieldCaptcha.verify,
+    HTTP.Facilities.LocationDisarm(deps),
+  );
 
   server.route("/facilities", facilities);
 
