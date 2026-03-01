@@ -73,6 +73,16 @@ export class Location {
     return location;
   }
 
+  arm(requesterId: Auth.VO.UserIdType) {
+    const event = Events.LocationArmedEvent.parse({
+      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
+      name: Events.LOCATION_ARMED_EVENT,
+      payload: { facilityId: this.facilityId!, locationId: this.id, requesterId },
+    } satisfies Events.LocationArmedEventType);
+
+    this.record(event);
+  }
+
   changeFrameCaptureInterval(
     frameCaptureInterval: VO.FrameCaptureIntervalType,
     requesterId: Auth.VO.UserIdType,
@@ -153,6 +163,12 @@ export class Location {
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
         this.status = VO.LocationStatusEnum.registered;
+        break;
+      }
+
+      case Events.LOCATION_ARMED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = VO.LocationStatusEnum.armed;
         break;
       }
 
