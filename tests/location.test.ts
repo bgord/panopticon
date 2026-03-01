@@ -225,4 +225,36 @@ describe("Location", async () => {
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
     ).toThrow(Invariants.LocationFrameCaptureIntervalElapsed.error);
   });
+
+  test("arm - registered", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.arm(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationArmedEvent]);
+  });
+
+  test("arm - LocationCanBeArmed - armed", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => location.arm(mocks.userId)).toThrow(Invariants.LocationCanBeArmed.error);
+  });
+
+  test("arm - LocationCanBeArmed - deleted", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => location.arm(mocks.userId)).toThrow(Invariants.LocationCanBeArmed.error);
+  });
 });

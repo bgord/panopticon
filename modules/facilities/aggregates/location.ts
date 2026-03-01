@@ -74,6 +74,8 @@ export class Location {
   }
 
   arm(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationCanBeArmed.enforce({ status: this.status });
+
     const event = Events.LocationArmedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_ARMED_EVENT,
