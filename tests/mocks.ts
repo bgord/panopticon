@@ -191,6 +191,16 @@ export const GenericLocationArmedEvent = {
   payload: { facilityId, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationArmedEventType;
 
+export const GenericLocationDisarmedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_DISARMED_EVENT",
+  payload: { facilityId, locationId, requesterId: userId },
+} satisfies Facilities.Events.LocationDisarmedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
