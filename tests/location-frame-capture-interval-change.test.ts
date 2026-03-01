@@ -239,4 +239,33 @@ describe(`PATCH ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
   });
+
+  test("happy path - disarmed", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([
+          mocks.GenericLocationRegisteredEvent,
+          mocks.GenericLocationArmedEvent,
+          mocks.GenericLocationDisarmedEvent,
+        ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "PATCH",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ frameCaptureInterval: mocks.anotherFrameCaptureInterval }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
+  });
 });

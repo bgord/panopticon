@@ -167,4 +167,29 @@ describe(`DELETE ${url}`, async () => {
     expect(response.status).toEqual(200);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDeletedEvent]);
   });
+
+  test("happy path - disarmed", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([
+          mocks.GenericLocationRegisteredEvent,
+          mocks.GenericLocationArmedEvent,
+          mocks.GenericLocationDisarmedEvent,
+        ]),
+    );
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "DELETE", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDeletedEvent]);
+  });
 });
