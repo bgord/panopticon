@@ -257,4 +257,16 @@ describe("Location", async () => {
 
     expect(() => location.arm(mocks.userId)).toThrow(Invariants.LocationCanBeArmed.error);
   });
+
+  test("disarm", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.disarm(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationDisarmedEvent]);
+  });
 });
