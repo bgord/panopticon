@@ -43,7 +43,7 @@ export const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
 );
 
-export const secondFrameCaptureInterval = T0.add(tools.Duration.Minutes(frameCaptureInterval));
+export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureInterval));
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
@@ -72,7 +72,11 @@ export const head = {
 
 export const profileAvatarObjectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
 export const frameObjectKey = tools.ObjectKey.parse(
-  `users/${userId}/facility/${facilityId}/location/${locationId}/${T0.ms.toString()}.webp`,
+  `users/${userId}/facility/${facilityId}/location/${locationId}/${T0.ms}.webp`,
+);
+
+export const secondframeObjectKey = tools.ObjectKey.parse(
+  `users/${userId}/facility/${facilityId}/location/${locationId}/${secondFrameCaptureTimestamp.ms}.webp`,
 );
 
 export const GenericFacilityCreatedEvent = {
@@ -171,8 +175,8 @@ export const GenericLocationFrameCapturedSecondEvent = {
   payload: {
     facilityId,
     locationId,
-    timestamp: secondFrameCaptureInterval.ms,
-    key: frameObjectKey,
+    timestamp: secondFrameCaptureTimestamp.ms,
+    key: secondframeObjectKey,
     etag: etag.get(),
   },
 } satisfies Facilities.Events.LocationFrameCapturedEventType;

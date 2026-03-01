@@ -349,4 +349,50 @@ describe(`POST ${url}`, async () => {
     });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedEvent]);
   });
+
+  test("happy path - second frame", async () => {
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", mocks.ingestionKeyRaw);
+    form.append("timestamp", mocks.secondFrameCaptureTimestamp.ms.toString());
+
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({
+        width: tools.ImageWidth.parse(100),
+        height: tools.ImageHeight.parse(100),
+        mime: tools.Mimes.png.mime,
+        size: tools.Size.fromKb(100),
+      }),
+    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.secondframeObjectKey,
+      // @ts-expect-error
+      path: expect.any(tools.FilePathAbsolute),
+    });
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedSecondEvent]);
+  });
 });

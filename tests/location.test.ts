@@ -130,8 +130,8 @@ describe("Location", async () => {
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
       location.captureFrame(
         mocks.ingestionKeyHash,
-        mocks.secondFrameCaptureInterval.ms,
-        mocks.frameObjectKey,
+        mocks.secondFrameCaptureTimestamp.ms,
+        mocks.secondframeObjectKey,
         mocks.etag.get(),
       ),
     );
