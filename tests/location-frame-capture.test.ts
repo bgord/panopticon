@@ -226,7 +226,37 @@ describe(`POST ${url}`, async () => {
     expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
   });
 
-  test("LocationCanBeChanged - deleted", async () => {
+  test("LocationIsArmed - registered", async () => {
+    using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
+    using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    testcases.assertInvariantError(response, 403, "location.is.armed");
+    expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
+    expect(imageProcessorProcess).toHaveBeenCalledWith({
+      maxSide: 1024,
+      strategy: "in_place",
+      to: "webp",
+      // @ts-expect-error
+      input: expect.any(tools.FilePathAbsolute),
+    });
+    expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
+  });
+
+  test("LocationIsArmed - deleted", async () => {
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
@@ -249,7 +279,7 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.can.be.changed");
+    testcases.assertInvariantError(response, 403, "location.is.armed");
     expect(temporaryFileWrite.mock.calls?.[0]?.[0].get()).toEqual(`${mocks.locationId}.png`);
     expect(imageProcessorProcess).toHaveBeenCalledWith({
       maxSide: 1024,
@@ -270,6 +300,7 @@ describe(`POST ${url}`, async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
         mocks.GenericLocationFrameCapturedEvent,
       ]),
     );
@@ -278,7 +309,7 @@ describe(`POST ${url}`, async () => {
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
+        headers: { ...mocks.revisionHeaders(3), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
@@ -302,13 +333,18 @@ describe(`POST ${url}`, async () => {
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
+    );
 
     const response = await server.request(
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,
@@ -341,13 +377,18 @@ describe(`POST ${url}`, async () => {
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
+    );
 
     const response = await server.request(
       url,
       {
         method: "POST",
-        headers: { ...mocks.revisionHeaders(1), ...mocks.correlationIdHeaders },
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
         body: form,
       },
       mocks.ip,

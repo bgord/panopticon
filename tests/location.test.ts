@@ -135,7 +135,7 @@ describe("Location", async () => {
   test("captureFrame - first", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent],
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
     );
 
@@ -149,7 +149,11 @@ describe("Location", async () => {
   test("captureFrame - second", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationFrameCapturedEvent],
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ],
       di.Adapters.System,
     );
 
@@ -182,7 +186,19 @@ describe("Location", async () => {
     ).toThrow(Invariants.LocationFrameCaptureAuthorization.error);
   });
 
-  test("captureFrame - LocationCanBeChanged - deleted", async () => {
+  test("captureFrame - LocationIsArmedFactory - registered", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+    ).toThrow(Invariants.LocationIsArmed.error);
+  });
+
+  test("captureFrame - LocationIsArmedFactory - deleted", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
@@ -191,13 +207,17 @@ describe("Location", async () => {
 
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
-    ).toThrow(Invariants.LocationCanBeChanged.error);
+    ).toThrow(Invariants.LocationIsArmed.error);
   });
 
   test("captureFrame - LocationFrameCaptureIntervalElapsed", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
-      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationFrameCapturedEvent],
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ],
       di.Adapters.System,
     );
 

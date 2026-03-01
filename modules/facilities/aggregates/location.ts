@@ -124,7 +124,7 @@ export class Location {
       requestedIngestionKeyHash,
       ingestionKeyHash: this.ingestionKeyHash,
     });
-    Invariants.LocationCanBeChanged.enforce({ status: this.status });
+    Invariants.LocationIsArmed.enforce({ status: this.status });
     Invariants.LocationFrameCaptureIntervalElapsed.enforce({
       timestamp,
       lastFrameCapturedAt: this.lastFrameCapturedAt,

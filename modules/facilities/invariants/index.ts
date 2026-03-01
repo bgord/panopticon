@@ -6,4 +6,5 @@ export * from "./location-can-be-deleted";
 export * from "./location-frame-capture-authorization";
 export * from "./location-frame-capture-interval-elapsed";
 export * from "./location-frame-capture-interval-has-changed";
+export * from "./location-is-armed";
 export * from "./locations-per-facility-limit";
