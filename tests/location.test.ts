@@ -98,7 +98,7 @@ describe("Location", async () => {
     ).toThrow(Invariants.LocationCanBeChanged.error);
   });
 
-  test("changeFrameCaptureInterval - LocationFrameCaptureIntervalHasChanged - deleted", async () => {
+  test("changeFrameCaptureInterval - LocationFrameCaptureIntervalHasChanged", async () => {
     const location = Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
@@ -420,5 +420,17 @@ describe("Location", async () => {
     expect(() =>
       location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
     ).toThrow(Invariants.LocationCanBeChanged.error);
+  });
+
+  test("changeFrameRetentionDuration - LocationFrameRetentionDurationHasChanged", async () => {
+    const location = Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      location.changeFrameRetentionDuration(mocks.frameRetentionDurationDays, mocks.userId),
+    ).toThrow(Invariants.LocationFrameRetentionDurationHasChanged.error);
   });
 });

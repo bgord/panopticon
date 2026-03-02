@@ -124,6 +124,10 @@ export class Location {
     requesterId: Auth.VO.UserIdType,
   ) {
     Invariants.LocationCanBeChanged.enforce({ status: this.status });
+    Invariants.LocationFrameRetentionDurationHasChanged.enforce({
+      incoming: frameRetentionDurationDays,
+      current: this.frameRetentionDuration,
+    });
 
     const event = Events.LocationFrameRetentionDurationChangedEvent.parse({
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
