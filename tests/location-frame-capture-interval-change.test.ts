@@ -157,7 +157,7 @@ describe(`PATCH ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "location.can.be.changed");
   });
 
-  test("validation - LocationFrameCaptureIntervalHasChanged - deleted", async () => {
+  test("validation - LocationFrameCaptureIntervalHasChanged", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));

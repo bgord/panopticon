@@ -76,6 +76,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.verify,
     HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
   );
+  facilities.patch(
+    "/:facilityId/locations/:locationId/frame-retention-duration-change",
+    Tools.ShieldCaptcha.verify,
+    HTTP.Facilities.LocationFrameRetentionDurationChange(deps),
+  );
   facilities.post(
     "/:facilityId/locations/:locationId/arm",
     Tools.ShieldCaptcha.verify,
