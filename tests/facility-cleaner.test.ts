@@ -31,7 +31,6 @@ describe("FacilityCleaner", async () => {
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies
       .use(spyOn(di.Adapters.Facilities.ListFacilityLocationIds, "execute"))
-      // @ts-expect-error TODO adjust after adapter implementation
       .mockResolvedValue([mocks.locationId]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -56,7 +55,6 @@ describe("FacilityCleaner", async () => {
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies
       .use(spyOn(di.Adapters.Facilities.ListFacilityLocationIds, "execute"))
-      // @ts-expect-error TODO adjust after adapter implementation
       .mockResolvedValue([mocks.locationId, mocks.anotherLocationId]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
