@@ -20,5 +20,6 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   });
 
   // Policies
+  new Facilities.Policies.LocationCleaner(deps);
   new Preferences.Policies.SetDefaultUserLanguage<typeof SUPPORTED_LANGUAGES>(SupportedLanguages.en, deps);
 }
