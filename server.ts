@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { HTTP } from "+app";
 import * as Facilities from "+facilities";
@@ -20,38 +19,37 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const server = new Hono<infra.Config>()
     .basePath("/api")
     .use(
-      ...bg.Setup.essentials(
+      ...bg.SetupHono.essentials(
         {
           csrf: { origin },
           cors: { origin },
           httpLogger: { skip: ["/api/translations", "/api/profile-avatar/get", "/api/auth/get-session"] },
-          BODY_LIMIT_MAX_SIZE: tools.Size.fromMB(12),
         },
         { ...Adapters.System, ...Tools, HashContent, CacheResolver },
       ),
     )
-    .use(Tools.ShieldSecurity.verify);
+    .use(Tools.ShieldSecurity.handle());
 
   // Healthcheck =================
   server.get(
     "/healthcheck",
-    Tools.ShieldRateLimit.verify,
-    Tools.ShieldTimeout.verify,
-    Tools.ShieldBasicAuth.verify,
-    ...bg.Healthcheck.build(
+    Tools.ShieldRateLimit.handle(),
+    Tools.ShieldTimeout.handle(),
+    Tools.ShieldBasicAuth.handle(),
+    ...new bg.HealthcheckHonoHandler(
       { Env: Env.type, prerequisites: Tools.Prerequisites },
       { ...Adapters.System, ...Tools, LoggerStatsProvider: Adapters.System.Logger },
-    ),
+    ).handle(),
   );
 
-  server.get("/ping", ...bg.Ping.build());
+  server.get("/ping", ...new bg.PingHonoHandler().handle());
   // =============================
 
   //Translations =================
   server.get(
     "/translations",
-    Tools.CacheResponse.handle,
-    ...bg.Translations.build(SupportedLanguages, Adapters.System),
+    Tools.CacheResponse.handle(),
+    ...new bg.TranslationsHonoHandler(SupportedLanguages, Adapters.System).handle(),
   );
   // =============================
 
@@ -59,36 +57,40 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const facilities = new Hono<infra.Config>();
 
   facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
-  facilities.post("/create", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityCreate(deps));
-  facilities.delete("/:facilityId/delete", Tools.ShieldCaptcha.verify, HTTP.Facilities.FacilityDelete(deps));
+  facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
+  facilities.delete(
+    "/:facilityId/delete",
+    Tools.ShieldCaptcha.handle(),
+    HTTP.Facilities.FacilityDelete(deps),
+  );
   facilities.post(
     "/:facilityId/locations/register",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationRegister({ ...deps, HashContent }),
   );
   facilities.delete(
     "/:facilityId/locations/:locationId/delete",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationDelete(deps),
   );
   facilities.patch(
     "/:facilityId/locations/:locationId/frame-capture-interval-change",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
   );
   facilities.patch(
     "/:facilityId/locations/:locationId/frame-retention-duration-change",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationFrameRetentionDurationChange(deps),
   );
   facilities.post(
     "/:facilityId/locations/:locationId/arm",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationArm(deps),
   );
   facilities.post(
     "/:facilityId/locations/:locationId/disarm",
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationDisarm(deps),
   );
 
@@ -96,11 +98,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.post(
     "/ingest/facilities/:facilityId/locations/:locationId/frame-capture",
-    Tools.ShieldCaptcha.verify,
-    ...bg.FileUploader.validate({
+    Tools.ShieldCaptcha.handle(),
+    new bg.FileUploaderHonoMiddleware({
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
-      maxFilesSize: Facilities.VO.FrameMaxSize,
-    }),
+      maxSize: Facilities.VO.FrameMaxSize,
+    }).handle(),
     HTTP.Facilities.LocationFrameCapture({ ...deps, HashContent }),
   );
 
@@ -108,19 +110,19 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.post(
     "/preferences/user-language/update",
     Tools.Auth.ShieldAuth.attach,
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.verify,
     HTTP.Preferences.UpdateUserLanguage(deps),
   );
   server.post(
     "/preferences/profile-avatar/update",
     Tools.Auth.ShieldAuth.attach,
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.verify,
-    ...bg.FileUploader.validate({
+    new bg.FileUploaderHonoMiddleware({
       MimeRegistry: Preferences.VO.ProfileAvatarMimeRegistry,
-      maxFilesSize: Preferences.VO.ProfileAvatarMaxSize,
-    }),
+      maxSize: Preferences.VO.ProfileAvatarMaxSize,
+    }).handle(),
     HTTP.Preferences.UpdateProfileAvatar(deps),
   );
   server.get(
@@ -133,7 +135,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/preferences/profile-avatar",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    Tools.ShieldCaptcha.verify,
+    Tools.ShieldCaptcha.handle(),
     HTTP.Preferences.RemoveProfileAvatar(deps),
   );
   // =============================

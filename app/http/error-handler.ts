@@ -2,6 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import { HTTPException } from "hono/http-exception";
+import type { ContentfulStatusCode } from "hono/utils/http-status";
 import z from "zod/v4";
 import * as Facilities from "+facilities";
 import * as Preferences from "+preferences";
@@ -109,7 +110,9 @@ export class ErrorHandler {
         error,
       });
 
-      return c.json(...bg.InvariantErrorHandler.respond(invariantError));
+      const [message, code] = bg.InvariantErrorHandler.respond(invariantError);
+
+      return c.json(message, code as ContentfulStatusCode);
     }
 
     deps.Logger.error({
