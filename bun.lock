@@ -6,7 +6,7 @@
       "name": "panopticon",
       "dependencies": {
         "@better-auth/drizzle-adapter": "1.5.4",
-        "@bgord/bun": "1.12.2",
+        "@bgord/bun": "1.12.4",
         "@bgord/design": "1.6.8",
         "@bgord/ui": "0.8.24",
         "@tanstack/react-router": "1.166.2",
@@ -137,7 +137,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.1.21", "", {}, "sha512-/ImESw0sskqlVR94jB+5+Pxjf+xBwDZF/N5+y2/q4EqD7IARUTSpPfIo8uf39SYpCxyOCtbyYpUrZ3F/k0zT4A=="],
 
-    "@bgord/bun": ["@bgord/bun@1.12.2", "", { "dependencies": { "@bgord/tools": "1.3.22", "emittery": "1.2.1", "hono": "4.12.5", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.5.4", "csv": "6.4.1", "nodemailer": "8.0.1", "resend": "6.9.3", "sharp": "0.34.5", "yazl": "3.3.1", "zod": "4.3.6" }, "optionalPeers": ["better-auth", "csv", "nodemailer", "resend", "sharp", "yazl"] }, "sha512-+BybjCrcSwNIVXAl9fazRy9klw1RkJexBOsauXmeS3IuWXDdgFfs8IeZCGNoHpIdaENjT0/zRBO9rrfypmdgDQ=="],
+    "@bgord/bun": ["@bgord/bun@1.12.4", "", { "dependencies": { "@bgord/tools": "1.3.22", "emittery": "2.0.0", "hono": "4.12.5", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.5.4", "csv": "6.4.1", "nodemailer": "8.0.1", "resend": "6.9.3", "sharp": "0.34.5", "yazl": "3.3.1", "zod": "4.3.6" }, "optionalPeers": ["better-auth", "csv", "nodemailer", "resend", "sharp", "yazl"] }, "sha512-OHff2kNr7WmzWcVtvXBnW++UyxMW8RwXPchb0j4RigISi72OiadfIAvAJKEnSNvjuDs9XVXHdwfrx2DZERrKeg=="],
 
     "@bgord/design": ["@bgord/design@1.6.8", "", {}, "sha512-hysRNWdRqQetbbMNK5HBd6Ysc0xH7zLMHnGpBllCLP/yR52fGmV3q3w2NEaOuLfWenpTbMRwPrS3CM9B7NH80A=="],
 
@@ -943,7 +943,7 @@
 
     "electron-to-chromium": ["electron-to-chromium@1.5.302", "", {}, "sha512-sM6HAN2LyK82IyPBpznDRqlTQAtuSaO+ShzFiWTvoMJLHyZ+Y39r8VMfHzwbU8MVBzQ4Wdn85+wlZl2TLGIlwg=="],
 
-    "emittery": ["emittery@1.2.1", "", {}, "sha512-sFz64DCRjirhwHLxofFqxYQm6DCp6o0Ix7jwKQvuCHPn4GMRZNuBZyLPu9Ccmk/QSCAMZt6FOUqA8JZCQvA9fw=="],
+    "emittery": ["emittery@2.0.0", "", {}, "sha512-FLtgn/CGBXiX3ZtPAm5q4LWWepHChOt55J9u01WFu3dyap2U7IwptlrqoE1COR/kxwdy/DOxIBALSxIW449I1g=="],
 
     "emoji-regex": ["emoji-regex@10.6.0", "", {}, "sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A=="],
 

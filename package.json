@@ -38,7 +38,7 @@
   },
   "dependencies": {
     "@better-auth/drizzle-adapter": "1.5.4",
-    "@bgord/bun": "1.12.2",
+    "@bgord/bun": "1.12.4",
     "@bgord/design": "1.6.8",
     "@bgord/ui": "0.8.24",
     "@tanstack/react-router": "1.166.2",
