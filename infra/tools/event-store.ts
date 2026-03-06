@@ -6,10 +6,9 @@ import type { AccountCreatedEvent, AccountDeletedEvent } from "+auth/events";
 import type { FacilityEvent, LocationEvent } from "+facilities/aggregates";
 import { db } from "+infra/db";
 import * as schema from "+infra/schema";
-import type { EventBusType } from "+infra/tools/event-bus";
 import type { ProfileAvatarRemovedEvent, ProfileAvatarUpdatedEvent } from "+preferences/events";
 
-type Dependencies = { EventBus: EventBusType };
+type Dependencies = { EventBus: bg.EventBusPort<z.infer<AcceptedEvent>> };
 
 export type AcceptedEvent =
   | FacilityEvent

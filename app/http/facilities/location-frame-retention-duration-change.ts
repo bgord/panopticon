@@ -7,7 +7,7 @@ import type * as infra from "+infra";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusLike<Facilities.Commands.LocationFrameRetentionDurationChangeCommandType>;
+  CommandBus: bg.CommandBusPort<Facilities.Commands.LocationFrameRetentionDurationChangeCommandType>;
 };
 
 export const LocationFrameRetentionDurationChange =

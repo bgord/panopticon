@@ -7,7 +7,7 @@ import type * as infra from "+infra";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusLike<Facilities.Commands.LocationArmCommandType>;
+  CommandBus: bg.CommandBusPort<Facilities.Commands.LocationArmCommandType>;
 };
 
 export const LocationArm = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {

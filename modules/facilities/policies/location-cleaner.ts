@@ -9,9 +9,9 @@ type AcceptedEvent = Events.LocationDeletedEventType;
 type AcceptedCommand = Commands.LocationDeleteCommandType;
 
 type Dependencies = {
-  EventBus: bg.EventBusLike<AcceptedEvent>;
+  EventBus: bg.EventBusPort<AcceptedEvent>;
   EventHandler: bg.EventHandlerStrategy;
-  CommandBus: bg.CommandBusLike<AcceptedCommand>;
+  CommandBus: bg.CommandBusPort<AcceptedCommand>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;

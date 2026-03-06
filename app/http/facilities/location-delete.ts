@@ -7,7 +7,7 @@ import type * as infra from "+infra";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  CommandBus: bg.CommandBusLike<Facilities.Commands.LocationDeleteCommandType>;
+  CommandBus: bg.CommandBusPort<Facilities.Commands.LocationDeleteCommandType>;
 };
 
 export const LocationDelete = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
