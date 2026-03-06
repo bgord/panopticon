@@ -24,7 +24,7 @@ export const LocationDisarm = (deps: Dependencies) => async (c: hono.Context<inf
     payload: { locationId, facilityId, requesterId: userId },
   } satisfies Facilities.Commands.LocationDisarmCommandType);
 
-  await deps.CommandBus.emit(command.name, command);
+  await deps.CommandBus.emit(command);
 
   return new Response();
 };

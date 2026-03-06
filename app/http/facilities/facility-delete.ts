@@ -23,7 +23,7 @@ export const FacilityDelete = (deps: Dependencies) => async (c: hono.Context<inf
     payload: { facilityId, requesterId: userId },
   } satisfies Facilities.Commands.FacilityDeleteCommandType);
 
-  await deps.CommandBus.emit(command.name, command);
+  await deps.CommandBus.emit(command);
 
   return new Response();
 };

@@ -24,7 +24,7 @@ export const LocationDelete = (deps: Dependencies) => async (c: hono.Context<inf
     payload: { locationId, facilityId, requesterId: userId },
   } satisfies Facilities.Commands.LocationDeleteCommandType);
 
-  await deps.CommandBus.emit(command.name, command);
+  await deps.CommandBus.emit(command);
 
   return new Response();
 };

@@ -22,7 +22,7 @@ export const FacilityCreate = (deps: Dependencies) => async (c: hono.Context<inf
     payload: { facilityId, facilityName, creatorId: userId },
   } satisfies Facilities.Commands.FacilityCreateCommandType);
 
-  await deps.CommandBus.emit(command.name, command);
+  await deps.CommandBus.emit(command);
 
   return new Response();
 };

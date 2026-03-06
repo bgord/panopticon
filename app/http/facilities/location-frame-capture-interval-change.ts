@@ -29,7 +29,7 @@ export const LocationFrameCaptureIntervalChange =
       payload: { facilityId, locationId, frameCaptureIntervalMinutes, requesterId: userId },
     } satisfies Facilities.Commands.LocationFrameCaptureIntervalChangeCommandType);
 
-    await deps.CommandBus.emit(command.name, command);
+    await deps.CommandBus.emit(command);
 
     return new Response();
   };

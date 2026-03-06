@@ -45,7 +45,7 @@ export class FacilityCleaner {
         },
       } satisfies Commands.LocationDeleteCommandType);
 
-      await this.deps.CommandBus.emit(Commands.LOCATION_DELETE_COMMAND, command);
+      await this.deps.CommandBus.emit(command);
     }
   }
 }

@@ -29,7 +29,7 @@ export const LocationFrameRetentionDurationChange =
       payload: { facilityId, locationId, frameRetentionDurationDays, requesterId: userId },
     } satisfies Facilities.Commands.LocationFrameRetentionDurationChangeCommandType);
 
-    await deps.CommandBus.emit(command.name, command);
+    await deps.CommandBus.emit(command);
 
     return new Response();
   };

@@ -42,7 +42,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
     },
   } satisfies Facilities.Commands.LocationFrameCaptureCommandType);
 
-  await deps.CommandBus.emit(command.name, command);
+  await deps.CommandBus.emit(command);
 
   return new Response();
 };
