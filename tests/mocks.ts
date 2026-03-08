@@ -5,7 +5,7 @@ import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
-import { SupportedLanguages } from "+languages";
+import { languages } from "+languages";
 import type * as Preferences from "+preferences";
 
 // IDs
@@ -295,7 +295,7 @@ export const GenericUserLanguageSetEvent = {
   stream: `preferences_${userId}`,
   version: 1,
   name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: SupportedLanguages.en },
+  payload: { userId, language: languages.supported.en },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
 
 export const GenericUserLanguageSetPLEvent = {
@@ -305,7 +305,7 @@ export const GenericUserLanguageSetPLEvent = {
   stream: `preferences_${userId}`,
   version: 1,
   name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: SupportedLanguages.pl },
+  payload: { userId, language: languages.supported.pl },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
 
 export const GenericProfileAvatarUpdatedEvent = {

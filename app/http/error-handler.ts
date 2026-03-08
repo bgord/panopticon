@@ -12,6 +12,7 @@ type Dependencies = { Logger: bg.LoggerPort };
 const validationErrors = [
   bg.UUIDError.Type,
   tools.TimestampValueError.Invalid,
+  tools.LanguageError.Type,
   bg.HashValueError.InvalidHex,
   Facilities.VO.FacilityNameError.Invalid,
   Facilities.VO.FacilityNameError.Type,
@@ -63,7 +64,7 @@ export class ErrorHandler {
       return c.json({ message: "revision.mismatch", _known: true }, 412);
     }
 
-    if (error.message === bg.Preferences.VO.SupportedLanguagesSetError.Missing) {
+    if (error.message === bg.Preferences.CommandHandlers.HandleSetUserLanguageCommandError.Missing) {
       return c.json({ message: "unsupported.language", _known: true }, 400);
     }
 

@@ -1,6 +1,6 @@
 import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
-import { type SUPPORTED_LANGUAGES, SupportedLanguages } from "+languages";
+import { languages } from "+languages";
 import * as Preferences from "+preferences";
 import type { BootstrapType } from "+infra/bootstrap";
 import * as Projections from "+infra/projections";
@@ -25,5 +25,5 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
     { batch: tools.IntegerPositive.parse(10), interval: tools.Duration.Ms(300) },
     { ...deps, ListLocationFrameKeys: Adapters.Facilities.ListLocationFrameKeys },
   );
-  new Preferences.Policies.SetDefaultUserLanguage<typeof SUPPORTED_LANGUAGES>(SupportedLanguages.en, deps);
+  new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }

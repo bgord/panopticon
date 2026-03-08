@@ -18,7 +18,7 @@
       "+auth/*": ["./modules/auth/*"],
       "+app": ["./app/index"],
       "+app/*": ["./app/*"],
-      "+languages": ["./modules/supported-languages.ts"],
+      "+languages": ["./modules/languages.ts"],
       "+system": ["./modules/system/index"],
       "+system/*": ["./modules/system/*"],
       "+preferences": ["./modules/preferences/index"],

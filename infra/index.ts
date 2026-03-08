@@ -1,6 +1,5 @@
 import type * as bg from "@bgord/bun";
 import type { TimingVariables } from "hono/timing";
-import type { I18nVariables } from "+infra/tools/i18n";
 import type { AuthVariables } from "+infra/tools/shield-auth.strategy";
 
 export type Config = {
@@ -8,6 +7,6 @@ export type Config = {
     bg.TimeZoneOffsetVariables &
     bg.WeakETagVariables &
     bg.CorrelationVariables &
-    I18nVariables &
+    bg.LanguageDetectorVariables &
     AuthVariables;
 };
