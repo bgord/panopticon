@@ -7,7 +7,7 @@ import * as Invariants from "+facilities/invariants";
 import type * as VO from "+facilities/value-objects";
 
 export type FacilityEvent = (typeof Facility)["events"][number];
-type FacilityEventType = z.infer<FacilityEvent>;
+export type FacilityEventType = z.infer<FacilityEvent>;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 

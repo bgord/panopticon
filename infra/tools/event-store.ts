@@ -5,10 +5,11 @@ import type * as z from "zod/v4";
 import type { AccountCreatedEvent, AccountDeletedEvent } from "+auth/events";
 import type { FacilityEvent, LocationEvent } from "+facilities/aggregates";
 import { db } from "+infra/db";
+import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
 import type { ProfileAvatarRemovedEvent, ProfileAvatarUpdatedEvent } from "+preferences/events";
 
-type Dependencies = { EventBus: bg.EventBusPort<z.infer<AcceptedEvent>> };
+type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
 
 export type AcceptedEvent =
   | FacilityEvent
@@ -23,44 +24,68 @@ export type AcceptedEvent =
   | typeof ProfileAvatarUpdatedEvent
   | typeof ProfileAvatarRemovedEvent;
 
-export function createEventStore(deps: Dependencies) {
-  return new bg.DispatchingEventStore<AcceptedEvent>(
-    {
-      finder: (stream: bg.EventStreamType, acceptedEventsNames: ReadonlyArray<bg.EventNameType>) =>
-        db
-          .select()
+type AcceptedEventType = z.infer<AcceptedEvent>;
+
+export function createEventStore(
+  Env: EnvironmentResultType,
+  deps: Dependencies,
+): bg.EventStorePort<AcceptedEventType> {
+  const revision = new bg.EventRevisionAssignerAdapter();
+  const serializer = new bg.EventSerializerJsonAdapter();
+
+  const finder: bg.EventFinderPort = {
+    find: async (stream, names) =>
+      db
+        .select()
+        .from(schema.events)
+        .orderBy(asc(schema.events.revision))
+        .where(and(eq(schema.events.stream, stream), inArray(schema.events.name, names))),
+  };
+
+  const inserter: bg.EventInserterPort = {
+    insert: async (incoming) => {
+      const { stream } = incoming[0] as { stream: bg.EventStreamType };
+
+      return db.transaction(async (tx) => {
+        const current = await tx
+          .select({ max: sql<number>`max(${schema.events.revision})` })
           .from(schema.events)
-          .orderBy(asc(schema.events.revision))
-          .where(and(eq(schema.events.stream, stream), inArray(schema.events.name, acceptedEventsNames))),
+          .where(eq(schema.events.stream, stream));
 
-      inserter: async (incoming: ReadonlyArray<z.infer<bg.GenericParsedEventSchema>>) => {
-        const { stream } = incoming[0] as { stream: bg.EventStreamType };
+        const rows = revision.assign(incoming, current[0]?.max);
 
-        return db.transaction(async (tx) => {
-          const current = await tx
-            .select({ max: sql<number>`max(${schema.events.revision})` })
-            .from(schema.events)
-            .where(eq(schema.events.stream, stream));
+        try {
+          await tx.insert(schema.events).values([...rows]);
 
-          const max = current[0]?.max ?? bg.DispatchingEventStore.EMPTY_STREAM_REVISION;
-
-          const rows: Array<z.infer<bg.GenericParsedEventSchema>> = incoming.map((event, order) => ({
-            ...event,
-            revision: max + order + 1,
-          }));
-
-          try {
-            await tx.insert(schema.events).values(rows);
-            return rows;
-          } catch (e: any) {
-            if (e.code === "SQLITE_CONSTRAINT") throw new Error(tools.RevisionError.Mismatch);
-            throw e;
-          }
-        });
-      },
+          return rows;
+        } catch (error: any) {
+          if (error.code === "SQLITE_CONSTRAINT") throw new Error(tools.RevisionError.Mismatch);
+          throw error;
+        }
+      });
     },
-    deps.EventBus,
-  );
-}
+  };
 
-export type EventStoreType = ReturnType<typeof createEventStore>;
+  const EventStore = new bg.EventStoreAdapter<AcceptedEventType>({ finder, inserter, serializer });
+
+  const EventStoreDispatching = new bg.EventStoreDispatchingAdapter<AcceptedEventType>({
+    inner: EventStore,
+    ...deps,
+  });
+
+  const EventStoreWithLogger = new bg.EventStoreWithLoggerAdapter<AcceptedEventType>({
+    inner: EventStoreDispatching,
+    ...deps,
+  });
+
+  return {
+    [bg.NodeEnvironmentEnum.local]: EventStoreWithLogger,
+    [bg.NodeEnvironmentEnum.test]: new bg.EventStoreAdapter<AcceptedEventType>({
+      finder,
+      inserter: new bg.EventInserterNoopAdapter(),
+      serializer,
+    }),
+    [bg.NodeEnvironmentEnum.staging]: EventStoreWithLogger,
+    [bg.NodeEnvironmentEnum.production]: EventStoreWithLogger,
+  }[Env.type];
+}

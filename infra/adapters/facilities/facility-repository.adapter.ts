@@ -1,17 +1,21 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import * as Facilities from "+facilities";
-import type { EventStoreType } from "+infra/tools/event-store";
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort; EventStore: EventStoreType };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  EventStore: bg.EventStorePort<Facilities.Aggregates.FacilityEventType>;
+};
 
 class FacilityRepositoryInternal implements Facilities.Ports.FacilityRepositoryPort {
   constructor(private readonly deps: Dependencies) {}
 
   async load(id: Facilities.VO.FacilityIdType) {
-    const history = await this.deps.EventStore.find(
+    const registry = new bg.EventValidatorRegistryZodAdapter<Facilities.Aggregates.FacilityEventType>(
       Facilities.Aggregates.Facility.events,
-      Facilities.Aggregates.Facility.getStream(id),
     );
+
+    const history = await this.deps.EventStore.find(registry, Facilities.Aggregates.Facility.getStream(id));
     return Facilities.Aggregates.Facility.build(id, history, this.deps);
   }
 
