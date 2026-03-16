@@ -5,7 +5,7 @@ import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { haveIBeenPwned } from "better-auth/plugins/haveibeenpwned";
 import * as Auth from "+auth";
 import { db } from "+infra/db";
-import type { EnvironmentType } from "+infra/env";
+import type { EnvironmentResultType } from "+infra/env";
 import type { EventStoreType } from "+infra/tools/event-store";
 
 export type AuthVariables = {
@@ -21,7 +21,7 @@ type Dependencies = {
   Mailer: bg.MailerPort;
 };
 
-export function createShieldAuth(Env: EnvironmentType, deps: Dependencies) {
+export function createShieldAuth(Env: EnvironmentResultType, deps: Dependencies) {
   const production = Env.type === bg.NodeEnvironmentEnum.production;
 
   const config = betterAuth({
