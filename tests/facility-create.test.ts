@@ -1,7 +1,6 @@
 import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as v from "valibot";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -50,7 +49,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
     spies.use(
       spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
-        v.parse(tools.IntegerNonNegative, 6),
+        tools.Int.nonNegative(6),
       ),
     );
 
@@ -77,7 +76,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
     spies.use(
       spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
-        v.parse(tools.IntegerNonNegative, 5),
+        tools.Int.nonNegative(5),
       ),
     );
 

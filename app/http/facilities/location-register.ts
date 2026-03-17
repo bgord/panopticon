@@ -21,7 +21,7 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
   const locationId = v.parse(Facilities.VO.LocationId, deps.IdProvider.generate());
   const locationName = v.parse(Facilities.VO.LocationName, body.locationName);
 
-  const secureKey = deps.SecureKeyGenerator.generate(v.parse(tools.IntegerPositive, 32));
+  const secureKey = deps.SecureKeyGenerator.generate(tools.Int.positive(32));
   const ingestionKey = bg.Hash.fromBuffer(secureKey).get();
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
