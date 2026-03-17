@@ -25,17 +25,19 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
   const ingestionKey = bg.Hash.fromBuffer(secureKey).get();
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
-  const command = v.parse(Facilities.Commands.LocationRegisterCommand, {
-    ...bg.createCommandEnvelope(deps),
-    name: Facilities.Commands.LOCATION_REGISTER_COMMAND,
-    payload: {
-      locationId,
-      locationName,
-      facilityId,
-      ingestionKeyHash: ingestionKeyHash.get(),
-      creatorId: userId,
+  const command = bg.command(
+    Facilities.Commands.LocationRegisterCommand,
+    {
+      payload: {
+        locationId,
+        locationName,
+        facilityId,
+        ingestionKeyHash: ingestionKeyHash.get(),
+        creatorId: userId,
+      },
     },
-  } satisfies Facilities.Commands.LocationRegisterCommandType);
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

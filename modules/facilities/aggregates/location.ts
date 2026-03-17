@@ -70,11 +70,12 @@ export class Location {
   ) {
     const location = new Location(locationId, deps);
 
-    const LocationRegisteredEvent = v.parse(Events.LocationRegisteredEvent, {
-      ...bg.createEventEnvelope(Location.getStream(locationId), deps),
-      name: Events.LOCATION_REGISTERED_EVENT,
-      payload: { locationId, locationName, facilityId, ingestionKeyHash, creatorId },
-    } satisfies Events.LocationRegisteredEventType);
+    const LocationRegisteredEvent = bg.event(
+      Events.LocationRegisteredEvent,
+      Location.getStream(locationId),
+      { locationId, locationName, facilityId, ingestionKeyHash, creatorId },
+      deps,
+    );
 
     location.record(LocationRegisteredEvent);
 
@@ -84,11 +85,12 @@ export class Location {
   arm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeArmed.enforce({ status: this.status });
 
-    const event = v.parse(Events.LocationArmedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_ARMED_EVENT,
-      payload: { facilityId: this.facilityId!, locationId: this.id, requesterId },
-    } satisfies Events.LocationArmedEventType);
+    const event = bg.event(
+      Events.LocationArmedEvent,
+      Location.getStream(this.id),
+      { facilityId: this.facilityId!, locationId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }
@@ -96,11 +98,12 @@ export class Location {
   disarm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDisarmed.enforce({ status: this.status });
 
-    const event = v.parse(Events.LocationDisarmedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_DISARMED_EVENT,
-      payload: { facilityId: this.facilityId!, locationId: this.id, requesterId },
-    } satisfies Events.LocationDisarmedEventType);
+    const event = bg.event(
+      Events.LocationDisarmedEvent,
+      Location.getStream(this.id),
+      { facilityId: this.facilityId!, locationId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }
@@ -115,11 +118,12 @@ export class Location {
       incoming: frameCaptureIntervalMinutes,
     });
 
-    const event = v.parse(Events.LocationFrameCaptureIntervalChangedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT,
-      payload: { frameCaptureIntervalMinutes, locationId: this.id, requesterId },
-    } satisfies Events.LocationFrameCaptureIntervalChangedEventType);
+    const event = bg.event(
+      Events.LocationFrameCaptureIntervalChangedEvent,
+      Location.getStream(this.id),
+      { frameCaptureIntervalMinutes, locationId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }
@@ -134,11 +138,12 @@ export class Location {
       current: this.frameRetentionDuration,
     });
 
-    const event = v.parse(Events.LocationFrameRetentionDurationChangedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT,
-      payload: { frameRetentionDurationDays, locationId: this.id, requesterId },
-    } satisfies Events.LocationFrameRetentionDurationChangedEventType);
+    const event = bg.event(
+      Events.LocationFrameRetentionDurationChangedEvent,
+      Location.getStream(this.id),
+      { frameRetentionDurationDays, locationId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }
@@ -146,11 +151,12 @@ export class Location {
   delete(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDeleted.enforce({ status: this.status });
 
-    const event = v.parse(Events.LocationDeletedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_DELETED_EVENT,
-      payload: { locationId: this.id, requesterId },
-    } satisfies Events.LocationDeletedEventType);
+    const event = bg.event(
+      Events.LocationDeletedEvent,
+      Location.getStream(this.id),
+      { locationId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }
@@ -172,11 +178,12 @@ export class Location {
       frameCaptureIntervalMinutes: this.frameCaptureInterval!,
     });
 
-    const event = v.parse(Events.LocationFrameCapturedEvent, {
-      ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
-      name: Events.LOCATION_FRAME_CAPTURED_EVENT,
-      payload: { facilityId: this.facilityId!, locationId: this.id, timestamp, key, etag },
-    } satisfies Events.LocationFrameCapturedEventType);
+    const event = bg.event(
+      Events.LocationFrameCapturedEvent,
+      Location.getStream(this.id),
+      { facilityId: this.facilityId!, locationId: this.id, timestamp, key, etag },
+      this.deps,
+    );
 
     this.record(event);
   }

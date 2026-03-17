@@ -17,11 +17,11 @@ export const FacilityCreate = (deps: Dependencies) => async (c: hono.Context<inf
   const facilityId = v.parse(Facilities.VO.FacilityId, deps.IdProvider.generate());
   const facilityName = v.parse(Facilities.VO.FacilityName, body.facilityName);
 
-  const command = v.parse(Facilities.Commands.FacilityCreateCommand, {
-    ...bg.createCommandEnvelope(deps),
-    name: Facilities.Commands.FACILITY_CREATE_COMMAND,
-    payload: { facilityId, facilityName, creatorId: userId },
-  } satisfies Facilities.Commands.FacilityCreateCommandType);
+  const command = bg.command(
+    Facilities.Commands.FacilityCreateCommand,
+    { payload: { facilityId, facilityName, creatorId: userId } },
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

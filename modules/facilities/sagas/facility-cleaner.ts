@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Commands from "+facilities/commands";
 import * as Events from "+facilities/events";
 import type * as Ports from "+facilities/ports";
@@ -35,16 +34,18 @@ export class FacilityCleaner {
     for (const locationId of locationIds) {
       const location = await this.deps.repo.load(locationId);
 
-      const command = v.parse(Commands.LocationDeleteCommand, {
-        ...bg.createCommandEnvelope(this.deps),
-        name: Commands.LOCATION_DELETE_COMMAND,
-        revision: location.revision,
-        payload: {
-          facilityId: event.payload.facilityId,
-          locationId: location.id,
-          requesterId: event.payload.requesterId,
+      const command = bg.command(
+        Commands.LocationDeleteCommand,
+        {
+          revision: location.revision,
+          payload: {
+            facilityId: event.payload.facilityId,
+            locationId: location.id,
+            requesterId: event.payload.requesterId,
+          },
         },
-      } satisfies Commands.LocationDeleteCommandType);
+        this.deps,
+      );
 
       await this.deps.CommandBus.emit(command);
     }

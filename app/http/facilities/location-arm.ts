@@ -18,12 +18,11 @@ export const LocationArm = (deps: Dependencies) => async (c: hono.Context<infra.
   const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
   const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
 
-  const command = v.parse(Facilities.Commands.LocationArmCommand, {
-    ...bg.createCommandEnvelope(deps),
-    name: Facilities.Commands.LOCATION_ARM_COMMAND,
-    revision,
-    payload: { locationId, facilityId, requesterId: userId },
-  } satisfies Facilities.Commands.LocationArmCommandType);
+  const command = bg.command(
+    Facilities.Commands.LocationArmCommand,
+    { revision, payload: { locationId, facilityId, requesterId: userId } },
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

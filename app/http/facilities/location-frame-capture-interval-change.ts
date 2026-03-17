@@ -24,12 +24,11 @@ export const LocationFrameCaptureIntervalChange =
       body.frameCaptureIntervalMinutes,
     );
 
-    const command = v.parse(Facilities.Commands.LocationFrameCaptureIntervalChangeCommand, {
-      ...bg.createCommandEnvelope(deps),
-      name: Facilities.Commands.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND,
-      revision,
-      payload: { facilityId, locationId, frameCaptureIntervalMinutes, requesterId: userId },
-    } satisfies Facilities.Commands.LocationFrameCaptureIntervalChangeCommandType);
+    const command = bg.command(
+      Facilities.Commands.LocationFrameCaptureIntervalChangeCommand,
+      { revision, payload: { facilityId, locationId, frameCaptureIntervalMinutes, requesterId: userId } },
+      deps,
+    );
 
     await deps.CommandBus.emit(command);
 

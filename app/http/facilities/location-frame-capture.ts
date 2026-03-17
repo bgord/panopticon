@@ -30,18 +30,20 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
 
   const temporary = await deps.TemporaryFile.write(filename, file);
 
-  const command = v.parse(Facilities.Commands.LocationFrameCaptureCommand, {
-    ...bg.createCommandEnvelope(deps),
-    revision,
-    name: Facilities.Commands.LOCATION_FRAME_CAPTURE_COMMAND,
-    payload: {
-      facilityId,
-      locationId,
-      timestamp,
-      ingestionKeyHash: ingestionKeyHash.get(),
-      absoluteFilePath: temporary.get(),
+  const command = bg.command(
+    Facilities.Commands.LocationFrameCaptureCommand,
+    {
+      revision,
+      payload: {
+        facilityId,
+        locationId,
+        timestamp,
+        ingestionKeyHash: ingestionKeyHash.get(),
+        absoluteFilePath: temporary.get(),
+      },
     },
-  } satisfies Facilities.Commands.LocationFrameCaptureCommandType);
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

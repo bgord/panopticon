@@ -22,11 +22,11 @@ export const UpdateProfileAvatar = (deps: Dependencies) => async (c: hono.Contex
 
   const temporary = await deps.TemporaryFile.write(filename, file);
 
-  const command = v.parse(Preferences.Commands.UpdateProfileAvatarCommand, {
-    ...bg.createCommandEnvelope(deps),
-    name: Preferences.Commands.UPDATE_PROFILE_AVATAR_COMMAND,
-    payload: { userId, absoluteFilePath: temporary.get() },
-  } satisfies Preferences.Commands.UpdateProfileAvatarCommandType);
+  const command = bg.command(
+    Preferences.Commands.UpdateProfileAvatarCommand,
+    { payload: { userId, absoluteFilePath: temporary.get() } },
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

@@ -24,12 +24,11 @@ export const LocationFrameRetentionDurationChange =
       body.frameRetentionDurationDays,
     );
 
-    const command = v.parse(Facilities.Commands.LocationFrameRetentionDurationChangeCommand, {
-      ...bg.createCommandEnvelope(deps),
-      name: Facilities.Commands.LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND,
-      revision,
-      payload: { facilityId, locationId, frameRetentionDurationDays, requesterId: userId },
-    } satisfies Facilities.Commands.LocationFrameRetentionDurationChangeCommandType);
+    const command = bg.command(
+      Facilities.Commands.LocationFrameRetentionDurationChangeCommand,
+      { revision, payload: { facilityId, locationId, frameRetentionDurationDays, requesterId: userId } },
+      deps,
+    );
 
     await deps.CommandBus.emit(command);
 

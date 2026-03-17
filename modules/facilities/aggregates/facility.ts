@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
@@ -50,11 +49,12 @@ export class Facility {
   ) {
     const facility = new Facility(facilityId, deps);
 
-    const FacilityCreatedEvent = v.parse(Events.FacilityCreatedEvent, {
-      ...bg.createEventEnvelope(Facility.getStream(facilityId), deps),
-      name: Events.FACILITY_CREATED_EVENT,
-      payload: { facilityId, creatorId, facilityName },
-    } satisfies Events.FacilityCreatedEventType);
+    const FacilityCreatedEvent = bg.event(
+      Events.FacilityCreatedEvent,
+      Facility.getStream(facilityId),
+      { facilityId, creatorId, facilityName },
+      deps,
+    );
 
     facility.record(FacilityCreatedEvent);
 
@@ -64,11 +64,12 @@ export class Facility {
   delete(requesterId: Auth.VO.UserIdType) {
     this.ensureOwnedBy(requesterId);
 
-    const event = v.parse(Events.FacilityDeletedEvent, {
-      ...bg.createEventEnvelope(Facility.getStream(this.id), this.deps),
-      name: Events.FACILITY_DELETED_EVENT,
-      payload: { facilityId: this.id, requesterId },
-    } satisfies Events.FacilityDeletedEventType);
+    const event = bg.event(
+      Events.FacilityDeletedEvent,
+      Facility.getStream(this.id),
+      { facilityId: this.id, requesterId },
+      this.deps,
+    );
 
     this.record(event);
   }

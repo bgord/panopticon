@@ -17,12 +17,11 @@ export const FacilityDelete = (deps: Dependencies) => async (c: hono.Context<inf
 
   const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
 
-  const command = v.parse(Facilities.Commands.FacilityDeleteCommand, {
-    ...bg.createCommandEnvelope(deps),
-    name: Facilities.Commands.FACILITY_DELETE_COMMAND,
-    revision,
-    payload: { facilityId, requesterId: userId },
-  } satisfies Facilities.Commands.FacilityDeleteCommandType);
+  const command = bg.command(
+    Facilities.Commands.FacilityDeleteCommand,
+    { revision, payload: { facilityId, requesterId: userId } },
+    deps,
+  );
 
   await deps.CommandBus.emit(command);
 

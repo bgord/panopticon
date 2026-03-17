@@ -3,10 +3,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Preferences from "+preferences";
 
-type AcceptedEvent = Preferences.Events.ProfileAvatarUpdatedEventType;
-
 type Dependencies = {
-  EventStore: bg.EventStorePort<AcceptedEvent>;
+  EventStore: bg.EventStorePort<Preferences.Events.ProfileAvatarUpdatedEventType>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   ImageInfo: bg.ImageInfoPort;
@@ -37,11 +35,12 @@ export const handleUpdateProfileAvatarCommand =
     const key = Preferences.VO.ProfileAvatarKeyFactory.stable(command.payload.userId);
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
 
-    const event = v.parse(Preferences.Events.ProfileAvatarUpdatedEvent, {
-      ...bg.createEventEnvelope(`preferences_${command.payload.userId}`, deps),
-      name: Preferences.Events.PROFILE_AVATAR_UPDATED_EVENT,
-      payload: { userId: command.payload.userId, key, etag: object.etag.get() },
-    } satisfies Preferences.Events.ProfileAvatarUpdatedEventType);
+    const event = bg.event(
+      Preferences.Events.ProfileAvatarUpdatedEvent,
+      `preferences_${command.payload.userId}`,
+      { userId: command.payload.userId, key, etag: object.etag.get() },
+      deps,
+    );
 
     await deps.EventStore.save([event]);
   };
