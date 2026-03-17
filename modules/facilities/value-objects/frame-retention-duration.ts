@@ -1,4 +1,4 @@
-import * as z from "zod/v4";
+import * as v from "valibot";
 import {
   FrameRetentionDurationDaysMax,
   FrameRetentionDurationDaysMin,
@@ -6,10 +6,12 @@ import {
 
 export const FrameRetentionDurationDaysErrors = { MinMax: "frame.retention.duration.days.min.max" };
 
-export const FrameRetentionDurationDays = z
-  .int(FrameRetentionDurationDaysErrors.MinMax)
-  .gte(FrameRetentionDurationDaysMin, FrameRetentionDurationDaysErrors.MinMax)
-  .lte(FrameRetentionDurationDaysMax, FrameRetentionDurationDaysErrors.MinMax)
-  .brand("FrameRetentionDurationDays");
+export const FrameRetentionDurationDays = v.pipe(
+  v.number(FrameRetentionDurationDaysErrors.MinMax),
+  v.integer(FrameRetentionDurationDaysErrors.MinMax),
+  v.minValue(FrameRetentionDurationDaysMin, FrameRetentionDurationDaysErrors.MinMax),
+  v.maxValue(FrameRetentionDurationDaysMax, FrameRetentionDurationDaysErrors.MinMax),
+  v.brand("FrameRetentionDurationDays"),
+);
 
-export type FrameRetentionDurationDaysType = z.infer<typeof FrameRetentionDurationDays>;
+export type FrameRetentionDurationDaysType = v.InferOutput<typeof FrameRetentionDurationDays>;

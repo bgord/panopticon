@@ -1,38 +1,31 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as z from "zod/v4";
+import * as v from "valibot";
 
-export const Environment = z
-  .object({
-    PORT: bg.Port,
-    LOGS_LEVEL: z.enum(bg.LogLevelEnum),
-    SMTP_HOST: bg.SmtpHost,
-    SMTP_PORT: bg.SmtpPort,
-    SMTP_USER: bg.SmtpUser,
-    SMTP_PASS: bg.SmtpPass,
-    EMAIL_FROM: tools.Email,
-    TZ: z.literal("UTC"),
-    BASIC_AUTH_USERNAME: bg.BasicAuthUsername,
-    BASIC_AUTH_PASSWORD: bg.BasicAuthPassword,
-    BETTER_AUTH_SECRET: z.string().length(32),
-    BETTER_AUTH_URL: tools.UrlWithoutSlash,
-    SIGNUP_ENABLED: tools.FeatureFlagValue,
-  })
-  .strip();
+export const EnvironmentSchema = v.object({
+  PORT: bg.Port,
+  LOGS_LEVEL: v.enum(bg.LogLevelEnum),
+  SMTP_HOST: bg.SmtpHost,
+  SMTP_PORT: bg.SmtpPort,
+  SMTP_USER: bg.SmtpUser,
+  SMTP_PASS: bg.SmtpPass,
+  EMAIL_FROM: tools.Email,
+  TZ: v.literal("UTC"),
+  BASIC_AUTH_USERNAME: bg.BasicAuthUsername,
+  BASIC_AUTH_PASSWORD: bg.BasicAuthPassword,
+  BETTER_AUTH_SECRET: v.pipe(v.string(), v.length(32)),
+  BETTER_AUTH_URL: tools.UrlWithoutSlash,
+  SIGNUP_ENABLED: tools.FeatureFlagValue,
+});
 
-type EnvironmentType = z.infer<typeof Environment>;
+type EnvironmentType = v.InferOutput<typeof EnvironmentSchema>;
 export type EnvironmentResultType = bg.EnvironmentResultType<EnvironmentType>;
 
 export const MasterKeyPath = tools.FilePathAbsolute.fromString("/etc/bgord/panopticon/master.key");
 export const SecretsPath = tools.FilePathAbsolute.fromString("/var/www/panopticon/secrets.enc");
 
 export async function createEnvironmentLoader(): Promise<bg.EnvironmentLoaderPort<EnvironmentType>> {
-  const type = bg.NodeEnvironment.parse(process.env.NODE_ENV);
-
-  const EnvironmentSchema: bg.EnvironmentSchemaPort<EnvironmentType> = {
-    parse: (data: unknown) => Environment.parse(data),
-  };
-
+  const type = v.parse(v.enum(bg.NodeEnvironmentEnum), process.env.NODE_ENV);
   const config = { type, EnvironmentSchema };
 
   const FileInspection = new bg.FileInspectionAdapter();

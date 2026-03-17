@@ -1,23 +1,23 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as VO from "+facilities/value-objects";
 
 // Stryker disable all
 export const LOCATION_FRAME_CAPTURE_COMMAND = "LOCATION_FRAME_CAPTURE_COMMAND";
 // Stryker restore all
 
-export const LocationFrameCaptureCommand = z.object({
+export const LocationFrameCaptureCommand = v.object({
   ...bg.CommandEnvelopeSchema,
-  name: z.literal(LOCATION_FRAME_CAPTURE_COMMAND),
-  revision: z.instanceof(tools.Revision),
-  payload: z.object({
+  name: v.literal(LOCATION_FRAME_CAPTURE_COMMAND),
+  revision: v.instance(tools.Revision),
+  payload: v.object({
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     timestamp: tools.TimestampValue,
     ingestionKeyHash: bg.HashValue,
-    absoluteFilePath: z.string().min(1),
+    absoluteFilePath: v.pipe(v.string(), v.minLength(1)),
   }),
 });
 
-export type LocationFrameCaptureCommandType = z.infer<typeof LocationFrameCaptureCommand>;
+export type LocationFrameCaptureCommandType = v.InferOutput<typeof LocationFrameCaptureCommand>;

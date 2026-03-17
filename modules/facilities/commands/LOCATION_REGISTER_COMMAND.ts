@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
@@ -7,10 +7,10 @@ import * as VO from "+facilities/value-objects";
 export const LOCATION_REGISTER_COMMAND = "LOCATION_REGISTER_COMMAND";
 // Stryker restore all
 
-export const LocationRegisterCommand = z.object({
+export const LocationRegisterCommand = v.object({
   ...bg.CommandEnvelopeSchema,
-  name: z.literal(LOCATION_REGISTER_COMMAND),
-  payload: z.object({
+  name: v.literal(LOCATION_REGISTER_COMMAND),
+  payload: v.object({
     locationId: VO.LocationId,
     locationName: VO.LocationName,
     facilityId: VO.FacilityId,
@@ -19,4 +19,4 @@ export const LocationRegisterCommand = z.object({
   }),
 });
 
-export type LocationRegisterCommandType = z.infer<typeof LocationRegisterCommand>;
+export type LocationRegisterCommandType = v.InferOutput<typeof LocationRegisterCommand>;

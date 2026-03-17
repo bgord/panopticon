@@ -1,4 +1,4 @@
-import * as z from "zod/v4";
+import * as v from "valibot";
 import {
   FrameCaptureIntervalMinutesMax,
   FrameCaptureIntervalMinutesMin,
@@ -6,10 +6,12 @@ import {
 
 export const FrameCaptureIntervalMinutesErrors = { MinMax: "frame.capture.interval.minutes.min.max" };
 
-export const FrameCaptureIntervalMinutes = z
-  .int(FrameCaptureIntervalMinutesErrors.MinMax)
-  .gte(FrameCaptureIntervalMinutesMin, FrameCaptureIntervalMinutesErrors.MinMax)
-  .lte(FrameCaptureIntervalMinutesMax, FrameCaptureIntervalMinutesErrors.MinMax)
-  .brand("FrameCaptureIntervalMinutes");
+export const FrameCaptureIntervalMinutes = v.pipe(
+  v.number(FrameCaptureIntervalMinutesErrors.MinMax),
+  v.integer(FrameCaptureIntervalMinutesErrors.MinMax),
+  v.minValue(FrameCaptureIntervalMinutesMin, FrameCaptureIntervalMinutesErrors.MinMax),
+  v.maxValue(FrameCaptureIntervalMinutesMax, FrameCaptureIntervalMinutesErrors.MinMax),
+  v.brand("FrameCaptureIntervalMinutes"),
+);
 
-export type FrameCaptureIntervalMinutesType = z.infer<typeof FrameCaptureIntervalMinutes>;
+export type FrameCaptureIntervalMinutesType = v.InferOutput<typeof FrameCaptureIntervalMinutes>;

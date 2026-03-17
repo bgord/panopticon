@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
@@ -8,11 +8,11 @@ import * as VO from "+facilities/value-objects";
 export const FACILITY_DELETE_COMMAND = "FACILITY_DELETE_COMMAND";
 // Stryker restore all
 
-export const FacilityDeleteCommand = z.object({
+export const FacilityDeleteCommand = v.object({
   ...bg.CommandEnvelopeSchema,
-  name: z.literal(FACILITY_DELETE_COMMAND),
-  revision: z.instanceof(tools.Revision),
-  payload: z.object({ facilityId: VO.FacilityId, requesterId: Auth.VO.UserId }),
+  name: v.literal(FACILITY_DELETE_COMMAND),
+  revision: v.instance(tools.Revision),
+  payload: v.object({ facilityId: VO.FacilityId, requesterId: Auth.VO.UserId }),
 });
 
-export type FacilityDeleteCommandType = z.infer<typeof FacilityDeleteCommand>;
+export type FacilityDeleteCommandType = v.InferOutput<typeof FacilityDeleteCommand>;

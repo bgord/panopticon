@@ -1,20 +1,20 @@
 import * as bg from "@bgord/bun";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
 export const LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT = "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT";
 
-export const LocationFrameCaptureIntervalChangedEvent = z.object({
+export const LocationFrameCaptureIntervalChangedEvent = v.object({
   ...bg.EventEnvelopeSchema,
-  name: z.literal(LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT),
-  payload: z.object({
+  name: v.literal(LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT),
+  payload: v.object({
     frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutes,
     locationId: VO.LocationId,
     requesterId: Auth.VO.UserId,
   }),
 });
 
-export type LocationFrameCaptureIntervalChangedEventType = z.infer<
+export type LocationFrameCaptureIntervalChangedEventType = v.InferOutput<
   typeof LocationFrameCaptureIntervalChangedEvent
 >;

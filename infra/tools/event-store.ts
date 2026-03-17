@@ -1,30 +1,27 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
-import type * as z from "zod/v4";
-import type { AccountCreatedEvent, AccountDeletedEvent } from "+auth/events";
-import type { FacilityEvent, LocationEvent } from "+facilities/aggregates";
+import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
+import type { FacilityEventType, LocationEventType } from "+facilities/aggregates";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { ProfileAvatarRemovedEvent, ProfileAvatarUpdatedEvent } from "+preferences/events";
+import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
 
 type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
 
-export type AcceptedEvent =
-  | FacilityEvent
-  | LocationEvent
-  | typeof bg.System.Events.HourHasPassedEvent
-  | typeof bg.System.Events.SecurityViolationDetectedEvent
-  | typeof AccountCreatedEvent
-  | typeof AccountDeletedEvent
-  | typeof bg.History.Events.HistoryClearedEvent
-  | typeof bg.History.Events.HistoryPopulatedEvent
-  | typeof bg.Preferences.Events.UserLanguageSetEvent
-  | typeof ProfileAvatarUpdatedEvent
-  | typeof ProfileAvatarRemovedEvent;
-
-type AcceptedEventType = z.infer<AcceptedEvent>;
+export type AcceptedEventType =
+  | FacilityEventType
+  | LocationEventType
+  | bg.System.Events.HourHasPassedEventType
+  | bg.System.Events.SecurityViolationDetectedEventType
+  | AccountCreatedEventType
+  | AccountDeletedEventType
+  | bg.History.Events.HistoryClearedEventType
+  | bg.History.Events.HistoryPopulatedEventType
+  | bg.Preferences.Events.UserLanguageSetEventType
+  | ProfileAvatarUpdatedEventType
+  | ProfileAvatarRemovedEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,

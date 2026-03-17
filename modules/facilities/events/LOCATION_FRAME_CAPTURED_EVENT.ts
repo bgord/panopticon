@@ -1,14 +1,14 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as VO from "+facilities/value-objects";
 
 export const LOCATION_FRAME_CAPTURED_EVENT = "LOCATION_FRAME_CAPTURED_EVENT";
 
-export const LocationFrameCapturedEvent = z.object({
+export const LocationFrameCapturedEvent = v.object({
   ...bg.EventEnvelopeSchema,
-  name: z.literal(LOCATION_FRAME_CAPTURED_EVENT),
-  payload: z.object({
+  name: v.literal(LOCATION_FRAME_CAPTURED_EVENT),
+  payload: v.object({
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     timestamp: tools.TimestampValue,
@@ -17,4 +17,4 @@ export const LocationFrameCapturedEvent = z.object({
   }),
 });
 
-export type LocationFrameCapturedEventType = z.infer<typeof LocationFrameCapturedEvent>;
+export type LocationFrameCapturedEventType = v.InferOutput<typeof LocationFrameCapturedEvent>;

@@ -1,14 +1,14 @@
 import * as bg from "@bgord/bun";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
 export const FACILITY_CREATED_EVENT = "FACILITY_CREATED_EVENT";
 
-export const FacilityCreatedEvent = z.object({
+export const FacilityCreatedEvent = v.object({
   ...bg.EventEnvelopeSchema,
-  name: z.literal(FACILITY_CREATED_EVENT),
-  payload: z.object({ facilityId: VO.FacilityId, facilityName: VO.FacilityName, creatorId: Auth.VO.UserId }),
+  name: v.literal(FACILITY_CREATED_EVENT),
+  payload: v.object({ facilityId: VO.FacilityId, facilityName: VO.FacilityName, creatorId: Auth.VO.UserId }),
 });
 
-export type FacilityCreatedEventType = z.infer<typeof FacilityCreatedEvent>;
+export type FacilityCreatedEventType = v.InferOutput<typeof FacilityCreatedEvent>;

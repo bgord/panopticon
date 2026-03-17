@@ -1,14 +1,14 @@
 import * as bg from "@bgord/bun";
-import * as z from "zod/v4";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
 export const LOCATION_REGISTERED_EVENT = "LOCATION_REGISTERED_EVENT";
 
-export const LocationRegisteredEvent = z.object({
+export const LocationRegisteredEvent = v.object({
   ...bg.EventEnvelopeSchema,
-  name: z.literal(LOCATION_REGISTERED_EVENT),
-  payload: z.object({
+  name: v.literal(LOCATION_REGISTERED_EVENT),
+  payload: v.object({
     locationId: VO.LocationId,
     locationName: VO.LocationName,
     facilityId: VO.FacilityId,
@@ -17,4 +17,4 @@ export const LocationRegisteredEvent = z.object({
   }),
 });
 
-export type LocationRegisteredEventType = z.infer<typeof LocationRegisteredEvent>;
+export type LocationRegisteredEventType = v.InferOutput<typeof LocationRegisteredEvent>;

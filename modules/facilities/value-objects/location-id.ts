@@ -1,7 +1,7 @@
 import * as bg from "@bgord/bun";
-import type * as z from "zod/v4";
+import * as v from "valibot";
 
 // Stryker disable all
-export const LocationId = bg.UUID.brand("LocationId");
+export const LocationId = v.pipe(bg.UUID, v.brand("LocationId"));
 // Stryker restore all
-export type LocationIdType = z.infer<typeof LocationId>;
+export type LocationIdType = v.InferOutput<typeof LocationId>;

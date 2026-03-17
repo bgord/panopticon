@@ -1,28 +1,33 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as z from "zod/v4";
+import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
 import * as VO from "+facilities/value-objects";
 
-export type LocationEvent = (typeof Location)["events"][number];
-export type LocationEventType = z.infer<LocationEvent>;
+export type LocationEventType =
+  | Events.LocationRegisteredEventType
+  | Events.LocationDeletedEventType
+  | Events.LocationFrameCaptureIntervalChangedEventType
+  | Events.LocationFrameCapturedEventType
+  | Events.LocationArmedEventType
+  | Events.LocationDisarmedEventType
+  | Events.LocationFrameRetentionDurationChangedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Location {
-  // Stryker disable all
-  static readonly events = [
-    Events.LocationRegisteredEvent,
-    Events.LocationDeletedEvent,
-    Events.LocationFrameCaptureIntervalChangedEvent,
-    Events.LocationFrameCapturedEvent,
-    Events.LocationArmedEvent,
-    Events.LocationDisarmedEvent,
-    Events.LocationFrameRetentionDurationChangedEvent,
-  ];
-  // Stryker restore all
+  static readonly registry = new bg.EventValidatorRegistryAdapter<LocationEventType>({
+    [Events.LOCATION_REGISTERED_EVENT]: Events.LocationRegisteredEvent,
+    [Events.LOCATION_DELETED_EVENT]: Events.LocationDeletedEvent,
+    [Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT]: Events.LocationFrameCaptureIntervalChangedEvent,
+    [Events.LOCATION_FRAME_CAPTURED_EVENT]: Events.LocationFrameCapturedEvent,
+    [Events.LOCATION_ARMED_EVENT]: Events.LocationArmedEvent,
+    [Events.LOCATION_DISARMED_EVENT]: Events.LocationDisarmedEvent,
+    [Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT]:
+      Events.LocationFrameRetentionDurationChangedEvent,
+  });
 
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -65,7 +70,7 @@ export class Location {
   ) {
     const location = new Location(locationId, deps);
 
-    const LocationRegisteredEvent = Events.LocationRegisteredEvent.parse({
+    const LocationRegisteredEvent = v.parse(Events.LocationRegisteredEvent, {
       ...bg.createEventEnvelope(Location.getStream(locationId), deps),
       name: Events.LOCATION_REGISTERED_EVENT,
       payload: { locationId, locationName, facilityId, ingestionKeyHash, creatorId },
@@ -79,7 +84,7 @@ export class Location {
   arm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeArmed.enforce({ status: this.status });
 
-    const event = Events.LocationArmedEvent.parse({
+    const event = v.parse(Events.LocationArmedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_ARMED_EVENT,
       payload: { facilityId: this.facilityId!, locationId: this.id, requesterId },
@@ -91,7 +96,7 @@ export class Location {
   disarm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDisarmed.enforce({ status: this.status });
 
-    const event = Events.LocationDisarmedEvent.parse({
+    const event = v.parse(Events.LocationDisarmedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_DISARMED_EVENT,
       payload: { facilityId: this.facilityId!, locationId: this.id, requesterId },
@@ -110,7 +115,7 @@ export class Location {
       incoming: frameCaptureIntervalMinutes,
     });
 
-    const event = Events.LocationFrameCaptureIntervalChangedEvent.parse({
+    const event = v.parse(Events.LocationFrameCaptureIntervalChangedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT,
       payload: { frameCaptureIntervalMinutes, locationId: this.id, requesterId },
@@ -129,7 +134,7 @@ export class Location {
       current: this.frameRetentionDuration,
     });
 
-    const event = Events.LocationFrameRetentionDurationChangedEvent.parse({
+    const event = v.parse(Events.LocationFrameRetentionDurationChangedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT,
       payload: { frameRetentionDurationDays, locationId: this.id, requesterId },
@@ -141,7 +146,7 @@ export class Location {
   delete(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDeleted.enforce({ status: this.status });
 
-    const event = Events.LocationDeletedEvent.parse({
+    const event = v.parse(Events.LocationDeletedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_DELETED_EVENT,
       payload: { locationId: this.id, requesterId },
@@ -167,7 +172,7 @@ export class Location {
       frameCaptureIntervalMinutes: this.frameCaptureInterval!,
     });
 
-    const event = Events.LocationFrameCapturedEvent.parse({
+    const event = v.parse(Events.LocationFrameCapturedEvent, {
       ...bg.createEventEnvelope(Location.getStream(this.id), this.deps),
       name: Events.LOCATION_FRAME_CAPTURED_EVENT,
       payload: { facilityId: this.facilityId!, locationId: this.id, timestamp, key, etag },
@@ -195,8 +200,8 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
-        this.frameCaptureInterval = VO.FrameCaptureIntervalMinutes.parse(5);
-        this.frameRetentionDuration = VO.FrameRetentionDurationDays.parse(1);
+        this.frameCaptureInterval = v.parse(VO.FrameCaptureIntervalMinutes, 5);
+        this.frameRetentionDuration = v.parse(VO.FrameRetentionDurationDays, 1);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
         this.status = VO.LocationStatusEnum.disarmed;

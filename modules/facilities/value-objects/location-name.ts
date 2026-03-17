@@ -1,15 +1,14 @@
-import * as z from "zod/v4";
+import * as v from "valibot";
 
 export const LocationNameError = { Type: "location.name.type", Invalid: "location.name.invalid" };
 
 // 3 to 64 letters or digits, or underscores allowed
 const CHARS_WHITELIST = /^[a-zA-Z0-9_]{3,64}$/;
 
-// Stryker disable all
-export const LocationName = z
-  // Stryker restore all
-  .string(LocationNameError.Type)
-  .regex(CHARS_WHITELIST, LocationNameError.Invalid)
-  .brand("LocationName");
+export const LocationName = v.pipe(
+  v.string(LocationNameError.Type),
+  v.regex(CHARS_WHITELIST, LocationNameError.Invalid),
+  v.brand("LocationName"),
+);
 
-export type LocationNameType = z.infer<typeof LocationName>;
+export type LocationNameType = v.InferOutput<typeof LocationName>;

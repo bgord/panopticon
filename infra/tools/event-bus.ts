@@ -1,11 +1,10 @@
 import * as bg from "@bgord/bun";
-import type z from "zod/v4";
-import type { AcceptedEvent } from "+infra/tools/event-store";
+import type { AcceptedEventType } from "+infra/tools/event-store";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
-export function createEventBus(deps: Dependencies): bg.EventBusPort<z.infer<AcceptedEvent>> {
-  const inner = new bg.CommandBusEmitteryAdapter<z.infer<AcceptedEvent>>();
+export function createEventBus(deps: Dependencies): bg.EventBusPort<AcceptedEventType> {
+  const inner = new bg.CommandBusEmitteryAdapter<AcceptedEventType>();
 
-  return new bg.CommandBusWithLoggerAdapter<z.infer<AcceptedEvent>>({ inner, ...deps });
+  return new bg.CommandBusWithLoggerAdapter<AcceptedEventType>({ inner, ...deps });
 }

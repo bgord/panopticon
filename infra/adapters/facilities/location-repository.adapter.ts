@@ -1,4 +1,4 @@
-import * as bg from "@bgord/bun";
+import type * as bg from "@bgord/bun";
 import * as Facilities from "+facilities";
 
 type Dependencies = {
@@ -11,11 +11,10 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
   constructor(private readonly deps: Dependencies) {}
 
   async load(id: Facilities.VO.LocationIdType) {
-    const registry = new bg.EventValidatorRegistryZodAdapter<Facilities.Aggregates.LocationEventType>(
-      Facilities.Aggregates.Location.events,
+    const history = await this.deps.EventStore.find(
+      Facilities.Aggregates.Location.registry,
+      Facilities.Aggregates.Location.getStream(id),
     );
-
-    const history = await this.deps.EventStore.find(registry, Facilities.Aggregates.Location.getStream(id));
     return Facilities.Aggregates.Location.build(id, history, this.deps);
   }
 

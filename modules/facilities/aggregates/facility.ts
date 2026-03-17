@@ -1,20 +1,20 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as z from "zod/v4";
+import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
 import type * as VO from "+facilities/value-objects";
 
-export type FacilityEvent = (typeof Facility)["events"][number];
-export type FacilityEventType = z.infer<FacilityEvent>;
+export type FacilityEventType = Events.FacilityCreatedEventType | Events.FacilityDeletedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Facility {
-  // Stryker disable all
-  static readonly events = [Events.FacilityCreatedEvent, Events.FacilityDeletedEvent];
-  // Stryker restore all
+  static readonly registry = new bg.EventValidatorRegistryAdapter<FacilityEventType>({
+    [Events.FACILITY_CREATED_EVENT]: Events.FacilityCreatedEvent,
+    [Events.FACILITY_DELETED_EVENT]: Events.FacilityDeletedEvent,
+  });
 
   readonly id: VO.FacilityIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -50,7 +50,7 @@ export class Facility {
   ) {
     const facility = new Facility(facilityId, deps);
 
-    const FacilityCreatedEvent = Events.FacilityCreatedEvent.parse({
+    const FacilityCreatedEvent = v.parse(Events.FacilityCreatedEvent, {
       ...bg.createEventEnvelope(Facility.getStream(facilityId), deps),
       name: Events.FACILITY_CREATED_EVENT,
       payload: { facilityId, creatorId, facilityName },
