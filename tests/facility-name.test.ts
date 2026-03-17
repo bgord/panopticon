@@ -1,28 +1,29 @@
 import { describe, expect, test } from "bun:test";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 
 describe("FacilityName", () => {
   test("happy path", () => {
-    expect(Facilities.VO.FacilityName.safeParse("f".repeat(64)).success).toEqual(true);
+    expect(v.safeParse(Facilities.VO.FacilityName, "f".repeat(64)).success).toEqual(true);
   });
 
   test("rejects non-string - null", () => {
-    expect(() => Facilities.VO.FacilityName.parse(null)).toThrow("facility.name.type");
+    expect(() => v.parse(Facilities.VO.FacilityName, null)).toThrow("facility.name.type");
   });
 
   test("rejects non-string - number", () => {
-    expect(() => Facilities.VO.FacilityName.parse(2024)).toThrow("facility.name.type");
+    expect(() => v.parse(Facilities.VO.FacilityName, 2024)).toThrow("facility.name.type");
   });
 
   test("rejects empty", () => {
-    expect(() => Facilities.VO.FacilityName.parse("")).toThrow("facility.name.invalid");
+    expect(() => v.parse(Facilities.VO.FacilityName, "")).toThrow("facility.name.invalid");
   });
 
   test("rejects too long", () => {
-    expect(() => Facilities.VO.FacilityName.parse("f".repeat(65))).toThrow("facility.name.invalid");
+    expect(() => v.parse(Facilities.VO.FacilityName, "f".repeat(65))).toThrow("facility.name.invalid");
   });
 
   test("rejects too short", () => {
-    expect(() => Facilities.VO.FacilityName.parse("f".repeat(2))).toThrow("facility.name.invalid");
+    expect(() => v.parse(Facilities.VO.FacilityName, "f".repeat(2))).toThrow("facility.name.invalid");
   });
 });

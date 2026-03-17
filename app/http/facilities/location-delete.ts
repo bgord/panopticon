@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 
@@ -14,10 +15,10 @@ export const LocationDelete = (deps: Dependencies) => async (c: hono.Context<inf
   const userId = c.get("user").id;
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
-  const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
-  const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
+  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
 
-  const command = Facilities.Commands.LocationDeleteCommand.parse({
+  const command = v.parse(Facilities.Commands.LocationDeleteCommand, {
     ...bg.createCommandEnvelope(deps),
     name: Facilities.Commands.LOCATION_DELETE_COMMAND,
     revision,

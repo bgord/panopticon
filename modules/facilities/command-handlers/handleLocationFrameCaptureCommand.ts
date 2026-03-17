@@ -1,5 +1,6 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 
 // type AcceptedEvent = Preferences.Events.ProfileAvatarUpdatedEventType;
@@ -29,7 +30,7 @@ export const handleLocationFrameCaptureCommand =
     const final = await deps.ImageProcessor.process({
       strategy: "in_place",
       input: temporary,
-      to: tools.Extension.parse("webp"),
+      to: v.parse(tools.Extension, "webp"),
       maxSide: Facilities.VO.FrameSide,
     });
 

@@ -1,4 +1,5 @@
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
@@ -22,7 +23,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
 
   // Policies
   new Facilities.Policies.LocationCleaner(
-    { batch: tools.IntegerPositive.parse(10), interval: tools.Duration.Ms(300) },
+    { batch: v.parse(tools.IntegerPositive, 10), interval: tools.Duration.Ms(300) },
     { ...deps, ListLocationFrameKeys: Adapters.Facilities.ListLocationFrameKeys },
   );
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);

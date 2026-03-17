@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Policies from "+facilities/policies";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -15,7 +16,7 @@ describe("LocationCleaner", async () => {
   registerCommandHandlers(di);
 
   const policy = new Policies.LocationCleaner(
-    { batch: tools.IntegerPositive.parse(1), interval },
+    { batch: v.parse(tools.IntegerPositive, 1), interval },
     {
       ...di.Adapters.System,
       ...di.Tools,

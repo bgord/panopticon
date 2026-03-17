@@ -1,8 +1,10 @@
 // cspell:disable
+
 import { expect } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { Session, User } from "better-auth";
+import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
@@ -11,29 +13,31 @@ import type * as Preferences from "+preferences";
 // IDs
 export const correlationId = "00000000-0000-0000-0000-000000000000";
 
-export const userId = bg.UUID.parse("60aac9b2-2c16-4e94-b024-0951723e0bed");
-export const anotherUserId = bg.UUID.parse("cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
-export const historyId = bg.UUID.parse("8d79bd87-1709-4c15-b40c-cd0fafaa0113");
-export const facilityId = Facilities.VO.FacilityId.parse("00000000-1709-4c15-b40c-cd0fafaa0113");
-export const locationId = Facilities.VO.LocationId.parse("11111111-1709-4c15-b40c-cd0fafaa0113");
-export const anotherLocationId = Facilities.VO.LocationId.parse("22222222-1709-4c15-b40c-cd0fafaa0113");
+export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
+export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
+export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
+export const facilityId = v.parse(Facilities.VO.FacilityId, "00000000-1709-4c15-b40c-cd0fafaa0113");
+export const locationId = v.parse(Facilities.VO.LocationId, "11111111-1709-4c15-b40c-cd0fafaa0113");
+export const anotherLocationId = v.parse(Facilities.VO.LocationId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 
-export const facilityName = Facilities.VO.FacilityName.parse("house");
-export const locationName = Facilities.VO.LocationName.parse("entrance");
-export const anotherLocationName = Facilities.VO.LocationName.parse("exit");
+export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
+export const locationName = v.parse(Facilities.VO.LocationName, "entrance");
+export const anotherLocationName = v.parse(Facilities.VO.LocationName, "exit");
 
-export const frameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(5);
-export const anotherFrameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(10);
+export const frameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCaptureIntervalMinutes, 5);
+export const anotherFrameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCaptureIntervalMinutes, 10);
 
-export const frameRetentionDurationDays = Facilities.VO.FrameRetentionDurationDays.parse(1);
-export const anotherFrameRetentionDurationDays = Facilities.VO.FrameRetentionDurationDays.parse(2);
+export const frameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
+export const anotherFrameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 2);
 
 export const ingestionKeyRaw = "30".repeat(32);
 export const anotherIngestionKeyRaw = "40".repeat(32);
-export const ingestionKeyHash = bg.HashValue.parse(
+export const ingestionKeyHash = v.parse(
+  bg.HashValue,
   "854793720f2f4689265d3ac27abf926e2b67742801b8208687ed5ff4beb31f43",
 );
-export const anotherIngestionKeyHash = bg.HashValue.parse(
+export const anotherIngestionKeyHash = v.parse(
+  bg.HashValue,
   "7ba4f2a69dc1dc97b3cddedee7004cc07b8371e89501d4e501c9c83178099309",
 );
 
@@ -50,7 +54,7 @@ export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCa
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
-export const email = tools.Email.parse("user@example.com");
+export const email = v.parse(tools.Email, "user@example.com");
 export const contact = { type: "email", address: email } as const;
 export const anotherEmail = "another@example.com";
 
@@ -73,12 +77,14 @@ export const head = {
   mime: tools.Mimes.webp.mime,
 };
 
-export const profileAvatarObjectKey = tools.ObjectKey.parse(`users/${userId}/avatar.webp`);
-export const frameObjectKey = tools.ObjectKey.parse(
+export const profileAvatarObjectKey = v.parse(tools.ObjectKey, `users/${userId}/avatar.webp`);
+export const frameObjectKey = v.parse(
+  tools.ObjectKey,
   `users/${userId}/facility/${facilityId}/location/${locationId}/${T0.ms}.webp`,
 );
 
-export const secondframeObjectKey = tools.ObjectKey.parse(
+export const secondframeObjectKey = v.parse(
+  tools.ObjectKey,
   `users/${userId}/facility/${facilityId}/location/${locationId}/${secondFrameCaptureTimestamp.ms}.webp`,
 );
 

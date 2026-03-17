@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 
@@ -16,15 +17,15 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
   const userId = c.get("user").id;
   const body = await c.req.json();
 
-  const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
-  const locationId = Facilities.VO.LocationId.parse(deps.IdProvider.generate());
-  const locationName = Facilities.VO.LocationName.parse(body.locationName);
+  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const locationId = v.parse(Facilities.VO.LocationId, deps.IdProvider.generate());
+  const locationName = v.parse(Facilities.VO.LocationName, body.locationName);
 
-  const secureKey = deps.SecureKeyGenerator.generate(tools.IntegerPositive.parse(32));
+  const secureKey = deps.SecureKeyGenerator.generate(v.parse(tools.IntegerPositive, 32));
   const ingestionKey = bg.Hash.fromBuffer(secureKey).get();
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
-  const command = Facilities.Commands.LocationRegisterCommand.parse({
+  const command = v.parse(Facilities.Commands.LocationRegisterCommand, {
     ...bg.createCommandEnvelope(deps),
     name: Facilities.Commands.LOCATION_REGISTER_COMMAND,
     payload: {

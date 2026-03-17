@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import type hono from "hono";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 
@@ -13,10 +14,10 @@ export const FacilityCreate = (deps: Dependencies) => async (c: hono.Context<inf
   const userId = c.get("user").id;
   const body = await c.req.json();
 
-  const facilityId = Facilities.VO.FacilityId.parse(deps.IdProvider.generate());
-  const facilityName = Facilities.VO.FacilityName.parse(body.facilityName);
+  const facilityId = v.parse(Facilities.VO.FacilityId, deps.IdProvider.generate());
+  const facilityName = v.parse(Facilities.VO.FacilityName, body.facilityName);
 
-  const command = Facilities.Commands.FacilityCreateCommand.parse({
+  const command = v.parse(Facilities.Commands.FacilityCreateCommand, {
     ...bg.createCommandEnvelope(deps),
     name: Facilities.Commands.FACILITY_CREATE_COMMAND,
     payload: { facilityId, facilityName, creatorId: userId },

@@ -64,7 +64,7 @@ export class Facility {
   delete(requesterId: Auth.VO.UserIdType) {
     this.ensureOwnedBy(requesterId);
 
-    const event = Events.FacilityDeletedEvent.parse({
+    const event = v.parse(Events.FacilityDeletedEvent, {
       ...bg.createEventEnvelope(Facility.getStream(this.id), this.deps),
       name: Events.FACILITY_DELETED_EVENT,
       payload: { facilityId: this.id, requesterId },

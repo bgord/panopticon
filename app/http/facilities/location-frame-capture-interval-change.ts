@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 
@@ -16,13 +17,14 @@ export const LocationFrameCaptureIntervalChange =
     const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
     const body = await c.req.json();
 
-    const facilityId = Facilities.VO.FacilityId.parse(c.req.param("facilityId"));
-    const locationId = Facilities.VO.LocationId.parse(c.req.param("locationId"));
-    const frameCaptureIntervalMinutes = Facilities.VO.FrameCaptureIntervalMinutes.parse(
+    const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+    const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
+    const frameCaptureIntervalMinutes = v.parse(
+      Facilities.VO.FrameCaptureIntervalMinutes,
       body.frameCaptureIntervalMinutes,
     );
 
-    const command = Facilities.Commands.LocationFrameCaptureIntervalChangeCommand.parse({
+    const command = v.parse(Facilities.Commands.LocationFrameCaptureIntervalChangeCommand, {
       ...bg.createCommandEnvelope(deps),
       name: Facilities.Commands.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND,
       revision,

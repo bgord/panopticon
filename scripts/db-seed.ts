@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import { eq } from "drizzle-orm";
+import * as v from "valibot";
 import * as Auth from "+auth";
 import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";
@@ -49,7 +50,7 @@ import * as Schema from "+infra/schema";
 
         await db.update(Schema.users).set({ emailVerified: true }).where(eq(Schema.users.email, user.email));
 
-        const event = Auth.Events.AccountCreatedEvent.parse({
+        const event = v.parse(Auth.Events.AccountCreatedEvent, {
           ...bg.createEventEnvelope(`account_${result.user.id}`, di.Adapters.System),
           name: Auth.Events.ACCOUNT_CREATED_EVENT,
           payload: { userId: result.user.id, timestamp: now.ms },

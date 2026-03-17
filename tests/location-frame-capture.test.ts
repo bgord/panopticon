@@ -1,5 +1,6 @@
 import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -17,8 +18,8 @@ form.append("ingestionKey", mocks.ingestionKeyRaw);
 form.append("timestamp", mocks.T0.ms.toString());
 
 const inspection = {
-  width: tools.ImageWidth.parse(100),
-  height: tools.ImageHeight.parse(100),
+  width: v.parse(tools.ImageWidth, 100),
+  height: v.parse(tools.ImageHeight, 100),
   mime: tools.Mimes.png.mime,
   size: tools.Size.fromKb(100),
 };
@@ -94,7 +95,7 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - maxSide - width", async () => {
-    const width = tools.ImageWidth.parse(4100);
+    const width = v.parse(tools.ImageWidth, 4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width });
@@ -111,7 +112,7 @@ describe(`POST ${url}`, async () => {
   });
 
   test("FrameConstraints - maxSide - height", async () => {
-    const height = tools.ImageHeight.parse(4100);
+    const height = v.parse(tools.ImageHeight, 4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using _ = spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, height });

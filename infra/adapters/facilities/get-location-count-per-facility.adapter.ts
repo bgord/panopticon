@@ -1,9 +1,10 @@
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import type * as Facilities from "+facilities";
 
 class GetLocationCountPerFacilityQueryDrizzle implements Facilities.Queries.GetLocationCountPerFacility {
   async execute(_facilityId: Facilities.VO.FacilityIdType) {
-    return tools.IntegerNonNegative.parse(0);
+    return v.parse(tools.IntegerNonNegative, 0);
   }
 }
 
