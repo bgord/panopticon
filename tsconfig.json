@@ -1,16 +1,17 @@
 {
   "compilerOptions": {
-    "esModuleInterop": true,
+    "module": "preserve",
+    "moduleResolution": "bundler",
+    "skipLibCheck": true,
     "incremental": true,
     "jsx": "react-jsx",
     "lib": ["ESNext", "DOM"],
+    "noFallthroughCasesInSwitch": true,
+    "noImplicitReturns": true,
+    "noPropertyAccessFromIndexSignature": true,
     "noUncheckedIndexedAccess": true,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "resolveJsonModule": true,
-    "skipLibCheck": true,
-    "strict": true,
-    "module": "preserve",
     "paths": {
       "+infra": ["./infra/index"],
       "+infra/*": ["./infra/*"],
