@@ -11,7 +11,7 @@ export async function bootstrap() {
   const Env = await EnvironmentLoader.load();
 
   const System = await createSystemAdapters(Env);
-  const Tools = createTools(Env, System);
+  const Tools = await createTools(Env, System);
 
   const Auth = createAuthAdapters();
   const History = createHistoryAdapters({ ...System, ...Tools });

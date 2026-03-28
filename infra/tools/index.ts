@@ -3,11 +3,10 @@ import type { EnvironmentResultType } from "+infra/env";
 import { createBuildInfoConfig } from "./build-info-config.adapter";
 import { createCacheResponse } from "./cache-response";
 import { createCommandBus } from "./command-bus";
+import { createCronScheduler } from "./cron-scheduler.adapter";
 import { createEventBus } from "./event-bus";
 import { createEventHandler } from "./event-handler";
 import { createEventStore } from "./event-store";
-import { createJobHandler } from "./job-handler.adapter";
-import { createJobs } from "./jobs";
 import { createPrerequisites } from "./prerequisites";
 import { createShieldAuth } from "./shield-auth.strategy";
 import { createShieldBasicAuth } from "./shield-basic-auth.strategy";
@@ -32,17 +31,16 @@ type Dependencies = {
   FileInspection: bg.FileInspectionPort;
 };
 
-export function createTools(Env: EnvironmentResultType, deps: Dependencies) {
+export async function createTools(Env: EnvironmentResultType, deps: Dependencies) {
   const EventBus = createEventBus(deps);
   const EventStore = createEventStore(Env, { ...deps, EventBus });
-  const JobHandler = createJobHandler(Env, deps);
-  const Jobs = createJobs({ ...deps, EventStore, JobHandler });
+  const CronScheduler = await createCronScheduler(Env);
 
   return {
     Auth: createShieldAuth(Env, { ...deps, EventStore }),
     CacheResponse: createCacheResponse(),
-    Jobs,
-    Prerequisites: createPrerequisites(Env, { ...deps, Jobs }),
+    CronScheduler,
+    Prerequisites: createPrerequisites(Env, { ...deps, CronScheduler }),
     ShieldBasicAuth: createShieldBasicAuth(Env),
     ShieldCaptcha: createShieldCaptcha(Env),
     ShieldRateLimit: createShieldRateLimit(Env, deps),
