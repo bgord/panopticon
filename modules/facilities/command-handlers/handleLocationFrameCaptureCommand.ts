@@ -36,6 +36,7 @@ export const handleLocationFrameCaptureCommand =
 
     const location = await deps.LocationRepo.load(command.payload.locationId);
     const key = Facilities.VO.FrameKeyFactory.stable(
+      // biome-ignore lint: lint/style/noNonNullAssertion
       location.creatorId!,
       command.payload.facilityId,
       command.payload.locationId,

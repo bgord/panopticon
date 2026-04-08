@@ -42,7 +42,7 @@ export const anotherIngestionKeyHash = v.parse(
 );
 
 // Timestamps
-export const T0 = tools.Timestamp.fromNumber(Date.UTC(2025, 0, 1, 0, 0, 0));
+export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
 
 export const hourHasPassedTimestamp = T0;
 
@@ -254,14 +254,14 @@ export const GenericHourHasPassedMondayUtc12Event = {
   payload: { timestamp: tools.Timestamp.fromNumber(1754308800000).ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
 
-export function getNextMonday1800UTC(now: Date = new Date()): number {
-  const daysUntilMonday = (8 - now.getUTCDay()) % 7;
+function getNextMonday1800UTC(): tools.Temporal.Instant {
+  const plain = tools.Temporal.Now.instant().toZonedDateTimeISO("UTC").toPlainDate();
+  const daysUntilMonday = (8 - plain.dayOfWeek) % 7;
+  const nextMonday = plain.add({ days: daysUntilMonday });
 
-  const y = now.getUTCFullYear();
-  const m = now.getUTCMonth();
-  const d = now.getUTCDate() + daysUntilMonday;
-
-  return Date.UTC(y, m, d, 18, 0, 0, 0);
+  return tools.Temporal.PlainDate.from(nextMonday)
+    .toZonedDateTime({ timeZone: "UTC", plainTime: tools.Temporal.PlainTime.from({ hour: 18 }) })
+    .toInstant();
 }
 
 export const HourHasPassedNextMondayUtc18Event = {
@@ -271,7 +271,7 @@ export const HourHasPassedNextMondayUtc18Event = {
   stream: "passage_of_time",
   version: 1,
   name: "HOUR_HAS_PASSED_EVENT",
-  payload: { timestamp: tools.Timestamp.fromNumber(getNextMonday1800UTC()).ms },
+  payload: { timestamp: tools.Timestamp.fromInstant(getNextMonday1800UTC()).ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
 
 export const GenericHourHasPassedWednesdayUtc18Event = {
@@ -339,8 +339,10 @@ export const user: User = {
   email: email,
   emailVerified: false,
   image: null,
-  createdAt: new Date(T0.ms),
-  updatedAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
   id: userId,
 };
 
@@ -349,16 +351,21 @@ export const anotherUser: User = {
   email: anotherEmail,
   emailVerified: false,
   image: null,
-  createdAt: new Date(T0.ms),
-  updatedAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
   id: anotherUserId,
 };
 
 export const session: Session = {
-  expiresAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  expiresAt: new Date(),
   token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
-  createdAt: new Date(T0.ms),
-  updatedAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
   ipAddress: "",
   userAgent: "Mozilla/5.0",
   userId,
@@ -366,10 +373,13 @@ export const session: Session = {
 };
 
 export const anotherSession: Session = {
-  expiresAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  expiresAt: new Date(),
   token: "XFgejTtN28QI8cDEmE9Yb09yxRwQuGj0",
-  createdAt: new Date(T0.ms),
-  updatedAt: new Date(T0.ms),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  createdAt: new Date(),
+  // biome-ignore lint: lint/style/noRestrictedGlobals
+  updatedAt: new Date(),
   ipAddress: "",
   userAgent: "Mozilla/5.0",
   userId,

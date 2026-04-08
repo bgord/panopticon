@@ -11,7 +11,12 @@ export const HistoryList = (deps: Dependencies) => async (c: hono.Context<infra.
 
   const list = await deps.HistoryReader.read(subject);
 
-  return c.json(list.map((item) => ({ ...item, createdAt: tools.DateFormatters.datetime(item.createdAt) })));
+  return c.json(
+    list.map((item) => ({
+      ...item,
+      createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(item.createdAt)),
+    })),
+  );
 };
 
 /** @public */

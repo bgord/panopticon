@@ -88,6 +88,7 @@ export class Location {
     const event = bg.event(
       Events.LocationArmedEvent,
       Location.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
       { facilityId: this.facilityId!, locationId: this.id, requesterId },
       this.deps,
     );
@@ -101,6 +102,7 @@ export class Location {
     const event = bg.event(
       Events.LocationDisarmedEvent,
       Location.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
       { facilityId: this.facilityId!, locationId: this.id, requesterId },
       this.deps,
     );
@@ -175,12 +177,14 @@ export class Location {
     Invariants.LocationFrameCaptureIntervalElapsed.enforce({
       timestamp,
       lastFrameCapturedAt: this.lastFrameCapturedAt,
+      // biome-ignore lint: lint/style/noNonNullAssertion
       frameCaptureIntervalMinutes: this.frameCaptureInterval!,
     });
 
     const event = bg.event(
       Events.LocationFrameCapturedEvent,
       Location.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
       { facilityId: this.facilityId!, locationId: this.id, timestamp, key, etag },
       this.deps,
     );
