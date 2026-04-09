@@ -5,5 +5,5 @@ export interface ListExpiredLocationFrames {
   execute(
     locationId: VO.LocationIdType,
     limit: tools.IntegerPositiveType,
-  ): Promise<Array<{ key: tools.ObjectKeyType }>>;
+  ): Promise<Array<tools.ObjectKeyType>>;
 }
