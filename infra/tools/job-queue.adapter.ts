@@ -24,7 +24,7 @@ export async function createJobQueue(
       schema: Facilities.Jobs.LocationFramesCleanupJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
       handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(
-        { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
+        { limit: tools.Int.positive(100), batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
         deps,
       ),
     },

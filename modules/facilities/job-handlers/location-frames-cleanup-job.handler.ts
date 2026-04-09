@@ -2,7 +2,11 @@ import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Facilities from "+facilities";
 
-type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
+type Config = {
+  limit: tools.IntegerPositiveType;
+  batch: tools.IntegerPositiveType;
+  interval: tools.Duration;
+};
 
 type Dependencies = {
   EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
@@ -14,7 +18,7 @@ type Dependencies = {
 export const LocationFramesCleanupJobHandler =
   (config: Config, deps: Dependencies) =>
   async (job: Facilities.Jobs.LocationFramesCleanupJobType): Promise<void> => {
-    const frames = await deps.ListExpiredLocationFrames.execute(job.payload.locationId);
+    const frames = await deps.ListExpiredLocationFrames.execute(job.payload.locationId, config.limit);
 
     const deleted: Array<tools.ObjectKeyType> = [];
 
