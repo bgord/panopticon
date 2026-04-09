@@ -1,3 +1,4 @@
+export * from "./facility-list-for-user";
 export * from "./get-facility-count-per-user";
 export * from "./get-location-count-per-facility";
 export * from "./list-active-locations-retentions";
