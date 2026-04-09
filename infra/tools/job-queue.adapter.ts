@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 
-type Dependencies = { Clock: bg.ClockPort; Mailer: bg.MailerPort };
+type Dependencies = { Clock: bg.ClockPort };
 
 type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;
 
@@ -17,7 +17,7 @@ export async function createJobQueue(
     [Facilities.Jobs.LOCATION_FRAMES_CLEANUP_JOB]: {
       schema: Facilities.Jobs.LocationFramesCleanupJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
-      handler: async () => {}, // TODO
+      handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(deps),
     },
   });
 
