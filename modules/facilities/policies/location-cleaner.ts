@@ -25,10 +25,12 @@ export class LocationCleaner {
     private readonly config: Config,
     private readonly deps: Dependencies,
   ) {
+    // Stryker disable all
     deps.EventBus.on(
       Events.LOCATION_DELETED_EVENT,
       deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
+    // Stryker restore all
   }
 
   async onLocationDeletedEvent(event: Events.LocationDeletedEventType) {

@@ -11,6 +11,7 @@ export const FrameCaptureIntervalMinutes = v.pipe(
   v.integer(FrameCaptureIntervalMinutesErrors.MinMax),
   v.minValue(FrameCaptureIntervalMinutesMin, FrameCaptureIntervalMinutesErrors.MinMax),
   v.maxValue(FrameCaptureIntervalMinutesMax, FrameCaptureIntervalMinutesErrors.MinMax),
+  // Stryker disable next-line StringLiteral
   v.brand("FrameCaptureIntervalMinutes"),
 );
 

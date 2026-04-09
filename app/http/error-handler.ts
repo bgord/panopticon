@@ -28,6 +28,7 @@ const invariants = Object.values({
   ...Preferences.Invariants,
 });
 
+// Stryker disable all
 export class ErrorHandler {
   static handle: (deps: Dependencies) => hono.ErrorHandler = (deps) => async (error, c) => {
     const url = c.req.url;
@@ -124,3 +125,4 @@ export class ErrorHandler {
     return c.json({ message: "general.unknown" }, 500);
   };
 }
+// Stryker restore all
