@@ -1,10 +1,6 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
-import { languages } from "../modules/languages";
-
-const toEnumList = (value: Record<string, string>) => ({
-  enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
-});
+import { SupportedLanguages } from "../modules/supported-languages";
 
 const id = text("id", { length: 36 })
   .primaryKey()
@@ -52,7 +48,7 @@ export const userPreferences = sqliteTable(
     userId: text("userId", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    preference: text("preference", toEnumList(languages.supported)).notNull(),
+    preference: text("preference", SupportedLanguages).notNull(),
     value: text("value").notNull(),
     updatedAt: integer("updatedAt", { mode: "number" }).notNull(),
   },

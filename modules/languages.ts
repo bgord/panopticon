@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-
-const SupportedLanguages = ["en", "pl"] as const;
+import { SupportedLanguages } from "./supported-languages";
 
 export const languages = new bg.Languages(SupportedLanguages, "en");
