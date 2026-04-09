@@ -442,3 +442,11 @@ export const throwIntentionalError = () => {
 export const throwIntentionalErrorAsync = async () => {
   throw new Error(IntentionalError);
 };
+
+export const historyItem = {
+  id: correlationId,
+  operation: "location.armed",
+  subject: locationId,
+  payload: {},
+  createdAt: T0.ms,
+};

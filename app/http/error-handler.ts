@@ -10,16 +10,17 @@ import * as Preferences from "+preferences";
 type Dependencies = { Logger: bg.LoggerPort };
 
 const validationErrors = [
-  bg.UUIDError.Type,
-  tools.TimestampValueError.Invalid,
-  tools.LanguageError.Type,
-  bg.HashValueError.InvalidHex,
   Facilities.VO.FacilityNameError.Invalid,
   Facilities.VO.FacilityNameError.Type,
-  Facilities.VO.LocationNameError.Invalid,
-  Facilities.VO.LocationNameError.Type,
   Facilities.VO.FrameCaptureIntervalMinutesErrors.MinMax,
   Facilities.VO.FrameRetentionDurationDaysErrors.MinMax,
+  Facilities.VO.LocationNameError.Invalid,
+  Facilities.VO.LocationNameError.Type,
+  bg.HashValueError.InvalidHex,
+  bg.History.VO.HistorySubjectError.TooLong,
+  bg.UUIDError.Type,
+  tools.LanguageError.Type,
+  tools.TimestampValueError.Invalid,
 ] as Array<string>;
 
 const invariants = Object.values({
