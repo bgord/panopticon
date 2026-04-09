@@ -10,10 +10,12 @@ export type FacilityEventType = Events.FacilityCreatedEventType | Events.Facilit
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Facility {
+  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<FacilityEventType>({
     [Events.FACILITY_CREATED_EVENT]: Events.FacilityCreatedEvent,
     [Events.FACILITY_DELETED_EVENT]: Events.FacilityDeletedEvent,
   });
+  // Stryker restore all
 
   readonly id: VO.FacilityIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

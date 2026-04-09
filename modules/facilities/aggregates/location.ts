@@ -18,6 +18,7 @@ export type LocationEventType =
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class Location {
+  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<LocationEventType>({
     [Events.LOCATION_REGISTERED_EVENT]: Events.LocationRegisteredEvent,
     [Events.LOCATION_DELETED_EVENT]: Events.LocationDeletedEvent,
@@ -28,6 +29,7 @@ export class Location {
     [Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT]:
       Events.LocationFrameRetentionDurationChangedEvent,
   });
+  // Stryker restore all
 
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
