@@ -150,26 +150,27 @@ modules/
 │       ├── location-name.ts
 │       └── location-status.ts
 ├── languages.ts
-└── preferences
-    ├── command-handlers
-    │   ├── handleRemoveProfileAvatarCommand.ts
-    │   ├── handleUpdateProfileAvatarCommand.ts
-    ├── commands
-    │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
-    │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
-    ├── events
-    │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
-    │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
-    ├── invariants
-    │   └── profile-avatar-constraints.ts
-    ├── policies
-    │   └── set-default-user-language.ts
-    └── value-objects
-        ├── profile-avatar-key.ts
-        ├── profile-avatar-max-side.ts
-        ├── profile-avatar-max-size.ts
-        ├── profile-avatar-mime-registry.ts
-        └── profile-avatar-side.ts
+├── preferences
+│   ├── command-handlers
+│   │   ├── handleRemoveProfileAvatarCommand.ts
+│   │   ├── handleUpdateProfileAvatarCommand.ts
+│   ├── commands
+│   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
+│   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
+│   ├── events
+│   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
+│   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
+│   ├── invariants
+│   │   └── profile-avatar-constraints.ts
+│   ├── policies
+│   │   └── set-default-user-language.ts
+│   └── value-objects
+│       ├── profile-avatar-key.ts
+│       ├── profile-avatar-max-side.ts
+│       ├── profile-avatar-max-size.ts
+│       ├── profile-avatar-mime-registry.ts
+│       └── profile-avatar-side.ts
+└── supported-languages.ts
 ```
 
 ## App:
