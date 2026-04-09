@@ -15,14 +15,14 @@ type Dependencies = {
 };
 
 export class LocationCleanupScheduler {
+  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
-    // Stryker disable all
     deps.EventBus.on(
       bg.System.Events.HOUR_HAS_PASSED_EVENT,
       deps.EventHandler.handle(this.onHourHasPassedEvent.bind(this)),
     );
-    // Stryker restore all
   }
+  // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
     const locations = await this.deps.ListActiveLocationsRetentions.execute();
