@@ -224,6 +224,34 @@ export const GenericLocationDisarmedEvent = {
   payload: { facilityId, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDisarmedEventType;
 
+export const GenericLocationFramesPurgedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_FRAMES_PURGED_EVENT",
+  payload: {
+    locationId,
+    cutoff: T0.subtract(tools.Duration.Days(frameRetentionDurationDays)).ms,
+    keys: [frameObjectKey],
+  },
+} satisfies Facilities.Events.LocationFramesPurgedEventType;
+
+export const GenericLocationFramesPurgedTwoLocationsEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_FRAMES_PURGED_EVENT",
+  payload: {
+    locationId,
+    cutoff: T0.subtract(tools.Duration.Days(frameRetentionDurationDays)).ms,
+    keys: [frameObjectKey, secondframeObjectKey],
+  },
+} satisfies Facilities.Events.LocationFramesPurgedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
