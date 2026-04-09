@@ -364,6 +364,58 @@ describe(`POST ${url}`, async () => {
     expect(remoteFileStorageDelete.mock.calls[0]?.[0]).toEqual(mocks.frameObjectKey);
   });
 
+  test("happy path - max height", async () => {
+    const height = v.parse(tools.ImageHeight, 4000);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, height }));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedEvent]);
+  });
+
+  test("happy path - max width", async () => {
+    const width = v.parse(tools.ImageWidth, 4000);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width }));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: { ...mocks.revisionHeaders(2), ...mocks.correlationIdHeaders },
+        body: form,
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedEvent]);
+  });
+
   test("happy path - first frame", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
