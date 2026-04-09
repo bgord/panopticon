@@ -435,6 +435,14 @@ export const anotherAuth = {
   options: {} as any,
 } as const;
 
+export const facility: Facilities.Queries.FacilitySnapshot = {
+  id: facilityId,
+  name: facilityName,
+  creatorId: userId,
+  createdAt: T0.ms,
+  status: Facilities.VO.FacilityStatusEnum.active,
+};
+
 export const IntentionalError = "intentional.error" as const;
 export const throwIntentionalError = () => {
   throw new Error(IntentionalError);

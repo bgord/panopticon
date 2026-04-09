@@ -1,5 +1,6 @@
 export * from "./facility-create";
 export * from "./facility-delete";
+export * from "./facility-list-for-user";
 export * from "./location-arm";
 export * from "./location-delete";
 export * from "./location-disarm";

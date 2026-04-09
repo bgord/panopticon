@@ -62,6 +62,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const facilities = new Hono<infra.Config>();
 
   facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
+  facilities.get(
+    "/list",
+    HTTP.Facilities.FacilityListForUser({
+      FacilityListForUser: Adapters.Facilities.FacilityListForUserQuery,
+    }),
+  );
   facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
   facilities.delete(
     "/:facilityId/delete",
