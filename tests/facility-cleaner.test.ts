@@ -1,4 +1,4 @@
-import { describe, expect, jest, spyOn, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as Sagas from "+facilities/sagas";
@@ -20,7 +20,7 @@ describe("FacilityCleaner", async () => {
   });
 
   test("onFacilityDeleteEvent - single location", async () => {
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Tools.EventStore, "find")
@@ -41,7 +41,7 @@ describe("FacilityCleaner", async () => {
   });
 
   test("onFacilityDeleteEvent - multiple locations", async () => {
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(
       spyOn(di.Tools.EventStore, "find")

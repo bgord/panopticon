@@ -1,4 +1,4 @@
-import { describe, expect, jest, spyOn, test } from "bun:test";
+import { describe, expect, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { bootstrap } from "+infra/bootstrap";
@@ -366,7 +366,7 @@ describe(`POST ${url}`, async () => {
 
   test("happy path - max height", async () => {
     const height = v.parse(tools.ImageHeight, 4000);
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, height }));
     spies.use(
@@ -392,7 +392,7 @@ describe(`POST ${url}`, async () => {
 
   test("happy path - max width", async () => {
     const width = v.parse(tools.ImageWidth, 4000);
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width }));
     spies.use(
@@ -417,7 +417,7 @@ describe(`POST ${url}`, async () => {
   });
 
   test("happy path - first frame", async () => {
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
@@ -461,7 +461,7 @@ describe(`POST ${url}`, async () => {
     form.append("ingestionKey", mocks.ingestionKeyRaw);
     form.append("timestamp", mocks.secondFrameCaptureTimestamp.ms.toString());
 
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save").mockImplementation(jest.fn());
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using imageProcessorProcess = spyOn(di.Adapters.System.ImageProcessor, "process");
     using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
     using spies = new DisposableStack();
