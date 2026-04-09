@@ -64,6 +64,22 @@ export const locations = sqliteTable(
   ],
 );
 
+export const locationFrames = sqliteTable(
+  "location_frames",
+  {
+    id: text("id", { length: 36 }).primaryKey(),
+    locationId: text("locationId", { length: 36 }).notNull(),
+    facilityId: text("facilityId", { length: 36 }).notNull(),
+    key: text("key").notNull(),
+    etag: text("etag").notNull(),
+    capturedAt: integer("capturedAt", { mode: "number" }).notNull(),
+  },
+  (table) => [
+    index("location_frames_locationId_idx").on(table.locationId),
+    index("location_frames_locationId_capturedAt_idx").on(table.locationId, table.capturedAt),
+  ],
+);
+
 export const history = sqliteTable(
   "history",
   {
