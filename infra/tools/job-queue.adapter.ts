@@ -5,6 +5,8 @@ import type { EnvironmentResultType } from "+infra/env";
 
 type Dependencies = {
   Clock: bg.ClockPort;
+  RemoteFileStorage: bg.RemoteFileStoragePort;
+  Sleeper: bg.SleeperPort;
   ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;
 };
 
@@ -20,7 +22,10 @@ export async function createJobQueue(
     [Facilities.Jobs.LOCATION_FRAMES_CLEANUP_JOB]: {
       schema: Facilities.Jobs.LocationFramesCleanupJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
-      handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(deps),
+      handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(
+        { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
+        deps,
+      ),
     },
   });
 
@@ -37,15 +42,7 @@ export async function createJobQueue(
   return {
     JobQueue: {
       [bg.NodeEnvironmentEnum.local]: JobQueue,
-      [bg.NodeEnvironmentEnum.test]: new bg.JobQueueAdapter<AcceptedJob>({
-        registry,
-        enqueuer: new bg.JobEnqueuerNoopAdapter(),
-        claimer: new bg.JobClaimerNoopAdapter(),
-        completer: new bg.JobCompleterNoopAdapter(),
-        failer: new bg.JobFailerNoopAdapter(),
-        requeuer: new bg.JobRequeuerNoopAdapter(),
-        serializer: new bg.PayloadSerializerJsonAdapter(),
-      }),
+      [bg.NodeEnvironmentEnum.test]: new bg.JobQueueAdapterNoop<AcceptedJob>({ registry }),
       [bg.NodeEnvironmentEnum.staging]: JobQueue,
       [bg.NodeEnvironmentEnum.production]: JobQueue,
     }[Env.type],

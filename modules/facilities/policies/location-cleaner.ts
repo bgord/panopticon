@@ -5,7 +5,6 @@ import * as Events from "+facilities/events";
 import type * as Queries from "+facilities/queries";
 
 type AcceptedEvent = Events.LocationDeletedEventType;
-
 type AcceptedCommand = Commands.LocationDeleteCommandType;
 
 type Dependencies = {
@@ -19,12 +18,11 @@ type Dependencies = {
   ListLocationFrameKeys: Queries.ListLocationFrameKeys;
 };
 
-type LocationCleanerConfigType = { batch: tools.IntegerPositiveType; interval: tools.Duration };
+type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
 
 export class LocationCleaner {
-  // Stryker disable all
   constructor(
-    private readonly config: LocationCleanerConfigType,
+    private readonly config: Config,
     private readonly deps: Dependencies,
   ) {
     deps.EventBus.on(
@@ -32,7 +30,6 @@ export class LocationCleaner {
       deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onLocationDeletedEvent(event: Events.LocationDeletedEventType) {
     const keys = await this.deps.ListLocationFrameKeys.execute(event.payload.locationId);
