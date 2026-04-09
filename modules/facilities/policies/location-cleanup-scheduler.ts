@@ -11,7 +11,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
-  GetActiveLocationsRetentions: Facilities.Queries.GetActiveLocationsRetentions;
+  ListActiveLocationsRetentions: Facilities.Queries.ListActiveLocationsRetentions;
 };
 
 export class LocationCleanupScheduler {
@@ -23,7 +23,7 @@ export class LocationCleanupScheduler {
   }
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
-    const locations = await this.deps.GetActiveLocationsRetentions.execute();
+    const locations = await this.deps.ListActiveLocationsRetentions.execute();
 
     for (const location of locations) {
       const job = bg.job(
