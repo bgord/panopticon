@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
+import { and, eq, inArray } from "drizzle-orm";
 import * as Facilities from "+facilities";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<
@@ -20,7 +23,24 @@ export class LocationFrameProjector {
     );
   }
 
-  async onLocationFrameCapturedEvent(_event: Facilities.Events.LocationFrameCapturedEventType) {}
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+    await db.insert(Schema.locationFrames).values({
+      key: event.payload.key,
+      locationId: event.payload.locationId,
+      facilityId: event.payload.facilityId,
+      etag: event.payload.etag,
+      capturedAt: event.payload.timestamp,
+    });
+  }
 
-  async onLocationFramesPurgedEvent(_event: Facilities.Events.LocationFramesPurgedEventType) {}
+  async onLocationFramesPurgedEvent(event: Facilities.Events.LocationFramesPurgedEventType) {
+    await db
+      .delete(Schema.locationFrames)
+      .where(
+        and(
+          eq(Schema.locationFrames.locationId, event.payload.locationId),
+          inArray(Schema.locationFrames.key, event.payload.keys),
+        ),
+      );
+  }
 }

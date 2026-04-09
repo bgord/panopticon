@@ -67,10 +67,9 @@ export const locations = sqliteTable(
 export const locationFrames = sqliteTable(
   "location_frames",
   {
-    id: text("id", { length: 36 }).primaryKey(),
+    key: text("key").primaryKey(),
     locationId: text("locationId", { length: 36 }).notNull(),
     facilityId: text("facilityId", { length: 36 }).notNull(),
-    key: text("key").notNull(),
     etag: text("etag").notNull(),
     capturedAt: integer("capturedAt", { mode: "number" }).notNull(),
   },
