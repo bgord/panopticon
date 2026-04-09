@@ -21,11 +21,7 @@ export const LocationFramesCleanupJobHandler =
 
     for (const batch of batches) {
       const report = await Promise.allSettled(
-        batch.map(async (frame) => {
-          await deps.RemoteFileStorage.delete(frame.key);
-
-          return frame.key;
-        }),
+        batch.map(async (frame) => deps.RemoteFileStorage.delete(frame.key)),
       );
 
       report.forEach((result) => result.status === "fulfilled" && deleted.push(result.value));
