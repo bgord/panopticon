@@ -10,7 +10,7 @@ type Dependencies = {
 class FacilityRepositoryInternal implements Facilities.Ports.FacilityRepositoryPort {
   constructor(private readonly deps: Dependencies) {}
 
-  async load(id: Facilities.VO.FacilityIdType) {
+  async load(id: Facilities.VO.FacilityIdType): Promise<Facilities.Aggregates.Facility> {
     const history = await this.deps.EventStore.find(
       Facilities.Aggregates.Facility.registry,
       Facilities.Aggregates.Facility.getStream(id),
@@ -18,7 +18,7 @@ class FacilityRepositoryInternal implements Facilities.Ports.FacilityRepositoryP
     return Facilities.Aggregates.Facility.build(id, history, this.deps);
   }
 
-  async save(aggregate: Facilities.Aggregates.Facility) {
+  async save(aggregate: Facilities.Aggregates.Facility): Promise<void> {
     await this.deps.EventStore.save(aggregate.pullEvents());
   }
 }
