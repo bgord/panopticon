@@ -334,6 +334,18 @@ export const GenericProfileAvatarRemovedEvent = {
   payload: { userId },
 } satisfies Preferences.Events.ProfileAvatarRemovedEventType;
 
+export const GenericLocationFramesCleanupJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "LOCATION_FRAMES_CLEANUP_JOB",
+  revision: 0,
+  payload: {
+    locationId,
+    cutoff: T0.subtract(tools.Duration.Days(frameRetentionDurationDays)).ms,
+  },
+} satisfies Facilities.Jobs.LocationFramesCleanupJobType;
+
 export const user: User = {
   name: email,
   email: email,
