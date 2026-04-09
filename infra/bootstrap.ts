@@ -5,6 +5,7 @@ import { createPreferencesAdapters } from "+infra/adapters/preferences";
 import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
 import { createTools } from "+infra/tools";
+import { createJobQueue } from "+infra/tools/job-queue.adapter";
 
 export async function bootstrap() {
   const EnvironmentLoader = await createEnvironmentLoader();
@@ -18,10 +19,15 @@ export async function bootstrap() {
   const Preferences = createPreferencesAdapters();
   const Facilities = createFacilitiesAdapters({ ...System, ...Tools });
 
+  const { JobQueue, JobQueueStatsProvider } = await createJobQueue(Env, {
+    ...System,
+    ListExpiredLocationFrames: Facilities.ListExpiredLocationFramesQuery,
+  });
+
   return {
     Env,
     Adapters: { Auth, Facilities, History, Preferences, System },
-    Tools,
+    Tools: { ...Tools, JobQueue, JobQueueStatsProvider },
   };
 }
 

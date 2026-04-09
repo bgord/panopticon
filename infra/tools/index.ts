@@ -7,7 +7,6 @@ import { createCronScheduler } from "./cron-scheduler.adapter";
 import { createEventBus } from "./event-bus";
 import { createEventHandler } from "./event-handler";
 import { createEventStore } from "./event-store";
-import { createJobQueue } from "./job-queue.adapter";
 import { createPrerequisites } from "./prerequisites";
 import { createShieldAuth } from "./shield-auth.strategy";
 import { createShieldBasicAuth } from "./shield-basic-auth.strategy";
@@ -36,7 +35,6 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
   const EventBus = createEventBus(deps);
   const EventStore = createEventStore(Env, { ...deps, EventBus });
   const CronScheduler = await createCronScheduler(Env, deps);
-  const { JobQueue, JobQueueStatsProvider } = await createJobQueue(Env, deps);
 
   return {
     Auth: createShieldAuth(Env, { ...deps, EventStore }),
@@ -53,7 +51,5 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     EventStore,
     ShieldSecurity: createShieldSecurity(Env, deps),
     BuildInfoConfig: createBuildInfoConfig(Env, deps),
-    JobQueue,
-    JobQueueStatsProvider,
   };
 }

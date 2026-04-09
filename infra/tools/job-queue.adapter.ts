@@ -3,7 +3,10 @@ import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 
-type Dependencies = { Clock: bg.ClockPort };
+type Dependencies = {
+  Clock: bg.ClockPort;
+  ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;
+};
 
 type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;
 
