@@ -12,6 +12,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.HistoryProjector({ ...deps, ...Adapters.History });
   new Projections.PreferencesProjector(deps);
   new Projections.ProfileAvatarsProjector(deps);
+  new Projections.FacilityProjector(deps);
 
   // Sagas
   new Facilities.Sagas.FacilityCleaner({
