@@ -25,5 +25,9 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
     { batch: tools.Int.positive(10), interval: tools.Duration.Ms(300) },
     { ...deps, ListLocationFrameKeys: Adapters.Facilities.ListLocationFrameKeys },
   );
+  new Facilities.Policies.LocationCleanupScheduler({
+    ...deps,
+    GetActiveLocationsRetentions: Adapters.Facilities.GetActiveLocationsRetentionsQuery,
+  });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }
