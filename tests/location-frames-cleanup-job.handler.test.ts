@@ -32,7 +32,11 @@ describe("LocationFramesCleanupJobHandler", async () => {
       handler(mocks.GenericLocationFramesCleanupJob),
     );
 
-    expect(query).toHaveBeenCalledWith(mocks.locationId, config.limit);
+    expect(query).toHaveBeenCalledWith(
+      mocks.locationId,
+      mocks.GenericLocationFramesPurgedEvent.payload.cutoff,
+      config.limit,
+    );
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(config.interval);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFramesPurgedEvent]);

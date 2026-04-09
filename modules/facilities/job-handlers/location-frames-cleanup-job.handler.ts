@@ -20,7 +20,11 @@ type Dependencies = {
 export const LocationFramesCleanupJobHandler =
   (config: Config, deps: Dependencies) =>
   async (job: Facilities.Jobs.LocationFramesCleanupJobType): Promise<void> => {
-    const frames = await deps.ListExpiredLocationFrames.execute(job.payload.locationId, config.limit);
+    const frames = await deps.ListExpiredLocationFrames.execute(
+      job.payload.locationId,
+      job.payload.cutoff,
+      config.limit,
+    );
 
     const batches = tools.batch(frames, config.batch);
     const deleted: Array<tools.ObjectKeyType> = [];
