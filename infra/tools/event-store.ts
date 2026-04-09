@@ -3,6 +3,7 @@ import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import type { FacilityEventType, LocationEventType } from "+facilities/aggregates";
+import type { LocationFramesPurgedEventType } from "+facilities/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
@@ -13,6 +14,7 @@ type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.L
 export type AcceptedEventType =
   | FacilityEventType
   | LocationEventType
+  | LocationFramesPurgedEventType
   | bg.System.Events.HourHasPassedEventType
   | bg.System.Events.SecurityViolationDetectedEventType
   | AccountCreatedEventType

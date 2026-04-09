@@ -5,6 +5,7 @@ import type * as Facilities from "+facilities";
 type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
 
 type Dependencies = {
+  EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
   ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;

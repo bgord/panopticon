@@ -21,6 +21,7 @@ export async function bootstrap() {
 
   const { JobQueue, JobQueueStatsProvider } = await createJobQueue(Env, {
     ...System,
+    ...Tools,
     ListExpiredLocationFrames: Facilities.ListExpiredLocationFramesQuery,
   });
 

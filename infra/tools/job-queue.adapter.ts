@@ -4,6 +4,7 @@ import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 
 type Dependencies = {
+  EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
