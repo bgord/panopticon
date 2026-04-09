@@ -59,7 +59,7 @@ describe("Facility", async () => {
       di.Adapters.System,
     );
 
-    expect(() => facility.delete(mocks.anotherUserId)).toThrow(Invariants.FacilityIsOwnedByRequester.error);
+    expect(() => facility.delete(mocks.userId)).toThrow(Invariants.FacilityIsActive.error);
   });
 
   test("ensureOwnedBy", () => {

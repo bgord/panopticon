@@ -1,4 +1,5 @@
 export * from "./facilities-per-user-limit";
+export * from "./facility-is-active";
 export * from "./facility-is-owned-by-requester";
 export * from "./frame-constraints";
 export * from "./location-can-be-armed";

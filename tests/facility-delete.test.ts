@@ -55,7 +55,7 @@ describe(`DELETE ${url}`, async () => {
 
   test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
     using spies = new DisposableStack();
-    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
@@ -70,7 +70,7 @@ describe(`DELETE ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
+    await testcases.assertInvariantError(response, 403, "facility.is.active");
   });
 
   test("happy path", async () => {

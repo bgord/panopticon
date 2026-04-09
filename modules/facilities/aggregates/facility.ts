@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
-import type * as VO from "+facilities/value-objects";
+import * as VO from "+facilities/value-objects";
 
 export type FacilityEventType = Events.FacilityCreatedEventType | Events.FacilityDeletedEventType;
 
@@ -18,6 +18,7 @@ export class Facility {
   // Stryker restore all
 
   readonly id: VO.FacilityIdType;
+  private status: VO.FacilityStatusEnum = VO.FacilityStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   creatorId?: Auth.VO.UserIdType;
   name?: VO.FacilityNameType;
@@ -65,6 +66,7 @@ export class Facility {
 
   delete(requesterId: Auth.VO.UserIdType) {
     this.ensureOwnedBy(requesterId);
+    Invariants.FacilityIsActive.enforce({ status: this.status });
 
     const event = bg.event(
       Events.FacilityDeletedEvent,
@@ -96,6 +98,7 @@ export class Facility {
   private apply(event: FacilityEventType): void {
     switch (event.name) {
       case Events.FACILITY_CREATED_EVENT: {
+        this.status = VO.FacilityStatusEnum.active;
         this.creatorId = event.payload.creatorId;
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.facilityName;
@@ -103,6 +106,7 @@ export class Facility {
       }
 
       case Events.FACILITY_DELETED_EVENT: {
+        this.status = VO.FacilityStatusEnum.deleted;
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = undefined;
 
