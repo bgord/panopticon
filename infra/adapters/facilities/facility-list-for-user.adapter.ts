@@ -1,0 +1,23 @@
+import * as tools from "@bgord/tools";
+import { eq } from "drizzle-orm";
+import * as v from "valibot";
+import type * as Auth from "+auth";
+import * as Facilities from "+facilities";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
+
+class FacilityListForUserQueryDrizzle implements Facilities.Queries.FacilityListForUser {
+  async execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<Facilities.Queries.FacilitySnapshot>> {
+    const result = await db.select().from(Schema.facilities).where(eq(Schema.facilities.creatorId, userId));
+
+    return result.map((facility) => ({
+      id: v.parse(Facilities.VO.FacilityId, facility.id),
+      name: v.parse(Facilities.VO.FacilityName, facility.name),
+      creatorId: facility.creatorId,
+      createdAt: v.parse(tools.TimestampValue, facility.createdAt),
+      status: facility.status as Facilities.VO.FacilityStatusEnum,
+    }));
+  }
+}
+
+export const FacilityListForUserQuery = new FacilityListForUserQueryDrizzle();
