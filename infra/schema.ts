@@ -34,7 +34,7 @@ export const events = sqliteTable(
 export const facilities = sqliteTable(
   "facilities",
   {
-    id,
+    id: text("id", { length: 36 }).primaryKey(),
     name: text("name").notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
@@ -46,14 +46,15 @@ export const facilities = sqliteTable(
 export const locations = sqliteTable(
   "locations",
   {
-    id,
+    id: text("id", { length: 36 }).primaryKey(),
     facilityId: text("facilityId", { length: 36 }).notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     name: text("name").notNull(),
     status: text("status", toEnumList(LocationStatusEnum)).notNull(),
-    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes").notNull(),
-    frameRetentionDurationDays: integer("frameRetentionDurationDays").notNull(),
+    ingestionKeyHash: text("ingestionKeyHash", { length: 64 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes"),
+    frameRetentionDurationDays: integer("frameRetentionDurationDays"),
     lastFrameCapturedAt: integer("lastFrameCapturedAt", { mode: "number" }),
   },
   (table) => [

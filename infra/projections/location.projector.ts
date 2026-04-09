@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
+import { eq } from "drizzle-orm";
 import * as Facilities from "+facilities";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<
@@ -38,29 +41,60 @@ export class LocationProjector {
       Facilities.Events.LOCATION_DISARMED_EVENT,
       deps.EventHandler.handle(this.onLocationDisarmedEvent.bind(this)),
     );
-    deps.EventBus.on(
-      Facilities.Events.LOCATION_FRAMES_PURGED_EVENT,
-      deps.EventHandler.handle(this.onLocationFramesPurgedEvent.bind(this)),
-    );
   }
 
-  async onLocationRegisteredEvent(_event: Facilities.Events.LocationRegisteredEventType) {}
+  async onLocationRegisteredEvent(event: Facilities.Events.LocationRegisteredEventType) {
+    await db.insert(Schema.locations).values({
+      id: event.payload.locationId,
+      facilityId: event.payload.facilityId,
+      name: event.payload.locationName,
+      creatorId: event.payload.creatorId,
+      createdAt: event.createdAt,
+      ingestionKeyHash: event.payload.ingestionKeyHash,
+      status: Facilities.VO.LocationStatusEnum.disarmed,
+    });
+  }
 
-  async onLocationDeletedEvent(_event: Facilities.Events.LocationDeletedEventType) {}
+  async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
+    await db.delete(Schema.locations).where(eq(Schema.locations.id, event.payload.locationId));
+  }
 
-  async onLocationFrameCapturedEvent(_event: Facilities.Events.LocationFrameCapturedEventType) {}
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+    await db
+      .update(Schema.locations)
+      .set({ lastFrameCapturedAt: event.payload.timestamp })
+      .where(eq(Schema.locations.id, event.payload.locationId));
+  }
 
   async onLocationFrameCaptureIntervalChanged(
-    _event: Facilities.Events.LocationFrameCaptureIntervalChangedEventType,
-  ) {}
+    event: Facilities.Events.LocationFrameCaptureIntervalChangedEventType,
+  ) {
+    await db
+      .update(Schema.locations)
+      .set({ frameCaptureIntervalMinutes: event.payload.frameCaptureIntervalMinutes })
+      .where(eq(Schema.locations.id, event.payload.locationId));
+  }
 
   async onLocationFrameRetentionDurationChangedEvent(
-    _event: Facilities.Events.LocationFrameRetentionDurationChangedEventType,
-  ) {}
+    event: Facilities.Events.LocationFrameRetentionDurationChangedEventType,
+  ) {
+    await db
+      .update(Schema.locations)
+      .set({ frameRetentionDurationDays: event.payload.frameRetentionDurationDays })
+      .where(eq(Schema.locations.id, event.payload.locationId));
+  }
 
-  async onLocationArmedEvent(_event: Facilities.Events.LocationArmedEventType) {}
+  async onLocationArmedEvent(event: Facilities.Events.LocationArmedEventType) {
+    await db
+      .update(Schema.locations)
+      .set({ status: Facilities.VO.LocationStatusEnum.armed })
+      .where(eq(Schema.locations.id, event.payload.locationId));
+  }
 
-  async onLocationDisarmedEvent(_event: Facilities.Events.LocationDisarmedEventType) {}
-
-  async onLocationFramesPurgedEvent(_event: Facilities.Events.LocationFramesPurgedEventType) {}
+  async onLocationDisarmedEvent(event: Facilities.Events.LocationDisarmedEventType) {
+    await db
+      .update(Schema.locations)
+      .set({ status: Facilities.VO.LocationStatusEnum.disarmed })
+      .where(eq(Schema.locations.id, event.payload.locationId));
+  }
 }
