@@ -1,10 +1,15 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
 import { SupportedLanguages } from "../modules/supported-languages";
 
 const id = text("id", { length: 36 })
   .primaryKey()
   .$defaultFn(() => crypto.randomUUID());
+
+const toEnumList = (value: Record<string, string>) => ({
+  enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
+});
 
 export const events = sqliteTable(
   "events",
@@ -32,6 +37,7 @@ export const facilities = sqliteTable(
     name: text("name").notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    status: text("status", toEnumList(FacilityStatusEnum)).notNull(),
   },
   (table) => [index("facilities_creatorId_idx").on(table.creatorId)],
 );

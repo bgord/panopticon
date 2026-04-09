@@ -29,6 +29,7 @@ export class FacilityProjector {
       creatorId: event.payload.creatorId,
       createdAt: event.createdAt,
       name: event.payload.facilityName,
+      status: Facilities.VO.FacilityStatusEnum.active,
     });
   }
 

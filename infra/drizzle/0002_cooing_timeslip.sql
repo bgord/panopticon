@@ -1,0 +1,1 @@
+ALTER TABLE `facilities` ADD `status` text NOT NULL;
