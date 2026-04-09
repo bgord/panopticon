@@ -8,7 +8,11 @@ export const LOCATION_FRAMES_PURGED_EVENT = "LOCATION_FRAMES_PURGED_EVENT";
 export const LocationFramesPurgedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(LOCATION_FRAMES_PURGED_EVENT),
-  payload: v.object({ locationId: VO.LocationId, key: v.array(tools.ObjectKey) }),
+  payload: v.object({
+    locationId: VO.LocationId,
+    keys: v.array(tools.ObjectKey),
+    cutoff: tools.TimestampValue,
+  }),
 });
 
 export type LocationFramesPurgedEventType = v.InferOutput<typeof LocationFramesPurgedEvent>;

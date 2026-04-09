@@ -1,6 +1,6 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Facilities from "+facilities";
+import * as Facilities from "+facilities";
 
 type Config = {
   limit: tools.IntegerPositiveType;
@@ -10,6 +10,8 @@ type Config = {
 
 type Dependencies = {
   EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
   ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;
@@ -20,9 +22,8 @@ export const LocationFramesCleanupJobHandler =
   async (job: Facilities.Jobs.LocationFramesCleanupJobType): Promise<void> => {
     const frames = await deps.ListExpiredLocationFrames.execute(job.payload.locationId, config.limit);
 
-    const deleted: Array<tools.ObjectKeyType> = [];
-
     const batches = tools.batch(frames, config.batch);
+    const deleted: Array<tools.ObjectKeyType> = [];
 
     for (const batch of batches) {
       const report = await Promise.allSettled(
@@ -33,4 +34,15 @@ export const LocationFramesCleanupJobHandler =
 
       await deps.Sleeper.wait(config.interval);
     }
+
+    if (!deleted.length) return;
+
+    const event = bg.event(
+      Facilities.Events.LocationFramesPurgedEvent,
+      Facilities.Aggregates.Location.getStream(job.payload.locationId),
+      { keys: deleted, ...job.payload },
+      deps,
+    );
+
+    await deps.EventStore.save([event]);
   };

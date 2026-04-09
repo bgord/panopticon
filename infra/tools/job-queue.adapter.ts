@@ -5,6 +5,7 @@ import type { EnvironmentResultType } from "+infra/env";
 
 type Dependencies = {
   EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
+  IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
