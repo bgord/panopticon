@@ -1,6 +1,7 @@
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
+import { LocationStatusEnum } from "../modules/facilities/value-objects/location-status";
 import { SupportedLanguages } from "../modules/supported-languages";
 
 const id = text("id", { length: 36 })
@@ -33,13 +34,33 @@ export const events = sqliteTable(
 export const facilities = sqliteTable(
   "facilities",
   {
-    id: text("id", { length: 36 }).primaryKey(),
+    id,
     name: text("name").notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
     status: text("status", toEnumList(FacilityStatusEnum)).notNull(),
   },
   (table) => [index("facilities_creatorId_idx").on(table.creatorId)],
+);
+
+export const locations = sqliteTable(
+  "locations",
+  {
+    id,
+    facilityId: text("facilityId", { length: 36 }).notNull(),
+    creatorId: text("creatorId", { length: 36 }).notNull(),
+    name: text("name").notNull(),
+    status: text("status", toEnumList(LocationStatusEnum)).notNull(),
+    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes").notNull(),
+    frameRetentionDurationDays: integer("frameRetentionDurationDays").notNull(),
+    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    lastFrameCapturedAt: integer("lastFrameCapturedAt", { mode: "number" }),
+  },
+  (table) => [
+    index("locations_facilityId_idx").on(table.facilityId),
+    index("locations_creatorId_idx").on(table.creatorId),
+    index("locations_status_idx").on(table.status),
+  ],
 );
 
 export const history = sqliteTable(
