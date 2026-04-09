@@ -1,6 +1,211 @@
 # Changelog
+- 2026-04-09 15:12 8957583 **step: handle facility delete invariants**
+## 2026-04-09 15:12 
+- 2026-04-09 15:09 d43e2f7 **step: add facility status**
+- 2026-04-09 15:01 229d8f9 **step: mutations**
+- 2026-04-09 14:54 7cba25c **step: test history list**
+- 2026-04-09 14:50 20cc249 **step: mutations**
+- 2026-04-09 14:49 3e63264 **step: test frame constraints**
+- 2026-04-09 14:44 7cd8127 **step: mutations**
+- 2026-04-09 14:16 ad66410 **step: update packages**
+- 2026-04-09 14:10 5d3cc86 **step: test location frames cleanup job handler**
+- 2026-04-09 13:59 e7657f5 **refactor: simplify list expired location frames**
+- 2026-04-09 13:49 1f00226 **step: test location cleanup scheduler**
+- 2026-04-09 13:07 348e0a2 **step: add job worker**
+- 2026-04-09 12:47 0ca2a9c **step: emit location frames purged event**
+- 2026-04-09 12:44 0cdfca4 **step: add limit**
+- 2026-04-09 12:40 a71b6fe **step: add location frames purged event**
+- 2026-04-09 12:38 acdbba6 **step: update packages**
+- 2026-04-09 12:26 2126390 **step: implement basic location frames cleanup job handler**
+- 2026-04-09 12:13 d116cbe **step: wire up deps**
+- 2026-04-09 12:09 127b2ab **step: add list expired location frames query**
+- 2026-04-09 12:06 2c9ad55 **refactor: rename query**
+- 2026-04-09 12:03 eb727d3 **step: setup location frames cleanup job handler**
+- 2026-04-09 12:00 90d296a **step: add location cleanup scheduler policy**
+- 2026-04-09 11:56 6e1ef73 **step: add job queue**
+- 2026-04-09 11:54 e062b10 **step: add location frames cleanup job schema**
+- 2026-04-09 11:42 4f9960d **step: add get active locations retentions**
+- 2026-04-09 10:34 b374111 **step: update packages**
+- 2026-04-08 13:57 76593ec **refactor: use temporal**
+- 2026-04-08 13:56 ccd0d22 **step: update packages**
+- 2026-04-08 13:49 34d86ad **step: bump bgord/scripts**
+- 2026-04-08 12:57 fdf3599 **step: update packages**
+- 2026-04-08 12:56 ea09569 **step: bump bgord/scripts**
+- 2026-04-06 09:44 801c549 **step: update packages**
+- 2026-04-02 14:39 91246cc **step: add cron scheduler with logger**
+- 2026-04-02 14:19 24773b6 **refactor: update configs**
+- 2026-04-02 14:18 350473a **step: update packagesl**
+- 2026-03-29 10:41 d619e0f **step: update packages**
+- 2026-03-28 10:42 c8397ae **refactor: register cron tasks**
+- 2026-03-28 10:39 8afce3a **step: update packages**
+- 2026-03-26 17:18 e7781c2 **step: update packages**
+- 2026-03-26 10:58 e55b7f2 **step: update packages**
+- 2026-03-25 16:55 08507db **step: update packages**
+- 2026-03-24 12:21 4524e57 **refactor: tsconfig**
+- 2026-03-24 12:20 184f0ed **refactor: build info config**
+- 2026-03-24 12:19 61d7ddf **step: update packages**
+- 2026-03-22 18:47 a31155a **step: update packages**
+- 2026-03-20 15:01 956e48c **refactor: update prereqs**
+- 2026-03-20 15:00 4306446 **step: update packages**
+- 2026-03-20 15:00 3dc5644 **step: bump bgord/scripts**
+- 2026-03-18 15:55 66f9846 **step: bump bgord/scripts**
+- 2026-03-18 13:01 26f1812 **refactor: use mailer builder**
+- 2026-03-18 13:00 7c43706 **step: update packages**
+- 2026-03-17 22:01 f5aaf35 **refactor: use bg.command and event**
+- 2026-03-17 21:47 2df8cea **refactor: use Int**
+- 2026-03-17 21:47 2c30ae1 **step: bump bgord/scripts**
+- 2026-03-17 21:44 665c193 **step: update packages**
+- 2026-03-17 14:17 7a7dd2f **refactor: tests**
+- 2026-03-17 13:56 53036e9 **refactor: vos**
+- 2026-03-17 13:55 b8a2cf8 **step: update packages**
+- 2026-03-17 13:55 a4f4174 **step: remove zod**
+- 2026-03-16 12:30 c9af2ec **refactor: update event store**
+- 2026-03-16 12:28 417acb0 **refactor: update event store**
+- 2026-03-16 12:26 b1e9916 **refactor: update env**
+- 2026-03-16 12:24 c10a1ad **step: bump bgord/scripts**
+- 2026-03-16 12:24 7bb63b8 **step: update packages**
+- 2026-03-12 17:56 57c9d72 **step: update packages**
+- 2026-03-10 11:20 c7499bf **step: update packages**
+- 2026-03-08 20:45 5bf1d6a **step: update packages**
+- 2026-03-08 20:45 1cafd35 **refactor: update shield timeout**
+- 2026-03-08 15:26 4ae6140 **step: bump bgord/scripts**
+- 2026-03-08 13:59 058ff0e **refactor: standardize modules/language**
+- 2026-03-08 13:57 1ae226d **step: update packages**
+- 2026-03-06 16:32 f1ba0e8 **step: update packages**
+- 2026-03-06 16:32 191d658 **refactor: use new emittery bus adapters**
+- 2026-03-06 15:30 06511f6 **refactor: update command bus emit signature**
+- 2026-03-06 15:27 0c40860 **step: update packages**
+- 2026-03-06 12:13 e67ed91 **refactor: update ports**
+- 2026-03-06 12:10 4dfdaed **step: update packages**
+- 2026-03-05 20:10 88e6f6b **refactor: update bgord bun for hono separation**
+- 2026-03-05 20:09 69c7682 **step: update packages**
+- 2026-03-04 22:27 5c38dce **refactor: adjust bgord-api-key**
+- 2026-03-02 11:28 24ec89f **step: implement location cleaner**
+- 2026-03-02 11:25 aa9217a **step: update packages**
+- 2026-03-02 10:51 bddf366 **step: add list location frame keys query**
+- 2026-03-02 10:47 ce880a9 **step: setup location cleaner policy**
+- 2026-03-02 09:47 718096e **step: add location frame retention duration change endpoint**
+- 2026-03-02 09:41 5a1d7af **step: add location frame retention duration has changed interval**
+- 2026-03-01 14:42 e7368cb **step: add location change retention interval**
+- 2026-03-01 14:35 7c3acdb **step: setup retention duration changed event**
+- 2026-03-01 14:32 84ed653 **step: add retention duration change command**
+- 2026-03-01 14:30 c027b49 **refactor: improve frame retentioin duration interval**
+- 2026-03-01 14:28 ab9d382 **refactor: improve frame capture interval minutes**
+- 2026-03-01 14:13 0bfce3e **step: add frame retention duration to location agg**
+- 2026-03-01 12:32 106371d **step: add frame retention duration vo**
+- 2026-03-01 12:18 7bd906f **step: add location can be disarmed invariant**
+- 2026-03-01 12:12 ffb9d9b **step: setup location disarm route**
+- 2026-03-01 12:10 bb7cc60 **step: add location disarm command**
+- 2026-03-01 12:04 92f8220 **step: update tests for armed/disarmed flow**
+- 2026-03-01 11:58 4ada4e5 **step: add disarm setup**
+- 2026-03-01 11:56 4bfbc5f **refactor: remove registered state**
+- 2026-03-01 11:52 bb9d682 **step: add location disarmed event**
+- 2026-03-01 11:41 4c6a07b **step: setup handle location arm command handler**
+- 2026-03-01 11:40 d6f1346 **step: setup location arm route**
+- 2026-03-01 11:33 b79db6c **step: location can be armed invariant**
+- 2026-03-01 11:25 d4e2d34 **step: add location is armed invariant**
+- 2026-03-01 11:22 088df5c **step: handle armed location frame capture interval for armed**
+- 2026-03-01 11:19 268c809 **step: handle armed location deletion**
+- 2026-03-01 11:16 b00660f **step: add mock location armed event**
+- 2026-03-01 11:10 27ac7c6 **step: add location arm**
+- 2026-03-01 11:08 920755c **step: add location armed event**
+- 2026-03-01 11:04 d76fa7d **step: add location arm command**
+- 2026-03-01 10:55 e5624dc **refactor: test location frame capture interval elapsed in endpoint**
+- 2026-03-01 10:01 e6f92de **step: test location frame capture second frame**
+- 2026-03-01 09:54 c7ae793 **step: update packages**
+- 2026-02-28 10:59 a53b3e9 **step: test location.captureFrame**
+- 2026-02-28 10:50 e597e07 **step: add location frame capture interval elapsed**
+- 2026-02-27 23:07 43a2dd6 **refactor: simplify file upload tests**
+- 2026-02-27 22:45 dd3e977 **refactor: simplify handleLocationFrameCaptureCommand error handling**
+- 2026-02-27 22:19 897f035 **step: add location.apply for location frame captured**
+- 2026-02-27 21:44 0b2bfea **step: add authorization to location frame capture**
+- 2026-02-27 21:38 93869d4 **step: add facility id to location frame captured event**
+- 2026-02-27 21:37 7ceea18 **step: add event assertion to happy path**
+- 2026-02-27 21:32 93ff804 **step: setup basic capture frame location method**
+- 2026-02-27 21:27 6ada7b7 **step: add location frame captured event**
+- 2026-02-27 21:22 ddef8d3 **step: add happy path test**
+- 2026-02-27 19:10 977e089 **step: add creator id field for the location aggregate**
+- 2026-02-27 19:09 7306cf8 **refactor: change timestamp type in frame key factory**
+- 2026-02-27 19:05 e3ca732 **step: add location frame capture authorization**
+- 2026-02-27 18:57 8c712c3 **step: add LocationFrameCaptureAuthorization invariant**
+- 2026-02-27 18:52 04c2bfb **step: laod location in handle location frame capture command handler**
+- 2026-02-27 13:12 cec4144 **step: assert full validation errors**
+- 2026-02-27 13:09 5ed42d5 **step: assert full uuid.type validation errors**
+- 2026-02-27 13:07 273aaa3 **step: expect timestamp in frame capture command**
+- 2026-02-26 22:52 9548eb5 **step: expect ingestion key hash in locatiom frame capture**
+- 2026-02-26 22:50 2dd7f06 **step: expect ingestion key in location frame capture**
+- 2026-02-26 22:32 9aa9331 **refactor: remove requester id from location frame capture command**
+- 2026-02-26 22:29 139bf3d **refactor: do not require regular auth for frame capture**
+- 2026-02-26 22:28 62e76db **step: persist ingestion key hash**
+- 2026-02-26 22:23 45e8a60 **step: include ingestion key hash in location register command**
+- 2026-02-26 22:18 55d903a **step: generate ingestion key**
+- 2026-02-26 22:08 3f630cd **step: define secure key generator**
+- 2026-02-26 21:38 b60304c **step: update packages**
+- 2026-02-26 11:14 7f485e8 **step: test invariants**
+- 2026-02-26 11:07 456fddb **step: add basic command handler**
+- 2026-02-26 11:03 d32fef7 **step: add frame constraints invariant**
+- 2026-02-26 10:51 9ab2aa7 **step: add frame capture route**
+- 2026-02-26 10:47 b4118d1 **step: add frame key vo**
+- 2026-02-26 10:45 4ab4c0a **refactor: make profile avatar object key more specific**
+- 2026-02-26 10:44 376b7d7 **step: add frame validations**
+- 2026-02-26 10:29 5c80275 **step: add location frame capture command**
+- 2026-02-26 09:54 705a7a3 **step: update bun**
+- 2026-02-26 09:54 1b600cc **step: bump bgord/scripts**
+- 2026-02-25 18:37 a154a46 **step: add LocationFrameCaptureIntervalHasChanged invariant**
+- 2026-02-25 18:32 a3783c1 **step: add location can be changed invariant**
+- 2026-02-25 18:23 2ba5f24 **step: define LocationFrameCaptureIntervalChangedEvent**
+- 2026-02-25 18:15 68bdf3e **step: check permissions**
+- 2026-02-25 18:06 73523b5 **step: setup frame capture interval change route**
+- 2026-02-25 18:01 268e1c1 **step: define LocationFrameCaptureIntervalChangeCommand**
+- 2026-02-25 17:50 3585753 **step: define frame capture interval**
+- 2026-02-25 13:27 3922aaf **refactor: remove duplicate switch**
+- 2026-02-25 13:25 84c4a19 **step: update packages**
+- 2026-02-24 11:14 a354215 **step: update packages**
+- 2026-02-20 16:20 cba31e4 **step: bump bgord/scripts**
+- 2026-02-20 16:20 9d36745 **step: update packages**
+- 2026-02-20 16:20 7750b7d **refactor: apply biome fixes**
+- 2026-02-16 11:57 5ab8c7e **step: add facility cleaner**
+- 2026-02-16 11:49 c465627 **step: add list facility location ids**
+- 2026-02-15 11:33 0442d51 **step: update packages**
+- 2026-02-12 23:37 ad3022a **refactor: make ids branded**
+- 2026-02-12 23:32 7c439fc **step: test location delete**
+- 2026-02-12 23:21 9c613d6 **step: add location is not deleted invariant**
+- 2026-02-12 23:10 602f3ae **step: add location status enum**
+- 2026-02-12 23:07 52e1292 **step: add location delete route**
+- 2026-02-12 23:05 ae90d07 **step: define location delete command handler**
+- 2026-02-12 22:58 17ff3e2 **refactor: cleanup location from creatorId**
+- 2026-02-12 22:57 7c497c7 **step: define location delete command**
+- 2026-02-12 22:40 eabd6df **step: add location.delete**
+- 2026-02-12 22:34 6438fa6 **step: define location is owned by requester invariant**
+- 2026-02-12 22:30 fabcef0 **step: define location deleted event**
+- 2026-02-12 21:38 c399d85 **step: define location register route**
+- 2026-02-12 21:31 2e1937a **step: define location register command handler**
+- 2026-02-12 21:22 08ad155 **step: define location repo port**
+- 2026-02-12 21:15 f3f0af2 **step: define location aggregate**
+- 2026-02-12 20:57 1754214 **refactor: expose facility.ensureOwnedBy**
+- 2026-02-12 20:53 eaf7503 **step: define GetLocationCountPerFacilityQuery**
+- 2026-02-12 20:45 3d0ef87 **step: add location register command**
+- 2026-02-12 20:41 c94926b **refactor: simplify facilities per user limit**
+- 2026-02-12 20:40 b018492 **step: define locations per facility limit invariant**
+- 2026-02-12 20:38 29a7c23 **step: define get location count per facility**
+- 2026-02-12 20:35 5e4052e **step: add location registered event**
+- 2026-02-12 20:25 e42b41a **step: define location vos**
+- 2026-02-11 22:14 d104867 **step: add facility delete route**
+- 2026-02-11 22:09 4057720 **step: add facility delete command**
+- 2026-02-11 21:59 7b6aa27 **step: add facility is owned by requester**
+- 2026-02-11 21:51 cce62c8 **step: add facility delete method**
+- 2026-02-11 21:49 3a02b32 **step: add facility deleted event**
+- 2026-02-11 17:48 85c9b14 **step: add facilities per user limit invariant**
+- 2026-02-11 17:43 20e71c4 **step: add get facility count per user query**
+- 2026-02-11 17:17 a175724 **step: add facility create**
+- 2026-02-11 16:30 34ad6cf **step: add facility repository**
+- 2026-02-11 16:25 5bcd115 **step: add facility create command handler**
+- 2026-02-11 16:20 c81380e **step: add facility create commands**
+- 2026-02-11 16:07 834b8e8 **step: add facility aggregate**
+- 2026-02-11 15:59 3923c41 **step: add facility id**
+- 2026-02-11 15:51 dd3c7ea **step: add facility name**
+- 2026-02-11 15:48 2c1ac39 **step: add facility created event**
 - 2026-02-11 14:51 72622b5 **refactor: cleanup adapters**
-## 2026-02-11 14:51 
 - 2026-02-11 14:45 8377419 **step: cleanup tests**
 - 2026-02-11 14:40 8dd9975 **refactor: cleanup web**
 - 2026-02-11 14:37 04307b3 **step: setup server**
@@ -17,6 +222,8 @@
 - 2026-02-11 14:22 9121a8d **step: setup packages**
 - 2026-02-11 14:22 6a84610 **step: setup playwright**
 - 2026-02-11 14:22 05c7330 **step: setup lefthook**
+- 2026-02-11 14:06 e266011 **docs: generate CHANGELOG**
+- 2026-02-11 14:06 3070365 **docs: generate readme**
 - 2026-02-10 20:37 ecbc932 **step: setup bgord scripts**
 - 2026-02-10 20:37 373f7f6 **step: setup gh workflows**
 - 2026-02-10 20:36 3a10b0f **step: setup env**
