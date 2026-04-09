@@ -9,11 +9,11 @@ import * as VO from "+facilities/value-objects";
 export type LocationEventType =
   | Events.LocationRegisteredEventType
   | Events.LocationDeletedEventType
-  | Events.LocationFrameCaptureIntervalChangedEventType
   | Events.LocationFrameCapturedEventType
+  | Events.LocationFrameCaptureIntervalChangedEventType
+  | Events.LocationFrameRetentionDurationChangedEventType
   | Events.LocationArmedEventType
-  | Events.LocationDisarmedEventType
-  | Events.LocationFrameRetentionDurationChangedEventType;
+  | Events.LocationDisarmedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 

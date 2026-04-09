@@ -104,8 +104,6 @@ export const users = sqliteTable("users", {
 });
 
 /** @public */
-
-/** @public */
 export const sessions = sqliteTable("sessions", {
   id: text("id").primaryKey(),
   expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),

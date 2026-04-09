@@ -13,6 +13,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.PreferencesProjector(deps);
   new Projections.ProfileAvatarsProjector(deps);
   new Projections.FacilityProjector(deps);
+  new Projections.LocationProjector(deps);
 
   // Sagas
   new Facilities.Sagas.FacilityCleaner({

@@ -3,7 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as VO from "+facilities/value-objects";
 
-const LOCATION_FRAMES_PURGED_EVENT = "LOCATION_FRAMES_PURGED_EVENT";
+export const LOCATION_FRAMES_PURGED_EVENT = "LOCATION_FRAMES_PURGED_EVENT";
 
 export const LocationFramesPurgedEvent = v.object({
   ...bg.EventEnvelopeSchema,
