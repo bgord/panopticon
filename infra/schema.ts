@@ -25,6 +25,17 @@ export const events = sqliteTable(
   ],
 );
 
+export const facilities = sqliteTable(
+  "facilities",
+  {
+    id: text("id", { length: 36 }).primaryKey(),
+    name: text("name").notNull(),
+    creatorId: text("creatorId", { length: 36 }).notNull(),
+    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+  },
+  (table) => [index("facilities_creatorId_idx").on(table.creatorId)],
+);
+
 export const history = sqliteTable(
   "history",
   {
