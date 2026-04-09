@@ -1,5 +1,8 @@
 import type * as bg from "@bgord/bun";
+import { eq } from "drizzle-orm";
 import * as Facilities from "+facilities";
+import { db } from "+infra/db";
+import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<
@@ -20,7 +23,16 @@ export class FacilityProjector {
     );
   }
 
-  async onFacilityCreatedEvent(_event: Facilities.Events.FacilityCreatedEventType) {}
+  async onFacilityCreatedEvent(event: Facilities.Events.FacilityCreatedEventType) {
+    await db.insert(Schema.facilities).values({
+      id: event.payload.facilityId,
+      creatorId: event.payload.creatorId,
+      createdAt: event.createdAt,
+      name: event.payload.facilityName,
+    });
+  }
 
-  async onFacilityDeletedEvent(_event: Facilities.Events.FacilityDeletedEventType) {}
+  async onFacilityDeletedEvent(event: Facilities.Events.FacilityDeletedEventType) {
+    await db.delete(Schema.facilities).where(eq(Schema.facilities.id, event.payload.facilityId));
+  }
 }
