@@ -6,3 +6,4 @@ export * from "./list-facilities-for-user";
 export * from "./list-facility-location-ids";
 export * from "./list-facility-locations";
 export * from "./list-location-frame-keys";
+export * from "./list-location-frames";
