@@ -35,8 +35,9 @@ class ListFacilityLocationsDrizzle implements Facilities.Queries.ListFacilityLoc
         status: facilities[0].status as Facilities.VO.FacilityStatusEnum,
       },
       locations: locations.map((location) => ({
-        ...location,
         id: v.parse(Facilities.VO.LocationId, location.id),
+        revision: location.revision,
+        creatorId: location.creatorId,
         facilityId: v.parse(Facilities.VO.FacilityId, location.facilityId),
         name: v.parse(Facilities.VO.LocationName, location.name),
         status: location.status as Facilities.VO.LocationStatusEnum,
