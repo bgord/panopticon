@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 export interface GetLocationCountPerFacility {
-  execute(facilityId: VO.FacilityIdType): Promise<tools.IntegerNonNegativeType>;
+  execute(facilityId: Facilities.VO.FacilityIdType): Promise<tools.IntegerNonNegativeType>;
 }

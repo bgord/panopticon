@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import * as VO from "+facilities/value-objects";
+import * as Facilities from "+facilities";
 
 // Stryker disable all
 export const LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND =
@@ -14,9 +14,9 @@ export const LocationFrameRetentionDurationChangeCommand = v.object({
   name: v.literal(LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND),
   revision: v.instance(tools.Revision),
   payload: v.object({
-    frameRetentionDurationDays: VO.FrameRetentionDurationDays,
-    facilityId: VO.FacilityId,
-    locationId: VO.LocationId,
+    frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDays,
+    facilityId: Facilities.VO.FacilityId,
+    locationId: Facilities.VO.LocationId,
     requesterId: Auth.VO.UserId,
   }),
 });

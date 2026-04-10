@@ -1,6 +1,6 @@
 import type * as tools from "@bgord/tools";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 export interface ListLocationFrameKeys {
-  execute(locationId: VO.LocationIdType): Promise<Array<tools.ObjectKeyType>>;
+  execute(locationId: Facilities.VO.LocationIdType): Promise<Array<tools.ObjectKeyType>>;
 }

@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 // Stryker disable all
 class LocationsFrameRetentionDurationHasChangedError extends Error {
@@ -11,8 +11,8 @@ class LocationsFrameRetentionDurationHasChangedError extends Error {
 // Stryker restore all
 
 type LocationFrameRetentionDurationhasChangedConfigType = {
-  current?: VO.FrameRetentionDurationDaysType;
-  incoming: VO.FrameRetentionDurationDaysType;
+  current?: Facilities.VO.FrameRetentionDurationDaysType;
+  incoming: Facilities.VO.FrameRetentionDurationDaysType;
 };
 
 class LocationFrameRetentionDurationHasChangedFactory extends bg.Invariant<LocationFrameRetentionDurationhasChangedConfigType> {

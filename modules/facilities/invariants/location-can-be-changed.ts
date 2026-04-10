@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as VO from "+facilities/value-objects";
+import * as Facilities from "+facilities";
 
 // Stryker disable all
 class LocationsCanBeChangedError extends Error {
@@ -10,11 +10,13 @@ class LocationsCanBeChangedError extends Error {
 }
 // Stryker restore all
 
-type LocationCanBeChangedConfigType = { status: VO.LocationStatusEnum };
+type LocationCanBeChangedConfigType = { status: Facilities.VO.LocationStatusEnum };
 
 class LocationCanBeChangedFactory extends bg.Invariant<LocationCanBeChangedConfigType> {
   passes(config: LocationCanBeChangedConfigType) {
-    return [VO.LocationStatusEnum.disarmed, VO.LocationStatusEnum.armed].includes(config.status);
+    return [Facilities.VO.LocationStatusEnum.disarmed, Facilities.VO.LocationStatusEnum.armed].includes(
+      config.status,
+    );
   }
 
   // Stryker disable all

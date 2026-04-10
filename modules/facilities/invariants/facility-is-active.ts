@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as VO from "+facilities/value-objects";
+import * as Facilities from "+facilities";
 
 // Stryker disable all
 class FacilityIsActiveError extends Error {
@@ -10,11 +10,11 @@ class FacilityIsActiveError extends Error {
 }
 // Stryker restore all
 
-type FacilityIsActiveConfigType = { status: VO.FacilityStatusEnum };
+type FacilityIsActiveConfigType = { status: Facilities.VO.FacilityStatusEnum };
 
 class FacilityIsActiveFactory extends bg.Invariant<FacilityIsActiveConfigType> {
   passes(config: FacilityIsActiveConfigType) {
-    return config.status === VO.FacilityStatusEnum.active;
+    return config.status === Facilities.VO.FacilityStatusEnum.active;
   }
 
   // Stryker disable all

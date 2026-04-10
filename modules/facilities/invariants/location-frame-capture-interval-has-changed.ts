@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 // Stryker disable all
 class LocationsFrameCaptureIntervalHasChangedError extends Error {
@@ -11,8 +11,8 @@ class LocationsFrameCaptureIntervalHasChangedError extends Error {
 // Stryker restore all
 
 type LocationFrameCaptureIntervalhasChangedConfigType = {
-  current?: VO.FrameCaptureIntervalMinutesType;
-  incoming: VO.FrameCaptureIntervalMinutesType;
+  current?: Facilities.VO.FrameCaptureIntervalMinutesType;
+  incoming: Facilities.VO.FrameCaptureIntervalMinutesType;
 };
 
 class LocationFrameCaptureIntervalHasChangedFactory extends bg.Invariant<LocationFrameCaptureIntervalhasChangedConfigType> {

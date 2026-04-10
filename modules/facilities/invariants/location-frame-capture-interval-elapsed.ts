@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 // Stryker disable all
 class LocationsFrameCaptureIntervalElapsedError extends Error {
@@ -14,7 +14,7 @@ class LocationsFrameCaptureIntervalElapsedError extends Error {
 type LocationFrameCaptureIntervalElapsedConfigType = {
   lastFrameCapturedAt?: tools.Timestamp;
   timestamp: tools.TimestampValueType;
-  frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutesType;
+  frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType;
 };
 
 class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFrameCaptureIntervalElapsedConfigType> {

@@ -1,7 +1,10 @@
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 export interface ListActiveLocationsRetentions {
   execute(): Promise<
-    ReadonlyArray<{ id: VO.LocationIdType; frameRetentionDurationDays: VO.FrameRetentionDurationDaysType }>
+    ReadonlyArray<{
+      id: Facilities.VO.LocationIdType;
+      frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDaysType;
+    }>
   >;
 }

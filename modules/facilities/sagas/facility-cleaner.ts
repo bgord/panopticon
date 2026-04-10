@@ -1,12 +1,9 @@
 import * as bg from "@bgord/bun";
-import * as Commands from "+facilities/commands";
-import * as Events from "+facilities/events";
-import type * as Ports from "+facilities/ports";
-import type * as Queries from "+facilities/queries";
+import * as Facilities from "+facilities";
 
-type AcceptedEvent = Events.FacilityDeletedEventType;
+type AcceptedEvent = Facilities.Events.FacilityDeletedEventType;
 
-type AcceptedCommand = Commands.LocationDeleteCommandType;
+type AcceptedCommand = Facilities.Commands.LocationDeleteCommandType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -14,28 +11,28 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<AcceptedCommand>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  ListFacilityLocationIdsQuery: Queries.ListFacilityLocationIds;
-  repo: Ports.LocationRepositoryPort;
+  ListFacilityLocationIdsQuery: Facilities.Queries.ListFacilityLocationIds;
+  repo: Facilities.Ports.LocationRepositoryPort;
 };
 
 export class FacilityCleaner {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Events.FACILITY_DELETED_EVENT,
+      Facilities.Events.FACILITY_DELETED_EVENT,
       deps.EventHandler.handle(this.onFacilityDeleteEvent.bind(this)),
     );
   }
   // Stryker restore all
 
-  async onFacilityDeleteEvent(event: Events.FacilityDeletedEventType) {
+  async onFacilityDeleteEvent(event: Facilities.Events.FacilityDeletedEventType) {
     const locationIds = await this.deps.ListFacilityLocationIdsQuery.execute(event.payload.facilityId);
 
     for (const locationId of locationIds) {
       const location = await this.deps.repo.load(locationId);
 
       const command = bg.command(
-        Commands.LocationDeleteCommand,
+        Facilities.Commands.LocationDeleteCommand,
         {
           revision: location.revision,
           payload: {

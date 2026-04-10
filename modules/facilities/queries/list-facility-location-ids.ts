@@ -1,5 +1,5 @@
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 export interface ListFacilityLocationIds {
-  execute(facilityId: VO.FacilityIdType): Promise<ReadonlyArray<VO.LocationIdType>>;
+  execute(facilityId: Facilities.VO.FacilityIdType): Promise<ReadonlyArray<Facilities.VO.LocationIdType>>;
 }

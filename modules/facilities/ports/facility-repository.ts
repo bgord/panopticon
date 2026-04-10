@@ -1,7 +1,6 @@
-import type { Facility } from "+facilities/aggregates";
-import type * as VO from "+facilities/value-objects";
+import type * as Facilities from "+facilities";
 
 export interface FacilityRepositoryPort {
-  load(id: VO.FacilityIdType): Promise<Facility>;
-  save(aggregate: Facility): Promise<void>;
+  load(id: Facilities.VO.FacilityIdType): Promise<Facilities.Aggregates.Facility>;
+  save(aggregate: Facilities.Aggregates.Facility): Promise<void>;
 }

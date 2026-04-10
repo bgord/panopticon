@@ -1,11 +1,9 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Commands from "+facilities/commands";
-import * as Events from "+facilities/events";
-import type * as Queries from "+facilities/queries";
+import * as Facilities from "+facilities";
 
-type AcceptedEvent = Events.LocationDeletedEventType;
-type AcceptedCommand = Commands.LocationDeleteCommandType;
+type AcceptedEvent = Facilities.Events.LocationDeletedEventType;
+type AcceptedCommand = Facilities.Commands.LocationDeleteCommandType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -15,7 +13,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
-  ListLocationFrameKeysQuery: Queries.ListLocationFrameKeys;
+  ListLocationFrameKeysQuery: Facilities.Queries.ListLocationFrameKeys;
 };
 
 type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
@@ -27,13 +25,13 @@ export class LocationCleaner {
     private readonly deps: Dependencies,
   ) {
     deps.EventBus.on(
-      Events.LOCATION_DELETED_EVENT,
+      Facilities.Events.LOCATION_DELETED_EVENT,
       deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
   }
   // Stryker restore all
 
-  async onLocationDeletedEvent(event: Events.LocationDeletedEventType) {
+  async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
     const keys = await this.deps.ListLocationFrameKeysQuery.execute(event.payload.locationId);
 
     const batches = tools.batch(keys, this.config.batch);
