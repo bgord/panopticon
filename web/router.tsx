@@ -38,6 +38,7 @@ export const homeRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
+  loader: async ({ context }) => ({ facilities: await API.Facility.getList(context.request) }),
 });
 
 /** @public */

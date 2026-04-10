@@ -50,7 +50,7 @@
             autocomplete="email"
             autocapitalize="none"
             spellcheck="false"
-            enterKeyHint="next"
+            enterkeyhint="next"
           />
         </div>
 
@@ -63,7 +63,7 @@
             type="password"
             placeholder="*********"
             autocomplete="new-password"
-            enterKeyHint="send"
+            enterkeyhint="send"
           />
         </div>
 
@@ -119,7 +119,7 @@
             if (response.ok) {
               form.reset();
               form.dataset.status = "success";
-              location.replace("/?filter=last_week&query=");
+              location.replace("/");
             } else {
               form.dataset.status = "error";
             }
