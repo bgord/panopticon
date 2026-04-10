@@ -66,7 +66,7 @@ const people = [
       }),
     );
 
-    const facilities = ["home", "work"].map((name) => ({
+    const facilities = ["Home", "Work"].map((name) => ({
       id: v.parse(Facilities.VO.FacilityId, di.Adapters.System.IdProvider.generate()),
       name: v.parse(Facilities.VO.FacilityName, name),
     }));
