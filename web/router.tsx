@@ -41,6 +41,12 @@ export const homeRoute = createRoute({
   loader: async ({ context }) => ({ facilities: await API.Facility.getList(context.request) }),
 });
 
+export const facilityRoute = createRoute({
+  path: "/facility/$facilityId",
+  getParentRoute: () => rootRoute,
+  component: lazyRouteComponent(() => import("./pages/facility"), "Facility"),
+});
+
 /** @public */
 export const profileRoute = createRoute({
   path: "/profile",
@@ -48,7 +54,7 @@ export const profileRoute = createRoute({
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, profileRoute]);
+const routeTree = rootRoute.addChildren([homeRoute, profileRoute, facilityRoute]);
 
 export function createRouter(context: RouterContext) {
   return new Router({
