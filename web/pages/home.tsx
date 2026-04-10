@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { homeRoute } from "../router";
 
 export function Home() {
@@ -12,7 +13,9 @@ export function Home() {
       <ul data-gap="5" data-stack="x">
         {facilities.map((facility) => (
           <li data-bg="neutral-800" data-p="12" data-stack="y" key={facility.id}>
-            {facility.name}
+            <Link className="c-link" params={{ facilityId: facility.id }} to="/facility/$facilityId">
+              {facility.name}
+            </Link>
           </li>
         ))}
       </ul>
