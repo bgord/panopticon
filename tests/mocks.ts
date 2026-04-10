@@ -457,6 +457,14 @@ export const location: Facilities.VO.LocationSnapshot = {
   lastFrameCapturedAt: T0.ms,
 };
 
+export const frame: Facilities.VO.FrameSnapshot = {
+  key: frameObjectKey,
+  facilityId,
+  locationId,
+  capturedAt: T0.ms,
+  etag: etag.get(),
+};
+
 export const IntentionalError = "intentional.error" as const;
 export const throwIntentionalError = () => {
   throw new Error(IntentionalError);

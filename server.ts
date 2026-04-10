@@ -75,6 +75,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }),
   );
   facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
+  facilities.get(
+    "/:facilityId/locations/:locationId/frames",
+    HTTP.Facilities.LocationListFrames({
+      ListLocationFramesQuery: Adapters.Facilities.ListLocationFramesQuery,
+    }),
+  );
   facilities.delete(
     "/:facilityId/delete",
     Tools.ShieldCaptcha.handle(),

@@ -9,6 +9,7 @@ import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
 import { ListFacilityLocationIds } from "./list-facility-location-ids.adapter";
 import { ListFacilityLocations } from "./list-facility-locations.adapter";
 import { ListLocationFrameKeys } from "./list-location-frame-keys.adapter";
+import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 
 type Dependencies = {
@@ -31,5 +32,6 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     ListExpiredLocationFramesQuery,
     ListFacilitiesForUserQuery,
     ListFacilityLocations,
+    ListLocationFramesQuery,
   };
 }
