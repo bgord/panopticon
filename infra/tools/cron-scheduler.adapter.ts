@@ -11,7 +11,7 @@ export async function createCronScheduler(
   const CronScheduler = new bg.CronSchedulerWithLoggerAdapter({ inner, ...deps });
 
   return {
-    [bg.NodeEnvironmentEnum.local]: CronScheduler,
+    [bg.NodeEnvironmentEnum.local]: inner,
     [bg.NodeEnvironmentEnum.test]: new bg.CronSchedulerNoopAdapter(),
     [bg.NodeEnvironmentEnum.staging]: CronScheduler,
     [bg.NodeEnvironmentEnum.production]: CronScheduler,
