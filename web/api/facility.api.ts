@@ -1,5 +1,6 @@
 import { absoluteUrl, Cookies } from "@bgord/ui";
 import type { ListFacilityLocationsResult } from "../../modules/facilities/queries/list-facility-locations";
+import type { ListLocationFramesResult } from "../../modules/facilities/queries/list-location-frames";
 import type { FacilitySnapshot } from "../../modules/facilities/value-objects/facility-snapshot";
 
 export class Facility {
@@ -20,6 +21,21 @@ export class Facility {
     params: { facilityId: string },
   ): Promise<ListFacilityLocationsResult | null> {
     const BASE = `/api/facilities/${params.facilityId}/locations`;
+
+    const url = absoluteUrl(BASE, request);
+    const headers = request ? { cookie: Cookies.extractFrom(request) } : undefined;
+
+    const response = await fetch(url, { headers, credentials: "include" });
+
+    if (!response?.ok) return null;
+    return response.json().catch();
+  }
+
+  static async getLocationFrameList(
+    request: Request | null,
+    params: { facilityId: string; locationId: string },
+  ): Promise<ListLocationFramesResult | null> {
+    const BASE = `/api/facilities/${params.facilityId}/locations/${params.locationId}/frames`;
 
     const url = absoluteUrl(BASE, request);
     const headers = request ? { cookie: Cookies.extractFrom(request) } : undefined;

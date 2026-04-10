@@ -19,7 +19,7 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
       .where(
         and(
           eq(Schema.locations.id, locationId),
-          eq(Schema.facilities.id, facilityId),
+          eq(Schema.locations.facilityId, facilityId),
           eq(Schema.locations.creatorId, userId),
         ),
       )
@@ -30,7 +30,7 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
     const frames = await db
       .select()
       .from(Schema.locationFrames)
-      .where(and(eq(Schema.locationFrames.locationId, locationId), eq(Schema.locations.creatorId, userId)))
+      .where(and(eq(Schema.locationFrames.locationId, locationId)))
       .orderBy(desc(Schema.locationFrames.capturedAt));
 
     return {

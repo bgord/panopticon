@@ -25,7 +25,11 @@ export function Facility() {
       <ul data-stack="y">
         {facilityLocations.locations.map((location) => (
           <li data-cross="center" data-gap="3" data-stack="x" key={location.id}>
-            <Link className="c-link" to="/">
+            <Link
+              className="c-link"
+              params={{ facilityId: location.facilityId, locationId: location.id }}
+              to="/facility/$facilityId/location/$locationId"
+            >
               {location.name}
             </Link>
 
