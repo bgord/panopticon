@@ -13,4 +13,5 @@ export * from "./frame-retention-duration.validation";
 export * from "./frame-side";
 export * from "./location-id";
 export * from "./location-name";
+export * from "./location-snapshot";
 export * from "./location-status";
