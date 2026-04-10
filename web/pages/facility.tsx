@@ -35,7 +35,7 @@ export function Facility() {
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 
-      <ul data-stack="y">
+      <ul data-gap="5" data-stack="y">
         {facilityLocations.locations.map((location) => (
           <li data-cross="center" data-gap="3" data-stack="x" key={location.id}>
             <Link
