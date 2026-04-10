@@ -26,6 +26,7 @@ export class FacilityProjector {
   async onFacilityCreatedEvent(event: Facilities.Events.FacilityCreatedEventType) {
     await db.insert(Schema.facilities).values({
       id: event.payload.facilityId,
+      revision: event.revision,
       creatorId: event.payload.creatorId,
       createdAt: event.createdAt,
       name: event.payload.facilityName,

@@ -35,6 +35,7 @@ export const facilities = sqliteTable(
   "facilities",
   {
     id: text("id", { length: 36 }).primaryKey(),
+    revision: integer("revision").notNull().default(0),
     name: text("name").notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
@@ -47,6 +48,7 @@ export const locations = sqliteTable(
   "locations",
   {
     id: text("id", { length: 36 }).primaryKey(),
+    revision: integer("revision").notNull().default(0),
     facilityId: text("facilityId", { length: 36 }).notNull(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     name: text("name").notNull(),

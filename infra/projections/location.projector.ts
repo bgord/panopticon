@@ -46,6 +46,7 @@ export class LocationProjector {
   async onLocationRegisteredEvent(event: Facilities.Events.LocationRegisteredEventType) {
     await db.insert(Schema.locations).values({
       id: event.payload.locationId,
+      revision: event.revision,
       facilityId: event.payload.facilityId,
       name: event.payload.locationName,
       creatorId: event.payload.creatorId,
@@ -62,7 +63,7 @@ export class LocationProjector {
   async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
     await db
       .update(Schema.locations)
-      .set({ lastFrameCapturedAt: event.payload.timestamp })
+      .set({ lastFrameCapturedAt: event.payload.timestamp, revision: event.revision })
       .where(eq(Schema.locations.id, event.payload.locationId));
   }
 
@@ -71,7 +72,10 @@ export class LocationProjector {
   ) {
     await db
       .update(Schema.locations)
-      .set({ frameCaptureIntervalMinutes: event.payload.frameCaptureIntervalMinutes })
+      .set({
+        frameCaptureIntervalMinutes: event.payload.frameCaptureIntervalMinutes,
+        revision: event.revision,
+      })
       .where(eq(Schema.locations.id, event.payload.locationId));
   }
 
@@ -80,21 +84,24 @@ export class LocationProjector {
   ) {
     await db
       .update(Schema.locations)
-      .set({ frameRetentionDurationDays: event.payload.frameRetentionDurationDays })
+      .set({ frameRetentionDurationDays: event.payload.frameRetentionDurationDays, revision: event.revision })
       .where(eq(Schema.locations.id, event.payload.locationId));
   }
 
   async onLocationArmedEvent(event: Facilities.Events.LocationArmedEventType) {
     await db
       .update(Schema.locations)
-      .set({ status: Facilities.VO.LocationStatusEnum.armed })
+      .set({
+        status: Facilities.VO.LocationStatusEnum.armed,
+        revision: event.revision,
+      })
       .where(eq(Schema.locations.id, event.payload.locationId));
   }
 
   async onLocationDisarmedEvent(event: Facilities.Events.LocationDisarmedEventType) {
     await db
       .update(Schema.locations)
-      .set({ status: Facilities.VO.LocationStatusEnum.disarmed })
+      .set({ status: Facilities.VO.LocationStatusEnum.disarmed, revision: event.revision })
       .where(eq(Schema.locations.id, event.payload.locationId));
   }
 }
