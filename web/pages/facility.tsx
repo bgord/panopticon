@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { facilityRoute } from "../router";
 
 export function Facility() {
@@ -13,13 +14,21 @@ export function Facility() {
 
   return (
     <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <h1 data-fs="lg">Facility {facilityLocations.facility.name}</h1>
+      <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 
-      <ul>
+      <ul data-stack="y">
         {facilityLocations.locations.map((location) => (
-          <li key={location.id}>{location.name}</li>
+          <li data-cross="center" data-gap="3" data-stack="x" key={location.id}>
+            <Link className="c-link" to="/">
+              {location.name}
+            </Link>
+
+            <div className="c-badge" data-ml="auto" data-variant="primary">
+              {location.status}
+            </div>
+          </li>
         ))}
       </ul>
     </main>

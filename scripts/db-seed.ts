@@ -84,7 +84,7 @@ const people = [
 
     const location = Facilities.Aggregates.Location.register(
       v.parse(Facilities.VO.LocationId, di.Adapters.System.IdProvider.generate()),
-      v.parse(Facilities.VO.LocationName, "entrance"),
+      v.parse(Facilities.VO.LocationName, "Door_entrance"),
       facilities[0]?.id as Facilities.VO.FacilityIdType,
       mocks.ingestionKeyHash,
       users[0]?.user.id as Auth.VO.UserIdType,
