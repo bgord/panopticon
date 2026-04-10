@@ -68,6 +68,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       ListFacilitiesForUserQuery: Adapters.Facilities.ListFacilitiesForUserQuery,
     }),
   );
+  facilities.get(
+    "/:facilityId/locations",
+    HTTP.Facilities.FacilityLocationList({
+      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocations,
+    }),
+  );
   facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
   facilities.delete(
     "/:facilityId/delete",

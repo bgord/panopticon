@@ -1,5 +1,4 @@
 // cspell:disable
-
 import { expect } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
@@ -441,6 +440,19 @@ export const facility: Facilities.VO.FacilitySnapshot = {
   creatorId: userId,
   createdAt: T0.ms,
   status: Facilities.VO.FacilityStatusEnum.active,
+};
+
+export const location: Facilities.VO.LocationSnapshot = {
+  id: locationId,
+  facilityId: facilityId,
+  creatorId: userId,
+  name: locationName,
+  status: Facilities.VO.LocationStatusEnum.disarmed,
+  ingestionKeyHash,
+  createdAt: T0.ms,
+  frameCaptureIntervalMinutes,
+  frameRetentionDurationDays,
+  lastFrameCapturedAt: T0.ms,
 };
 
 export const IntentionalError = "intentional.error" as const;
