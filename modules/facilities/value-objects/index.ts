@@ -1,5 +1,6 @@
 export * from "./facility-id";
 export * from "./facility-name";
+export * from "./facility-snapshot";
 export * from "./facility-status";
 export * from "./frame-capture-interval-minutes";
 export * from "./frame-capture-interval-minutes.validation";

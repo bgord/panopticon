@@ -1,5 +1,5 @@
 import { absoluteUrl, Cookies } from "@bgord/ui";
-import type { FacilitySnapshot } from "../../modules/facilities/queries/facility-list-for-user";
+import type { FacilitySnapshot } from "../../modules/facilities/value-objects/facility-snapshot";
 
 export class Facility {
   static async getList(request: Request | null): Promise<ReadonlyArray<FacilitySnapshot>> {

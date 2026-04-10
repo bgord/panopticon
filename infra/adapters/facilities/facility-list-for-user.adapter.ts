@@ -7,7 +7,7 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 class FacilityListForUserQueryDrizzle implements Facilities.Queries.FacilityListForUser {
-  async execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<Facilities.Queries.FacilitySnapshot>> {
+  async execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<Facilities.VO.FacilitySnapshot>> {
     const result = await db
       .select()
       .from(Schema.facilities)

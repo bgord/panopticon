@@ -435,7 +435,7 @@ export const anotherAuth = {
   options: {} as any,
 } as const;
 
-export const facility: Facilities.Queries.FacilitySnapshot = {
+export const facility: Facilities.VO.FacilitySnapshot = {
   id: facilityId,
   name: facilityName,
   creatorId: userId,
