@@ -1,0 +1,25 @@
+import * as bg from "@bgord/ui";
+import { useNavigate } from "@tanstack/react-router";
+import type { FacilitySnapshot } from "../../modules/facilities/value-objects/facility-snapshot";
+
+export function FacilityDelete(props: FacilitySnapshot) {
+  const navigate = useNavigate();
+
+  const mutation = bg.useMutation({
+    perform: async () =>
+      fetch(`/api/facilities/${props.id}/delete`, {
+        method: "DELETE",
+        credentials: "include",
+        headers: bg.WeakETag.fromRevision(props.revision),
+      }),
+    onSuccess: () => navigate({ to: "/" }),
+  });
+
+  return (
+    <form onSubmit={mutation.handleSubmit}>
+      <button className="c-button" disabled={mutation.isLoading} type="submit">
+        Remove
+      </button>
+    </form>
+  );
+}

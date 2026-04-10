@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { facilityRoute } from "../router";
+import * as Sections from "../sections";
 
 export function Facility() {
   const { facilityLocations } = facilityRoute.useLoaderData();
@@ -14,7 +15,10 @@ export function Facility() {
 
   return (
     <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
+      <div data-main="between" data-stack="x">
+        <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
+        <Sections.FacilityDelete {...facilityLocations.facility} />
+      </div>
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 
