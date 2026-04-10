@@ -29,21 +29,34 @@ describe(`GET ${url}`, async () => {
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
+  test("not found", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocations, "execute").mockResolvedValue(null);
+
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+
+    expect(response.status).toEqual(404);
+  });
+
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocations, "execute").mockResolvedValue([
-      mocks.location,
-    ]);
+    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocations, "execute").mockResolvedValue({
+      facility: mocks.facility,
+      locations: [mocks.location],
+    });
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual([
-      {
-        ...mocks.location,
-        createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(mocks.facility.createdAt)),
-      },
-    ]);
+    expect(json).toEqual({
+      facility: mocks.facility,
+      locations: [
+        {
+          ...mocks.location,
+          createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(mocks.facility.createdAt)),
+        },
+      ],
+    });
   });
 });

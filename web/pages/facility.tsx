@@ -1,15 +1,24 @@
 import { facilityRoute } from "../router";
 
 export function Facility() {
-  const params = facilityRoute.useParams();
-  const { locations } = facilityRoute.useLoaderData();
+  const { facilityLocations } = facilityRoute.useLoaderData();
+
+  if (!facilityLocations) {
+    return (
+      <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
+        <div>Not found</div>
+      </main>
+    );
+  }
 
   return (
     <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <h1 data-fs="lg">Facility {params.facilityId}</h1>
+      <h1 data-fs="lg">Facility {facilityLocations.facility.name}</h1>
+
+      {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 
       <ul>
-        {locations.map((location) => (
+        {facilityLocations.locations.map((location) => (
           <li key={location.id}>{location.name}</li>
         ))}
       </ul>

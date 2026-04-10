@@ -46,7 +46,7 @@ export const facilityRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/facility"), "Facility"),
   loader: async ({ context, params }) => ({
-    locations: await API.Facility.getLocationList(context.request, params),
+    facilityLocations: await API.Facility.getLocationList(context.request, params),
   }),
 });
 

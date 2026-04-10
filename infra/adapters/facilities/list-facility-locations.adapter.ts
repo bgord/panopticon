@@ -11,30 +11,47 @@ class ListFacilityLocationsDrizzle implements Facilities.Queries.ListFacilityLoc
   async execute(
     userId: Auth.VO.UserIdType,
     facilityId: Facilities.VO.FacilityIdType,
-  ): Promise<ReadonlyArray<Facilities.VO.LocationSnapshot>> {
+  ): Promise<Facilities.Queries.ListFacilityLocationsResult | null> {
+    const facilities = await db
+      .select()
+      .from(Schema.facilities)
+      .where(and(eq(Schema.facilities.id, facilityId), eq(Schema.facilities.creatorId, userId)))
+      .limit(1);
+
+    if (!facilities[0]) return null;
+
     const locations = await db
       .select()
       .from(Schema.locations)
       .where(and(eq(Schema.locations.facilityId, facilityId), eq(Schema.locations.creatorId, userId)));
 
-    return locations.map((location) => ({
-      ...location,
-      id: v.parse(Facilities.VO.LocationId, location.id),
-      facilityId: v.parse(Facilities.VO.FacilityId, location.facilityId),
-      name: v.parse(Facilities.VO.LocationName, location.name),
-      status: location.status as Facilities.VO.LocationStatusEnum,
-      ingestionKeyHash: v.parse(bg.HashValue, location.ingestionKeyHash),
-      createdAt: v.parse(tools.TimestampValue, location.createdAt),
-      frameCaptureIntervalMinutes: location.frameCaptureIntervalMinutes
-        ? v.parse(Facilities.VO.FrameCaptureIntervalMinutes, location.frameCaptureIntervalMinutes)
-        : null,
-      frameRetentionDurationDays: location.frameRetentionDurationDays
-        ? v.parse(Facilities.VO.FrameRetentionDurationDays, location.frameRetentionDurationDays)
-        : null,
-      lastFrameCapturedAt: location.lastFrameCapturedAt
-        ? v.parse(tools.TimestampValue, location.lastFrameCapturedAt)
-        : null,
-    }));
+    return {
+      facility: {
+        id: v.parse(Facilities.VO.FacilityId, facilities[0].id),
+        name: v.parse(Facilities.VO.FacilityName, facilities[0].name),
+        creatorId: facilities[0].creatorId,
+        createdAt: v.parse(tools.TimestampValue, facilities[0].createdAt),
+        status: facilities[0].status as Facilities.VO.FacilityStatusEnum,
+      },
+      locations: locations.map((location) => ({
+        ...location,
+        id: v.parse(Facilities.VO.LocationId, location.id),
+        facilityId: v.parse(Facilities.VO.FacilityId, location.facilityId),
+        name: v.parse(Facilities.VO.LocationName, location.name),
+        status: location.status as Facilities.VO.LocationStatusEnum,
+        ingestionKeyHash: v.parse(bg.HashValue, location.ingestionKeyHash),
+        createdAt: v.parse(tools.TimestampValue, location.createdAt),
+        frameCaptureIntervalMinutes: location.frameCaptureIntervalMinutes
+          ? v.parse(Facilities.VO.FrameCaptureIntervalMinutes, location.frameCaptureIntervalMinutes)
+          : null,
+        frameRetentionDurationDays: location.frameRetentionDurationDays
+          ? v.parse(Facilities.VO.FrameRetentionDurationDays, location.frameRetentionDurationDays)
+          : null,
+        lastFrameCapturedAt: location.lastFrameCapturedAt
+          ? v.parse(tools.TimestampValue, location.lastFrameCapturedAt)
+          : null,
+      })),
+    };
   }
 }
 

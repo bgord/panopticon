@@ -1,6 +1,6 @@
 import { absoluteUrl, Cookies } from "@bgord/ui";
+import type { ListFacilityLocationsResult } from "../../modules/facilities/queries/list-facility-locations";
 import type { FacilitySnapshot } from "../../modules/facilities/value-objects/facility-snapshot";
-import type { LocationSnapshot } from "../../modules/facilities/value-objects/location-snapshot";
 
 export class Facility {
   static async getList(request: Request | null): Promise<ReadonlyArray<FacilitySnapshot>> {
@@ -18,7 +18,7 @@ export class Facility {
   static async getLocationList(
     request: Request | null,
     params: { facilityId: string },
-  ): Promise<ReadonlyArray<LocationSnapshot>> {
+  ): Promise<ListFacilityLocationsResult | null> {
     const BASE = `/api/facilities/${params.facilityId}/locations`;
 
     const url = absoluteUrl(BASE, request);
@@ -26,7 +26,7 @@ export class Facility {
 
     const response = await fetch(url, { headers, credentials: "include" });
 
-    if (!response?.ok) return [];
+    if (!response?.ok) return null;
     return response.json().catch();
   }
 }
