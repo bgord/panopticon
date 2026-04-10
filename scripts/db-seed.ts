@@ -1,11 +1,14 @@
 import * as bg from "@bgord/bun";
 import { eq } from "drizzle-orm";
+import * as v from "valibot";
 import * as Auth from "+auth";
+import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { db } from "+infra/db";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as Schema from "+infra/schema";
+import * as mocks from "../tests/mocks";
 
 const tables = [
   Schema.events,
@@ -20,7 +23,7 @@ const tables = [
   Schema.verifications,
 ];
 
-const users = [
+const people = [
   { email: "admin@example.com", password: "1234567890" },
   { email: "user@example.com", password: "1234567890" },
 ];
@@ -37,13 +40,16 @@ const users = [
   const correlationId = di.Adapters.System.IdProvider.generate();
 
   await bg.CorrelationStorage.run(correlationId, async () => {
-    await Promise.all(
-      users.map(async (user, index) => {
+    const users = await Promise.all(
+      people.map(async (person, index) => {
         const result = await di.Tools.Auth.config.api.signUpEmail({
-          body: { email: user.email, name: user.email, password: user.password },
+          body: { email: person.email, name: person.email, password: person.password },
         });
 
-        await db.update(Schema.users).set({ emailVerified: true }).where(eq(Schema.users.email, user.email));
+        await db
+          .update(Schema.users)
+          .set({ emailVerified: true })
+          .where(eq(Schema.users.email, person.email));
 
         const event = bg.event(
           Auth.Events.AccountCreatedEvent,
@@ -59,6 +65,33 @@ const users = [
         return result;
       }),
     );
+
+    const facilities = ["home", "work"].map((name) => ({
+      id: v.parse(Facilities.VO.FacilityId, di.Adapters.System.IdProvider.generate()),
+      name: v.parse(Facilities.VO.FacilityName, name),
+    }));
+
+    for (const row of facilities) {
+      const facility = Facilities.Aggregates.Facility.create(
+        row.id,
+        row.name,
+        users[0]?.user.id as Auth.VO.UserIdType,
+        di.Adapters.System,
+      );
+
+      await di.Tools.EventStore.save(facility.pullEvents());
+    }
+
+    const location = Facilities.Aggregates.Location.register(
+      v.parse(Facilities.VO.LocationId, di.Adapters.System.IdProvider.generate()),
+      v.parse(Facilities.VO.LocationName, "entrance"),
+      facilities[0]?.id as Facilities.VO.FacilityIdType,
+      mocks.ingestionKeyHash,
+      users[0]?.user.id as Auth.VO.UserIdType,
+      di.Adapters.System,
+    );
+
+    await di.Tools.EventStore.save(location.pullEvents());
 
     process.exit(0);
   });
