@@ -1,9 +1,11 @@
+import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { facilityRoute } from "../router";
 import * as Sections from "../sections";
 
 export function Facility() {
   const { facilityLocations } = facilityRoute.useLoaderData();
+  const locationRegister = bg.useToggle({ name: "location-register" });
 
   if (!facilityLocations) {
     return (
@@ -15,10 +17,21 @@ export function Facility() {
 
   return (
     <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <div data-main="between" data-stack="x">
+      <div data-gap="5" data-stack="x">
         <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
+        <button
+          className="c-button"
+          data-ml="auto"
+          data-variant="bare"
+          onClick={locationRegister.toggle}
+          type="button"
+        >
+          Add location
+        </button>
         <Sections.FacilityDelete {...facilityLocations.facility} />
       </div>
+
+      {locationRegister.on && <Sections.LocationRegister {...facilityLocations.facility} />}
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 

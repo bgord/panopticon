@@ -15,21 +15,23 @@ export function Location() {
 
   return (
     <main data-gap="3" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <div data-cross="center" data-gap="8" data-stack="x">
+      <Link
+        className="c-link"
+        params={{ facilityId: locationFrames.location.facilityId }}
+        to="/facility/$facilityId"
+      >
+        {"< Go to facility"}
+      </Link>
+      <div data-cross="center" data-gap="3" data-stack="x">
+        <div className="c-badge" data-variant="outline">
+          {locationFrames.location.status}
+        </div>
         <h1 data-fs="lg" data-mr="auto">
           {locationFrames.location.name}
         </h1>
 
         <Sections.LocationDelete {...locationFrames.location} />
       </div>
-
-      <Link
-        className="c-link"
-        params={{ facilityId: locationFrames.location.facilityId }}
-        to="/facility/$facilityId"
-      >
-        Go to facility
-      </Link>
 
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">

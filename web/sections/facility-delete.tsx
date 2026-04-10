@@ -17,7 +17,14 @@ export function FacilityDelete(props: FacilitySnapshot) {
 
   return (
     <form onSubmit={mutation.handleSubmit}>
-      <button className="c-button" disabled={mutation.isLoading} type="submit">
+      <button
+        className="c-button"
+        data-bg="danger-900"
+        data-color="danger-400"
+        data-variant="secondary"
+        disabled={mutation.isLoading}
+        type="submit"
+      >
         Remove
       </button>
     </form>
