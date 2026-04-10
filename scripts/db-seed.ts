@@ -7,7 +7,27 @@ import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as Schema from "+infra/schema";
 
+const tables = [
+  Schema.events,
+  Schema.facilities,
+  Schema.locations,
+  Schema.locationFrames,
+  Schema.history,
+  Schema.userPreferences,
+  Schema.accounts,
+  Schema.users,
+  Schema.sessions,
+  Schema.verifications,
+];
+
+const users = [
+  { email: "admin@example.com", password: "1234567890" },
+  { email: "user@example.com", password: "1234567890" },
+];
+
 (async function main() {
+  for (const table of tables) await db.delete(table);
+
   const di = await bootstrap();
 
   registerEventHandlers(di);
@@ -17,32 +37,8 @@ import * as Schema from "+infra/schema";
   const correlationId = di.Adapters.System.IdProvider.generate();
 
   await bg.CorrelationStorage.run(correlationId, async () => {
-    await db.delete(Schema.events);
-    console.log("[x] Cleared events");
-
-    await db.delete(Schema.history);
-    console.log("[x] Cleared history");
-
-    await db.delete(Schema.userPreferences);
-    console.log("[x] Cleared userPreferences");
-
-    await db.delete(Schema.accounts);
-    console.log("[x] Cleared accounts");
-
-    await db.delete(Schema.users);
-    console.log("[x] Cleared users");
-
-    await db.delete(Schema.sessions);
-    console.log("[x] Cleared sessions");
-
-    await db.delete(Schema.verifications);
-    console.log("[x] Cleared verifications");
-
     await Promise.all(
-      [
-        { email: "admin@example.com", password: "1234567890" },
-        { email: "user@example.com", password: "1234567890" },
-      ].map(async (user, index) => {
+      users.map(async (user, index) => {
         const result = await di.Tools.Auth.config.api.signUpEmail({
           body: { email: user.email, name: user.email, password: user.password },
         });
