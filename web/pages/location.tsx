@@ -30,6 +30,10 @@ export function Location() {
           {locationFrames.location.name}
         </h1>
 
+        {locationFrames.location.status === "disarmed" && (
+          <Sections.LocationArm {...locationFrames.location} />
+        )}
+
         <Sections.LocationDelete {...locationFrames.location} />
       </div>
 
