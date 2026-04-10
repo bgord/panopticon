@@ -12,7 +12,7 @@ export function registerCronTasks({ Tools, Adapters }: BootstrapType) {
   const JobWorker = CronTaskHandler.handle(
     bg.JobWorker(
       { label: "Job queue", cron: bg.CronExpressionSchedules.EVERY_MINUTE, limit: tools.Int.positive(1) },
-      { queue: Tools.JobQueue },
+      { JobQueue: Tools.JobQueue },
     ),
   );
 
