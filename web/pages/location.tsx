@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { locationRoute } from "../router";
+import * as Sections from "../sections";
 
 export function Location() {
   const { locationFrames } = locationRoute.useLoaderData();
@@ -13,22 +14,30 @@ export function Location() {
   }
 
   return (
-    <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <div data-main="between" data-stack="x">
-        <h1 data-fs="lg">{locationFrames.location.name}</h1>
+    <main data-gap="3" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
+      <div data-cross="center" data-gap="8" data-stack="x">
+        <h1 data-fs="lg" data-mr="auto">
+          {locationFrames.location.name}
+        </h1>
 
-        <Link
-          className="c-link"
-          params={{ facilityId: locationFrames.location.facilityId }}
-          to="/facility/$facilityId"
-        >
-          Back
-        </Link>
+        <Sections.LocationDelete {...locationFrames.location} />
       </div>
 
-      {locationFrames.frames.length === 0 && <div data-color="neutral-500">No frames</div>}
+      <Link
+        className="c-link"
+        params={{ facilityId: locationFrames.location.facilityId }}
+        to="/facility/$facilityId"
+      >
+        Go to facility
+      </Link>
 
-      <ul data-stack="y">
+      {locationFrames.frames.length === 0 && (
+        <div data-color="neutral-500" data-mt="5">
+          No frames
+        </div>
+      )}
+
+      <ul data-mt="5" data-stack="y">
         {locationFrames.frames.map((location) => (
           <li data-cross="center" data-gap="3" data-stack="x" key={location.key}>
             frame
