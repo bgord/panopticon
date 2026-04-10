@@ -9,7 +9,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
-  ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;
+  ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
 };
 
 type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;

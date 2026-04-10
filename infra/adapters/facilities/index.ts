@@ -6,9 +6,9 @@ import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facil
 import { ListActiveLocationsRetentionsQuery } from "./list-active-locations-retentions.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
 import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
-import { ListFacilityLocationIds } from "./list-facility-location-ids.adapter";
-import { ListFacilityLocations } from "./list-facility-locations.adapter";
-import { ListLocationFrameKeys } from "./list-location-frame-keys.adapter";
+import { ListFacilityLocationIdsQuery } from "./list-facility-location-ids.adapter";
+import { ListFacilityLocationsQuery } from "./list-facility-locations.adapter";
+import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 
@@ -26,12 +26,12 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     LocationRepository: createLocationRepository(deps),
     GetFacilityCounterPerUserQuery,
     GetLocationCountPerFacilityQuery,
-    ListFacilityLocationIds,
-    ListLocationFrameKeys,
+    ListFacilityLocationIdsQuery,
+    ListLocationFrameKeysQuery,
     ListActiveLocationsRetentionsQuery,
     ListExpiredLocationFramesQuery,
     ListFacilitiesForUserQuery,
-    ListFacilityLocations,
+    ListFacilityLocationsQuery,
     ListLocationFramesQuery,
   };
 }

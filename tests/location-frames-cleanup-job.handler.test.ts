@@ -17,7 +17,7 @@ describe("LocationFramesCleanupJobHandler", async () => {
   const handler = Facilities.JobHandlers.LocationFramesCleanupJobHandler(config, {
     ...di.Tools,
     ...di.Adapters.System,
-    ListExpiredLocationFrames: di.Adapters.Facilities.ListExpiredLocationFramesQuery,
+    ListExpiredLocationFramesQuery: di.Adapters.Facilities.ListExpiredLocationFramesQuery,
   });
 
   test("one frame", async () => {

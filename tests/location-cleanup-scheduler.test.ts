@@ -9,7 +9,7 @@ describe("LocationCleanupScheduler", async () => {
   const policy = new Facilities.Policies.LocationCleanupScheduler({
     ...di.Tools,
     ...di.Adapters.System,
-    ListActiveLocationsRetentions: di.Adapters.Facilities.ListActiveLocationsRetentionsQuery,
+    ListActiveLocationsRetentionsQuery: di.Adapters.Facilities.ListActiveLocationsRetentionsQuery,
   });
 
   test("onHourHasPassedEvent", async () => {

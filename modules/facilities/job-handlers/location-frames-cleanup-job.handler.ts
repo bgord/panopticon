@@ -14,13 +14,13 @@ type Dependencies = {
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
-  ListExpiredLocationFrames: Facilities.Queries.ListExpiredLocationFrames;
+  ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
 };
 
 export const LocationFramesCleanupJobHandler =
   (config: Config, deps: Dependencies) =>
   async (job: Facilities.Jobs.LocationFramesCleanupJobType): Promise<void> => {
-    const frames = await deps.ListExpiredLocationFrames.execute(
+    const frames = await deps.ListExpiredLocationFramesQuery.execute(
       job.payload.locationId,
       job.payload.cutoff,
       config.limit,

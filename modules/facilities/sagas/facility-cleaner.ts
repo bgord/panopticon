@@ -14,7 +14,7 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<AcceptedCommand>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  ListFacilityLocationIds: Queries.ListFacilityLocationIds;
+  ListFacilityLocationIdsQuery: Queries.ListFacilityLocationIds;
   repo: Ports.LocationRepositoryPort;
 };
 
@@ -29,7 +29,7 @@ export class FacilityCleaner {
   // Stryker restore all
 
   async onFacilityDeleteEvent(event: Events.FacilityDeletedEventType) {
-    const locationIds = await this.deps.ListFacilityLocationIds.execute(event.payload.facilityId);
+    const locationIds = await this.deps.ListFacilityLocationIdsQuery.execute(event.payload.facilityId);
 
     for (const locationId of locationIds) {
       const location = await this.deps.repo.load(locationId);

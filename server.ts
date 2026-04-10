@@ -71,7 +71,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.get(
     "/:facilityId/locations",
     HTTP.Facilities.FacilityLocationList({
-      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocations,
+      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
     }),
   );
   facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));

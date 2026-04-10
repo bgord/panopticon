@@ -7,7 +7,7 @@ import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListFacilityLocationsDrizzle implements Facilities.Queries.ListFacilityLocations {
+class ListFacilityLocationsQueryDrizzle implements Facilities.Queries.ListFacilityLocations {
   async execute(
     userId: Auth.VO.UserIdType,
     facilityId: Facilities.VO.FacilityIdType,
@@ -57,4 +57,4 @@ class ListFacilityLocationsDrizzle implements Facilities.Queries.ListFacilityLoc
   }
 }
 
-export const ListFacilityLocations = new ListFacilityLocationsDrizzle();
+export const ListFacilityLocationsQuery = new ListFacilityLocationsQueryDrizzle();

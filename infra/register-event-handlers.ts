@@ -19,18 +19,18 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   // Sagas
   new Facilities.Sagas.FacilityCleaner({
     ...deps,
-    ListFacilityLocationIds: Adapters.Facilities.ListFacilityLocationIds,
+    ListFacilityLocationIdsQuery: Adapters.Facilities.ListFacilityLocationIdsQuery,
     repo: Adapters.Facilities.LocationRepository,
   });
 
   // Policies
   new Facilities.Policies.LocationCleaner(
     { batch: tools.Int.positive(10), interval: tools.Duration.Ms(300) },
-    { ...deps, ListLocationFrameKeys: Adapters.Facilities.ListLocationFrameKeys },
+    { ...deps, ListLocationFrameKeysQuery: Adapters.Facilities.ListLocationFrameKeysQuery },
   );
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
-    ListActiveLocationsRetentions: Adapters.Facilities.ListActiveLocationsRetentionsQuery,
+    ListActiveLocationsRetentionsQuery: Adapters.Facilities.ListActiveLocationsRetentionsQuery,
   });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }

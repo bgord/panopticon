@@ -5,12 +5,12 @@ type Dependencies = {
   repo: Facilities.Ports.FacilityRepositoryPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  GetFacilityCountPerUser: Facilities.Queries.GetFacilityCountPerUser;
+  GetFacilityCountPerUserQuery: Facilities.Queries.GetFacilityCountPerUser;
 };
 
 export const handleFacilityCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
-    const count = await deps.GetFacilityCountPerUser.execute(command.payload.creatorId);
+    const count = await deps.GetFacilityCountPerUserQuery.execute(command.payload.creatorId);
 
     Facilities.Invariants.FacilitiesPerUserLimit.enforce({ count });
 

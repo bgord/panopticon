@@ -31,7 +31,7 @@ describe(`GET ${url}`, async () => {
 
   test("not found", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocations, "execute").mockResolvedValue(null);
+    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocationsQuery, "execute").mockResolvedValue(null);
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 
@@ -40,7 +40,7 @@ describe(`GET ${url}`, async () => {
 
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
-    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocations, "execute").mockResolvedValue({
+    using __ = spyOn(di.Adapters.Facilities.ListFacilityLocationsQuery, "execute").mockResolvedValue({
       facility: mocks.facility,
       locations: [mocks.location],
     });

@@ -5,7 +5,7 @@ import type * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListLocationFrameKeysDrizzle implements Facilities.Queries.ListLocationFrameKeys {
+class ListLocationFrameKeysQueryDrizzle implements Facilities.Queries.ListLocationFrameKeys {
   async execute(locationId: Facilities.VO.LocationIdType): Promise<Array<tools.ObjectKeyType>> {
     const frames = await db
       .select({ key: Schema.locationFrames.key })
@@ -16,4 +16,4 @@ class ListLocationFrameKeysDrizzle implements Facilities.Queries.ListLocationFra
   }
 }
 
-export const ListLocationFrameKeys = new ListLocationFrameKeysDrizzle();
+export const ListLocationFrameKeysQuery = new ListLocationFrameKeysQueryDrizzle();

@@ -6,7 +6,7 @@ type Dependencies = {
   LocationRepo: Facilities.Ports.LocationRepositoryPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
-  GetLocationCountPerFacility: Facilities.Queries.GetLocationCountPerFacility;
+  GetLocationCountPerFacilityQuery: Facilities.Queries.GetLocationCountPerFacility;
 };
 
 export const handleLocationRegisterCommand =
@@ -14,7 +14,7 @@ export const handleLocationRegisterCommand =
     const facility = await deps.FacilityRepo.load(command.payload.facilityId);
     facility.ensureOwnedBy(command.payload.creatorId);
 
-    const count = await deps.GetLocationCountPerFacility.execute(facility.id);
+    const count = await deps.GetLocationCountPerFacilityQuery.execute(facility.id);
     Facilities.Invariants.LocationsPerFacilityLimit.enforce({ count });
 
     const location = Facilities.Aggregates.Location.register(

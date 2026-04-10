@@ -19,14 +19,14 @@ describe("LocationCleaner", async () => {
     {
       ...di.Adapters.System,
       ...di.Tools,
-      ListLocationFrameKeys: di.Adapters.Facilities.ListLocationFrameKeys,
+      ListLocationFrameKeysQuery: di.Adapters.Facilities.ListLocationFrameKeysQuery,
     },
   );
 
   test("onLocationDeletedEvent - single batch", async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
-    using _ = spyOn(di.Adapters.Facilities.ListLocationFrameKeys, "execute").mockResolvedValue([
+    using _ = spyOn(di.Adapters.Facilities.ListLocationFrameKeysQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
     ]);
 
@@ -43,7 +43,7 @@ describe("LocationCleaner", async () => {
   test("onLocationDeletedEvent - two batches", async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
-    using _ = spyOn(di.Adapters.Facilities.ListLocationFrameKeys, "execute").mockResolvedValue([
+    using _ = spyOn(di.Adapters.Facilities.ListLocationFrameKeysQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
       mocks.frameObjectKey,
     ]);

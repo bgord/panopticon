@@ -11,7 +11,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
-  ListActiveLocationsRetentions: Facilities.Queries.ListActiveLocationsRetentions;
+  ListActiveLocationsRetentionsQuery: Facilities.Queries.ListActiveLocationsRetentions;
 };
 
 export class LocationCleanupScheduler {
@@ -25,7 +25,7 @@ export class LocationCleanupScheduler {
   // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
-    const locations = await this.deps.ListActiveLocationsRetentions.execute();
+    const locations = await this.deps.ListActiveLocationsRetentionsQuery.execute();
 
     for (const location of locations) {
       const job = bg.job(

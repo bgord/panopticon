@@ -15,7 +15,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
-  ListLocationFrameKeys: Queries.ListLocationFrameKeys;
+  ListLocationFrameKeysQuery: Queries.ListLocationFrameKeys;
 };
 
 type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
@@ -34,7 +34,7 @@ export class LocationCleaner {
   // Stryker restore all
 
   async onLocationDeletedEvent(event: Events.LocationDeletedEventType) {
-    const keys = await this.deps.ListLocationFrameKeys.execute(event.payload.locationId);
+    const keys = await this.deps.ListLocationFrameKeysQuery.execute(event.payload.locationId);
 
     const batches = tools.batch(keys, this.config.batch);
 
