@@ -6,7 +6,7 @@ import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class FacilityListForUserQueryDrizzle implements Facilities.Queries.FacilityListForUser {
+class ListFacilitiesForUserQueryDrizzle implements Facilities.Queries.ListFacilitiesForUser {
   async execute(userId: Auth.VO.UserIdType): Promise<ReadonlyArray<Facilities.VO.FacilitySnapshot>> {
     const result = await db
       .select()
@@ -24,4 +24,4 @@ class FacilityListForUserQueryDrizzle implements Facilities.Queries.FacilityList
   }
 }
 
-export const FacilityListForUserQuery = new FacilityListForUserQueryDrizzle();
+export const ListFacilitiesForUserQuery = new ListFacilitiesForUserQueryDrizzle();

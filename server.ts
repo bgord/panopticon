@@ -65,7 +65,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.get(
     "/list",
     HTTP.Facilities.FacilityListForUser({
-      FacilityListForUser: Adapters.Facilities.FacilityListForUserQuery,
+      ListFacilitiesForUserQuery: Adapters.Facilities.ListFacilitiesForUserQuery,
     }),
   );
   facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
