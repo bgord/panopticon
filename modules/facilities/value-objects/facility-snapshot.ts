@@ -4,6 +4,7 @@ import type * as Facilities from "+facilities";
 
 export type FacilitySnapshot = {
   id: Facilities.VO.FacilityIdType;
+  revision: tools.RevisionValueType;
   status: Facilities.VO.FacilityStatusEnum;
   name: Facilities.VO.FacilityNameType;
   createdAt: tools.TimestampValueType;

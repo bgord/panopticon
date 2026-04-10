@@ -28,6 +28,7 @@ class ListFacilityLocationsDrizzle implements Facilities.Queries.ListFacilityLoc
     return {
       facility: {
         id: v.parse(Facilities.VO.FacilityId, facilities[0].id),
+        revision: facilities[0].revision,
         name: v.parse(Facilities.VO.FacilityName, facilities[0].name),
         creatorId: facilities[0].creatorId,
         createdAt: v.parse(tools.TimestampValue, facilities[0].createdAt),

@@ -436,6 +436,7 @@ export const anotherAuth = {
 
 export const facility: Facilities.VO.FacilitySnapshot = {
   id: facilityId,
+  revision: revision.value,
   name: facilityName,
   creatorId: userId,
   createdAt: T0.ms,
@@ -444,6 +445,7 @@ export const facility: Facilities.VO.FacilitySnapshot = {
 
 export const location: Facilities.VO.LocationSnapshot = {
   id: locationId,
+  revision: revision.value,
   facilityId: facilityId,
   creatorId: userId,
   name: locationName,

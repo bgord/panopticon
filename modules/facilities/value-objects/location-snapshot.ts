@@ -5,6 +5,7 @@ import type * as Facilities from "+facilities";
 
 export type LocationSnapshot = {
   id: Facilities.VO.LocationIdType;
+  revision: tools.RevisionValueType;
   facilityId: Facilities.VO.FacilityIdType;
   creatorId: Auth.VO.UserIdType;
   name: Facilities.VO.LocationNameType;

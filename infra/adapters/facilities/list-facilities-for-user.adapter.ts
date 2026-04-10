@@ -16,6 +16,7 @@ class ListFacilitiesForUserQueryDrizzle implements Facilities.Queries.ListFacili
 
     return result.map((facility) => ({
       id: v.parse(Facilities.VO.FacilityId, facility.id),
+      revision: facility.revision,
       name: v.parse(Facilities.VO.FacilityName, facility.name),
       creatorId: facility.creatorId,
       createdAt: v.parse(tools.TimestampValue, facility.createdAt),
