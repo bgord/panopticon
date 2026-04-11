@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import { Hono } from "hono";
 import { HTTP } from "+app";
 import * as Facilities from "+facilities";
@@ -49,6 +50,17 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     ).handle(),
   );
   // =============================
+
+  // SSE
+  server.get(
+    "/sse",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    ...new bg.SseHonoHandler(
+      { keepalive: tools.Duration.Seconds(5) },
+      { registry: Tools.SseRegistry, HashContent: Tools.HashContent },
+    ).handle(),
+  );
 
   //Translations =================
   server.get(
