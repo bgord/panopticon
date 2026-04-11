@@ -129,19 +129,25 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }).handle(),
     HTTP.Facilities.LocationFrameCapture({ ...deps, HashContent }),
   );
+  server.get(
+    "/digest",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    HTTP.Facilities.LocationFrameGet(deps),
+  );
 
   //Preferences =================
   server.post(
     "/preferences/user-language/update",
-    Tools.Auth.ShieldAuth.attach,
     Tools.ShieldCaptcha.handle(),
+    Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     HTTP.Preferences.UpdateUserLanguage(deps),
   );
   server.post(
     "/preferences/profile-avatar/update",
-    Tools.Auth.ShieldAuth.attach,
     Tools.ShieldCaptcha.handle(),
+    Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     new bg.FileUploaderHonoMiddleware({
       field: "file",
@@ -158,9 +164,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   );
   server.delete(
     "/preferences/profile-avatar",
+    Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    Tools.ShieldCaptcha.handle(),
     HTTP.Preferences.RemoveProfileAvatar(deps),
   );
   // =============================

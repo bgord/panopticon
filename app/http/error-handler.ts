@@ -19,6 +19,7 @@ const validationErrors = [
   bg.HashValueError.InvalidHex,
   bg.History.VO.HistorySubjectError.TooLong,
   bg.UUIDError.Type,
+  tools.ObjectKeyError.Type,
   tools.LanguageError.Type,
   tools.TimestampValueError.Invalid,
 ] as Array<string>;

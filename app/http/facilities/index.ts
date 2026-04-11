@@ -7,6 +7,7 @@ export * from "./location-delete";
 export * from "./location-disarm";
 export * from "./location-frame-capture";
 export * from "./location-frame-capture-interval-change";
+export * from "./location-frame-get";
 export * from "./location-frame-retention-duration-change";
 export * from "./location-list-frames";
 export * from "./location-register";
