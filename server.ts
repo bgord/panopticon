@@ -11,7 +11,6 @@ import type { BootstrapType } from "+infra/bootstrap";
 export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
-  const HashContent = new bg.HashContentSha256Strategy();
   const CacheRepository = new bg.CacheRepositoryNodeCacheAdapter({ type: "infinite" });
   const CacheResolver = new bg.CacheResolverSimpleStrategy({ CacheRepository });
 
@@ -27,7 +26,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
           httpLogger: { skip: ["/api/translations", "/api/profile-avatar/get", "/api/auth/get-session"] },
           I18n: { languages, strategies: [new bg.LanguageDetectorCookieStrategy("language")] },
         },
-        { ...Adapters.System, ...Tools, HashContent, CacheResolver },
+        { ...Adapters.System, ...Tools, CacheResolver },
       ),
     )
     .use(Tools.ShieldSecurity.handle());
@@ -101,7 +100,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.post(
     "/:facilityId/locations/register",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationRegister({ ...deps, HashContent }),
+    HTTP.Facilities.LocationRegister(deps),
   );
   facilities.delete(
     "/:facilityId/locations/:locationId/delete",
@@ -139,7 +138,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
       maxSize: Facilities.VO.FrameMaxSize,
     }).handle(),
-    HTTP.Facilities.LocationFrameCapture({ ...deps, HashContent }),
+    HTTP.Facilities.LocationFrameCapture(deps),
   );
   server.get(
     "/digest",

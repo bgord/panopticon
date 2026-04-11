@@ -2,13 +2,12 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type { EnvironmentResultType } from "+infra/env";
 
-type Dependencies = { Clock: bg.ClockPort };
+type Dependencies = { Clock: bg.ClockPort; HashContent: bg.HashContentStrategy };
 
 export function createShieldRateLimit(Env: EnvironmentResultType, deps: Dependencies): bg.MiddlewareHonoPort {
   const ttl = tools.Duration.Seconds(30);
   const CacheRepository = new bg.CacheRepositoryNodeCacheAdapter({ type: "finite", ttl });
   const CacheResolver = new bg.CacheResolverSimpleStrategy({ CacheRepository });
-  const HashContent = new bg.HashContentSha256Strategy();
 
   const ShieldRateLimit = new bg.ShieldRateLimitHonoStrategy(
     {
@@ -18,7 +17,7 @@ export function createShieldRateLimit(Env: EnvironmentResultType, deps: Dependen
           new bg.SubjectSegmentPathStrategy(),
           new bg.SubjectSegmentUserStrategy(),
         ],
-        { HashContent },
+        deps,
       ),
       window: ttl,
     },
