@@ -137,6 +137,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.post(
     "/ingest/facilities/:facilityId/locations/:locationId/frame-capture",
     Tools.ShieldCaptcha.handle(),
+    Tools.ShieldRateLimit.handle(),
     new bg.FileUploaderHonoMiddleware({
       field: "file",
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
