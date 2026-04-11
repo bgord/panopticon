@@ -1,3 +1,4 @@
+import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
@@ -52,11 +53,22 @@ export function Location() {
         </div>
       )}
 
-      <ul data-mt="5" data-stack="y">
-        {locationFrames.frames.map((location) => (
-          <li data-gap="3" data-stack="y" key={location.key}>
-            <div data-fs="sm">{location.capturedAt}</div>
-            <div>{location.key}</div>
+      <ul data-cross="start" data-gap="5" data-mt="5" data-stack="x">
+        {locationFrames.frames.map((frame) => (
+          <li data-gap="3" data-stack="y" key={frame.key}>
+            <div data-fs="sm">{frame.capturedAt}</div>
+            <a
+              data-mr="auto"
+              href={`/api/digest?key=${encodeURIComponent(frame.key)}`}
+              rel="noopener"
+              target="_blank"
+            >
+              <img
+                alt={frame.key}
+                src={`/api/digest?key=${encodeURIComponent(frame.key)}`}
+                {...bg.Rhythm(175).times(1).width}
+              />
+            </a>
           </li>
         ))}
       </ul>

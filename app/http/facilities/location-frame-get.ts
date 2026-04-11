@@ -8,7 +8,6 @@ type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
 
 export const LocationFrameGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const userId = c.get("user").id;
-
   const key = v.parse(tools.ObjectKey, c.req.query("key"));
 
   if (!key.startsWith(`users/${userId}`)) return new Response(null, { status: 403 });
