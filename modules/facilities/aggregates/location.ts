@@ -216,7 +216,10 @@ export class Location {
           Facilities.VO.FrameCaptureIntervalMinutes,
           Facilities.VO.FrameCaptureIntervalMinutesDefaultValue,
         );
-        this.frameRetentionDuration = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
+        this.frameRetentionDuration = v.parse(
+          Facilities.VO.FrameRetentionDurationDays,
+          Facilities.VO.FrameRetentionDurationDaysDefaultValue,
+        );
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
         this.status = Facilities.VO.LocationStatusEnum.disarmed;
