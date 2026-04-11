@@ -1,4 +1,3 @@
-import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
@@ -15,11 +14,5 @@ export const LocationListFrames = (deps: Dependencies) => async (c: hono.Context
 
   if (!result) return new Response(null, { status: 404 });
 
-  return c.json({
-    ...result,
-    frames: result.frames.map((frame) => ({
-      ...frame,
-      capturedAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(frame.capturedAt)),
-    })),
-  });
+  return c.json(result);
 };

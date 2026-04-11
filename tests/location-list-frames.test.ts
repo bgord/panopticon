@@ -1,6 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
@@ -67,14 +66,6 @@ describe(`GET ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual({
-      location: mocks.location,
-      frames: [
-        {
-          ...mocks.frame,
-          capturedAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(mocks.frame.capturedAt)),
-        },
-      ],
-    });
+    expect(json).toEqual({ location: mocks.location, frames: [mocks.frame] });
   });
 });

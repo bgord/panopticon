@@ -56,7 +56,9 @@ export function Location() {
       <ul data-cross="start" data-gap="5" data-mt="5" data-stack="x">
         {locationFrames.frames.map((frame) => (
           <li data-gap="3" data-stack="y" key={frame.key}>
-            <div data-fs="sm">{frame.capturedAt}</div>
+            <div data-fs="sm">
+              {Temporal.Instant.fromEpochMilliseconds(frame.capturedAt).toLocaleString()}
+            </div>
             <a
               data-mr="auto"
               href={`/api/digest?key=${encodeURIComponent(frame.key)}`}
