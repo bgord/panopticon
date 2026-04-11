@@ -1,10 +1,20 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
+import { useEffect } from "react";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
 
 export function Location() {
   const { locationFrames } = locationRoute.useLoaderData();
+
+  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
+  useEffect(() => {
+    const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
+
+    source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", (event) => console.log(event));
+
+    return () => source.close();
+  }, []);
 
   if (!locationFrames) {
     return (
