@@ -3,10 +3,7 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 
-// type AcceptedEvent = Preferences.Events.ProfileAvatarUpdatedEventType;
-
 type Dependencies = {
-  // EventStore: bg.EventStoreLike<AcceptedEvent>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   ImageInfo: bg.ImageInfoPort;
@@ -43,6 +40,7 @@ export const handleLocationFrameCaptureCommand =
       command.payload.timestamp,
     );
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
+    await deps.TemporaryFile.cleanup(final.getFilename());
 
     try {
       command.revision.validate(location.revision.value);
