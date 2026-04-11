@@ -212,7 +212,10 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
-        this.frameCaptureInterval = v.parse(Facilities.VO.FrameCaptureIntervalMinutes, 5);
+        this.frameCaptureInterval = v.parse(
+          Facilities.VO.FrameCaptureIntervalMinutes,
+          Facilities.VO.FrameCaptureIntervalMinutesDefaultValue,
+        );
         this.frameRetentionDuration = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
