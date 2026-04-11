@@ -55,8 +55,8 @@ export const locations = sqliteTable(
     status: text("status", toEnumList(LocationStatusEnum)).notNull(),
     ingestionKeyHash: text("ingestionKeyHash", { length: 64 }).notNull(),
     createdAt: integer("createdAt", { mode: "number" }).notNull(),
-    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes"),
-    frameRetentionDurationDays: integer("frameRetentionDurationDays"),
+    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes", { mode: "number" }).notNull(),
+    frameRetentionDurationDays: integer("frameRetentionDurationDays", { mode: "number" }).notNull(),
     lastFrameCapturedAt: integer("lastFrameCapturedAt", { mode: "number" }),
   },
   (table) => [

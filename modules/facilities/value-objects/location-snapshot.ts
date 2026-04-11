@@ -12,7 +12,7 @@ export type LocationSnapshot = {
   status: Facilities.VO.LocationStatusEnum;
   ingestionKeyHash: bg.HashValueType;
   createdAt: tools.TimestampValueType;
-  frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType | null;
-  frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDaysType | null;
+  frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType;
+  frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDaysType;
   lastFrameCapturedAt: tools.TimestampValueType | null;
 };

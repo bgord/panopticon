@@ -43,12 +43,14 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
         status: locations[0].status as Facilities.VO.LocationStatusEnum,
         ingestionKeyHash: v.parse(bg.HashValue, locations[0].ingestionKeyHash),
         createdAt: v.parse(tools.TimestampValue, locations[0].createdAt),
-        frameCaptureIntervalMinutes: locations[0].frameCaptureIntervalMinutes
-          ? v.parse(Facilities.VO.FrameCaptureIntervalMinutes, locations[0].frameCaptureIntervalMinutes)
-          : null,
-        frameRetentionDurationDays: locations[0].frameRetentionDurationDays
-          ? v.parse(Facilities.VO.FrameRetentionDurationDays, locations[0].frameRetentionDurationDays)
-          : null,
+        frameCaptureIntervalMinutes: v.parse(
+          Facilities.VO.FrameCaptureIntervalMinutes,
+          locations[0].frameCaptureIntervalMinutes,
+        ),
+        frameRetentionDurationDays: v.parse(
+          Facilities.VO.FrameRetentionDurationDays,
+          locations[0].frameRetentionDurationDays,
+        ),
         lastFrameCapturedAt: locations[0].lastFrameCapturedAt
           ? v.parse(tools.TimestampValue, locations[0].lastFrameCapturedAt)
           : null,
