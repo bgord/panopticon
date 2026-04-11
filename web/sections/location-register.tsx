@@ -32,7 +32,7 @@ export function LocationRegister(props: FacilitySnapshot) {
   return (
     <form data-gap="2" data-stack="y" onSubmit={mutation.handleSubmit}>
       <div data-cross="center" data-gap="3" data-stack="x">
-        <label className="c-label" data-m="0">
+        <label className="c-label" data-m="0" {...locationName.label.props}>
           Location name
         </label>
         <input

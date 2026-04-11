@@ -41,6 +41,8 @@ export function Location() {
         <Sections.LocationDelete {...locationFrames.location} />
       </div>
 
+      <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
+
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">
           No frames
