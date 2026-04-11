@@ -41,7 +41,10 @@ export function Location() {
         <Sections.LocationDelete {...locationFrames.location} />
       </div>
 
-      <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
+      <div data-gap="8" data-stack="x">
+        <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
+        <Sections.LocationChangeFrameRetentionDurationDays {...locationFrames.location} />
+      </div>
 
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">
@@ -51,11 +54,9 @@ export function Location() {
 
       <ul data-mt="5" data-stack="y">
         {locationFrames.frames.map((location) => (
-          <li data-cross="center" data-gap="3" data-stack="x" key={location.key}>
-            frame
-            <div data-ml="auto" data-variant="primary">
-              {location.capturedAt}
-            </div>
+          <li data-gap="3" data-stack="y" key={location.key}>
+            <div data-fs="sm">{location.capturedAt}</div>
+            <div>{location.key}</div>
           </li>
         ))}
       </ul>
