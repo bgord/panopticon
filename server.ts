@@ -52,7 +52,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   // SSE
   server.get(
-    "/sse",
+    "/sse/:locationId",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     ...new bg.SseHonoHandler(
