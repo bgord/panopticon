@@ -1,0 +1,10 @@
+import * as Facilities from "+facilities";
+import type { BootstrapType } from "+infra/bootstrap";
+
+export function registerSseHandlers({ Tools }: BootstrapType) {
+  Tools.EventBus.on(Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT, async (event) => {
+    const identity = await Tools.HashContent.hash(event.payload.locationId);
+
+    await Tools.SseRegistry.emit(identity.get(), event);
+  });
+}

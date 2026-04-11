@@ -7,6 +7,7 @@ import { createCronScheduler } from "./cron-scheduler.adapter";
 import { createEventBus } from "./event-bus";
 import { createEventHandler } from "./event-handler";
 import { createEventStore } from "./event-store";
+import { HashContent } from "./hash-content.strategy";
 import { createPrerequisites } from "./prerequisites";
 import { createShieldAuth } from "./shield-auth.strategy";
 import { createShieldBasicAuth } from "./shield-basic-auth.strategy";
@@ -14,6 +15,7 @@ import { createShieldCaptcha } from "./shield-captcha.strategy";
 import { createShieldRateLimit } from "./shield-rate-limit.strategy";
 import { createShieldSecurity } from "./shield-security.strategy";
 import { ShieldTimeout } from "./shield-timeout.strategy";
+import { createSseRegistry } from "./sse-registry.adapter";
 
 type Dependencies = {
   Clock: bg.ClockPort;
@@ -51,5 +53,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     EventStore,
     ShieldSecurity: createShieldSecurity(Env, deps),
     BuildInfoConfig: createBuildInfoConfig(Env, deps),
+    SseRegistry: createSseRegistry(deps),
+    HashContent,
   };
 }
