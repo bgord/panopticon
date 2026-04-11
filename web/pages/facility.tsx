@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
+import { Copy } from "iconoir-react";
 import { facilityRoute } from "../router";
 import * as Sections from "../sections";
 
@@ -17,7 +18,15 @@ export function Facility() {
 
   return (
     <main data-gap="8" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
-      <div data-gap="5" data-stack="x">
+      <div data-cross="center" data-gap="3" data-stack="x">
+        <button
+          className="c-button"
+          data-variant="with-icon"
+          onClick={() => bg.Clipboard.copy({ text: facilityLocations.facility.id })}
+          type="button"
+        >
+          <Copy height={20} width={20} />
+        </button>
         <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
         <button
           className="c-button"

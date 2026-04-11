@@ -26,7 +26,7 @@ export function LocationChangeFrameRetentionDurationDays(props: LocationSnapshot
   return (
     <form data-cross="start" data-mt="5" data-stack="y" onSubmit={mutation.handleSubmit}>
       <label className="c-label" {...frameRetentionDurationDays.label.props}>
-        Frame retention duration (days)
+        Retention duration days
       </label>
 
       <div data-gap="3" data-stack="x">

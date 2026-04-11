@@ -26,7 +26,7 @@ export function LocationChangeFrameCaptureIntervalMinutes(props: LocationSnapsho
   return (
     <form data-cross="start" data-mt="5" data-stack="y" onSubmit={mutation.handleSubmit}>
       <label className="c-label" {...frameCaptureIntervalMinutes.label.props}>
-        Frame capture interval (min)
+        Capture interval minutes
       </label>
 
       <div data-gap="3" data-stack="x">

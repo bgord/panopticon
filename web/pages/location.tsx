@@ -1,5 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
+import { Copy } from "iconoir-react";
 import { useEffect } from "react";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
@@ -40,6 +41,14 @@ export function Location() {
         <div className="c-badge" data-variant="outline">
           {locationFrames.location.status}
         </div>
+        <button
+          className="c-button"
+          data-variant="with-icon"
+          onClick={() => bg.Clipboard.copy({ text: locationFrames.location.id })}
+          type="button"
+        >
+          <Copy height={20} width={20} />
+        </button>
         <h1 data-fs="lg" data-mr="auto">
           {locationFrames.location.name}
         </h1>
