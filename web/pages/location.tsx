@@ -1,17 +1,20 @@
 import * as bg from "@bgord/ui";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouter } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
 
 export function Location() {
+  const router = useRouter();
   const { locationFrames } = locationRoute.useLoaderData();
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
 
-    source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", (event) => console.log(event));
+    source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", () =>
+      router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true }),
+    );
 
     return () => source.close();
   }, []);
@@ -66,9 +69,7 @@ export function Location() {
       <ul data-cross="start" data-gap="5" data-mt="5" data-stack="x">
         {locationFrames.frames.map((frame) => (
           <li data-gap="3" data-stack="y" key={frame.key}>
-            <div data-fs="sm">
-              {Temporal.Instant.fromEpochMilliseconds(frame.capturedAt).toLocaleString()}
-            </div>
+            <div data-fs="sm">{frame.capturedAt}</div>
             <a
               data-mr="auto"
               href={`/api/digest?key=${encodeURIComponent(frame.key)}`}
