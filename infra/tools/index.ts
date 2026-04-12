@@ -53,7 +53,7 @@ export async function createTools(Env: EnvironmentResultType, deps: Dependencies
     EventStore,
     ShieldSecurity: createShieldSecurity(Env, { ...deps, HashContent }),
     BuildInfoConfig: createBuildInfoConfig(Env, deps),
-    SseRegistry: createSseRegistry(deps),
+    SseRegistry: createSseRegistry(),
     HashContent,
   };
 }
