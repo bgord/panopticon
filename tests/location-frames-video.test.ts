@@ -79,23 +79,26 @@ describe(`GET ${url}`, async () => {
 
     expect(response.status).toEqual(200);
     expect(response.headers.get("content-type")).toEqual("video/mp4");
-    expect(bunSpawn).toHaveBeenCalledWith([
-      "ffmpeg",
-      "-framerate",
-      "24",
-      "-pattern_type",
-      "glob",
-      "-i",
-      `${di.Adapters.System.RemoteFileStorage.root}/users/${mocks.userId}/facility/${mocks.facilityId}/location/${mocks.locationId}/*.webp`,
-      "-c:v",
-      "libx264",
-      "-pix_fmt",
-      "yuv420p",
-      "-f",
-      "mp4",
-      "-movflags",
-      "frag_keyframe+empty_moov",
-      "pipe:1",
-    ]);
+    expect(bunSpawn).toHaveBeenCalledWith(
+      [
+        "ffmpeg",
+        "-framerate",
+        "24",
+        "-pattern_type",
+        "glob",
+        "-i",
+        `${di.Adapters.System.RemoteFileStorage.root}/users/${mocks.userId}/facility/${mocks.facilityId}/location/${mocks.locationId}/*.webp`,
+        "-c:v",
+        "libx264",
+        "-pix_fmt",
+        "yuv420p",
+        "-f",
+        "mp4",
+        "-movflags",
+        "frag_keyframe+empty_moov",
+        "pipe:1",
+      ],
+      { stderr: "ignore" },
+    );
   });
 });
