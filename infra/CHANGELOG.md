@@ -1,6 +1,8 @@
 # Changelog
+- 2026-04-12 18:32 79262b3 **step: add lazy frame loading**
+- 2026-04-12 18:32 42084c5 **step: update packages**
+## 2026-04-12 18:32 
 - 2026-04-12 16:20 5854356 **fix: captured at formatting**
-## 2026-04-12 16:20 
 - 2026-04-12 16:17 56eea56 **fix: shellcheck**
 - 2026-04-12 16:14 9b123ce **step: format frame captured at**
 - 2026-04-12 16:14 70ec72a **Merge pull request #2 from bgord/sdk**
@@ -14,6 +16,7 @@
 - 2026-04-12 14:27 e4b30b6 **step: setup location configuration get endpoint**
 - 2026-04-12 14:22 3e36f9a **step: implement get location configuration adapter**
 - 2026-04-12 14:21 a0fe703 **step: add get location configuration query**
+- 2026-04-12 14:20 92fc902 **docs: generate CHANGELOG**
 - 2026-04-12 14:15 efd4602 **docs: generate CHANGELOG**
 - 2026-04-12 13:40 76d9f88 **step: bump bgord/scripts**
 - 2026-04-12 13:37 2c0a59e **fix: missing name in form data**
