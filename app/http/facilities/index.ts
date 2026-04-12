@@ -3,6 +3,7 @@ export * from "./facility-delete";
 export * from "./facility-list-for-user";
 export * from "./facility-location-list";
 export * from "./location-arm";
+export * from "./location-configuration-get";
 export * from "./location-delete";
 export * from "./location-disarm";
 export * from "./location-frame-capture";

@@ -2,6 +2,7 @@ import type * as bg from "@bgord/bun";
 import type * as Facilities from "+facilities";
 import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
+import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
 import { ListActiveLocationsRetentionsQuery } from "./list-active-locations-retentions.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
@@ -33,5 +34,6 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     ListFacilitiesForUserQuery,
     ListFacilityLocationsQuery,
     ListLocationFramesQuery,
+    GetLocationConfigurationQuery,
   };
 }
