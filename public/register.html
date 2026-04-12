@@ -104,6 +104,7 @@
 
         try {
           const data = new FormData(form);
+          data.append("name", data.get("email"));
 
           const response = await fetch(form.action, {
             method: form.method,
