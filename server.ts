@@ -159,6 +159,16 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.Auth.ShieldAuth.verify,
     HTTP.Facilities.LocationFrameGet(deps),
   );
+  server.get(
+    "/digest/facilities/:facilityId/locations/:locationId/video",
+    Tools.Auth.ShieldAuth.attach,
+    Tools.Auth.ShieldAuth.verify,
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Facilities.LocationFramesVideo({
+      ...deps,
+      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
+    }),
+  );
 
   //Preferences =================
   server.post(
