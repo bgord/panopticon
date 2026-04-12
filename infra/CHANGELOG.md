@@ -1,6 +1,11 @@
 # Changelog
+- 2026-04-12 16:14 9b123ce **step: format frame captured at**
+- 2026-04-12 16:14 70ec72a **Merge pull request #2 from bgord/sdk**
+## 2026-04-12 16:14 
+- 2026-04-12 16:09 a4d24fe **step: remove excessive sse registry logs**
+- 2026-04-12 16:08 d6667b3 **step: remove excessive corn task handler logs**
+- 2026-04-12 16:04 ca020b5 **step: add base sdk.sh script**
 - 2026-04-12 15:11 3516848 **Merge pull request #1 from bgord/sdk**
-## 2026-04-12 15:11 
 - 2026-04-12 14:57 5ad3319 **step: use location configuration service in the endpoint**
 - 2026-04-12 14:45 ba1ca6c **step: add location configuration service**
 - 2026-04-12 14:31 a834905 **step: add location configuration get endpoint test**
@@ -9,6 +14,8 @@
 - 2026-04-12 14:21 a0fe703 **step: add get location configuration query**
 - 2026-04-12 13:40 76d9f88 **step: bump bgord/scripts**
 - 2026-04-12 13:37 2c0a59e **fix: missing name in form data**
+- 2026-04-12 13:11 ffcc34c **docs: generate CHANGELOG**
+- 2026-04-12 13:11 47a5828 **docs: generate readme**
 - 2026-04-12 13:10 ea22b1a **fix: register page**
 - 2026-04-12 12:56 a80ef34 **step: adjust backups**
 - 2026-04-12 12:47 d5b7c2b **step: update packages**
