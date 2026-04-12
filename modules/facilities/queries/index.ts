@@ -1,4 +1,5 @@
 export * from "./get-facility-count-per-user";
+export * from "./get-location-configuration";
 export * from "./get-location-count-per-facility";
 export * from "./list-active-locations-retentions";
 export * from "./list-expired-location-frames";
