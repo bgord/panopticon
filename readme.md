@@ -126,6 +126,7 @@ modules/
 │   │   └── location-repository.ts
 │   ├── queries
 │   │   ├── get-facility-count-per-user.ts
+│   │   ├── get-location-configuration.ts
 │   │   ├── get-location-count-per-facility.ts
 │   │   ├── list-active-locations-retentions.ts
 │   │   ├── list-expired-location-frames.ts
@@ -136,6 +137,8 @@ modules/
 │   │   └── list-location-frames.ts
 │   ├── sagas
 │   │   ├── facility-cleaner.ts
+│   ├── services
+│   │   └── location-configuration.ts
 │   └── value-objects
 │       ├── facility-id.ts
 │       ├── facility-name.ts
@@ -191,6 +194,7 @@ app/
 │   │   ├── facility-list-for-user.ts
 │   │   ├── facility-location-list.ts
 │   │   ├── location-arm.ts
+│   │   ├── location-configuration-get.ts
 │   │   ├── location-delete.ts
 │   │   ├── location-disarm.ts
 │   │   ├── location-frame-capture-interval-change.ts
@@ -222,6 +226,7 @@ infra/
 │   ├── facilities
 │   │   ├── facility-repository.adapter.ts
 │   │   ├── get-facility-count-per-user.adapter.ts
+│   │   ├── get-location-configuration.adapter.ts
 │   │   ├── get-location-count-per-facility.adapter.ts
 │   │   ├── list-active-locations-retentions.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
