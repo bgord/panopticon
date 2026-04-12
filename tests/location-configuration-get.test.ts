@@ -1,4 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as tools from "@bgord/tools";
+import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
@@ -70,7 +72,52 @@ describe(`GET ${url}`, async () => {
     expect(response.status).toEqual(404);
   });
 
-  test("happy path", async () => {
+  test("accepting - no frames", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Facilities.GetLocationConfigurationQuery, "execute").mockResolvedValue({
+      ...mocks.location,
+      status: Facilities.VO.LocationStatusEnum.armed,
+      lastFrameCapturedAt: null,
+    });
+
+    const response = await server.request(
+      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
+      { method: "GET" },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(200);
+    expect(json).toEqual({
+      revision: mocks.location.revision,
+      nextFrameAcceptedAt: di.Adapters.System.Clock.now().ms,
+    });
+  });
+
+  test("accepting - has frames", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using __ = spyOn(di.Adapters.Facilities.GetLocationConfigurationQuery, "execute").mockResolvedValue({
+      ...mocks.location,
+      status: Facilities.VO.LocationStatusEnum.armed,
+    });
+
+    const response = await server.request(
+      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
+      { method: "GET" },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(200);
+    expect(json).toEqual({
+      revision: mocks.location.revision,
+      nextFrameAcceptedAt: di.Adapters.System.Clock.now().add(
+        tools.Duration.Minutes(mocks.location.frameCaptureIntervalMinutes),
+      ).ms,
+    });
+  });
+
+  test("not accepting", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.GetLocationConfigurationQuery, "execute").mockResolvedValue(
       mocks.location,
@@ -84,6 +131,6 @@ describe(`GET ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual(mocks.location);
+    expect(json).toEqual({ revision: mocks.location.revision, nextFrameAcceptedAt: null });
   });
 });

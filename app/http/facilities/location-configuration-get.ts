@@ -5,6 +5,7 @@ import * as Facilities from "+facilities";
 import type * as infra from "+infra";
 
 type Dependencies = {
+  Clock: bg.ClockPort;
   HashContent: bg.HashContentStrategy;
   GetLocationConfigurationQuery: Facilities.Queries.GetLocationConfiguration;
 };
@@ -16,12 +17,15 @@ export const LocationConfigurationGet = (deps: Dependencies) => async (c: hono.C
   const ingestionKey = v.parse(bg.HashValue, c.req.query("ingestionKey"));
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
-  const result = await deps.GetLocationConfigurationQuery.execute(
+  const snapshot = await deps.GetLocationConfigurationQuery.execute(
     facilityId,
     locationId,
     ingestionKeyHash.get(),
   );
 
-  if (!result) return c.notFound();
-  return c.json(result);
+  if (!snapshot) return c.notFound();
+
+  const configuration = Facilities.Services.LocationConfiguration.fromSnapshot(snapshot, deps);
+
+  return c.json(configuration.value);
 };
