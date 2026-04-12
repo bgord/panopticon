@@ -1,11 +1,13 @@
 # Changelog
+- 2026-04-12 13:37 2c0a59e **fix: missing name in form data**
+## 2026-04-12 13:37 
 - 2026-04-12 13:10 ea22b1a **fix: register page**
-## 2026-04-12 13:10 
 - 2026-04-12 12:56 a80ef34 **step: adjust backups**
 - 2026-04-12 12:47 d5b7c2b **step: update packages**
 - 2026-04-12 12:47 4d11d59 **step: update deploy server**
 - 2026-04-12 12:45 5b27980 **step: regenerate migrations**
 - 2026-04-12 12:43 9e961b9 **step: adjust temporary and storage paths**
+- 2026-04-12 11:32 207dbe6 **docs: generate CHANGELOG**
 - 2026-04-12 10:56 36a9d4f **docs: generate CHANGELOG**
 - 2026-04-12 10:47 ee3d14a **docs: generate CHANGELOG**
 - 2026-04-12 10:47 3bf1876 **docs: generate readme**
