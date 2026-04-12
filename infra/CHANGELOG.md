@@ -1,6 +1,92 @@
 # Changelog
+- 2026-04-12 12:47 d5b7c2b **step: update packages**
+- 2026-04-12 12:47 4d11d59 **step: update deploy server**
+## 2026-04-12 12:47 
+- 2026-04-12 12:45 5b27980 **step: regenerate migrations**
+- 2026-04-12 12:43 9e961b9 **step: adjust temporary and storage paths**
+- 2026-04-11 18:42 fff4ef4 **step: add copy location/facility id buttons**
+- 2026-04-11 18:28 969ea9d **step: add rate limitting for digest**
+- 2026-04-11 18:20 f555622 **step: refetch frames on frame captured event**
+- 2026-04-11 18:11 7fcf518 **step: pass sse subject resolver explicitly**
+- 2026-04-11 18:10 df2bd4c **step: update packages**
+- 2026-04-11 16:32 e6f46bc **step: add sse connection**
+- 2026-04-11 16:27 c8e2311 **step: create sse per location**
+- 2026-04-11 16:18 ad63c56 **refactor: simplify hash content**
+- 2026-04-11 16:14 8e8c104 **step: setup sse endpoint**
+- 2026-04-11 16:13 5317aee **step: setup sse infra**
+- 2026-04-11 15:43 5f72322 **step: cleanup temporary file**
+- 2026-04-11 15:34 5a587af **step: remove unused infra profile avatars**
+- 2026-04-11 15:30 ddbb70c **step: do not format location list frames**
+- 2026-04-11 15:14 053cb98 **step: display frame**
+- 2026-04-11 14:59 5a18f8d **step: add location frame get endpoint**
+- 2026-04-11 10:19 83f95a0 **step: add location change frame retention duration form**
+- 2026-04-11 10:15 0df414d **step: add location change frame capture interval form**
+- 2026-04-11 09:57 277c114 **step: make frame capture interval and retention duration not null in schema**
+- 2026-04-11 09:56 86bc811 **step: define FrameRetentionDurationDaysDefaultValue**
+- 2026-04-11 09:53 fc1c7cf **step: define frameCaptureIntervalMinutes form field**
+- 2026-04-11 09:52 030b8f0 **step: define frame capture interval minutes default value**
+- 2026-04-10 21:56 06a5f59 **step: remove croner adapter**
+- 2026-04-10 21:55 a65095b **step: update packages**
+- 2026-04-10 21:39 1694e6f **step: update bun**
+- 2026-04-10 21:39 01ef529 **step: bump bgord/scripts**
+- 2026-04-10 20:53 052fa1a **step: unify imports**
+- 2026-04-10 20:45 8163e3a **refactor: unify query adapter names**
+- 2026-04-10 20:44 b2c1bbc **step: implement list active locations retentions**
+- 2026-04-10 20:32 3cbd9b8 **step: add location disarm section**
+- 2026-04-10 20:31 5bb47ef **step: add location arm section**
+- 2026-04-10 20:27 844b2c5 **step: add ingestion key copy section**
+- 2026-04-10 20:10 6eb8570 **step: add location register form**
+- 2026-04-10 20:02 135945e **step: add location delete**
+- 2026-04-10 19:57 86f7052 **step: add location page**
+- 2026-04-10 19:46 9307901 **step: add list location frames endpoint**
+- 2026-04-10 19:32 0cba8e8 **step: implement list location frames query**
+- 2026-04-10 19:21 1d576fa **step: define list location frames query**
+- 2026-04-10 19:20 14ed3a8 **step: add frame snapshot**
+- 2026-04-10 19:11 5478ef4 **refactor: extract facility create**
+- 2026-04-10 19:09 5795455 **step: add facility delete**
+- 2026-04-10 19:03 ef2a708 **step: add revision to snapshot**
+- 2026-04-10 18:59 d7aa0aa **step: add revision to schemas**
+- 2026-04-10 18:55 a4afb63 **step: add facility create form**
+- 2026-04-10 18:29 be96119 **step: display location status**
+- 2026-04-10 18:23 21966c4 **step: use cron scheduler without the logger in local**
+- 2026-04-10 18:21 9117e59 **step: display locations**
+- 2026-04-10 17:32 b4e7c96 **step: add location list to facility view**
+- 2026-04-10 17:25 8399c42 **step: add facility link**
+- 2026-04-10 17:25 3e11a79 **step: setup facilit page**
+- 2026-04-10 14:11 cf088ae **step: add list facility locations endpoint**
+- 2026-04-10 13:54 3b74e62 **step: implement list facility locations query**
+- 2026-04-10 13:50 0ec98d6 **step: add list facility locations query**
+- 2026-04-10 13:49 0fc3369 **step: add location snapshot**
+- 2026-04-10 13:44 74f8bd2 **refactor: rename queries**
+- 2026-04-10 13:39 d73d46c **step: add facility snapshot**
+- 2026-04-10 13:26 c7fce4c **step: add facility list**
+- 2026-04-10 13:13 5bd8151 **step: update packages**
+- 2026-04-10 12:36 fe2a50b **step: implement seeds**
+- 2026-04-10 12:15 89d77b7 **step: clear all tables in the seeder**
+- 2026-04-09 23:05 754178a **step: implement list expired location frames**
+- 2026-04-09 23:02 e202a9e **step: order facility list**
+- 2026-04-09 22:58 67b8285 **step: implement list location frame keys**
+- 2026-04-09 22:56 3398dd6 **step: implement list facility location ids**
+- 2026-04-09 22:52 9c639b3 **step: implement get location count per facility**
+- 2026-04-09 21:32 ddaed60 **step: implement location frame projector**
+- 2026-04-09 21:12 555c570 **step: add location frame schema**
+- 2026-04-09 21:11 d596dc2 **step: setup location frame projector**
+- 2026-04-09 21:05 44d844c **step: implement location projector**
+- 2026-04-09 20:50 46ffe34 **step: add location schema**
+- 2026-04-09 20:44 19a0d3e **step: cleanup jest.fn**
+- 2026-04-09 20:35 ad10a10 **step: setup facility list for user endpoint**
+- 2026-04-09 20:31 c097898 **step: implement facility list for user adapter**
+- 2026-04-09 20:26 f18edef **step: add facility status schema**
+- 2026-04-09 20:21 2ffcf7e **step: add facility list for user query**
+- 2026-04-09 20:04 8ab5ed5 **step: add missing infra adapter method types**
+- 2026-04-09 19:59 d796458 **step: implement GetFacilityCounterPerUserQuery**
+- 2026-04-09 19:57 e722cb9 **step: implement facility projector**
+- 2026-04-09 19:54 96155e7 **step: cleanup gitignore**
+- 2026-04-09 19:54 560724e **step: add facility schema**
+- 2026-04-09 19:41 dd46cd0 **step: setup location projector**
+- 2026-04-09 19:31 ff1d41b **step: setup facility projector**
+- 2026-04-09 19:17 845045f **step: add journal mode wal**
 - 2026-04-09 15:24 b80a991 **fix: drizzle schema imports**
-## 2026-04-09 15:24 
 - 2026-04-09 15:12 8957583 **step: handle facility delete invariants**
 - 2026-04-09 15:09 d43e2f7 **step: add facility status**
 - 2026-04-09 15:01 229d8f9 **step: mutations**
@@ -12,6 +98,8 @@
 - 2026-04-09 14:10 5d3cc86 **step: test location frames cleanup job handler**
 - 2026-04-09 13:59 e7657f5 **refactor: simplify list expired location frames**
 - 2026-04-09 13:49 1f00226 **step: test location cleanup scheduler**
+- 2026-04-09 13:25 b6595cb **docs: generate CHANGELOG**
+- 2026-04-09 13:25 9a2e170 **docs: generate readme**
 - 2026-04-09 13:21 f59320e **docs: generate readme**
 - 2026-04-09 13:21 455fb46 **docs: generate CHANGELOG**
 - 2026-04-09 13:07 348e0a2 **step: add job worker**
