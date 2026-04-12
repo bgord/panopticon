@@ -48,11 +48,11 @@ cp bgord-scripts/templates/drizzle.config.ts "$OUTPUT_DIRECTORY"
 step_end "Drizzle config copy"
 
 step_start "Remote file storage directory create"
-mkdir -p "$OUTPUT_DIRECTORY/infra/avatars"
+mkdir -p "$OUTPUT_DIRECTORY/infra/storage"
 step_end "Remote file storage directory create"
 
 step_start "Temporary file directory directory create"
-mkdir -p "$OUTPUT_DIRECTORY/infra/tmp-avatars"
+mkdir -p "$OUTPUT_DIRECTORY/infra/tmp"
 step_end "Temporary file directory directory create"
 
 ./bgord-scripts/web-build-vite.sh

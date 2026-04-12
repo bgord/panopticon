@@ -6,7 +6,7 @@
 .eslintcache
 .stryker-tmp
 build/
-infra/adapters/system/profile-avatars/
+infra/adapters/system/tmp/
 infra/build-info.json
 meta.json
 node_modules/

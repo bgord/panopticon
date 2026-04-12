@@ -10,8 +10,8 @@ type Dependencies = {
 };
 
 export function createTemporaryFile(Env: EnvironmentResultType, deps: Dependencies): bg.TemporaryFilePort {
-  const local = v.parse(tools.DirectoryPathAbsoluteSchema, `${__dirname}/profile-avatars`);
-  const production = v.parse(tools.DirectoryPathAbsoluteSchema, "/var/www/panopticon/infra/tmp-avatars");
+  const local = v.parse(tools.DirectoryPathAbsoluteSchema, `${__dirname}/tmp`);
+  const production = v.parse(tools.DirectoryPathAbsoluteSchema, "/var/www/panopticon/infra/tmp");
 
   return {
     [bg.NodeEnvironmentEnum.local]: new bg.TemporaryFileAbsoluteAdapter(local, deps),
