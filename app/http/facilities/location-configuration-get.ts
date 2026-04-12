@@ -10,12 +10,10 @@ type Dependencies = {
 };
 
 export const LocationConfigurationGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const body = await c.req.json();
-
   const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
   const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
 
-  const ingestionKey = v.parse(bg.HashValue, body.get("ingestionKey"));
+  const ingestionKey = v.parse(bg.HashValue, c.req.query("ingestionKey"));
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
   const result = await deps.GetLocationConfigurationQuery.execute(

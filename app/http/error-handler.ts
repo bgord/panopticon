@@ -17,6 +17,7 @@ const validationErrors = [
   Facilities.VO.LocationNameError.Invalid,
   Facilities.VO.LocationNameError.Type,
   bg.HashValueError.InvalidHex,
+  bg.HashValueError.Type,
   bg.History.VO.HistorySubjectError.TooLong,
   bg.UUIDError.Type,
   tools.ObjectKeyError.Type,
