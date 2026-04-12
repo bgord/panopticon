@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
-import { Copy } from "iconoir-react";
+import { Copy, VideoCamera } from "iconoir-react";
 import { useEffect } from "react";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
@@ -52,6 +52,16 @@ export function Location() {
         <h1 data-fs="lg" data-mr="auto">
           {locationFrames.location.name}
         </h1>
+
+        <a
+          href={`/api/digest/facilities/${locationFrames.location.facilityId}/locations/${locationFrames.location.id}/video`}
+          rel="noopener"
+          target="_blank"
+        >
+          <button className="c-button" data-variant="with-icon" type="button">
+            <VideoCamera height={20} width={20} />
+          </button>
+        </a>
 
         {locationFrames.location.status === "disarmed" && (
           <Sections.LocationArm {...locationFrames.location} />
