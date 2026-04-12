@@ -134,6 +134,14 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.route("/facilities", facilities);
 
+  server.get(
+    "/ingest/facilities/:facilityId/locations/:locationId/config",
+    Tools.ShieldRateLimit.handle(),
+    HTTP.Facilities.LocationConfigurationGet({
+      ...deps,
+      GetLocationConfigurationQuery: Adapters.Facilities.GetLocationConfigurationQuery,
+    }),
+  );
   server.post(
     "/ingest/facilities/:facilityId/locations/:locationId/frame-capture",
     Tools.ShieldCaptcha.handle(),
