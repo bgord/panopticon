@@ -80,7 +80,7 @@ export function Location() {
           <li data-gap="3" data-stack="y" key={frame.key}>
             <div data-fs="sm" suppressHydrationWarning>
               {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
-              {typeof window === "undefined" ? null : new Date(frame.capturedAt).toLocaleString()}
+              {new Date(frame.capturedAt).toLocaleString()}
             </div>
             <a
               data-mr="auto"
