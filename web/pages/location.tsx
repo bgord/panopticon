@@ -90,6 +90,7 @@ export function Location() {
             >
               <img
                 alt={frame.key}
+                loading="lazy"
                 src={`/api/digest?key=${encodeURIComponent(frame.key)}`}
                 {...bg.Rhythm(175).times(1).width}
               />
