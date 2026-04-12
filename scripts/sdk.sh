@@ -7,10 +7,10 @@ LOCATION_ID=$2
 INGESTION_KEY=$3
 BASE_URL=$4
 
-if [ -z "$FACILITY_ID" ];   then echo "Empty argument: FACILITY_ID";   exit 1; fi
-if [ -z "$LOCATION_ID" ];   then echo "Empty argument: LOCATION_ID";   exit 1; fi
-if [ -z "$INGESTION_KEY" ]; then echo "Empty argument: INGESTION_KEY"; exit 1; fi
-if [ -z "$BASE_URL" ];      then echo "Empty argument: BASE_URL";      exit 1; fi
+if [[ -z "$FACILITY_ID" ]];   then echo "Empty argument: FACILITY_ID";   exit 1; fi
+if [[ -z "$LOCATION_ID" ]];   then echo "Empty argument: LOCATION_ID";   exit 1; fi
+if [[ -z "$INGESTION_KEY" ]]; then echo "Empty argument: INGESTION_KEY"; exit 1; fi
+if [[ -z "$BASE_URL" ]];      then echo "Empty argument: BASE_URL";      exit 1; fi
 
 CONFIGURATION=$(curl --fail \
   "$BASE_URL/api/ingest/facilities/$FACILITY_ID/locations/$LOCATION_ID/config?ingestionKey=$INGESTION_KEY") || {
@@ -20,7 +20,7 @@ CONFIGURATION=$(curl --fail \
 NEXT_FRAME_ACCEPTED_AT=$(echo "$CONFIGURATION" | jq -r '.nextFrameAcceptedAt')
 REVISION=$(echo "$CONFIGURATION" | jq -r '.revision')
 
-if [ "$NEXT_FRAME_ACCEPTED_AT" = "null" ]; then
+if [[ "$NEXT_FRAME_ACCEPTED_AT" = "null" ]]; then
   echo "Location is not armed"
   exit 0
 fi
