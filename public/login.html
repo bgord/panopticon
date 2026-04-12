@@ -91,43 +91,42 @@
         </a>
       </form>
 
-      <script>
-        const form = document.querySelector("#login");
+    <script>
+      const form = document.querySelector("#login");
+      form.dataset.status = "initial";
 
-        form.dataset.status = "initial";
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-        form.addEventListener("submit", async (event) => {
-          event.preventDefault();
+        if (form.dataset.status === "pending") return;
+        if (!form.reportValidity()) return;
 
-          if (form.dataset.status === "pending") return;
-          if (!form.reportValidity()) return;
+        form.dataset.status = "pending";
 
-          form.dataset.status = "pending";
+        try {
+          const data = new FormData(form);
 
-          try {
-            const data = new FormData(form);
+          const response = await fetch(form.action, {
+            method: form.method,
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(Object.fromEntries(data)),
+            credentials: "include",
+          });
 
-            const response = await fetch(form.action, {
-              method: form.method,
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(Object.fromEntries(data)),
-              credentials: "include",
-            });
+          form.dataset.status = response.ok ? "success" : "error";
 
-            form.dataset.status = response.ok ? "success" : "error";
-
-            if (response.ok) {
-              form.reset();
-              form.dataset.status = "success";
-              location.replace("/");
-            } else {
-              form.dataset.status = "error";
-            }
-          } catch {
+          if (response.ok) {
+            form.reset();
+            form.dataset.status = "success";
+            location.replace("/");
+          } else {
             form.dataset.status = "error";
           }
-        });
-      </script>
+        } catch {
+          form.dataset.status = "error";
+        }
+      });
+    </script>
     </main>
   </body>
 </html>
