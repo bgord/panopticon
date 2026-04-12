@@ -201,6 +201,7 @@ app/
 │   │   ├── location-frame-capture.ts
 │   │   ├── location-frame-get.ts
 │   │   ├── location-frame-retention-duration-change.ts
+│   │   ├── location-frames-video.ts
 │   │   ├── location-list-frames.ts
 │   │   └── location-register.ts
 │   ├── history
