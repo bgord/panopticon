@@ -129,13 +129,17 @@ modules/
 │   │   ├── get-location-count-per-facility.ts
 │   │   ├── list-active-locations-retentions.ts
 │   │   ├── list-expired-location-frames.ts
+│   │   ├── list-facilities-for-user.ts
 │   │   ├── list-facility-location-ids.ts
-│   │   └── list-location-frame-keys.ts
+│   │   ├── list-facility-locations.ts
+│   │   ├── list-location-frame-keys.ts
+│   │   └── list-location-frames.ts
 │   ├── sagas
 │   │   ├── facility-cleaner.ts
 │   └── value-objects
 │       ├── facility-id.ts
 │       ├── facility-name.ts
+│       ├── facility-snapshot.ts
 │       ├── facility-status.ts
 │       ├── frame-capture-interval-minutes.ts
 │       ├── frame-capture-interval-minutes.validation.ts
@@ -146,8 +150,10 @@ modules/
 │       ├── frame-retention-duration.ts
 │       ├── frame-retention-duration.validation.ts
 │       ├── frame-side.ts
+│       ├── frame-snapshot.ts
 │       ├── location-id.ts
 │       ├── location-name.ts
+│       ├── location-snapshot.ts
 │       └── location-status.ts
 ├── languages.ts
 ├── preferences
@@ -182,12 +188,16 @@ app/
 │   ├── facilities
 │   │   ├── facility-create.ts
 │   │   ├── facility-delete.ts
+│   │   ├── facility-list-for-user.ts
+│   │   ├── facility-location-list.ts
 │   │   ├── location-arm.ts
 │   │   ├── location-delete.ts
 │   │   ├── location-disarm.ts
 │   │   ├── location-frame-capture-interval-change.ts
 │   │   ├── location-frame-capture.ts
+│   │   ├── location-frame-get.ts
 │   │   ├── location-frame-retention-duration-change.ts
+│   │   ├── location-list-frames.ts
 │   │   └── location-register.ts
 │   ├── history
 │   │   ├── history-list.ts
@@ -196,6 +206,9 @@ app/
 │       ├── remove-profile-avatar.ts
 │       ├── update-profile-avatar.ts
 │       └── update-user-language.ts
+└── services
+    ├── facility-create.form.ts
+    └── location-create.form.ts
 ```
 
 ## Infra:
@@ -212,8 +225,11 @@ infra/
 │   │   ├── get-location-count-per-facility.adapter.ts
 │   │   ├── list-active-locations-retentions.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
+│   │   ├── list-facilities-for-user.adapter.ts
 │   │   ├── list-facility-location-ids.adapter.ts
+│   │   ├── list-facility-locations.adapter.ts
 │   │   ├── list-location-frame-keys.adapter.ts
+│   │   ├── list-location-frames.adapter.ts
 │   │   └── location-repository.adapter.ts
 │   ├── history
 │   │   ├── history-projection.adapter.ts
@@ -250,14 +266,17 @@ infra/
 ├── e2e
 │   └── home.spec.ts
 ├── env.ts
-├── profile-avatars
 ├── projections
+│   ├── facility.projector.ts
 │   ├── history.projector.ts
+│   ├── location-frame.projector.ts
+│   ├── location.projector.ts
 │   ├── preferences.projector.ts
 │   └── profile-avatars.projector.ts
 ├── register-command-handlers.ts
 ├── register-cron-tasks.ts
 ├── register-event-handlers.ts
+├── register-sse-handlers.ts
 ├── schema.ts
 ├── tools
 │   ├── build-info-config.adapter.ts
@@ -267,6 +286,7 @@ infra/
 │   ├── event-bus.ts
 │   ├── event-handler.ts
 │   ├── event-store.ts
+│   ├── hash-content.strategy.ts
 │   ├── job-queue.adapter.ts
 │   ├── prerequisites.ts
 │   ├── shield-auth.strategy.ts
@@ -274,7 +294,8 @@ infra/
 │   ├── shield-captcha.strategy.ts
 │   ├── shield-rate-limit.strategy.ts
 │   ├── shield-security.strategy.ts
-│   └── shield-timeout.strategy.ts
+│   ├── shield-timeout.strategy.ts
+│   └── sse-registry.adapter.ts
 └── translations
     ├── en.json
     └── pl.json
