@@ -93,6 +93,7 @@ export function Location() {
                 loading="lazy"
                 src={`/api/digest?key=${encodeURIComponent(frame.key)}`}
                 {...bg.Rhythm(175).times(1).width}
+                {...bg.Rhythm(130).times(1).height}
               />
             </a>
           </li>
