@@ -1,9 +1,12 @@
 # Changelog
+- 2026-04-12 12:56 a80ef34 **step: adjust backups**
+## 2026-04-12 12:56 
 - 2026-04-12 12:47 d5b7c2b **step: update packages**
 - 2026-04-12 12:47 4d11d59 **step: update deploy server**
-## 2026-04-12 12:47 
 - 2026-04-12 12:45 5b27980 **step: regenerate migrations**
 - 2026-04-12 12:43 9e961b9 **step: adjust temporary and storage paths**
+- 2026-04-12 10:47 ee3d14a **docs: generate CHANGELOG**
+- 2026-04-12 10:47 3bf1876 **docs: generate readme**
 - 2026-04-11 18:42 fff4ef4 **step: add copy location/facility id buttons**
 - 2026-04-11 18:28 969ea9d **step: add rate limitting for digest**
 - 2026-04-11 18:20 f555622 **step: refetch frames on frame captured event**
