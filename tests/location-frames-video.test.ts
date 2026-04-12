@@ -67,13 +67,13 @@ describe(`GET ${url}`, async () => {
   });
 
   test("happy path", async () => {
+    // @ts-expect-error Partial access
+    using bunSpawn = spyOn(Bun, "spawn").mockReturnValue({ stdout: mocks.stream() });
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.ListFacilityLocationsQuery, "execute").mockResolvedValue({
       facility: mocks.facility,
       locations: [mocks.location],
     });
-    // @ts-expect-error Partial access
-    using bunSpawn = spyOn(Bun, "spawn").mockReturnValue({ stdout: mocks.stream });
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
 

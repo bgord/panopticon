@@ -481,4 +481,4 @@ export const historyItem = {
   createdAt: T0.ms,
 };
 
-export const stream = new ReadableStream({ start: (controller) => controller.close() });
+export const stream = () => new ReadableStream({ start: (controller) => controller.close() });
