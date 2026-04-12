@@ -1,0 +1,44 @@
+import type * as bg from "@bgord/bun";
+import type hono from "hono";
+import * as v from "valibot";
+import * as Facilities from "+facilities";
+import type * as infra from "+infra";
+
+type Dependencies = {
+  RemoteFileStorage: bg.RemoteFileStoragePort;
+  ListFacilityLocationsQuery: Facilities.Queries.ListFacilityLocations;
+};
+
+export const LocationFramesVideo = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
+  const userId = c.get("user").id;
+  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
+
+  const result = await deps.ListFacilityLocationsQuery.execute(userId, facilityId);
+
+  if (!result) return c.notFound();
+  if (!result.locations.map((location) => location.id).includes(locationId)) return c.notFound();
+
+  const frames = `${deps.RemoteFileStorage.root}/users/${userId}/facility/${facilityId}/location/${locationId}`;
+
+  const streamer = Bun.spawn([
+    "ffmpeg",
+    "-framerate",
+    "24",
+    "-pattern_type",
+    "glob",
+    "-i",
+    `${frames}/*.webp`,
+    "-c:v",
+    "libx264",
+    "-pix_fmt",
+    "yuv420p",
+    "-f",
+    "mp4",
+    "-movflags",
+    "frag_keyframe+empty_moov",
+    "pipe:1",
+  ]);
+
+  return new Response(streamer.stdout, { headers: { "content-type": "video/mp4" } });
+};

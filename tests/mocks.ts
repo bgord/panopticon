@@ -480,3 +480,5 @@ export const historyItem = {
   payload: {},
   createdAt: T0.ms,
 };
+
+export const stream = new ReadableStream({ start: (controller) => controller.close() });
