@@ -37,7 +37,7 @@ export function Location() {
       >
         {"< Go to facility"}
       </Link>
-      <div data-cross="center" data-gap="3" data-stack="x">
+      <div data-cross="center" data-gap="3" data-maxw="100%" data-stack="x" data-wrap="nowrap">
         <div className="c-badge" data-variant="outline">
           {locationFrames.location.status}
         </div>
@@ -49,7 +49,7 @@ export function Location() {
         >
           <Copy height={20} width={20} />
         </button>
-        <h1 data-fs="lg" data-mr="auto">
+        <h1 data-fs="lg" data-mr="auto" data-transform="truncate">
           {locationFrames.location.name}
         </h1>
 

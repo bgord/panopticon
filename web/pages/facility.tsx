@@ -41,7 +41,7 @@ export function Facility() {
           onClick={locationRegister.toggle}
           type="button"
         >
-          Add location
+          New
         </button>
         <Sections.FacilityDelete {...facilityLocations.facility} />
       </div>
