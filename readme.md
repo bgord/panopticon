@@ -128,7 +128,7 @@ modules/
 │   │   ├── get-facility-count-per-user.ts
 │   │   ├── get-location-configuration.ts
 │   │   ├── get-location-count-per-facility.ts
-│   │   ├── list-active-locations-retentions.ts
+│   │   ├── list-armed-locations-retentions.ts
 │   │   ├── list-expired-location-frames.ts
 │   │   ├── list-facilities-for-user.ts
 │   │   ├── list-facility-location-ids.ts
@@ -229,7 +229,7 @@ infra/
 │   │   ├── get-facility-count-per-user.adapter.ts
 │   │   ├── get-location-configuration.adapter.ts
 │   │   ├── get-location-count-per-facility.adapter.ts
-│   │   ├── list-active-locations-retentions.adapter.ts
+│   │   ├── list-armed-locations-retentions.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
 │   │   ├── list-facilities-for-user.adapter.ts
 │   │   ├── list-facility-location-ids.adapter.ts
