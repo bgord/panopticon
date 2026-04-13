@@ -1,7 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Policies from "+facilities/policies";
+import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -12,7 +12,7 @@ describe("FacilityDeleter", async () => {
   registerEventHandlers(di);
   registerCommandHandlers(di);
 
-  const policy = new Policies.FacilityDeleter({
+  const policy = new Facilities.Policies.FacilityDeleter({
     ...di.Adapters.System,
     ...di.Tools,
     ListFacilityLocationIdsQuery: di.Adapters.Facilities.ListFacilityLocationIdsQuery,

@@ -1,8 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Aggregates from "+facilities/aggregates";
-import * as Invariants from "+facilities/invariants";
+import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
 
@@ -10,7 +9,7 @@ describe("Location", async () => {
   const di = await bootstrap();
 
   test("build new aggregate", () => {
-    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+    const location = Facilities.Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 
     expect(location.pullEvents()).toEqual([]);
   });
@@ -19,7 +18,7 @@ describe("Location", async () => {
     using _ = spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision);
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => {
-      const location = Aggregates.Location.register(
+      const location = Facilities.Aggregates.Location.register(
         mocks.locationId,
         mocks.locationName,
         mocks.facilityId,
@@ -33,7 +32,7 @@ describe("Location", async () => {
   });
 
   test("changeFrameCaptureInterval - registered", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -47,7 +46,7 @@ describe("Location", async () => {
   });
 
   test("changeFrameCaptureInterval - armed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
@@ -61,7 +60,7 @@ describe("Location", async () => {
   });
 
   test("changeFrameCaptureInterval - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -79,15 +78,15 @@ describe("Location", async () => {
   });
 
   test("changeFrameCaptureInterval - LocationCanBeChanged - draft", async () => {
-    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+    const location = Facilities.Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 
     expect(() =>
       location.changeFrameCaptureInterval(mocks.frameCaptureIntervalMinutes, mocks.userId),
-    ).toThrow(Invariants.LocationCanBeChanged.error);
+    ).toThrow(Facilities.Invariants.LocationCanBeChanged.error);
   });
 
   test("changeFrameCaptureInterval - LocationCanBeChanged - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
@@ -95,11 +94,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.changeFrameCaptureInterval(mocks.frameCaptureIntervalMinutes, mocks.userId),
-    ).toThrow(Invariants.LocationCanBeChanged.error);
+    ).toThrow(Facilities.Invariants.LocationCanBeChanged.error);
   });
 
   test("changeFrameCaptureInterval - LocationFrameCaptureIntervalHasChanged", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -107,11 +106,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.changeFrameCaptureInterval(mocks.frameCaptureIntervalMinutes, mocks.userId),
-    ).toThrow(Invariants.LocationFrameCaptureIntervalHasChanged.error);
+    ).toThrow(Facilities.Invariants.LocationFrameCaptureIntervalHasChanged.error);
   });
 
   test("delete - registered", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -123,7 +122,7 @@ describe("Location", async () => {
   });
 
   test("delete - armed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
@@ -135,7 +134,7 @@ describe("Location", async () => {
   });
 
   test("delete - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -151,23 +150,27 @@ describe("Location", async () => {
   });
 
   test("delete - LocationCanBeDeleted - draft", async () => {
-    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+    const location = Facilities.Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
+    expect(() => location.delete(mocks.anotherUserId)).toThrow(
+      Facilities.Invariants.LocationCanBeDeleted.error,
+    );
   });
 
   test("delete - LocationCanBeDeleted - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
     );
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow(Invariants.LocationCanBeDeleted.error);
+    expect(() => location.delete(mocks.anotherUserId)).toThrow(
+      Facilities.Invariants.LocationCanBeDeleted.error,
+    );
   });
 
   test("captureFrame - first", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
@@ -181,7 +184,7 @@ describe("Location", async () => {
   });
 
   test("captureFrame - second", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -204,7 +207,7 @@ describe("Location", async () => {
   });
 
   test("captureFrame - LocationFrameCaptureAuthorization", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -217,11 +220,11 @@ describe("Location", async () => {
         mocks.frameObjectKey,
         mocks.etag.get(),
       ),
-    ).toThrow(Invariants.LocationFrameCaptureAuthorization.error);
+    ).toThrow(Facilities.Invariants.LocationFrameCaptureAuthorization.error);
   });
 
   test("captureFrame - LocationIsArmedFactory - registered", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -229,11 +232,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
-    ).toThrow(Invariants.LocationIsArmed.error);
+    ).toThrow(Facilities.Invariants.LocationIsArmed.error);
   });
 
   test("captureFrame - LocationIsArmedFactory - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDisarmedEvent],
       di.Adapters.System,
@@ -241,11 +244,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
-    ).toThrow(Invariants.LocationIsArmed.error);
+    ).toThrow(Facilities.Invariants.LocationIsArmed.error);
   });
 
   test("captureFrame - LocationIsArmedFactory - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
@@ -253,11 +256,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
-    ).toThrow(Invariants.LocationIsArmed.error);
+    ).toThrow(Facilities.Invariants.LocationIsArmed.error);
   });
 
   test("captureFrame - LocationFrameCaptureIntervalElapsed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -269,11 +272,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
-    ).toThrow(Invariants.LocationFrameCaptureIntervalElapsed.error);
+    ).toThrow(Facilities.Invariants.LocationFrameCaptureIntervalElapsed.error);
   });
 
   test("arm - registered", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -285,7 +288,7 @@ describe("Location", async () => {
   });
 
   test("arm - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDisarmedEvent],
       di.Adapters.System,
@@ -297,27 +300,27 @@ describe("Location", async () => {
   });
 
   test("arm - LocationCanBeArmed - armed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
     );
 
-    expect(() => location.arm(mocks.userId)).toThrow(Invariants.LocationCanBeArmed.error);
+    expect(() => location.arm(mocks.userId)).toThrow(Facilities.Invariants.LocationCanBeArmed.error);
   });
 
   test("arm - LocationCanBeArmed - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
     );
 
-    expect(() => location.arm(mocks.userId)).toThrow(Invariants.LocationCanBeArmed.error);
+    expect(() => location.arm(mocks.userId)).toThrow(Facilities.Invariants.LocationCanBeArmed.error);
   });
 
   test("disarm", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
@@ -329,7 +332,7 @@ describe("Location", async () => {
   });
 
   test("disarm - LocationCanBeDisarmed - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -339,11 +342,11 @@ describe("Location", async () => {
       di.Adapters.System,
     );
 
-    expect(() => location.disarm(mocks.userId)).toThrow(Invariants.LocationCanBeDisarmed.error);
+    expect(() => location.disarm(mocks.userId)).toThrow(Facilities.Invariants.LocationCanBeDisarmed.error);
   });
 
   test("disarm - LocationCanBeDisarmed - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -353,11 +356,11 @@ describe("Location", async () => {
       di.Adapters.System,
     );
 
-    expect(() => location.disarm(mocks.userId)).toThrow(Invariants.LocationCanBeDisarmed.error);
+    expect(() => location.disarm(mocks.userId)).toThrow(Facilities.Invariants.LocationCanBeDisarmed.error);
   });
 
   test("changeFrameRetentionDuration - registered", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -371,7 +374,7 @@ describe("Location", async () => {
   });
 
   test("changeFrameRetentionDuration - armed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
       di.Adapters.System,
@@ -385,7 +388,7 @@ describe("Location", async () => {
   });
 
   test("changeFrameRetentionDuration - disarmed", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
         mocks.GenericLocationRegisteredEvent,
@@ -403,15 +406,15 @@ describe("Location", async () => {
   });
 
   test("changeFrameRetentionDuration - LocationCanBeChanged - draft", async () => {
-    const location = Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
+    const location = Facilities.Aggregates.Location.build(mocks.locationId, [], di.Adapters.System);
 
     expect(() =>
       location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
-    ).toThrow(Invariants.LocationCanBeChanged.error);
+    ).toThrow(Facilities.Invariants.LocationCanBeChanged.error);
   });
 
   test("changeFrameRetentionDuration - LocationCanBeChanged - deleted", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
       di.Adapters.System,
@@ -419,11 +422,11 @@ describe("Location", async () => {
 
     expect(() =>
       location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
-    ).toThrow(Invariants.LocationCanBeChanged.error);
+    ).toThrow(Facilities.Invariants.LocationCanBeChanged.error);
   });
 
   test("changeFrameRetentionDuration - LocationFrameRetentionDurationHasChanged", async () => {
-    const location = Aggregates.Location.build(
+    const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [mocks.GenericLocationRegisteredEvent],
       di.Adapters.System,
@@ -431,6 +434,6 @@ describe("Location", async () => {
 
     expect(() =>
       location.changeFrameRetentionDuration(mocks.frameRetentionDurationDays, mocks.userId),
-    ).toThrow(Invariants.LocationFrameRetentionDurationHasChanged.error);
+    ).toThrow(Facilities.Invariants.LocationFrameRetentionDurationHasChanged.error);
   });
 });
