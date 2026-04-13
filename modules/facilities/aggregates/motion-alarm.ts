@@ -1,0 +1,91 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as Facilities from "+facilities";
+
+export type MotionAlarmEventType = Facilities.Events.MotionAlarmRaisedEventType;
+
+type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+
+export class MotionAlarm {
+  // Stryker disable all
+  static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
+    [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEvent,
+  });
+  // Stryker restore all
+
+  readonly id: Facilities.VO.MotionAlarmIdType;
+  public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  facilityId?: Facilities.VO.FacilityIdType;
+  locationid?: Facilities.VO.LocationIdType;
+  triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
+
+  private readonly pending: Array<MotionAlarmEventType> = [];
+
+  private constructor(
+    id: Facilities.VO.MotionAlarmIdType,
+    readonly deps: Dependencies,
+  ) {
+    this.id = id;
+  }
+
+  static build(
+    id: Facilities.VO.MotionAlarmIdType,
+    events: ReadonlyArray<MotionAlarmEventType>,
+    deps: Dependencies,
+  ): MotionAlarm {
+    const motionAlarm = new MotionAlarm(id, deps);
+    events.forEach((event) => motionAlarm.apply(event));
+
+    return motionAlarm;
+  }
+
+  static raise(
+    motionAlarmId: Facilities.VO.MotionAlarmIdType,
+    facilityId: Facilities.VO.FacilityIdType,
+    locationId: Facilities.VO.LocationIdType,
+    triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
+    deps: Dependencies,
+  ) {
+    const motionAlarm = new MotionAlarm(motionAlarmId, deps);
+
+    const event = bg.event(
+      Facilities.Events.MotionAlarmRaisedEvent,
+      MotionAlarm.getStream(motionAlarmId),
+      { motionAlarmId, facilityId, locationId, triggers },
+      deps,
+    );
+
+    motionAlarm.record(event);
+
+    return motionAlarm;
+  }
+
+  pullEvents(): ReadonlyArray<MotionAlarmEventType> {
+    const events = [...this.pending];
+
+    this.pending.length = 0;
+
+    return events;
+  }
+
+  private record(event: MotionAlarmEventType): void {
+    this.apply(event);
+    this.pending.push(event);
+  }
+
+  private apply(event: MotionAlarmEventType): void {
+    switch (event.name) {
+      case Facilities.Events.MOTION_ALARM_RAISED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.facilityId = event.payload.facilityId;
+        this.locationid = event.payload.locationId;
+        this.triggers = event.payload.triggers;
+        break;
+      }
+    }
+  }
+
+  static getStream(id: Facilities.VO.MotionAlarmIdType) {
+    return `motion_alarm_${id}`;
+  }
+}

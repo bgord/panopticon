@@ -16,6 +16,7 @@ import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-alarm.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 import { createMotionDetector } from "./motion-detector.adapter";
+import { createMotionAlarmRepository } from "./motion-alarm-repository.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -30,6 +31,7 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
   return {
     FacilityRepository: createFacilityRepository(deps),
     LocationRepository: createLocationRepository(deps),
+    MotionAlarmRepository: createMotionAlarmRepository(deps),
     GetFacilityCounterPerUserQuery,
     GetLocationCountPerFacilityQuery,
     ListFacilityLocationIdsQuery,

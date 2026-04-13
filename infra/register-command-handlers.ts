@@ -78,7 +78,9 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     FacilitiesCommands.MOTION_ALARM_RAISE_COMMAND,
     FacilitiesCommandHandlers.handleMotionAlarmRaiseCommand({
+      ...deps,
       LocationHasActiveMotionAlarmQuery: Adapters.Facilities.LocationHasActiveMotionAlarmQuery,
+      repo: Adapters.Facilities.MotionAlarmRepository,
     }),
   );
 
