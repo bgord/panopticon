@@ -1,7 +1,17 @@
 # Changelog
+- 2026-04-13 19:29 eaaa55d **step: improve frames on mobile**
+## 2026-04-13 19:29 
+- 2026-04-13 19:22 00f1562 **step: improve location inputs**
+- 2026-04-13 19:17 4ac0044 **step: improve location title**
+- 2026-04-13 19:06 edfe392 **step: add location title truncation**
+- 2026-04-13 19:04 a670b71 **step: add facility title truncation**
+- 2026-04-13 18:58 12f910a **step: add location tile**
+- 2026-04-13 18:54 5c35dc9 **step: add go home link to facility page**
+- 2026-04-13 18:53 15d46a3 **step: improve facility tile**
 - 2026-04-13 15:07 2dfcd3e **step: update packages**
-## 2026-04-13 15:07 
 - 2026-04-13 15:06 1257b61 **fix: list armed locations retentions query**
+- 2026-04-13 13:07 e01b72b **docs: generate readme**
+- 2026-04-13 13:07 a17dd21 **docs: generate CHANGELOG**
 - 2026-04-12 22:35 38a6fee **step: define stream format**
 - 2026-04-12 22:25 76f5066 **step: simplify tests**
 - 2026-04-12 22:22 ee93d3b **step: add location frames video endpoint**
