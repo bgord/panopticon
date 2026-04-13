@@ -22,7 +22,7 @@ export function Facility() {
         {"< Go home"}
       </Link>
 
-      <div data-cross="center" data-gap="3" data-stack="x">
+      <div data-cross="center" data-gap="3" data-maxw="100%" data-stack="x" data-wrap="nowrap">
         <button
           className="c-button"
           data-variant="with-icon"
@@ -31,7 +31,9 @@ export function Facility() {
         >
           <Copy height={20} width={20} />
         </button>
-        <h1 data-fs="lg">{facilityLocations.facility.name}</h1>
+        <h1 data-fs="lg" data-transform="truncate">
+          {facilityLocations.facility.name}
+        </h1>
         <button
           className="c-button"
           data-ml="auto"
