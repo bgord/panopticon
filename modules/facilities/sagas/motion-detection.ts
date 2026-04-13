@@ -3,7 +3,11 @@ import * as Facilities from "+facilities";
 
 type AcceptedEvent = Facilities.Events.LocationFrameCapturedEventType;
 
-type Dependencies = { EventBus: bg.EventBusPort<AcceptedEvent>; EventHandler: bg.EventHandlerStrategy };
+type Dependencies = {
+  EventBus: bg.EventBusPort<AcceptedEvent>;
+  EventHandler: bg.EventHandlerStrategy;
+  GetCorrespondingLocationFrameQuery: Facilities.Queries.GetCorrespondingLocationFrame;
+};
 
 export class MotionDetection {
   // Stryker disable all
@@ -15,5 +19,14 @@ export class MotionDetection {
   }
   // Stryker restore all
 
-  async onFacilityDeleteEvent(event: Facilities.Events.LocationFrameCapturedEventType) {}
+  async onFacilityDeleteEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+    const correspondingFrame = await this.deps.GetCorrespondingLocationFrameQuery.execute(
+      event.payload.locationId,
+      event.payload.frameCaptureIntervalMinutes,
+      event.payload.key,
+      event.payload.timestamp,
+    );
+
+    if (!correspondingFrame) return;
+  }
 }
