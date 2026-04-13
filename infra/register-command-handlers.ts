@@ -75,6 +75,10 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.MOTION_ALARM_RAISE_COMMAND,
+    FacilitiesCommandHandlers.handleMotionAlarmRaiseCommand(),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,
