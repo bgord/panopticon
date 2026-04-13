@@ -62,15 +62,17 @@ export function Location() {
           {locationFrames.location.name}
         </h1>
 
-        <a
-          href={`/api/digest/facilities/${locationFrames.location.facilityId}/locations/${locationFrames.location.id}/video`}
-          rel="noopener"
-          target="_blank"
-        >
-          <button className="c-button" data-variant="with-icon" type="button">
-            <VideoCamera height={20} width={20} />
-          </button>
-        </a>
+        {locationFrames.frames.length > 0 && (
+          <a
+            href={`/api/digest/facilities/${locationFrames.location.facilityId}/locations/${locationFrames.location.id}/video`}
+            rel="noopener"
+            target="_blank"
+          >
+            <button className="c-button" data-variant="with-icon" type="button">
+              <VideoCamera height={20} width={20} />
+            </button>
+          </a>
+        )}
 
         <div data-gap="3" data-stack="x" data-wrap="nowrap">
           {locationFrames.location.status === "disarmed" && (
