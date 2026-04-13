@@ -11,7 +11,7 @@ export const MotionAlarmRaiseCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(MOTION_ALARM_RAISE_COMMAND),
   payload: v.object({
-    motionAlarmId: Facilities.VO.LocationId,
+    motionAlarmId: Facilities.VO.MotionAlarmId,
     facilityId: Facilities.VO.FacilityId,
     locationId: Facilities.VO.LocationId,
     triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),

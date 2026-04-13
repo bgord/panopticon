@@ -1,7 +1,9 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 
 type AcceptedEvent = Facilities.Events.LocationFrameCapturedEventType;
+type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 
 type Config = {
   motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType;
@@ -10,6 +12,9 @@ type Config = {
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
   EventHandler: bg.EventHandlerStrategy;
+  CommandBus: bg.CommandBusPort<AcceptedCommand>;
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
   GetCorrespondingLocationFrameQuery: Facilities.Queries.GetCorrespondingLocationFrame;
   MotionDetector: Facilities.Ports.MotionDetector;
 };
@@ -44,5 +49,20 @@ export class MotionDetection {
     );
 
     if (!motionDetected) return;
+
+    const command = bg.command(
+      Facilities.Commands.MotionAlarmRaiseCommand,
+      {
+        payload: {
+          motionAlarmId: v.parse(Facilities.VO.MotionAlarmId, this.deps.IdProvider.generate()),
+          facilityId: event.payload.facilityId,
+          locationId: event.payload.locationId,
+          triggers: [event.payload.key, correspondingFrame],
+        },
+      },
+      this.deps,
+    );
+
+    await this.deps.CommandBus.emit(command);
   }
 }
