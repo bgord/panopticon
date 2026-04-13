@@ -32,7 +32,7 @@ export async function createJobQueue(
     [Facilities.Jobs.SEND_EMAIL_JOB]: {
       schema: Facilities.Jobs.SendEmailJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
-      handler: async () => {},
+      handler: async (_event: Facilities.Jobs.SendEmailJobType) => {},
     },
   });
 

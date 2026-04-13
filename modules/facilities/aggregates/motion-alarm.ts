@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
 export type MotionAlarmEventType = Facilities.Events.MotionAlarmRaisedEventType;
@@ -17,6 +18,7 @@ export class MotionAlarm {
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   facilityId?: Facilities.VO.FacilityIdType;
   locationid?: Facilities.VO.LocationIdType;
+  ownerId?: Auth.VO.UserIdType;
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
 
   private readonly pending: Array<MotionAlarmEventType> = [];
@@ -43,6 +45,7 @@ export class MotionAlarm {
     motionAlarmId: Facilities.VO.MotionAlarmIdType,
     facilityId: Facilities.VO.FacilityIdType,
     locationId: Facilities.VO.LocationIdType,
+    ownerId: Auth.VO.UserIdType,
     triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
     deps: Dependencies,
   ) {
@@ -51,7 +54,7 @@ export class MotionAlarm {
     const event = bg.event(
       Facilities.Events.MotionAlarmRaisedEvent,
       MotionAlarm.getStream(motionAlarmId),
-      { motionAlarmId, facilityId, locationId, triggers },
+      { motionAlarmId, facilityId, locationId, ownerId, triggers },
       deps,
     );
 
@@ -79,6 +82,7 @@ export class MotionAlarm {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.facilityId = event.payload.facilityId;
         this.locationid = event.payload.locationId;
+        this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
         break;
       }

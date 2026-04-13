@@ -271,6 +271,7 @@ export const GenericMotionAlarmRaisedEvent = {
     motionAlarmId,
     facilityId,
     locationId,
+    ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;

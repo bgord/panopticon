@@ -55,6 +55,7 @@ export class MotionDetection {
           motionAlarmId: v.parse(Facilities.VO.MotionAlarmId, this.deps.IdProvider.generate()),
           facilityId: event.payload.facilityId,
           locationId: event.payload.locationId,
+          ownerId: "TODO",
           triggers: [event.payload.key, correspondingFrame],
         },
       },

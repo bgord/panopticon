@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
 // Stryker disable all
@@ -14,6 +15,7 @@ export const MotionAlarmRaiseCommand = v.object({
     motionAlarmId: Facilities.VO.MotionAlarmId,
     facilityId: Facilities.VO.FacilityId,
     locationId: Facilities.VO.LocationId,
+    ownerId: Auth.VO.UserId,
     triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),
   }),
 });

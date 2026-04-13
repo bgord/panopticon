@@ -18,6 +18,7 @@ export const handleMotionAlarmRaiseCommand =
       command.payload.motionAlarmId,
       command.payload.facilityId,
       command.payload.locationId,
+      command.payload.ownerId,
       command.payload.triggers,
       deps,
     );

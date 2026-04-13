@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Auth from "+auth";
 import * as VO from "+facilities/value-objects";
 
 export const MOTION_ALARM_RAISED_EVENT = "MOTION_ALARM_RAISED_EVENT";
@@ -12,6 +13,7 @@ export const MotionAlarmRaisedEvent = v.object({
     motionAlarmId: VO.MotionAlarmId,
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
+    ownerId: Auth.VO.UserId,
     triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),
   }),
 });
