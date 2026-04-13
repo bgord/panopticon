@@ -17,7 +17,10 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.LocationFrameProjector(deps);
 
   // Sagas
-  new Facilities.Sagas.MotionDetection(deps);
+  new Facilities.Sagas.MotionDetection({
+    ...deps,
+    GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
+  });
 
   // Policies
   new Facilities.Policies.FacilityDeleter({
