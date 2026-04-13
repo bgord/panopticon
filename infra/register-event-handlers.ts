@@ -17,13 +17,13 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.LocationFrameProjector(deps);
 
   // Sagas
-  new Facilities.Sagas.FacilityCleaner({
+
+  // Policies
+  new Facilities.Policies.FacilityDeleter({
     ...deps,
     ListFacilityLocationIdsQuery: Adapters.Facilities.ListFacilityLocationIdsQuery,
     repo: Adapters.Facilities.LocationRepository,
   });
-
-  // Policies
   new Facilities.Policies.LocationDeleter(
     { batch: tools.Int.positive(10), interval: tools.Duration.Ms(300) },
     { ...deps, ListLocationFrameKeysQuery: Adapters.Facilities.ListLocationFrameKeysQuery },

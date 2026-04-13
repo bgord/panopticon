@@ -15,7 +15,7 @@ type Dependencies = {
   repo: Facilities.Ports.LocationRepositoryPort;
 };
 
-export class FacilityCleaner {
+export class FacilityDeleter {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(

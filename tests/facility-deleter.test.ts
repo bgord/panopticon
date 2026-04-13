@@ -1,18 +1,18 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Sagas from "+facilities/sagas";
+import * as Policies from "+facilities/policies";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
 import * as mocks from "./mocks";
 
-describe("FacilityCleaner", async () => {
+describe("FacilityDeleter", async () => {
   const di = await bootstrap();
   registerEventHandlers(di);
   registerCommandHandlers(di);
 
-  const saga = new Sagas.FacilityCleaner({
+  const policy = new Policies.FacilityDeleter({
     ...di.Adapters.System,
     ...di.Tools,
     ListFacilityLocationIdsQuery: di.Adapters.Facilities.ListFacilityLocationIdsQuery,
@@ -34,7 +34,7 @@ describe("FacilityCleaner", async () => {
       .mockResolvedValue([mocks.locationId]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      saga.onFacilityDeleteEvent(mocks.GenericFacilityDeletedEvent),
+      policy.onFacilityDeleteEvent(mocks.GenericFacilityDeletedEvent),
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDeletedEvent]);
@@ -58,7 +58,7 @@ describe("FacilityCleaner", async () => {
       .mockResolvedValue([mocks.locationId, mocks.anotherLocationId]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      saga.onFacilityDeleteEvent(mocks.GenericFacilityDeletedEvent),
+      policy.onFacilityDeleteEvent(mocks.GenericFacilityDeletedEvent),
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDeletedEvent]);
