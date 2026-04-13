@@ -42,7 +42,7 @@
     "@bgord/bun": "1.17.7",
     "@bgord/design": "1.6.11",
     "@bgord/ui": "0.8.30",
-    "@tanstack/react-router": "1.168.18",
+    "@tanstack/react-router": "1.168.19",
     "better-auth": "1.6.2",
     "better-sqlite3": "12.9.0",
     "drizzle-orm": "0.45.2",
