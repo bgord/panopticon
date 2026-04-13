@@ -17,6 +17,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.LocationFrameProjector(deps);
 
   // Sagas
+  new Facilities.Sagas.MotionDetection(deps);
 
   // Policies
   new Facilities.Policies.FacilityDeleter({
