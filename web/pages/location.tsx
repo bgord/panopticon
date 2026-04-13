@@ -95,7 +95,7 @@ export function Location() {
         </div>
       )}
 
-      <ul data-cross="start" data-gap="5" data-mt="5" data-stack="x">
+      <ul data-cross="start" data-gap="5" data-md-main="center" data-mt="5" data-stack="x">
         {locationFrames.frames.map((frame) => (
           <li data-gap="3" data-stack="y" key={frame.key}>
             <div data-fs="sm" suppressHydrationWarning>
