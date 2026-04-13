@@ -5,9 +5,7 @@ import * as Facilities from "+facilities";
 type AcceptedEvent = Facilities.Events.LocationFrameCapturedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 
-type Config = {
-  motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType;
-};
+type Config = { motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType };
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;

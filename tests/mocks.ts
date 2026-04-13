@@ -17,6 +17,7 @@ export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = v.parse(Facilities.VO.FacilityId, "00000000-1709-4c15-b40c-cd0fafaa0113");
 export const locationId = v.parse(Facilities.VO.LocationId, "11111111-1709-4c15-b40c-cd0fafaa0113");
+export const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const anotherLocationId = v.parse(Facilities.VO.LocationId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 
 export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
@@ -258,6 +259,21 @@ export const GenericLocationFramesPurgedTwoLocationsEvent = {
     keys: [frameObjectKey, secondframeObjectKey],
   },
 } satisfies Facilities.Events.LocationFramesPurgedEventType;
+
+export const GenericMotionAlarmRaisedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `motion_alarm_${motionAlarmId}`,
+  version: 1,
+  name: "MOTION_ALARM_RAISED_EVENT",
+  payload: {
+    motionAlarmId,
+    facilityId,
+    locationId,
+    triggers: [frameObjectKey, secondframeObjectKey],
+  },
+} satisfies Facilities.Events.MotionAlarmRaisedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
