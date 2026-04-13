@@ -48,18 +48,29 @@ export function Facility() {
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 
-      <ul data-gap="5" data-stack="y">
+      <ul data-gap="5" data-stack="x">
         {facilityLocations.locations.map((location) => (
-          <li data-cross="center" data-gap="3" data-stack="x" key={location.id}>
+          <li
+            data-bg="neutral-800"
+            data-cross="center"
+            data-gap="8"
+            data-main="center"
+            data-stack="y"
+            key={location.id}
+            {...bg.Rhythm(12).times(15).style.square}
+          >
             <Link
               className="c-link"
+              data-maxw="100%"
+              data-px="2"
+              data-transform="truncate"
               params={{ facilityId: location.facilityId, locationId: location.id }}
               to="/facility/$facilityId/location/$locationId"
             >
               {location.name}
             </Link>
 
-            <div className="c-badge" data-ml="auto" data-variant="primary">
+            <div className="c-badge" data-variant="primary">
               {location.status}
             </div>
           </li>
