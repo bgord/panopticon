@@ -1,3 +1,4 @@
+export * from "./get-corresponding-location-frame";
 export * from "./get-facility-count-per-user";
 export * from "./get-location-configuration";
 export * from "./get-location-count-per-facility";
