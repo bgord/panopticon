@@ -24,7 +24,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   });
 
   // Policies
-  new Facilities.Policies.LocationCleaner(
+  new Facilities.Policies.LocationDeleter(
     { batch: tools.Int.positive(10), interval: tools.Duration.Ms(300) },
     { ...deps, ListLocationFrameKeysQuery: Adapters.Facilities.ListLocationFrameKeysQuery },
   );

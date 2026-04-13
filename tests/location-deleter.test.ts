@@ -9,12 +9,12 @@ import * as mocks from "./mocks";
 
 const interval = tools.Duration.Ms(300);
 
-describe("LocationCleaner", async () => {
+describe("LocationDeleter", async () => {
   const di = await bootstrap();
   registerEventHandlers(di);
   registerCommandHandlers(di);
 
-  const policy = new Policies.LocationCleaner(
+  const policy = new Policies.LocationDeleter(
     { batch: tools.Int.positive(1), interval },
     {
       ...di.Adapters.System,

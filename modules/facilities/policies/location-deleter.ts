@@ -18,7 +18,7 @@ type Dependencies = {
 
 type Config = { batch: tools.IntegerPositiveType; interval: tools.Duration };
 
-export class LocationCleaner {
+export class LocationDeleter {
   // Stryker disable all
   constructor(
     private readonly config: Config,
