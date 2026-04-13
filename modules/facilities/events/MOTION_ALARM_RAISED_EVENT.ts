@@ -10,7 +10,6 @@ export const MotionAlarmRaisedEvent = v.object({
   name: v.literal(MOTION_ALARM_RAISED_EVENT),
   payload: v.object({
     motionAlarmId: VO.MotionAlarmId,
-    timestamp: tools.TimestampValue,
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),

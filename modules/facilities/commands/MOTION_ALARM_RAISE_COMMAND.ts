@@ -1,0 +1,21 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
+import * as Facilities from "+facilities";
+
+// Stryker disable all
+export const MOTION_ALARM_RAISE_COMMAND = "MOTION_ALARM_RAISE_COMMAND";
+// Stryker restore all
+
+export const MotionAlarmRaiseCommand = v.object({
+  ...bg.CommandEnvelopeSchema,
+  name: v.literal(MOTION_ALARM_RAISE_COMMAND),
+  payload: v.object({
+    motionAlarmId: Facilities.VO.LocationId,
+    facilityId: Facilities.VO.FacilityId,
+    locationId: Facilities.VO.LocationId,
+    triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),
+  }),
+});
+
+export type MotionAlarmRaiseCommandType = v.InferOutput<typeof MotionAlarmRaiseCommand>;
