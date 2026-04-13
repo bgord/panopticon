@@ -1,6 +1,6 @@
 import type * as Facilities from "+facilities";
 
-export interface ListActiveLocationsRetentions {
+export interface ListArmedLocationsRetentions {
   execute(): Promise<
     ReadonlyArray<{
       id: Facilities.VO.LocationIdType;

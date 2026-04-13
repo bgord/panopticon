@@ -4,7 +4,7 @@ import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
-import { ListActiveLocationsRetentionsQuery } from "./list-active-locations-retentions.adapter";
+import { ListArmedLocationsRetentionsQuery } from "./list-armed-locations-retentions.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
 import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
 import { ListFacilityLocationIdsQuery } from "./list-facility-location-ids.adapter";
@@ -29,7 +29,7 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     GetLocationCountPerFacilityQuery,
     ListFacilityLocationIdsQuery,
     ListLocationFrameKeysQuery,
-    ListActiveLocationsRetentionsQuery,
+    ListArmedLocationsRetentionsQuery,
     ListExpiredLocationFramesQuery,
     ListFacilitiesForUserQuery,
     ListFacilityLocationsQuery,

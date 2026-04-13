@@ -30,7 +30,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   );
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
-    ListActiveLocationsRetentionsQuery: Adapters.Facilities.ListActiveLocationsRetentionsQuery,
+    ListArmedLocationsRetentionsQuery: Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }

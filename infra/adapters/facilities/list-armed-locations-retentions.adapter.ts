@@ -4,7 +4,7 @@ import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class ListActiveLocationsRetentionsQueryDrizzle implements Facilities.Queries.ListActiveLocationsRetentions {
+class ListArmedLocationsRetentionsQueryDrizzle implements Facilities.Queries.ListArmedLocationsRetentions {
   async execute(): Promise<
     ReadonlyArray<{
       id: Facilities.VO.LocationIdType;
@@ -17,7 +17,7 @@ class ListActiveLocationsRetentionsQueryDrizzle implements Facilities.Queries.Li
         frameRetentionDurationDays: Schema.locations.frameRetentionDurationDays,
       })
       .from(Schema.locations)
-      .where(and(eq(Schema.locations.status, Facilities.VO.FacilityStatusEnum.active)));
+      .where(and(eq(Schema.locations.status, Facilities.VO.LocationStatusEnum.armed)));
 
     return locations.map((location) => ({
       id: v.parse(Facilities.VO.LocationId, location.id),
@@ -29,4 +29,4 @@ class ListActiveLocationsRetentionsQueryDrizzle implements Facilities.Queries.Li
   }
 }
 
-export const ListActiveLocationsRetentionsQuery = new ListActiveLocationsRetentionsQueryDrizzle();
+export const ListArmedLocationsRetentionsQuery = new ListArmedLocationsRetentionsQueryDrizzle();

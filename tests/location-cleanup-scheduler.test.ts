@@ -9,12 +9,12 @@ describe("LocationCleanupScheduler", async () => {
   const policy = new Facilities.Policies.LocationCleanupScheduler({
     ...di.Tools,
     ...di.Adapters.System,
-    ListActiveLocationsRetentionsQuery: di.Adapters.Facilities.ListActiveLocationsRetentionsQuery,
+    ListArmedLocationsRetentionsQuery: di.Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
 
   test("onHourHasPassedEvent", async () => {
     using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
-    using _ = spyOn(di.Adapters.Facilities.ListActiveLocationsRetentionsQuery, "execute").mockResolvedValue([
+    using _ = spyOn(di.Adapters.Facilities.ListArmedLocationsRetentionsQuery, "execute").mockResolvedValue([
       { id: mocks.locationId, frameRetentionDurationDays: mocks.frameRetentionDurationDays },
     ]);
 
@@ -27,7 +27,7 @@ describe("LocationCleanupScheduler", async () => {
 
   test("onHourHasPassedEvent - no locations", async () => {
     using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
-    using _ = spyOn(di.Adapters.Facilities.ListActiveLocationsRetentionsQuery, "execute").mockResolvedValue(
+    using _ = spyOn(di.Adapters.Facilities.ListArmedLocationsRetentionsQuery, "execute").mockResolvedValue(
       [],
     );
 
