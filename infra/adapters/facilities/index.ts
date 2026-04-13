@@ -13,6 +13,7 @@ import { ListFacilityLocationIdsQuery } from "./list-facility-location-ids.adapt
 import { ListFacilityLocationsQuery } from "./list-facility-locations.adapter";
 import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
+import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-alarm.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 import { createMotionDetector } from "./motion-detector.adapter";
 
@@ -41,5 +42,6 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     GetLocationConfigurationQuery,
     MotionDetector: createMotionDetector(Env, deps),
     GetCorrespondingLocationFrameQuery,
+    LocationHasActiveMotionAlarmQuery,
   };
 }
