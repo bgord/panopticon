@@ -1,12 +1,16 @@
 # Changelog
+- 2026-04-13 15:07 2dfcd3e **step: update packages**
+## 2026-04-13 15:07 
+- 2026-04-13 15:06 1257b61 **fix: list armed locations retentions query**
 - 2026-04-12 22:35 38a6fee **step: define stream format**
-## 2026-04-12 22:35 
 - 2026-04-12 22:25 76f5066 **step: simplify tests**
 - 2026-04-12 22:22 ee93d3b **step: add location frames video endpoint**
 - 2026-04-12 22:03 48db5f4 **step: add location video button**
 - 2026-04-12 22:00 86bd80b **step: setup video endpoint**
 - 2026-04-12 21:56 27cac90 **step: add ffmpeg binary prereq**
 - 2026-04-12 21:54 6771474 **step: update packages**
+- 2026-04-12 20:43 f86c433 **docs: generate CHANGELOG**
+- 2026-04-12 20:43 e854442 **docs: generate readme**
 - 2026-04-12 18:40 e6e8a43 **step: set explicit frame height**
 - 2026-04-12 18:32 79262b3 **step: add lazy frame loading**
 - 2026-04-12 18:32 42084c5 **step: update packages**
