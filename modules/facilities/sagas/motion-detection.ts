@@ -22,12 +22,12 @@ export class MotionDetection {
   ) {
     deps.EventBus.on(
       Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT,
-      deps.EventHandler.handle(this.onFacilityDeleteEvent.bind(this)),
+      deps.EventHandler.handle(this.onLocationFrameCapturedEvent.bind(this)),
     );
   }
   // Stryker restore all
 
-  async onFacilityDeleteEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
     const correspondingFrame = await this.deps.GetCorrespondingLocationFrameQuery.execute(
       event.payload.locationId,
       event.payload.frameCaptureIntervalMinutes,

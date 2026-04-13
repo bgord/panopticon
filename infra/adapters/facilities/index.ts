@@ -1,5 +1,6 @@
 import type * as bg from "@bgord/bun";
 import type * as Facilities from "+facilities";
+import type { EnvironmentResultType } from "+infra/env";
 import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetCorrespondingLocationFrameQuery } from "./get-corresponding-location-frame.adapter";
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
@@ -24,7 +25,7 @@ type Dependencies = {
   >;
 };
 
-export function createFacilitiesAdapters(deps: Dependencies) {
+export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
     FacilityRepository: createFacilityRepository(deps),
     LocationRepository: createLocationRepository(deps),
@@ -38,7 +39,7 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     ListFacilityLocationsQuery,
     ListLocationFramesQuery,
     GetLocationConfigurationQuery,
-    MotionDetector: createMotionDetector(deps),
+    MotionDetector: createMotionDetector(Env, deps),
     GetCorrespondingLocationFrameQuery,
   };
 }

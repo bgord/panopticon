@@ -1,7 +1,8 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import sharp from "sharp";
 import type * as Facilities from "+facilities";
+import type { EnvironmentResultType } from "+infra/env";
 
 type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
 
@@ -40,6 +41,21 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   }
 }
 
-export function createMotionDetector(deps: Dependencies) {
-  return new MotionDetectorSharpAdapter(deps);
+class MotionDetectorNoop implements Facilities.Ports.MotionDetector {
+  async detect(
+    _current: tools.ObjectKeyType,
+    _previous: tools.ObjectKeyType,
+    _threshold: Facilities.VO.MotionDetectionSimilarityThresholdType,
+  ): Promise<boolean> {
+    return false;
+  }
+}
+
+export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
+  return {
+    [bg.NodeEnvironmentEnum.local]: new MotionDetectorNoop(),
+    [bg.NodeEnvironmentEnum.test]: new MotionDetectorNoop(),
+    [bg.NodeEnvironmentEnum.staging]: new MotionDetectorNoop(),
+    [bg.NodeEnvironmentEnum.production]: new MotionDetectorSharpAdapter(deps),
+  }[Env.type];
 }
