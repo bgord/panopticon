@@ -1,14 +1,26 @@
-import type * as Facilities from "+facilities";
+import type * as bg from "@bgord/bun";
+import * as Facilities from "+facilities";
 
 type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
   LocationHasActiveMotionAlarmQuery: Facilities.Queries.LocationHasActiveMotionAlarm;
+  repo: Facilities.Ports.MotionAlarmRepositoryPort;
 };
 
 export const handleMotionAlarmRaiseCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.MotionAlarmRaiseCommandType) => {
-    const locationHasActiveMotionAlarm = await deps.LocationHasActiveMotionAlarmQuery.execute(
+    const hasActiveAlarms = await deps.LocationHasActiveMotionAlarmQuery.execute(command.payload.locationId);
+
+    if (!Facilities.Invariants.LocationMotionAlarmPresent.passes({ hasActiveAlarms })) return;
+
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.raise(
+      command.payload.motionAlarmId,
+      command.payload.facilityId,
       command.payload.locationId,
+      command.payload.triggers,
+      deps,
     );
 
-    if (locationHasActiveMotionAlarm) return;
+    await deps.repo.save(motionAlarm);
   };

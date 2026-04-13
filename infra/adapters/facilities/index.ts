@@ -15,8 +15,8 @@ import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-alarm.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
-import { createMotionDetector } from "./motion-detector.adapter";
 import { createMotionAlarmRepository } from "./motion-alarm-repository.adapter";
+import { createMotionDetector } from "./motion-detector.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
