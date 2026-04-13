@@ -1,4 +1,5 @@
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
@@ -17,10 +18,14 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   new Projections.LocationFrameProjector(deps);
 
   // Sagas
-  new Facilities.Sagas.MotionDetection({
-    ...deps,
-    GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
-  });
+  new Facilities.Sagas.MotionDetection(
+    { motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50) },
+    {
+      ...deps,
+      GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
+      MotionDetector: Adapters.Facilities.MotionDetector,
+    },
+  );
 
   // Policies
   new Facilities.Policies.FacilityDeleter({

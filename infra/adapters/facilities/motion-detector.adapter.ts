@@ -5,7 +5,7 @@ import type * as Facilities from "+facilities";
 
 type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
 
-export class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
+class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   constructor(private readonly deps: Dependencies) {}
 
   async detect(
@@ -38,4 +38,8 @@ export class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
 
     return similarity < threshold;
   }
+}
+
+export function createMotionDetector(deps: Dependencies) {
+  return new MotionDetectorSharpAdapter(deps);
 }

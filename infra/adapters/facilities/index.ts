@@ -13,11 +13,12 @@ import { ListFacilityLocationsQuery } from "./list-facility-locations.adapter";
 import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
-import { MotionDetectorAdapter } from "./motion-detector.adapter";
+import { createMotionDetector } from "./motion-detector.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  RemoteFileStorage: bg.RemoteFileStoragePort;
   EventStore: bg.EventStorePort<
     Facilities.Aggregates.FacilityEventType | Facilities.Aggregates.LocationEventType
   >;
@@ -37,7 +38,7 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     ListFacilityLocationsQuery,
     ListLocationFramesQuery,
     GetLocationConfigurationQuery,
-    MotionDetectorAdapter,
+    MotionDetector: createMotionDetector(deps),
     GetCorrespondingLocationFrameQuery,
   };
 }
