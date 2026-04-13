@@ -26,25 +26,29 @@ export function LocationChangeFrameRetentionDurationDays(props: LocationSnapshot
   return (
     <form data-cross="start" data-mt="5" data-stack="y" onSubmit={mutation.handleSubmit}>
       <label className="c-label" {...frameRetentionDurationDays.label.props}>
-        Retention duration days
+        Retention duration
       </label>
 
       <div data-gap="3" data-stack="x">
-        <input
-          className="c-input"
-          type="number"
-          {...Form.frameRetentionDurationDays.pattern}
-          {...frameRetentionDurationDays.input.props}
-        />
+        <div data-cross="center" data-gap="2" data-main="center" data-stack="x">
+          <input
+            className="c-input"
+            type="number"
+            {...Form.frameRetentionDurationDays.pattern}
+            {...frameRetentionDurationDays.input.props}
+          />
+          <div data-fs="sm">days</div>
+        </div>
+
         {frameRetentionDurationDays.changed && (
-          <button className="c-button" data-ml="3" data-variant="secondary" type="submit">
-            Change
-          </button>
-        )}
-        {frameRetentionDurationDays.changed && (
-          <button className="c-button" onClick={frameRetentionDurationDays.clear} type="button">
-            Clear
-          </button>
+          <div data-gap="3" data-stack="x">
+            <button className="c-button" data-variant="secondary" type="submit">
+              Change
+            </button>
+            <button className="c-button" onClick={frameRetentionDurationDays.clear} type="button">
+              Clear
+            </button>
+          </div>
         )}
       </div>
     </form>

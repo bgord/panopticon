@@ -26,25 +26,29 @@ export function LocationChangeFrameCaptureIntervalMinutes(props: LocationSnapsho
   return (
     <form data-cross="start" data-mt="5" data-stack="y" onSubmit={mutation.handleSubmit}>
       <label className="c-label" {...frameCaptureIntervalMinutes.label.props}>
-        Capture interval minutes
+        Capture interval
       </label>
 
       <div data-gap="3" data-stack="x">
-        <input
-          className="c-input"
-          type="number"
-          {...Form.frameCaptureIntervalMinutes.pattern}
-          {...frameCaptureIntervalMinutes.input.props}
-        />
+        <div data-cross="center" data-gap="2" data-main="center" data-stack="x">
+          <input
+            className="c-input"
+            type="number"
+            {...Form.frameCaptureIntervalMinutes.pattern}
+            {...frameCaptureIntervalMinutes.input.props}
+          />
+          <div data-fs="sm">minutes</div>
+        </div>
+
         {frameCaptureIntervalMinutes.changed && (
-          <button className="c-button" data-ml="3" data-variant="secondary" type="submit">
-            Change
-          </button>
-        )}
-        {frameCaptureIntervalMinutes.changed && (
-          <button className="c-button" onClick={frameCaptureIntervalMinutes.clear} type="button">
-            Clear
-          </button>
+          <div data-gap="3" data-stack="x">
+            <button className="c-button" data-variant="secondary" type="submit">
+              Change
+            </button>
+            <button className="c-button" onClick={frameCaptureIntervalMinutes.clear} type="button">
+              Clear
+            </button>
+          </div>
         )}
       </div>
     </form>
