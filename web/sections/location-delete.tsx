@@ -16,7 +16,7 @@ export function LocationDelete(props: LocationSnapshot) {
   });
 
   return (
-    <form onSubmit={mutation.handleSubmit}>
+    <form data-ml="auto" onSubmit={mutation.handleSubmit}>
       <button
         className="c-button"
         data-bg="danger-900"

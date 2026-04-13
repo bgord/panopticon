@@ -1,6 +1,6 @@
 import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
-import { Copy, VideoCamera } from "iconoir-react";
+import { Copy, NavArrowDown, NavArrowUp, VideoCamera } from "iconoir-react";
 import { useEffect } from "react";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
@@ -8,6 +8,7 @@ import * as Sections from "../sections";
 export function Location() {
   const router = useRouter();
   const { locationFrames } = locationRoute.useLoaderData();
+  const config = bg.useToggle({ name: "config" });
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
@@ -80,14 +81,20 @@ export function Location() {
             <Sections.LocationDisarm {...locationFrames.location} />
           )}
 
-          <Sections.LocationDelete {...locationFrames.location} />
+          <button className="c-button" data-variant="with-icon" onClick={config.toggle} type="button">
+            {config.off && <NavArrowDown height={20} width={20} />}
+            {config.on && <NavArrowUp height={20} width={20} />}
+          </button>
         </div>
       </div>
 
-      <div data-gap="8" data-stack="x">
-        <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
-        <Sections.LocationChangeFrameRetentionDurationDays {...locationFrames.location} />
-      </div>
+      {config.on && (
+        <div data-cross="end" data-gap="8" data-stack="x">
+          <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
+          <Sections.LocationChangeFrameRetentionDurationDays {...locationFrames.location} />
+          <Sections.LocationDelete {...locationFrames.location} />
+        </div>
+      )}
 
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">
