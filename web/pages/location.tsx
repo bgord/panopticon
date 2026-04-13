@@ -37,7 +37,15 @@ export function Location() {
       >
         {"< Go to facility"}
       </Link>
-      <div data-cross="center" data-gap="3" data-maxw="100%" data-stack="x" data-wrap="nowrap">
+
+      <div
+        data-cross="center"
+        data-gap="3"
+        data-maxw="100%"
+        data-md-wrap="wrap"
+        data-stack="x"
+        data-wrap="nowrap"
+      >
         <div className="c-badge" data-variant="outline">
           {locationFrames.location.status}
         </div>
@@ -63,15 +71,17 @@ export function Location() {
           </button>
         </a>
 
-        {locationFrames.location.status === "disarmed" && (
-          <Sections.LocationArm {...locationFrames.location} />
-        )}
+        <div data-gap="3" data-stack="x" data-wrap="nowrap">
+          {locationFrames.location.status === "disarmed" && (
+            <Sections.LocationArm {...locationFrames.location} />
+          )}
 
-        {locationFrames.location.status === "armed" && (
-          <Sections.LocationDisarm {...locationFrames.location} />
-        )}
+          {locationFrames.location.status === "armed" && (
+            <Sections.LocationDisarm {...locationFrames.location} />
+          )}
 
-        <Sections.LocationDelete {...locationFrames.location} />
+          <Sections.LocationDelete {...locationFrames.location} />
+        </div>
       </div>
 
       <div data-gap="8" data-stack="x">
