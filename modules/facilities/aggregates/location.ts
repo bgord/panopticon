@@ -186,7 +186,14 @@ export class Location {
       Facilities.Events.LocationFrameCapturedEvent,
       Location.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
-      { facilityId: this.facilityId!, locationId: this.id, timestamp, key, etag },
+      {
+        facilityId: this.facilityId!,
+        frameCaptureIntervalMinutes: this.frameCaptureInterval!,
+        locationId: this.id,
+        timestamp,
+        key,
+        etag,
+      },
       this.deps,
     );
 

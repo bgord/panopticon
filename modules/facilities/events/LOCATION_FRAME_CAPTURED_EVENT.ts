@@ -9,6 +9,7 @@ export const LocationFrameCapturedEvent = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(LOCATION_FRAME_CAPTURED_EVENT),
   payload: v.object({
+    frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutes,
     facilityId: VO.FacilityId,
     locationId: VO.LocationId,
     timestamp: tools.TimestampValue,

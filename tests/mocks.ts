@@ -184,7 +184,14 @@ export const GenericLocationFrameCapturedEvent = {
   stream: `location_${locationId}`,
   version: 1,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
-  payload: { facilityId, locationId, timestamp: T0.ms, key: frameObjectKey, etag: etag.get() },
+  payload: {
+    facilityId,
+    locationId,
+    frameCaptureIntervalMinutes,
+    timestamp: T0.ms,
+    key: frameObjectKey,
+    etag: etag.get(),
+  },
 } satisfies Facilities.Events.LocationFrameCapturedEventType;
 
 export const GenericLocationFrameCapturedSecondEvent = {
@@ -197,6 +204,7 @@ export const GenericLocationFrameCapturedSecondEvent = {
   payload: {
     facilityId,
     locationId,
+    frameCaptureIntervalMinutes,
     timestamp: secondFrameCaptureTimestamp.ms,
     key: secondframeObjectKey,
     etag: etag.get(),
