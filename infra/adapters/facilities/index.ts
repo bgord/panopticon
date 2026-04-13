@@ -12,6 +12,7 @@ import { ListFacilityLocationsQuery } from "./list-facility-locations.adapter";
 import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
+import { MotionDetectorAdapter } from "./motion-detector.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -35,5 +36,6 @@ export function createFacilitiesAdapters(deps: Dependencies) {
     ListFacilityLocationsQuery,
     ListLocationFramesQuery,
     GetLocationConfigurationQuery,
+    MotionDetectorAdapter,
   };
 }
