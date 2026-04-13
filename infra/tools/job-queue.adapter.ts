@@ -12,7 +12,7 @@ type Dependencies = {
   ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
 };
 
-type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;
+type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType | Facilities.Jobs.SendEmailJobType;
 
 export async function createJobQueue(
   Env: EnvironmentResultType,
@@ -28,6 +28,11 @@ export async function createJobQueue(
         { limit: tools.Int.positive(100), batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
         deps,
       ),
+    },
+    [Facilities.Jobs.SEND_EMAIL_JOB]: {
+      schema: Facilities.Jobs.SendEmailJobSchema,
+      retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+      handler: async () => {},
     },
   });
 
