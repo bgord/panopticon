@@ -32,11 +32,11 @@ export function Home() {
           >
             <Link
               className="c-link"
+              data-maxw="100%"
               data-px="2"
               data-transform="truncate"
               params={{ facilityId: facility.id }}
               to="/facility/$facilityId"
-              {...bg.Rhythm(12).times(10).style.maxWidth}
             >
               {facility.name}
             </Link>
