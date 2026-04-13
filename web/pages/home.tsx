@@ -22,8 +22,22 @@ export function Home() {
 
       <ul data-gap="5" data-stack="x">
         {facilities.map((facility) => (
-          <li data-bg="neutral-800" data-p="12" data-stack="y" key={facility.id}>
-            <Link className="c-link" params={{ facilityId: facility.id }} to="/facility/$facilityId">
+          <li
+            data-bg="neutral-800"
+            data-cross="center"
+            data-main="center"
+            data-stack="y"
+            key={facility.id}
+            {...bg.Rhythm(12).times(10).style.square}
+          >
+            <Link
+              className="c-link"
+              data-px="2"
+              data-transform="truncate"
+              params={{ facilityId: facility.id }}
+              to="/facility/$facilityId"
+              {...bg.Rhythm(12).times(10).style.maxWidth}
+            >
               {facility.name}
             </Link>
           </li>
