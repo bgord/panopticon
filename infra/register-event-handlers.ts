@@ -22,6 +22,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
     { motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50) },
     {
       ...deps,
+      UserContactOHQ: Adapters.Auth.UserContactOHQ,
       GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
       GetLocationOwnerQuery: Adapters.Facilities.GetLocationOwnerQuery,
       MotionDetector: Adapters.Facilities.MotionDetector,

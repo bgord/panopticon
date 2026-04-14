@@ -17,6 +17,7 @@ describe("MotionDetection", async () => {
     {
       ...di.Adapters.System,
       ...di.Tools,
+      UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
       GetCorrespondingLocationFrameQuery: di.Adapters.Facilities.GetCorrespondingLocationFrameQuery,
       GetLocationOwnerQuery: di.Adapters.Facilities.GetLocationOwnerQuery,
       MotionDetector: di.Adapters.Facilities.MotionDetector,
@@ -109,4 +110,8 @@ describe("MotionDetection", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmRaisedEvent]);
   });
+
+  test("onMotionAlarmRaisedEvent - no contact", async () => {});
+
+  test("onMotionAlarmRaisedEvent", async () => {});
 });

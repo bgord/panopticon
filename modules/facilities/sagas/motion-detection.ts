@@ -1,8 +1,11 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
+import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-type AcceptedEvent = Facilities.Events.LocationFrameCapturedEventType;
+type AcceptedEvent =
+  | Facilities.Events.LocationFrameCapturedEventType
+  | Facilities.Events.MotionAlarmRaisedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 
 type Config = { motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType };
@@ -15,6 +18,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   GetCorrespondingLocationFrameQuery: Facilities.Queries.GetCorrespondingLocationFrame;
   GetLocationOwnerQuery: Facilities.Queries.GetLocationOwner;
+  UserContactOHQ: Auth.OHQ.UserContactOHQ;
   MotionDetector: Facilities.Ports.MotionDetector;
 };
 
@@ -27,6 +31,10 @@ export class MotionDetection {
     deps.EventBus.on(
       Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT,
       deps.EventHandler.handle(this.onLocationFrameCapturedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Facilities.Events.MOTION_ALARM_RAISED_EVENT,
+      deps.EventHandler.handle(this.onMotionAlarmRaisedEvent.bind(this)),
     );
   }
   // Stryker restore all
@@ -68,5 +76,11 @@ export class MotionDetection {
     );
 
     await this.deps.CommandBus.emit(command);
+  }
+
+  async onMotionAlarmRaisedEvent(event: Facilities.Events.MotionAlarmRaisedEventType) {
+    const contact = await this.deps.UserContactOHQ.getPrimary(event.payload.ownerId);
+
+    if (!contact?.address) return;
   }
 }
