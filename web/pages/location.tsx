@@ -2,6 +2,7 @@ import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Copy, NavArrowDown, NavArrowUp, VideoCamera } from "iconoir-react";
 import { useEffect } from "react";
+import * as Components from "../components";
 import { locationRoute } from "../router";
 import * as Sections from "../sections";
 
@@ -9,8 +10,6 @@ export function Location() {
   const router = useRouter();
   const { locationFrames, locationMotionAlarms } = locationRoute.useLoaderData();
   const config = bg.useToggle({ name: "config" });
-
-  console.log(locationMotionAlarms);
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
@@ -127,34 +126,8 @@ export function Location() {
               </div>
 
               <div data-gap="3" data-stack="x">
-                <a
-                  className="c-link"
-                  href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  <img
-                    alt={motionAlarm.triggerFirst}
-                    loading="lazy"
-                    src={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
-                    {...bg.Rhythm(175).times(1).width}
-                    {...bg.Rhythm(130).times(1).height}
-                  />
-                </a>
-                <a
-                  className="c-link"
-                  href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  <img
-                    alt={motionAlarm.triggerFirst}
-                    loading="lazy"
-                    src={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
-                    {...bg.Rhythm(175).times(1).width}
-                    {...bg.Rhythm(130).times(1).height}
-                  />
-                </a>
+                <Components.Frame frame={motionAlarm.triggerFirst} />
+                <Components.Frame frame={motionAlarm.triggerSecond} />
               </div>
             </li>
           ))}
@@ -174,21 +147,7 @@ export function Location() {
               {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
               {new Date(frame.capturedAt).toLocaleString()}
             </div>
-            <a
-              className="c-link"
-              data-mr="auto"
-              href={`/api/digest?key=${encodeURIComponent(frame.key)}`}
-              rel="noopener"
-              target="_blank"
-            >
-              <img
-                alt={frame.key}
-                loading="lazy"
-                src={`/api/digest?key=${encodeURIComponent(frame.key)}`}
-                {...bg.Rhythm(175).times(1).width}
-                {...bg.Rhythm(130).times(1).height}
-              />
-            </a>
+            <Components.Frame frame={frame.key} />
           </li>
         ))}
       </ul>

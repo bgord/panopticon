@@ -3,6 +3,7 @@ export * from "./button-cancel";
 export * from "./button-clear";
 export * from "./button-close";
 export * from "./button-copy";
+export * from "./frame";
 export * from "./language-selector";
 export * from "./logo";
 export * from "./online-status-bar";
