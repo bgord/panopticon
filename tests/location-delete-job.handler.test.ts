@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
@@ -15,11 +15,7 @@ describe("LocationDeleteJobHandler", async () => {
 
   const handler = Facilities.JobHandlers.LocationDeleteJobHandler(
     { batch: tools.Int.positive(1), interval },
-    {
-      ...di.Adapters.System,
-      ...di.Tools,
-      ListLocationFrameKeysQuery: di.Adapters.Facilities.ListLocationFrameKeysQuery,
-    },
+    { ...di.Adapters.System, ...di.Tools, ...di.Adapters.Facilities },
   );
 
   test("onLocationDeletedEvent - one batch", async () => {
@@ -28,10 +24,15 @@ describe("LocationDeleteJobHandler", async () => {
     ]);
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
+    using locationFramesDeleter = spyOn(
+      di.Adapters.Facilities.LocationFramesDeleter,
+      "execute",
+    ).mockImplementation(jest.fn());
 
     await handler(mocks.GenericLocationDeleteJob);
 
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
+    expect(locationFramesDeleter).toHaveBeenCalledWith(mocks.locationId);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
   });
 
@@ -42,6 +43,10 @@ describe("LocationDeleteJobHandler", async () => {
     ]);
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
+    using locationFramesDeleter = spyOn(
+      di.Adapters.Facilities.LocationFramesDeleter,
+      "execute",
+    ).mockImplementation(jest.fn());
 
     await handler(mocks.GenericLocationDeleteJob);
 
@@ -50,5 +55,6 @@ describe("LocationDeleteJobHandler", async () => {
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondframeObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
+    expect(locationFramesDeleter).toHaveBeenCalledWith(mocks.locationId);
   });
 });

@@ -8,6 +8,7 @@ type Dependencies = {
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
   ListLocationFrameKeysQuery: Facilities.Queries.ListLocationFrameKeys;
+  LocationFramesDeleter: Facilities.Ports.LocationFramesDeleter;
 };
 
 export const LocationDeleteJobHandler =
@@ -21,4 +22,6 @@ export const LocationDeleteJobHandler =
       await Promise.all(batch.map((key) => deps.RemoteFileStorage.delete(key)));
       await deps.Sleeper.wait(config.interval);
     }
+
+    await deps.LocationFramesDeleter.execute(job.payload.locationId);
   };
