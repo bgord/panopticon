@@ -17,6 +17,11 @@ export class LocationProjector {
       Facilities.Events.LOCATION_REGISTERED_EVENT,
       deps.EventHandler.handle(this.onLocationRegisteredEvent.bind(this)),
     );
+
+    deps.EventBus.on(
+      Facilities.Events.LOCATION_DELETED_EVENT,
+      deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
+    );
     deps.EventBus.on(
       Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT,
       deps.EventHandler.handle(this.onLocationFrameCapturedEvent.bind(this)),
@@ -53,6 +58,10 @@ export class LocationProjector {
       frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesDefaultValue,
       lastFrameCapturedAt: null,
     });
+  }
+
+  async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
+    await db.delete(Schema.locations).where(eq(Schema.locations.id, event.payload.locationId));
   }
 
   async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {

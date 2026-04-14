@@ -22,10 +22,7 @@ export async function bootstrap() {
   const { JobQueue, JobQueueStatsProvider } = await createJobQueue(Env, {
     ...System,
     ...Tools,
-    ListExpiredLocationFramesQuery: Facilities.ListExpiredLocationFramesQuery,
-    ListLocationFrameKeysQuery: Facilities.ListLocationFrameKeysQuery,
-    LocationMotionAlarmsDeleter: Facilities.LocationMotionAlarmsDeleter,
-    LocationDeleter: Facilities.LocationDeleter,
+    ...Facilities,
   });
 
   return {
