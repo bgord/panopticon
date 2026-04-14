@@ -115,7 +115,25 @@ describe("MotionDetection", async () => {
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmRaisedEvent]);
   });
 
-  test("onMotionAlarmRaisedEvent - no contact", async () => {});
+  test("onMotionAlarmRaisedEvent - no contact", async () => {
+    using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(undefined);
+    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
 
-  test("onMotionAlarmRaisedEvent", async () => {});
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onMotionAlarmRaisedEvent(mocks.GenericMotionAlarmRaisedEvent),
+    );
+
+    expect(enqueue).not.toHaveBeenCalled();
+  });
+
+  test("onMotionAlarmRaisedEvent", async () => {
+    using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(mocks.contact);
+    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onMotionAlarmRaisedEvent(mocks.GenericMotionAlarmRaisedEvent),
+    );
+
+    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSendEmailJob);
+  });
 });
