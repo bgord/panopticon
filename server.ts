@@ -23,7 +23,16 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
         {
           csrf: { origin },
           cors: { origin },
-          httpLogger: { skip: ["/api/translations", "/api/profile-avatar/get", "/api/auth/get-session"] },
+          httpLogger: {
+            skip: [
+              "/api/translations",
+              "/api/profile-avatar/get",
+              "/api/auth/get-session",
+              "/api/digest",
+              new URLPattern({ pathname: "/api/facilities/:facilityId/locations/:locationId/frames" }),
+              new URLPattern({ pathname: "/api/facilities/:facilityId/locations/:locationId/motion-alarms" }),
+            ],
+          },
           I18n: { languages, strategies: [new bg.LanguageDetectorCookieStrategy("language")] },
         },
         { ...Adapters.System, ...Tools, CacheResolver },

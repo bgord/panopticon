@@ -130,7 +130,15 @@ export function Location() {
         {motionAlarms.on && (
           <ul data-gap="5" data-stack="y">
             {locationMotionAlarms.map((motionAlarm) => (
-              <li data-gap="3" data-stack="y" key={motionAlarm.id}>
+              <li
+                data-bct="neutral-700"
+                data-bst="solid"
+                data-bwt="hairline"
+                data-gap="3"
+                data-pt="2"
+                data-stack="y"
+                key={motionAlarm.id}
+              >
                 <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
                   <div className="c-badge" data-variant="secondary">
                     {motionAlarm.status}
