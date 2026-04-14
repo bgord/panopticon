@@ -31,6 +31,16 @@ describe("MotionAlarm", async () => {
     });
   });
 
+  test("resolve - MotionAlarmIsActionable", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+  });
+
   test("resolve", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,

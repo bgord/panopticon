@@ -68,6 +68,8 @@ export class MotionAlarm {
   }
 
   resolve() {
+    Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
+
     const event = bg.event(
       Facilities.Events.MotionAlarmResolvedEvent,
       MotionAlarm.getStream(this.id),
