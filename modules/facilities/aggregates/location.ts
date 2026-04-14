@@ -7,7 +7,7 @@ import * as Facilities from "+facilities";
 export type LocationEventType =
   | Facilities.Events.LocationRegisteredEventType
   | Facilities.Events.LocationDeletedEventType
-  | Facilities.Events.LocationFrameCapturedEventType
+  | Facilities.Events.LocationFrameCapturedEventV2Type
   | Facilities.Events.LocationFrameCaptureIntervalChangedEventType
   | Facilities.Events.LocationFrameRetentionDurationChangedEventType
   | Facilities.Events.LocationArmedEventType
@@ -22,7 +22,7 @@ export class Location {
     [Facilities.Events.LOCATION_DELETED_EVENT]: Facilities.Events.LocationDeletedEvent,
     [Facilities.Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT]:
       Facilities.Events.LocationFrameCaptureIntervalChangedEvent,
-    [Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT]: Facilities.Events.LocationFrameCapturedEvent,
+    [Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT]: Facilities.Events.LocationFrameCapturedEventV2,
     [Facilities.Events.LOCATION_ARMED_EVENT]: Facilities.Events.LocationArmedEvent,
     [Facilities.Events.LOCATION_DISARMED_EVENT]: Facilities.Events.LocationDisarmedEvent,
     [Facilities.Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT]:
@@ -183,7 +183,7 @@ export class Location {
     });
 
     const event = bg.event(
-      Facilities.Events.LocationFrameCapturedEvent,
+      Facilities.Events.LocationFrameCapturedEventV2,
       Location.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
       {

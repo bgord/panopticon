@@ -64,7 +64,7 @@ export class LocationProjector {
     await db.delete(Schema.locations).where(eq(Schema.locations.id, event.payload.locationId));
   }
 
-  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventV2Type) {
     await db
       .update(Schema.locations)
       .set({ lastFrameCapturedAt: event.payload.timestamp, revision: event.revision })

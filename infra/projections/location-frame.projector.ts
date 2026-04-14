@@ -6,7 +6,7 @@ import * as Schema from "+infra/schema";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<
-    Facilities.Events.LocationFrameCapturedEventType | Facilities.Events.LocationFramesPurgedEventType
+    Facilities.Events.LocationFrameCapturedEventV2Type | Facilities.Events.LocationFramesPurgedEventType
   >;
   EventHandler: bg.EventHandlerStrategy;
 };
@@ -23,7 +23,7 @@ export class LocationFrameProjector {
     );
   }
 
-  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventV2Type) {
     await db.insert(Schema.locationFrames).values({
       key: event.payload.key,
       locationId: event.payload.locationId,

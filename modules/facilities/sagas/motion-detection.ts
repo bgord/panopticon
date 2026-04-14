@@ -5,7 +5,7 @@ import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
 type AcceptedEvent =
-  | Facilities.Events.LocationFrameCapturedEventType
+  | Facilities.Events.LocationFrameCapturedEventV2Type
   | Facilities.Events.MotionAlarmRaisedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 type AcceptedJob = Facilities.Jobs.SendEmailJobType;
@@ -45,7 +45,7 @@ export class MotionDetection {
   }
   // Stryker restore all
 
-  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventType) {
+  async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventV2Type) {
     const correspondingFrame = await this.deps.GetCorrespondingLocationFrameQuery.execute(
       event.payload.locationId,
       event.payload.frameCaptureIntervalMinutes,

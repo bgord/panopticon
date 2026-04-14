@@ -183,7 +183,7 @@ export const GenericLocationFrameCapturedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: `location_${locationId}`,
-  version: 1,
+  version: 2,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
   payload: {
     facilityId,
@@ -193,14 +193,14 @@ export const GenericLocationFrameCapturedEvent = {
     key: frameObjectKey,
     etag: etag.get(),
   },
-} satisfies Facilities.Events.LocationFrameCapturedEventType;
+} satisfies Facilities.Events.LocationFrameCapturedEventV2Type;
 
 export const GenericLocationFrameCapturedSecondEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
   stream: `location_${locationId}`,
-  version: 1,
+  version: 2,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
   payload: {
     facilityId,
@@ -210,7 +210,7 @@ export const GenericLocationFrameCapturedSecondEvent = {
     key: secondframeObjectKey,
     etag: etag.get(),
   },
-} satisfies Facilities.Events.LocationFrameCapturedEventType;
+} satisfies Facilities.Events.LocationFrameCapturedEventV2Type;
 
 export const GenericLocationArmedEvent = {
   id: expectAnyId,
