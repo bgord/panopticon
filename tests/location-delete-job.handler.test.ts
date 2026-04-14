@@ -1,4 +1,4 @@
-import { describe, expect, spyOn, test } from "bun:test";
+import { describe, expect, jest, spyOn, test } from "bun:test";
 import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
@@ -19,6 +19,8 @@ describe("LocationDeleteJobHandler", async () => {
       ...di.Adapters.System,
       ...di.Tools,
       ListLocationFrameKeysQuery: di.Adapters.Facilities.ListLocationFrameKeysQuery,
+      LocationMotionAlarmsDeleter: di.Adapters.Facilities.LocationMotionAlarmsDeleter,
+      LocationDeleter: di.Adapters.Facilities.LocationDeleter,
     },
   );
 
@@ -28,9 +30,18 @@ describe("LocationDeleteJobHandler", async () => {
     ]);
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
+    using locationDeleter = spyOn(di.Adapters.Facilities.LocationDeleter, "execute").mockImplementation(
+      jest.fn(),
+    );
+    using locationMotionAlarmsDeleter = spyOn(
+      di.Adapters.Facilities.LocationMotionAlarmsDeleter,
+      "execute",
+    ).mockImplementation(jest.fn());
 
     await handler(mocks.GenericLocationDeleteJob);
 
+    expect(locationDeleter).toHaveBeenCalledWith(mocks.locationId);
+    expect(locationMotionAlarmsDeleter).toHaveBeenCalledWith(mocks.locationId);
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
   });
@@ -42,9 +53,18 @@ describe("LocationDeleteJobHandler", async () => {
     ]);
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
+    using locationDeleter = spyOn(di.Adapters.Facilities.LocationDeleter, "execute").mockImplementation(
+      jest.fn(),
+    );
+    using locationMotionAlarmsDeleter = spyOn(
+      di.Adapters.Facilities.LocationMotionAlarmsDeleter,
+      "execute",
+    ).mockImplementation(jest.fn());
 
     await handler(mocks.GenericLocationDeleteJob);
 
+    expect(locationDeleter).toHaveBeenCalledWith(mocks.locationId);
+    expect(locationMotionAlarmsDeleter).toHaveBeenCalledWith(mocks.locationId);
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondframeObjectKey);
