@@ -43,13 +43,13 @@ export class MotionAlarmProjector {
     await db
       .update(Schema.motionAlarms)
       .set({ status: Facilities.VO.MotionAlarmStatusEnum.resolved, revision: event.revision })
-      .where(eq(Schema.locations.id, event.payload.motionAlarmId));
+      .where(eq(Schema.motionAlarms.id, event.payload.motionAlarmId));
   }
 
   async onMotionAlarmDismissedEvent(event: Facilities.Events.MotionAlarmDismissedEventType) {
     await db
       .update(Schema.motionAlarms)
       .set({ status: Facilities.VO.MotionAlarmStatusEnum.dismissed, revision: event.revision })
-      .where(eq(Schema.locations.id, event.payload.motionAlarmId));
+      .where(eq(Schema.motionAlarms.id, event.payload.motionAlarmId));
   }
 }
