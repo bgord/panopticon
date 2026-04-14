@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
+import * as Facilities from "+facilities";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
 import type { FacilityEventType, LocationEventType, MotionAlarmEventType } from "+facilities/aggregates";
 import type { LocationFramesPurgedEventType } from "+facilities/events";
@@ -66,7 +67,11 @@ export function createEventStore(
     },
   };
 
-  const EventStore = new bg.EventStoreAdapter<AcceptedEventType>({ finder, inserter, serializer });
+  const upcaster = new bg.EventUpcasterChainAdapter({
+    LOCATION_FRAME_CAPTURED_EVENT: [Facilities.Events.LocationFrameCapturedEventUpcaster],
+  });
+
+  const EventStore = new bg.EventStoreAdapter<AcceptedEventType>({ finder, inserter, serializer, upcaster });
 
   const EventStoreDispatching = new bg.EventStoreDispatchingAdapter<AcceptedEventType>({
     inner: EventStore,
