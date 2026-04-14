@@ -5,7 +5,9 @@ import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
 type Dependencies = {
-  EventBus: bg.EventBusPort<Facilities.Aggregates.MotionAlarmEventType>;
+  EventBus: bg.EventBusPort<
+    Facilities.Aggregates.MotionAlarmEventType | Facilities.Events.LocationDeletedEventType
+  >;
   EventHandler: bg.EventHandlerStrategy;
 };
 
@@ -22,6 +24,10 @@ export class MotionAlarmProjector {
     deps.EventBus.on(
       Facilities.Events.MOTION_ALARM_DISMISSED_EVENT,
       deps.EventHandler.handle(this.onMotionAlarmDismissedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Facilities.Events.LOCATION_DELETED_EVENT,
+      deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
   }
 
@@ -51,5 +57,9 @@ export class MotionAlarmProjector {
       .update(Schema.motionAlarms)
       .set({ status: Facilities.VO.MotionAlarmStatusEnum.dismissed, revision: event.revision })
       .where(eq(Schema.motionAlarms.id, event.payload.motionAlarmId));
+  }
+
+  async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
+    await db.delete(Schema.motionAlarms).where(eq(Schema.motionAlarms.locationId, event.payload.locationId));
   }
 }
