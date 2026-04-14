@@ -111,23 +111,24 @@ export function Location() {
       >
         <h2 data-fw="bold">Motion alarms</h2>
         {locationMotionAlarms.length === 0 && <div>No motion alarms</div>}
-        <ul data-stack="y">
+        <ul data-gap="5" data-stack="y">
           {locationMotionAlarms.map((motionAlarm) => (
-            <li data-cross="baseline" data-gap="3" data-stack="y" key={motionAlarm.id}>
-              <div data-gap="5" data-stack="x">
+            <li data-gap="3" data-stack="y" key={motionAlarm.id}>
+              <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
                 <div className="c-badge" data-variant="secondary">
                   {motionAlarm.status}
                 </div>
-                <div>
+                <div data-fs="sm">
                   {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
                   {new Date(motionAlarm.createdAt).toLocaleString()}
                 </div>
+
+                {motionAlarm.status === "raised" && <Sections.MotionAlarmResolve {...motionAlarm} />}
               </div>
 
               <div data-gap="3" data-stack="x">
                 <a
                   className="c-link"
-                  data-mr="auto"
                   href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
                   rel="noopener"
                   target="_blank"
@@ -142,7 +143,6 @@ export function Location() {
                 </a>
                 <a
                   className="c-link"
-                  data-mr="auto"
                   href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
                   rel="noopener"
                   target="_blank"
