@@ -17,10 +17,10 @@ import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { ListLocationMotionAlarmsQuery } from "./list-location-motion-alarms.adapter";
 import { LocationDeleter } from "./location-deleter.adapter";
 import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-alarm.adapter";
+import { LocationMotionAlarmsDeleter } from "./location-motion-alarms-deleter.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
 import { createMotionAlarmRepository } from "./motion-alarm-repository.adapter";
 import { createMotionDetector } from "./motion-detector.adapter";
-import { LocationMotionAlarmsDeleter } from "./location-motion-alarms-deleter.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
