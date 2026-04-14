@@ -12,6 +12,8 @@ type Dependencies = {
   Mailer: bg.MailerPort;
   ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
   ListLocationFrameKeysQuery: Facilities.Queries.ListLocationFrameKeys;
+  LocationMotionAlarmsDeleter: Facilities.Ports.LocationMotionAlarmsDeleter;
+  LocationDeleter: Facilities.Ports.LocationDeleter;
 };
 
 type AcceptedJob =

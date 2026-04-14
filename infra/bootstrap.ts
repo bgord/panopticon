@@ -24,6 +24,8 @@ export async function bootstrap() {
     ...Tools,
     ListExpiredLocationFramesQuery: Facilities.ListExpiredLocationFramesQuery,
     ListLocationFrameKeysQuery: Facilities.ListLocationFrameKeysQuery,
+    LocationMotionAlarmsDeleter: Facilities.LocationMotionAlarmsDeleter,
+    LocationDeleter: Facilities.LocationDeleter,
   });
 
   return {

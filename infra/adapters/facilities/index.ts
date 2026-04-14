@@ -20,6 +20,7 @@ import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-
 import { createLocationRepository } from "./location-repository.adapter";
 import { createMotionAlarmRepository } from "./motion-alarm-repository.adapter";
 import { createMotionDetector } from "./motion-detector.adapter";
+import { LocationMotionAlarmsDeleter } from "./location-motion-alarms-deleter.adapter";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -51,5 +52,6 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     GetLocationOwnerQuery,
     ListLocationMotionAlarmsQuery,
     LocationDeleter,
+    LocationMotionAlarmsDeleter,
   };
 }
