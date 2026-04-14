@@ -19,6 +19,7 @@ export class MotionAlarm {
 
   readonly id: Facilities.VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  status: Facilities.VO.MotionAlarmStatusEnum = Facilities.VO.MotionAlarmStatusEnum.draft;
   facilityId?: Facilities.VO.FacilityIdType;
   locationid?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
@@ -83,6 +84,7 @@ export class MotionAlarm {
     switch (event.name) {
       case Facilities.Events.MOTION_ALARM_RAISED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = Facilities.VO.MotionAlarmStatusEnum.raised;
         this.facilityId = event.payload.facilityId;
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
