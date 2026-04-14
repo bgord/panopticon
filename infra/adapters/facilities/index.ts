@@ -6,6 +6,7 @@ import { GetCorrespondingLocationFrameQuery } from "./get-corresponding-location
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
+import { GetLocationOwnerQuery } from "./get-location-owner.adapter";
 import { ListArmedLocationsRetentionsQuery } from "./list-armed-locations-retentions.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
 import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
@@ -45,5 +46,6 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     MotionDetector: createMotionDetector(Env, deps),
     GetCorrespondingLocationFrameQuery,
     LocationHasActiveMotionAlarmQuery,
+    GetLocationOwnerQuery,
   };
 }
