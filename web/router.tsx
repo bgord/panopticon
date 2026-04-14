@@ -56,6 +56,7 @@ export const locationRoute = createRoute({
   component: lazyRouteComponent(() => import("./pages/location"), "Location"),
   loader: async ({ context, params }) => ({
     locationFrames: await API.Facility.getLocationFrameList(context.request, params),
+    locationMotionAlarms: await API.Facility.getLocationMotionAlarmList(context.request, params),
   }),
 });
 

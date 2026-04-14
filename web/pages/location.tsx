@@ -7,8 +7,10 @@ import * as Sections from "../sections";
 
 export function Location() {
   const router = useRouter();
-  const { locationFrames } = locationRoute.useLoaderData();
+  const { locationFrames, locationMotionAlarms } = locationRoute.useLoaderData();
   const config = bg.useToggle({ name: "config" });
+
+  console.log(locationMotionAlarms);
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
@@ -97,6 +99,24 @@ export function Location() {
           <Sections.LocationDelete {...locationFrames.location} />
         </div>
       )}
+
+      <div data-gap="3" data-my="5" data-stack="y">
+        <h2 data-fw="bold">Motion alarms</h2>
+        {locationMotionAlarms.length === 0 && <div>No motion alarms</div>}
+        <ul data-stack="y">
+          {locationMotionAlarms.map((motionAlarm) => (
+            <li data-cross="baseline" data-gap="5" data-stack="x" key={motionAlarm.id}>
+              <div className="c-badge" data-variant="secondary">
+                {motionAlarm.status}
+              </div>
+              <div>
+                {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
+                {new Date(motionAlarm.createdAt).toLocaleString()}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">
