@@ -4,9 +4,10 @@ import * as Facilities from "+facilities";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
 import type { BootstrapType } from "+infra/bootstrap";
+import type { EnvironmentResultType } from "+infra/env";
 import * as Projections from "+infra/projections";
 
-export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
+export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
   // Projections
@@ -19,9 +20,13 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
 
   // Sagas
   new Facilities.Sagas.MotionDetection(
-    { motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50) },
+    {
+      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50),
+      EMAIL_FROM: Env.EMAIL_FROM,
+    },
     {
       ...deps,
+      JobDispatcher: Tools.JobQueue,
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
       GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
       GetLocationOwnerQuery: Adapters.Facilities.GetLocationOwnerQuery,

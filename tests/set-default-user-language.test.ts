@@ -9,7 +9,7 @@ import * as mocks from "./mocks";
 
 describe("SetDefaultUserLanguage", async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
   const policy = new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, {

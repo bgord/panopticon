@@ -14,7 +14,7 @@ const body = JSON.stringify({ frameCaptureIntervalMinutes: mocks.anotherFrameCap
 
 describe(`PATCH ${url}`, async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   const server = createServer(di);
 

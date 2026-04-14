@@ -14,7 +14,7 @@ const body = JSON.stringify({ frameRetentionDurationDays: mocks.anotherFrameRete
 
 describe(`PATCH ${url}`, async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   const server = createServer(di);
 

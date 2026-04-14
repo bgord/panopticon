@@ -11,7 +11,7 @@ const interval = tools.Duration.Ms(300);
 
 describe("LocationDeleter", async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
   const policy = new Facilities.Policies.LocationDeleter(

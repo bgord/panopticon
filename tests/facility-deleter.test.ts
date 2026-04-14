@@ -9,7 +9,7 @@ import * as mocks from "./mocks";
 
 describe("FacilityDeleter", async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
   const policy = new Facilities.Policies.FacilityDeleter({

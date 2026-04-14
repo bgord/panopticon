@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
@@ -7,11 +8,16 @@ type AcceptedEvent =
   | Facilities.Events.LocationFrameCapturedEventType
   | Facilities.Events.MotionAlarmRaisedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
+type AcceptedJob = Facilities.Jobs.SendEmailJobType;
 
-type Config = { motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType };
+type Config = {
+  motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType;
+  EMAIL_FROM: tools.EmailType;
+};
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   EventHandler: bg.EventHandlerStrategy;
   CommandBus: bg.CommandBusPort<AcceptedCommand>;
   IdProvider: bg.IdProviderPort;
@@ -82,5 +88,18 @@ export class MotionDetection {
     const contact = await this.deps.UserContactOHQ.getPrimary(event.payload.ownerId);
 
     if (!contact?.address) return;
+
+    const notification = new Facilities.Services.MotionDetectionNotificationComposer().compose(
+      event.payload.facilityId,
+      event.payload.locationId,
+    );
+
+    const job = bg.job(
+      Facilities.Jobs.SendEmailJobSchema,
+      { from: this.config.EMAIL_FROM, to: contact.address, ...notification },
+      this.deps,
+    );
+
+    await this.deps.JobDispatcher.enqueue(job);
   }
 }

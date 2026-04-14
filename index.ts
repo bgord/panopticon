@@ -18,7 +18,7 @@ import { handler } from "./web/entry-server";
   bg.EventLoopLag.start();
   migrate(db, { migrationsFolder: "infra/drizzle" });
 
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   registerCronTasks(di);
   registerSseHandlers(di);

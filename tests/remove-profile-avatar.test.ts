@@ -10,7 +10,7 @@ const url = "/api/preferences/profile-avatar";
 
 describe(`DELETE ${url}`, async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   const server = createServer(di);
 

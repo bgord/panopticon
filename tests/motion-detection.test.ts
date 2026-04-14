@@ -9,14 +9,18 @@ import * as mocks from "./mocks";
 
 describe("MotionDetection", async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
   const saga = new Facilities.Sagas.MotionDetection(
-    { motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50) },
+    {
+      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50),
+      EMAIL_FROM: di.Env.EMAIL_FROM,
+    },
     {
       ...di.Adapters.System,
       ...di.Tools,
+      JobDispatcher: di.Tools.JobQueue,
       UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
       GetCorrespondingLocationFrameQuery: di.Adapters.Facilities.GetCorrespondingLocationFrameQuery,
       GetLocationOwnerQuery: di.Adapters.Facilities.GetLocationOwnerQuery,

@@ -33,7 +33,7 @@ const people = [
 
   const di = await bootstrap();
 
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
   const now = di.Adapters.System.Clock.now();

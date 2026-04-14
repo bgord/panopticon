@@ -15,7 +15,7 @@ form.append("file", new File(["image"], "image.png"));
 
 describe(`POST ${url}`, async () => {
   const di = await bootstrap();
-  registerEventHandlers(di);
+  registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
   const server = createServer(di);
 
