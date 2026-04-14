@@ -73,6 +73,26 @@ describe(`POST ${url}`, async () => {
     await testcases.assertInvariantError(response, 403, "motion.alarm.is.actionable");
   });
 
+  test("validation - MotionAlarmIsActionable - dismissed", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericMotionAlarmRaisedEvent,
+        mocks.GenericMotionAlarmDismissedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "motion.alarm.is.actionable");
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

@@ -5,7 +5,8 @@ import * as Facilities from "+facilities";
 
 export type MotionAlarmEventType =
   | Facilities.Events.MotionAlarmRaisedEventType
-  | Facilities.Events.MotionAlarmResolvedEventType;
+  | Facilities.Events.MotionAlarmResolvedEventType
+  | Facilities.Events.MotionAlarmDismissedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -14,6 +15,7 @@ export class MotionAlarm {
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
     [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEvent,
     [Facilities.Events.MOTION_ALARM_RESOLVED_EVENT]: Facilities.Events.MotionAlarmResolvedEvent,
+    [Facilities.Events.MOTION_ALARM_DISMISSED_EVENT]: Facilities.Events.MotionAlarmDismissedEvent,
   });
   // Stryker restore all
 
@@ -81,6 +83,20 @@ export class MotionAlarm {
     this.record(event);
   }
 
+  dismiss() {
+    Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
+
+    const event = bg.event(
+      Facilities.Events.MotionAlarmDismissedEvent,
+      MotionAlarm.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<MotionAlarmEventType> {
     const events = [...this.pending];
 
@@ -109,6 +125,12 @@ export class MotionAlarm {
       case Facilities.Events.MOTION_ALARM_RESOLVED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = Facilities.VO.MotionAlarmStatusEnum.resolved;
+        break;
+      }
+
+      case Facilities.Events.MOTION_ALARM_DISMISSED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = Facilities.VO.MotionAlarmStatusEnum.dismissed;
         break;
       }
     }

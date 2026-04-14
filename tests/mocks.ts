@@ -286,6 +286,16 @@ export const GenericMotionAlarmResolvedEvent = {
   payload: { motionAlarmId, ownerId: userId },
 } satisfies Facilities.Events.MotionAlarmResolvedEventType;
 
+export const GenericMotionAlarmDismissedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `motion_alarm_${motionAlarmId}`,
+  version: 1,
+  name: "MOTION_ALARM_DISMISSED_EVENT",
+  payload: { motionAlarmId, ownerId: userId },
+} satisfies Facilities.Events.MotionAlarmDismissedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
