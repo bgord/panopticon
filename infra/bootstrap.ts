@@ -23,6 +23,7 @@ export async function bootstrap() {
     ...System,
     ...Tools,
     ListExpiredLocationFramesQuery: Facilities.ListExpiredLocationFramesQuery,
+    ListLocationFrameKeysQuery: Facilities.ListLocationFrameKeysQuery,
   });
 
   return {

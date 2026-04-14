@@ -11,6 +11,7 @@ type Dependencies = {
   Sleeper: bg.SleeperPort;
   Mailer: bg.MailerPort;
   ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
+  ListLocationFrameKeysQuery: Facilities.Queries.ListLocationFrameKeys;
 };
 
 type AcceptedJob =
@@ -41,7 +42,10 @@ export async function createJobQueue(
     [Facilities.Jobs.LOCATION_DELETE_JOB]: {
       schema: Facilities.Jobs.LocationDeleteJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
-      handler: async () => {},
+      handler: Facilities.JobHandlers.LocationDeleteJobHandler(
+        { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
+        deps,
+      ),
     },
   });
 
