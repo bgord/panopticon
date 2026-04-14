@@ -8,4 +8,11 @@ type Dependencies = {
 };
 
 export const handleMotionAlarmResolveCommand =
-  (_deps: Dependencies) => async (_command: Facilities.Commands.MotionAlarmResolveCommandType) => {};
+  (deps: Dependencies) => async (command: Facilities.Commands.MotionAlarmResolveCommandType) => {
+    const motionAlarm = await deps.repo.load(command.payload.motionAlarmId);
+
+    command.revision.validate(motionAlarm.revision.value);
+    motionAlarm.resolve();
+
+    await deps.repo.save(motionAlarm);
+  };

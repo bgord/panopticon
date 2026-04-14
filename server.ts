@@ -131,6 +131,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationDisarm(deps),
   );
+  facilities.post(
+    "/motion-alarms/:motionAlarmId/resolve",
+    Tools.ShieldCaptcha.handle(),
+    HTTP.Facilities.MotionAlarmResolve(deps),
+  );
 
   server.route("/facilities", facilities);
 
