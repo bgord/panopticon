@@ -104,67 +104,63 @@ export function Location() {
         </div>
       )}
 
-      <div
-        data-bc="neutral-700"
-        data-bs="solid"
-        data-bw="hairline"
-        data-gap="3"
-        data-my="5"
-        data-p="2"
-        data-stack="y"
-      >
-        <div data-cross="center" data-main="between" data-stack="x">
-          <h2 data-fw="bold">Motion alarms</h2>
-          <button className="c-button" data-variant="with-icon" onClick={motionAlarms.toggle} type="button">
-            {motionAlarms.off && <NavArrowDown height={20} width={20} />}
-            {motionAlarms.on && <NavArrowUp height={20} width={20} />}
-          </button>
-        </div>
-
-        {motionAlarms.on && locationMotionAlarms.length === 0 && (
-          <div data-color="neutral-400" data-fs="sm">
-            No motion alarms
+      {locationMotionAlarms.length !== 0 && (
+        <div
+          data-bc="neutral-700"
+          data-bs="solid"
+          data-bw="hairline"
+          data-gap="3"
+          data-my="5"
+          data-p="2"
+          data-stack="y"
+        >
+          <div data-cross="center" data-main="between" data-stack="x">
+            <h2 data-fw="bold">Motion alarms</h2>
+            <button className="c-button" data-variant="with-icon" onClick={motionAlarms.toggle} type="button">
+              {motionAlarms.off && <NavArrowDown height={20} width={20} />}
+              {motionAlarms.on && <NavArrowUp height={20} width={20} />}
+            </button>
           </div>
-        )}
 
-        {motionAlarms.on && (
-          <ul data-gap="5" data-stack="y">
-            {locationMotionAlarms.map((motionAlarm) => (
-              <li
-                data-bct="neutral-700"
-                data-bst="solid"
-                data-bwt="hairline"
-                data-gap="3"
-                data-pt="2"
-                data-stack="y"
-                key={motionAlarm.id}
-              >
-                <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
-                  <div className="c-badge" data-variant="secondary">
-                    {motionAlarm.status}
-                  </div>
-                  <div data-fs="sm">
-                    {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
-                    {new Date(motionAlarm.createdAt).toLocaleString()}
-                  </div>
-
-                  {motionAlarm.status === "raised" && (
-                    <div data-gap="3" data-ml="auto" data-stack="x">
-                      <Sections.MotionAlarmResolve {...motionAlarm} />
-                      <Sections.MotionAlarmDismiss {...motionAlarm} />
+          {motionAlarms.on && (
+            <ul data-gap="5" data-stack="y">
+              {locationMotionAlarms.map((motionAlarm) => (
+                <li
+                  data-bct="neutral-700"
+                  data-bst="solid"
+                  data-bwt="hairline"
+                  data-gap="3"
+                  data-pt="2"
+                  data-stack="y"
+                  key={motionAlarm.id}
+                >
+                  <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
+                    <div className="c-badge" data-variant="secondary">
+                      {motionAlarm.status}
                     </div>
-                  )}
-                </div>
+                    <div data-fs="sm">
+                      {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
+                      {new Date(motionAlarm.createdAt).toLocaleString()}
+                    </div>
 
-                <div data-gap="3" data-stack="x">
-                  <Components.Frame frame={motionAlarm.triggerFirst} />
-                  <Components.Frame frame={motionAlarm.triggerSecond} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
+                    {motionAlarm.status === "raised" && (
+                      <div data-gap="3" data-ml="auto" data-stack="x">
+                        <Sections.MotionAlarmResolve {...motionAlarm} />
+                        <Sections.MotionAlarmDismiss {...motionAlarm} />
+                      </div>
+                    )}
+                  </div>
+
+                  <div data-gap="3" data-stack="x">
+                    <Components.Frame frame={motionAlarm.triggerFirst} />
+                    <Components.Frame frame={motionAlarm.triggerSecond} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {locationFrames.frames.length === 0 && (
         <div data-color="neutral-500" data-mt="5">
