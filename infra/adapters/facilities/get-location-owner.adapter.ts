@@ -9,7 +9,7 @@ class GetLocationOwnerQueryDrizzle implements Facilities.Queries.GetLocationOwne
     const result = await db
       .select({ creatorId: Schema.locations.creatorId })
       .from(Schema.locations)
-      .where(eq(Schema.locations, locationId))
+      .where(eq(Schema.locations.id, locationId))
       .limit(1);
 
     return result[0]?.creatorId ?? null;

@@ -55,7 +55,7 @@ class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
 
 export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic(false),
+    [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic(true),
     [bg.NodeEnvironmentEnum.test]: new MotionDetectorDeterministic(false),
     [bg.NodeEnvironmentEnum.staging]: new MotionDetectorDeterministic(false),
     [bg.NodeEnvironmentEnum.production]: new MotionDetectorSharpAdapter(deps),
