@@ -3,7 +3,9 @@ import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-export type MotionAlarmEventType = Facilities.Events.MotionAlarmRaisedEventType;
+export type MotionAlarmEventType =
+  | Facilities.Events.MotionAlarmRaisedEventType
+  | Facilities.Events.MotionAlarmResolvedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -11,6 +13,7 @@ export class MotionAlarm {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
     [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEvent,
+    [Facilities.Events.MOTION_ALARM_RESOLVED_EVENT]: Facilities.Events.MotionAlarmResolvedEvent,
   });
   // Stryker restore all
 
