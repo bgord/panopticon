@@ -2,7 +2,9 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Facilities from "+facilities";
 
-type AcceptedEvent = Facilities.Events.LocationFrameCapturedEventType;
+type AcceptedEvent =
+  | Facilities.Events.LocationFrameCapturedEventType
+  | Facilities.Events.MotionAlarmRaisedEventType;
 
 export function createSseRegistry(): bg.SseRegistryPort<AcceptedEvent> {
   const SseRegistry = new bg.SseRegistryAdapter<AcceptedEvent>();

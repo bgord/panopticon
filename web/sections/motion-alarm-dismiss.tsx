@@ -18,7 +18,7 @@ export function MotionAlarmDismiss(props: MotionAlarmSnapshot) {
 
   return (
     <form onSubmit={mutation.handleSubmit}>
-      <button className="c-button" data-variant="secondary" disabled={mutation.isLoading} type="submit">
+      <button className="c-button" data-variant="bare" disabled={mutation.isLoading} type="submit">
         Dismiss
       </button>
     </form>

@@ -15,9 +15,10 @@ export function Location() {
   useEffect(() => {
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
 
-    source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", () =>
-      router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true }),
-    );
+    const refresh = () => router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true });
+
+    source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", refresh);
+    source.addEventListener("MOTION_ALARM_RAISED_EVENT", refresh);
 
     return () => source.close();
   }, []);

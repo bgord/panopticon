@@ -15,6 +15,7 @@ const tables = [
   Schema.facilities,
   Schema.locations,
   Schema.locationFrames,
+  Schema.motionAlarms,
   Schema.history,
   Schema.userPreferences,
   Schema.accounts,
