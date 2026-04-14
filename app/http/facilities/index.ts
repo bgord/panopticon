@@ -12,6 +12,7 @@ export * from "./location-frame-get";
 export * from "./location-frame-retention-duration-change";
 export * from "./location-frames-video";
 export * from "./location-list-frames";
+export * from "./location-list-motion-alarms";
 export * from "./location-register";
 export * from "./motion-alarm-dismiss";
 export * from "./motion-alarm-resolve";

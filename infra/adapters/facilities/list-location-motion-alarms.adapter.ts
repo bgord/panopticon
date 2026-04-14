@@ -8,13 +8,20 @@ import * as Schema from "+infra/schema";
 
 class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLocationMotionAlarms {
   async execute(
+    facilityId: Facilities.VO.FacilityIdType,
     locationId: Facilities.VO.LocationIdType,
     creatorId: Auth.VO.UserIdType,
   ): Promise<ReadonlyArray<Facilities.VO.MotionAlarmSnapshot>> {
     const result = await db
       .select()
       .from(Schema.motionAlarms)
-      .where(and(eq(Schema.motionAlarms.locationId, locationId), eq(Schema.motionAlarms.ownerId, creatorId)))
+      .where(
+        and(
+          eq(Schema.motionAlarms.facilityId, facilityId),
+          eq(Schema.motionAlarms.locationId, locationId),
+          eq(Schema.motionAlarms.ownerId, creatorId),
+        ),
+      )
       .orderBy(desc(Schema.motionAlarms.createdAt));
 
     return result.map((motionAlarm) => ({
