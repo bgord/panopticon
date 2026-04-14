@@ -100,18 +100,61 @@ export function Location() {
         </div>
       )}
 
-      <div data-gap="3" data-my="5" data-stack="y">
+      <div
+        data-bc="neutral-700"
+        data-bs="solid"
+        data-bw="hairline"
+        data-gap="3"
+        data-my="5"
+        data-p="2"
+        data-stack="y"
+      >
         <h2 data-fw="bold">Motion alarms</h2>
         {locationMotionAlarms.length === 0 && <div>No motion alarms</div>}
         <ul data-stack="y">
           {locationMotionAlarms.map((motionAlarm) => (
-            <li data-cross="baseline" data-gap="5" data-stack="x" key={motionAlarm.id}>
-              <div className="c-badge" data-variant="secondary">
-                {motionAlarm.status}
+            <li data-cross="baseline" data-gap="3" data-stack="y" key={motionAlarm.id}>
+              <div data-gap="5" data-stack="x">
+                <div className="c-badge" data-variant="secondary">
+                  {motionAlarm.status}
+                </div>
+                <div>
+                  {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
+                  {new Date(motionAlarm.createdAt).toLocaleString()}
+                </div>
               </div>
-              <div>
-                {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
-                {new Date(motionAlarm.createdAt).toLocaleString()}
+
+              <div data-gap="3" data-stack="x">
+                <a
+                  className="c-link"
+                  data-mr="auto"
+                  href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <img
+                    alt={motionAlarm.triggerFirst}
+                    loading="lazy"
+                    src={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
+                    {...bg.Rhythm(175).times(1).width}
+                    {...bg.Rhythm(130).times(1).height}
+                  />
+                </a>
+                <a
+                  className="c-link"
+                  data-mr="auto"
+                  href={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  <img
+                    alt={motionAlarm.triggerFirst}
+                    loading="lazy"
+                    src={`/api/digest?key=${encodeURIComponent(motionAlarm.triggerFirst)}`}
+                    {...bg.Rhythm(175).times(1).width}
+                    {...bg.Rhythm(130).times(1).height}
+                  />
+                </a>
               </div>
             </li>
           ))}
