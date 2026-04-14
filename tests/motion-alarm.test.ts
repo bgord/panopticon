@@ -30,4 +30,16 @@ describe("MotionAlarm", async () => {
       expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmRaisedEvent]);
     });
   });
+
+  test("resolve", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve());
+
+    expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmResolvedEvent]);
+  });
 });

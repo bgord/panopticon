@@ -67,6 +67,18 @@ export class MotionAlarm {
     return motionAlarm;
   }
 
+  resolve() {
+    const event = bg.event(
+      Facilities.Events.MotionAlarmResolvedEvent,
+      MotionAlarm.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   pullEvents(): ReadonlyArray<MotionAlarmEventType> {
     const events = [...this.pending];
 
@@ -89,6 +101,12 @@ export class MotionAlarm {
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
+        break;
+      }
+
+      case Facilities.Events.MOTION_ALARM_RESOLVED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = Facilities.VO.MotionAlarmStatusEnum.resolved;
         break;
       }
     }
