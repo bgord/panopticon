@@ -2,6 +2,7 @@ import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
 import { LocationStatusEnum } from "../modules/facilities/value-objects/location-status";
+import { MotionAlarmStatusEnum } from "../modules/facilities/value-objects/motion-alarm-status";
 import { SupportedLanguages } from "../modules/supported-languages";
 
 const id = text("id", { length: 36 })
@@ -79,6 +80,22 @@ export const locationFrames = sqliteTable(
     index("location_frames_locationId_idx").on(table.locationId),
     index("location_frames_locationId_capturedAt_idx").on(table.locationId, table.capturedAt),
   ],
+);
+
+export const motionAlarms = sqliteTable(
+  "motion_alarms",
+  {
+    id: text("id").primaryKey(),
+    locationId: text("locationId", { length: 36 }).notNull(),
+    facilityId: text("facilityId", { length: 36 }).notNull(),
+    ownerId: text("ownerId", { length: 36 }).notNull(),
+    triggerFirst: text("trigger_first").notNull(),
+    triggerSecond: text("trigger_second").notNull(),
+    revision: integer("revision").notNull().default(0),
+    status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull(),
+    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+  },
+  (table) => [index("idx_motion_alarms_location_status").on(table.locationId, table.status)],
 );
 
 export const history = sqliteTable(
