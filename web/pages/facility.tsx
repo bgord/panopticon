@@ -17,7 +17,7 @@ export function Facility() {
   }
 
   return (
-    <main data-gap="3" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
+    <main data-gap="3" data-maxw="md" data-mb="8" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
       <Link className="c-link" to="/">
         {"< Go home"}
       </Link>

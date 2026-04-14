@@ -30,7 +30,7 @@ export function Location() {
   }
 
   return (
-    <main data-gap="3" data-maxw="md" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
+    <main data-gap="3" data-maxw="md" data-mb="8" data-md-m="2" data-md-pb="16" data-mx="auto" data-stack="y">
       <Link
         className="c-link"
         params={{ facilityId: locationFrames.location.facilityId }}
@@ -112,6 +112,7 @@ export function Location() {
               {new Date(frame.capturedAt).toLocaleString()}
             </div>
             <a
+              className="c-link"
               data-mr="auto"
               href={`/api/digest?key=${encodeURIComponent(frame.key)}`}
               rel="noopener"
