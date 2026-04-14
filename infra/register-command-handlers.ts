@@ -83,6 +83,13 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       repo: Adapters.Facilities.MotionAlarmRepository,
     }),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.MOTION_ALARM_RESOLVE_COMMAND,
+    FacilitiesCommandHandlers.handleMotionAlarmResolveCommand({
+      ...deps,
+      repo: Adapters.Facilities.MotionAlarmRepository,
+    }),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,
