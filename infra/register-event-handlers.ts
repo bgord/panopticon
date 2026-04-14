@@ -39,6 +39,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
   );
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
+    JobDispatcher: Tools.JobQueue,
     ListArmedLocationsRetentionsQuery: Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);

@@ -7,7 +7,7 @@ type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
-  JobQueue: bg.JobQueuePort<AcceptedJob>;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   Clock: bg.ClockPort;
   IdProvider: bg.IdProviderPort;
   EventHandler: bg.EventHandlerStrategy;
@@ -37,7 +37,7 @@ export class LocationCleanupScheduler {
         this.deps,
       );
 
-      await this.deps.JobQueue.enqueue(job);
+      await this.deps.JobDispatcher.enqueue(job);
     }
   }
 }

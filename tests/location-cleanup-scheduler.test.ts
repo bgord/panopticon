@@ -9,6 +9,7 @@ describe("LocationCleanupScheduler", async () => {
   const policy = new Facilities.Policies.LocationCleanupScheduler({
     ...di.Tools,
     ...di.Adapters.System,
+    JobDispatcher: di.Tools.JobQueue,
     ListArmedLocationsRetentionsQuery: di.Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
 
