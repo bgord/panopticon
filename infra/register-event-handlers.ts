@@ -23,6 +23,7 @@ export function registerEventHandlers({ Adapters, Tools }: BootstrapType) {
     {
       ...deps,
       GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
+      GetLocationOwnerQuery: Adapters.Facilities.GetLocationOwnerQuery,
       MotionDetector: Adapters.Facilities.MotionDetector,
     },
   );

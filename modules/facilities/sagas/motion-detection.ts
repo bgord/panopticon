@@ -14,6 +14,7 @@ type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   GetCorrespondingLocationFrameQuery: Facilities.Queries.GetCorrespondingLocationFrame;
+  GetLocationOwnerQuery: Facilities.Queries.GetLocationOwner;
   MotionDetector: Facilities.Ports.MotionDetector;
 };
 
@@ -48,6 +49,10 @@ export class MotionDetection {
 
     if (!motionDetected) return;
 
+    const ownerId = await this.deps.GetLocationOwnerQuery.execute(event.payload.locationId);
+
+    if (!ownerId) return;
+
     const command = bg.command(
       Facilities.Commands.MotionAlarmRaiseCommand,
       {
@@ -55,7 +60,7 @@ export class MotionDetection {
           motionAlarmId: v.parse(Facilities.VO.MotionAlarmId, this.deps.IdProvider.generate()),
           facilityId: event.payload.facilityId,
           locationId: event.payload.locationId,
-          ownerId: "TODO",
+          ownerId,
           triggers: [event.payload.key, correspondingFrame],
         },
       },

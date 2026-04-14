@@ -18,6 +18,7 @@ describe("MotionDetection", async () => {
       ...di.Adapters.System,
       ...di.Tools,
       GetCorrespondingLocationFrameQuery: di.Adapters.Facilities.GetCorrespondingLocationFrameQuery,
+      GetLocationOwnerQuery: di.Adapters.Facilities.GetLocationOwnerQuery,
       MotionDetector: di.Adapters.Facilities.MotionDetector,
     },
   );
@@ -43,6 +44,25 @@ describe("MotionDetection", async () => {
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondframeObjectKey);
     spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(false);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
+    );
+
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("onLocationFrameCapturedEvent - missing owner", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
+      .mockResolvedValue(mocks.secondframeObjectKey);
+    spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(true);
+    spies
+      .use(spyOn(di.Adapters.Facilities.LocationHasActiveMotionAlarmQuery, "execute"))
+      .mockResolvedValue(false);
+    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(null);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
@@ -81,6 +101,7 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.LocationHasActiveMotionAlarmQuery, "execute"))
       .mockResolvedValue(false);
+    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
