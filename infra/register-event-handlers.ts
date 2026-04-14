@@ -1,4 +1,3 @@
-import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
@@ -41,10 +40,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ListFacilityLocationIdsQuery: Adapters.Facilities.ListFacilityLocationIdsQuery,
     repo: Adapters.Facilities.LocationRepository,
   });
-  new Facilities.Policies.LocationDeleter(
-    { batch: tools.Int.positive(10), interval: tools.Duration.Ms(300) },
-    { ...deps, ListLocationFrameKeysQuery: Adapters.Facilities.ListLocationFrameKeysQuery },
-  );
+  new Facilities.Policies.LocationDeleter(deps);
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
     JobDispatcher: Tools.JobQueue,

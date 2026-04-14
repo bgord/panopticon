@@ -418,6 +418,15 @@ export const GenericLocationFramesCleanupJob = {
   },
 } satisfies Facilities.Jobs.LocationFramesCleanupJobType;
 
+export const GenericLocationDeleteJob = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  name: "LOCATION_DELETE_JOB",
+  revision: 0,
+  payload: { locationId },
+} satisfies Facilities.Jobs.LocationDeleteJobType;
+
 export const user: User = {
   name: email,
   email: email,
