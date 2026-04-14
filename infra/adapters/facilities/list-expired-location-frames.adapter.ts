@@ -1,5 +1,5 @@
 import * as tools from "@bgord/tools";
-import { and, eq, lte } from "drizzle-orm";
+import { and, eq, lte, notInArray } from "drizzle-orm";
 import * as v from "valibot";
 import type * as Facilities from "+facilities";
 import { db } from "+infra/db";
@@ -11,11 +11,25 @@ class ListExpiredLocationFramesQueryDrizzle implements Facilities.Queries.ListEx
     cutoff: tools.TimestampValueType,
     limit: tools.IntegerPositiveType,
   ): Promise<Array<tools.ObjectKeyType>> {
+    const raisedAlarms = await db
+      .select({
+        triggerFirst: Schema.motionAlarms.triggerFirst,
+        triggerSecond: Schema.motionAlarms.triggerSecond,
+      })
+      .from(Schema.motionAlarms)
+      .where(and(eq(Schema.motionAlarms.locationId, locationId), eq(Schema.motionAlarms.status, "raised")));
+
+    const protectedKeys = raisedAlarms.flatMap((alarm) => [alarm.triggerFirst, alarm.triggerSecond]);
+
     const frames = await db
       .select({ key: Schema.locationFrames.key })
       .from(Schema.locationFrames)
       .where(
-        and(eq(Schema.locationFrames.locationId, locationId), lte(Schema.locationFrames.capturedAt, cutoff)),
+        and(
+          eq(Schema.locationFrames.locationId, locationId),
+          lte(Schema.locationFrames.capturedAt, cutoff),
+          protectedKeys.length ? notInArray(Schema.locationFrames.key, protectedKeys) : undefined,
+        ),
       )
       .limit(limit);
 
