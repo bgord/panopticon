@@ -9,6 +9,7 @@ type Dependencies = {
   Clock: bg.ClockPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
+  Mailer: bg.MailerPort;
   ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
 };
 
@@ -32,7 +33,7 @@ export async function createJobQueue(
     [Facilities.Jobs.SEND_EMAIL_JOB]: {
       schema: Facilities.Jobs.SendEmailJobSchema,
       retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
-      handler: async (_event: Facilities.Jobs.SendEmailJobType) => {},
+      handler: Facilities.JobHandlers.SendEmailJobHandler(deps),
     },
   });
 
