@@ -17,7 +17,7 @@ export function MotionAlarmResolve(props: MotionAlarmSnapshot) {
   });
 
   return (
-    <form data-ml="auto" onSubmit={mutation.handleSubmit}>
+    <form onSubmit={mutation.handleSubmit}>
       <button className="c-button" data-variant="secondary" disabled={mutation.isLoading} type="submit">
         Resolve
       </button>

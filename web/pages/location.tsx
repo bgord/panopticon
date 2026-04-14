@@ -109,7 +109,11 @@ export function Location() {
         data-stack="y"
       >
         <h2 data-fw="bold">Motion alarms</h2>
-        {locationMotionAlarms.length === 0 && <div>No motion alarms</div>}
+        {locationMotionAlarms.length === 0 && (
+          <div data-color="neutral-400" data-fs="sm">
+            No motion alarms
+          </div>
+        )}
         <ul data-gap="5" data-stack="y">
           {locationMotionAlarms.map((motionAlarm) => (
             <li data-gap="3" data-stack="y" key={motionAlarm.id}>
@@ -122,7 +126,12 @@ export function Location() {
                   {new Date(motionAlarm.createdAt).toLocaleString()}
                 </div>
 
-                {motionAlarm.status === "raised" && <Sections.MotionAlarmResolve {...motionAlarm} />}
+                {motionAlarm.status === "raised" && (
+                  <div data-gap="3" data-ml="auto" data-stack="x">
+                    <Sections.MotionAlarmResolve {...motionAlarm} />
+                    <Sections.MotionAlarmDismiss {...motionAlarm} />
+                  </div>
+                )}
               </div>
 
               <div data-gap="3" data-stack="x">
