@@ -12,7 +12,7 @@ export const handleMotionAlarmResolveCommand =
     const motionAlarm = await deps.repo.load(command.payload.motionAlarmId);
 
     command.revision.validate(motionAlarm.revision.value);
-    motionAlarm.resolve();
+    motionAlarm.resolve(command.payload.ownerId);
 
     await deps.repo.save(motionAlarm);
   };

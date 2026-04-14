@@ -69,7 +69,8 @@ export class MotionAlarm {
     return motionAlarm;
   }
 
-  resolve() {
+  resolve(requesterId: Auth.VO.UserIdType) {
+    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
     Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(
@@ -83,7 +84,8 @@ export class MotionAlarm {
     this.record(event);
   }
 
-  dismiss() {
+  dismiss(requesterId: Auth.VO.UserIdType) {
+    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
     Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(

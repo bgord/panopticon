@@ -50,7 +50,22 @@ describe(`POST ${url}`, async () => {
       mocks.ip,
     );
 
-    await testcases.assertInvariantError(response, 403, "motion.alarm.is.actionable");
+    await testcases.assertInvariantError(response, 403, "motion.alarm.belongs.to.requester");
+  });
+
+  test("validation - MotionAlarmBelongsToRequester", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 403, "motion.alarm.belongs.to.requester");
   });
 
   test("validation - MotionAlarmIsActionable - resolved", async () => {

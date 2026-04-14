@@ -34,7 +34,21 @@ describe("MotionAlarm", async () => {
   test("resolve - MotionAlarmIsActionable - draft", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
+  });
+
+  test("resolve - MotionAlarmBelongsToRequester", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.resolve(mocks.anotherUserId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
   });
 
   test("resolve - MotionAlarmIsActionable - resolved", async () => {
@@ -44,7 +58,9 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmIsActionable.error,
+    );
   });
 
   test("resolve - MotionAlarmIsActionable - dismissed", async () => {
@@ -54,7 +70,9 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmIsActionable.error,
+    );
   });
 
   test("resolve", async () => {
@@ -64,7 +82,7 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve());
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
 
     expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmResolvedEvent]);
   });
@@ -72,7 +90,21 @@ describe("MotionAlarm", async () => {
   test("dismiss - MotionAlarmIsActionable - draft", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
+  });
+
+  test("dismiss - MotionAlarmBelongsToRequester", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.dismiss(mocks.anotherUserId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
   });
 
   test("dismiss - MotionAlarmIsActionable - resolved", async () => {
@@ -82,7 +114,9 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmIsActionable.error,
+    );
   });
 
   test("dismiss - MotionAlarmIsActionable - dismissed", async () => {
@@ -92,7 +126,9 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    expect(() => motionAlarm.resolve()).toThrow(Facilities.Invariants.MotionAlarmIsActionable.error);
+    expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmIsActionable.error,
+    );
   });
 
   test("dismiss", async () => {
@@ -102,7 +138,7 @@ describe("MotionAlarm", async () => {
       di.Adapters.System,
     );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.dismiss());
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.dismiss(mocks.userId));
 
     expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmDismissedEvent]);
   });

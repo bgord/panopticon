@@ -13,4 +13,5 @@ export * from "./location-frame-retention-duration-has-changed";
 export * from "./location-is-armed";
 export * from "./location-motion-alarm-present";
 export * from "./locations-per-facility-limit";
+export * from "./motion-alarm-belongs-to-requester";
 export * from "./motion-alarm-is-actionable";

@@ -41,21 +41,23 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   }
 }
 
-class MotionDetectorNoop implements Facilities.Ports.MotionDetector {
+class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
+  constructor(private readonly value: boolean) {}
+
   async detect(
     _current: tools.ObjectKeyType,
     _previous: tools.ObjectKeyType,
     _threshold: Facilities.VO.MotionDetectionSimilarityThresholdType,
   ): Promise<boolean> {
-    return false;
+    return this.value;
   }
 }
 
 export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    [bg.NodeEnvironmentEnum.local]: new MotionDetectorNoop(),
-    [bg.NodeEnvironmentEnum.test]: new MotionDetectorNoop(),
-    [bg.NodeEnvironmentEnum.staging]: new MotionDetectorNoop(),
+    [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic(false),
+    [bg.NodeEnvironmentEnum.test]: new MotionDetectorDeterministic(false),
+    [bg.NodeEnvironmentEnum.staging]: new MotionDetectorDeterministic(false),
     [bg.NodeEnvironmentEnum.production]: new MotionDetectorSharpAdapter(deps),
   }[Env.type];
 }
