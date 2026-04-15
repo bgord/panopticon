@@ -5,6 +5,7 @@ import * as Facilities from "+facilities";
 
 export type MotionAlarmEventType =
   | Facilities.Events.MotionAlarmRaisedEventType
+  | Facilities.Events.MotionAlarmEscalatedEventType
   | Facilities.Events.MotionAlarmResolvedEventType
   | Facilities.Events.MotionAlarmDismissedEventType;
 
@@ -14,6 +15,7 @@ export class MotionAlarm {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
     [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEvent,
+    [Facilities.Events.MOTION_ALARM_ESCALATED_EVENT]: Facilities.Events.MotionAlarmEscalatedEvent,
     [Facilities.Events.MOTION_ALARM_RESOLVED_EVENT]: Facilities.Events.MotionAlarmResolvedEvent,
     [Facilities.Events.MOTION_ALARM_DISMISSED_EVENT]: Facilities.Events.MotionAlarmDismissedEvent,
   });

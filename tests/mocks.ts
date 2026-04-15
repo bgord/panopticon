@@ -276,6 +276,16 @@ export const GenericMotionAlarmRaisedEvent = {
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
 
+export const GenericMotionAlarmEscalatedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `motion_alarm_${motionAlarmId}`,
+  version: 1,
+  name: "MOTION_ALARM_ESCALATED_EVENT",
+  payload: { motionAlarmId, ownerId: userId },
+} satisfies Facilities.Events.MotionAlarmEscalatedEventType;
+
 export const GenericMotionAlarmResolvedEvent = {
   id: expectAnyId,
   correlationId,
