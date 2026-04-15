@@ -16,6 +16,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Projections.LocationProjector(deps);
   new Projections.LocationFrameProjector(deps);
   new Projections.MotionAlarmProjector(deps);
+  new Projections.LocationAlarmSettingsProjector(deps);
 
   // Sagas
   new Facilities.Sagas.MotionDetection(
