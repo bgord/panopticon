@@ -71,6 +71,21 @@ export class MotionAlarm {
     return motionAlarm;
   }
 
+  escalate(requesterId: Auth.VO.UserIdType) {
+    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    Facilities.Invariants.MotionAlarmCanBeEscalated.enforce({ status: this.status });
+
+    const event = bg.event(
+      Facilities.Events.MotionAlarmEscalatedEvent,
+      MotionAlarm.getStream(this.id),
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      this.deps,
+    );
+
+    this.record(event);
+  }
+
   resolve(requesterId: Auth.VO.UserIdType) {
     Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
     Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
@@ -123,6 +138,12 @@ export class MotionAlarm {
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
+        break;
+      }
+
+      case Facilities.Events.MOTION_ALARM_ESCALATED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = Facilities.VO.MotionAlarmStatusEnum.escalated;
         break;
       }
 

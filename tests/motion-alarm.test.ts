@@ -31,6 +31,62 @@ describe("MotionAlarm", async () => {
     });
   });
 
+  test("escalate - draft", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
+
+    expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
+  });
+
+  test("escalate - another user", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.resolve(mocks.anotherUserId)).toThrow(
+      Facilities.Invariants.MotionAlarmBelongsToRequester.error,
+    );
+  });
+
+  test("escalate - resolved", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmCanBeEscalated.error,
+    );
+  });
+
+  test("escalate - dismissed", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmDismissedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmCanBeEscalated.error,
+    );
+  });
+
+  test("escalate", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.escalate(mocks.userId));
+
+    expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmEscalatedEvent]);
+  });
+
   test("resolve - MotionAlarmIsActionable - draft", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
 
