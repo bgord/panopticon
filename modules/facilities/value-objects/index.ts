@@ -19,6 +19,7 @@ export * from "./location-name";
 export * from "./location-snapshot";
 export * from "./location-status";
 export * from "./motion-alarm-id";
+export * from "./motion-alarm-similarity-threshold-validation";
 export * from "./motion-alarm-snapshot";
 export * from "./motion-alarm-status";
 export * from "./motion-detection-similarity";
