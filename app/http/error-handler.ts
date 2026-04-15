@@ -16,6 +16,7 @@ const validationErrors = [
   Facilities.VO.FrameRetentionDurationDaysErrors.MinMax,
   Facilities.VO.LocationNameError.Invalid,
   Facilities.VO.LocationNameError.Type,
+  Facilities.VO.MotionDetectionSimilarityErrors.MinMax,
   bg.HashValueError.InvalidHex,
   bg.HashValueError.Type,
   bg.History.VO.HistorySubjectError.TooLong,

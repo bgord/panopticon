@@ -2,6 +2,7 @@ export * from "./facility-create";
 export * from "./facility-delete";
 export * from "./facility-list-for-user";
 export * from "./facility-location-list";
+export * from "./location-alarm-settings-similarity-threshold-change";
 export * from "./location-arm";
 export * from "./location-configuration-get";
 export * from "./location-delete";

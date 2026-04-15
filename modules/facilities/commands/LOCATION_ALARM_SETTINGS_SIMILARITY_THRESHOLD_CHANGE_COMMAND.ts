@@ -15,6 +15,8 @@ export const LocationAlarmSettingsSimilarityThresholdChangeCommand = v.object({
   revision: v.instance(tools.Revision),
   payload: v.object({
     locationAlarmSettingsId: Facilities.VO.LocationAlarmSettingsId,
+    facilityId: Facilities.VO.FacilityId,
+    locationId: Facilities.VO.LocationId,
     requesterId: Auth.VO.UserId,
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarity,
   }),

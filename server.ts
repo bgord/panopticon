@@ -148,6 +148,11 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       ListLocationMotionAlarmsQuery: Adapters.Facilities.ListLocationMotionAlarmsQuery,
     }),
   );
+  facilities.patch(
+    "/:facilityId/locations/:locationId/settings/:locationAlarmSettingsId/similarity-treshold",
+    Tools.ShieldCaptcha.handle(),
+    HTTP.Facilities.LocationAlarmSettingsSimilarityThresholdChange(deps),
+  );
   facilities.post(
     "/motion-alarms/:motionAlarmId/resolve",
     Tools.ShieldCaptcha.handle(),
