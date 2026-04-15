@@ -1,5 +1,6 @@
 export * from "./FACILITY_CREATE_COMMAND";
 export * from "./FACILITY_DELETE_COMMAND";
+export * from "./LOCATION_ALARM_SETTINGS_CREATE_COMMAND";
 export * from "./LOCATION_ARM_COMMAND";
 export * from "./LOCATION_DELETE_COMMAND";
 export * from "./LOCATION_DISARM_COMMAND";
