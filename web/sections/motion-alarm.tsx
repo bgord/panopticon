@@ -29,8 +29,9 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
           {new Date(props.raisedAt).toLocaleString()}
         </div>
 
-        <div data-fs="sm" data-ml="auto">
-          {props.similarity}/100% | {props.motionAlarmSimilarityThreshold}%
+        <div data-stack="x" data-gap="3" data-fs="xs" data-ml="auto">
+          <div data-color="neutral-200">{props.similarity}/100%</div>
+          <div data-color="neutral-300">{props.motionAlarmSimilarityThreshold}%</div>
         </div>
 
         {["raised", "escalated"].includes(props.status) && (
