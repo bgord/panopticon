@@ -38,6 +38,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   );
 
   // Policies
+  new Facilities.Policies.LocationAlarmSettingsCreator(deps);
   new Facilities.Policies.FacilityDeleter({
     ...deps,
     ListFacilityLocationIdsQuery: Adapters.Facilities.ListFacilityLocationIdsQuery,
