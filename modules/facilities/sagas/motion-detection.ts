@@ -10,10 +10,7 @@ type AcceptedEvent =
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 type AcceptedJob = Facilities.Jobs.SendEmailJobType;
 
-type Config = {
-  motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType;
-  EMAIL_FROM: tools.EmailType;
-};
+type Config = { EMAIL_FROM: tools.EmailType };
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
@@ -55,13 +52,13 @@ export class MotionDetection {
 
     if (!correspondingFrame) return;
 
-    const motionDetected = await this.deps.MotionDetector.detect(
+    const motion = await this.deps.MotionDetector.detect(
       event.payload.key,
       correspondingFrame,
-      this.config.motionDetectionSimilarityThreshold,
+      Facilities.Aggregates.MotionAlarm.MOTION_ALARM_SIMILARITY_THRESHOLD,
     );
 
-    if (!motionDetected) return;
+    if (!motion.detected) return;
 
     const ownerId = await this.deps.GetLocationOwnerQuery.execute(event.payload.locationId);
 
@@ -76,6 +73,7 @@ export class MotionDetection {
           locationId: event.payload.locationId,
           ownerId,
           triggers: [event.payload.key, correspondingFrame],
+          similarity: motion.similiarity,
         },
       },
       this.deps,

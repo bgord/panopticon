@@ -30,6 +30,7 @@ export const anotherFrameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCap
 export const frameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
 export const anotherFrameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 2);
 
+export const motionDetectionThreshold = v.parse(Facilities.VO.MotionDetectionSimilarity, 50);
 export const motionDetectionNoSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 export const motionDetectionFullSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 100);
 
@@ -280,6 +281,8 @@ export const GenericMotionAlarmRaisedEvent = {
     locationId,
     ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
+    similarity: motionDetectionFullSimilarity,
+    threshold: motionDetectionThreshold,
     raisedAt: motionAlarmRaisedAt.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
@@ -297,6 +300,8 @@ export const GenericMotionAlarmRaisedNowEvent = {
     locationId,
     ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
+    similarity: motionDetectionFullSimilarity,
+    threshold: motionDetectionThreshold,
     raisedAt: T0.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;

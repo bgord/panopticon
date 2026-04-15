@@ -1,4 +1,3 @@
-import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
@@ -20,10 +19,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
 
   // Sagas
   new Facilities.Sagas.MotionDetection(
-    {
-      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarity, 50),
-      EMAIL_FROM: Env.EMAIL_FROM,
-    },
+    { EMAIL_FROM: Env.EMAIL_FROM },
     {
       ...deps,
       ...Adapters.Facilities,

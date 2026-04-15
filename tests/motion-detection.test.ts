@@ -1,6 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
-import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -13,10 +12,7 @@ describe("MotionDetection", async () => {
   registerCommandHandlers(di);
 
   const saga = new Facilities.Sagas.MotionDetection(
-    {
-      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarity, 50),
-      EMAIL_FROM: di.Env.EMAIL_FROM,
-    },
+    { EMAIL_FROM: di.Env.EMAIL_FROM },
     {
       ...di.Adapters.System,
       ...di.Tools,
