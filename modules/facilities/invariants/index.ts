@@ -2,6 +2,7 @@ export * from "./facilities-per-user-limit";
 export * from "./facility-is-active";
 export * from "./facility-is-owned-by-requester";
 export * from "./frame-constraints";
+export * from "./location-alarm-settings-similarity-threshold-has-changed";
 export * from "./location-can-be-armed";
 export * from "./location-can-be-changed";
 export * from "./location-can-be-deleted";

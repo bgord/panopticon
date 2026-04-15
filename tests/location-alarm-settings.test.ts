@@ -34,7 +34,37 @@ describe("LocationAlarmSettings", async () => {
     });
   });
 
-  test("changeMotionAlarmSimilarityThreshold", async () => {
+  test("changeMotionAlarmSimilarityThreshold - LocationAlarmSettingsSimilarityThresholdHasChanged", async () => {
+    const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
+      mocks.locationAlarmSettingsId,
+      [mocks.GenericLocationAlarmSettingsCreatedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      locationAlarmSettings.changeMotionAlarmSimilarityThreshold(
+        mocks.motionDetectionThreshold,
+        mocks.userId,
+      ),
+    ).toThrow(Facilities.Invariants.LocationAlarmSettingsSimilarityThresholdHasChanged.error);
+  });
+
+  test("changeMotionAlarmSimilarityThreshold - empty", async () => {
+    const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
+      mocks.locationAlarmSettingsId,
+      [],
+      di.Adapters.System,
+    );
+
+    expect(() =>
+      locationAlarmSettings.changeMotionAlarmSimilarityThreshold(
+        mocks.motionDetectionThreshold,
+        mocks.userId,
+      ),
+    ).toThrow(Facilities.Invariants.LocationAlarmSettingsSimilarityThresholdHasChanged.error);
+  });
+
+  test("changeMotionAlarmSimilarityThreshold - changed", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [mocks.GenericLocationAlarmSettingsCreatedEvent],
