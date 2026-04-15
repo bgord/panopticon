@@ -1,8 +1,15 @@
+import * as bg from "@bgord/ui";
+import { NavArrowDown, NavArrowUp } from "iconoir-react";
 import type { MotionAlarmSnapshot } from "../../modules/facilities/value-objects/motion-alarm-snapshot";
 import * as Components from "../components";
 import * as Sections from "../sections";
 
 export function MotionAlarm(props: MotionAlarmSnapshot) {
+  const motionAlarm = bg.useToggle({
+    name: `motion-alarm-${props.id}`,
+    defaultValue: ["raised", "escalated"].includes(props.status),
+  });
+
   return (
     <li
       data-bct="neutral-700"
@@ -13,7 +20,7 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
       data-stack="y"
       key={props.id}
     >
-      <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
+      <div data-cross="center" data-gap="5" data-stack="x">
         <div className="c-badge" data-variant="secondary">
           {props.status}
         </div>
@@ -32,12 +39,19 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
             <Sections.MotionAlarmDismiss {...props} />
           </div>
         )}
+
+        <button className="c-button" data-variant="with-icon" onClick={motionAlarm.toggle} type="button">
+          {motionAlarm.off && <NavArrowDown height={20} width={20} />}
+          {motionAlarm.on && <NavArrowUp height={20} width={20} />}
+        </button>
       </div>
 
-      <div data-gap="3" data-stack="x">
-        <Components.Frame frame={props.triggerFirst} />
-        <Components.Frame frame={props.triggerSecond} />
-      </div>
+      {motionAlarm.on && (
+        <div data-gap="3" data-stack="x">
+          <Components.Frame frame={props.triggerFirst} />
+          <Components.Frame frame={props.triggerSecond} />
+        </div>
+      )}
     </li>
   );
 }
