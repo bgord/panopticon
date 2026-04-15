@@ -1,3 +1,4 @@
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
 import * as Preferences from "+preferences";
@@ -51,5 +52,9 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...Adapters.Facilities,
     JobDispatcher: Tools.JobQueue,
   });
+  new Facilities.Policies.PlaygroundCreator(
+    { playgroundFacilityName: v.parse(Facilities.VO.FacilityName, "Playground") },
+    deps,
+  );
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }
