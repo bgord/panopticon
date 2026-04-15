@@ -55,7 +55,7 @@ export class MotionDetection {
     const motion = await this.deps.MotionDetector.detect(
       event.payload.key,
       correspondingFrame,
-      Facilities.Aggregates.MotionAlarm.MOTION_ALARM_SIMILARITY_THRESHOLD,
+      Facilities.Aggregates.Location.MOTION_ALARM_SIMILARITY_THRESHOLD,
     );
 
     if (!motion.detected) return;

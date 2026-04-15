@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
@@ -23,7 +22,6 @@ export class MotionAlarm {
   // Stryker restore all
 
   static readonly MOTION_ALARM_ESCALATION_THRESHOLD = tools.Duration.Hours(3);
-  static readonly MOTION_ALARM_SIMILARITY_THRESHOLD = v.parse(Facilities.VO.MotionDetectionSimilarity, 50);
 
   readonly id: Facilities.VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
@@ -76,7 +74,7 @@ export class MotionAlarm {
         ownerId,
         triggers,
         similarity,
-        threshold: MotionAlarm.MOTION_ALARM_SIMILARITY_THRESHOLD,
+        threshold: Facilities.Aggregates.Location.MOTION_ALARM_SIMILARITY_THRESHOLD,
         raisedAt,
       },
       deps,
