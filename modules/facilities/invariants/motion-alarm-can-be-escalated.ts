@@ -13,6 +13,7 @@ class MotionAlarmCanBeEscalatedError extends Error {
 
 type MotionAlarmCanBeEscalatedConfigType = {
   status: Facilities.VO.MotionAlarmStatusEnum;
+  motionAlarmEscalationThreshold: tools.Duration;
   raisedAt: tools.TimestampValueType;
   now: tools.Timestamp;
 };
@@ -22,7 +23,7 @@ class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEsca
     if (config.status !== Facilities.VO.MotionAlarmStatusEnum.raised) return false;
     return config.now
       .difference(tools.Timestamp.fromValue(config.raisedAt))
-      .isLongerThan(Facilities.Aggregates.MotionAlarm.MOTION_ALARM_ESCALATION_THRESHOLD);
+      .isLongerThan(config.motionAlarmEscalationThreshold);
   }
 
   // Stryker disable all
