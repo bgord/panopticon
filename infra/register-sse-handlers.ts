@@ -13,4 +13,10 @@ export function registerSseHandlers({ Tools }: BootstrapType) {
 
     await Tools.SseRegistry.emit(identity.get(), event);
   });
+
+  Tools.EventBus.on(Facilities.Events.MOTION_ALARM_ESCALATED_EVENT, async (event) => {
+    const identity = await Tools.HashContent.hash(event.payload.locationId);
+
+    await Tools.SseRegistry.emit(identity.get(), event);
+  });
 }
