@@ -15,6 +15,7 @@ type AcceptedCommand =
   | FacilitiesCommands.LocationDisarmCommandType
   | FacilitiesCommands.LocationFrameRetentionDurationChangeCommandType
   | FacilitiesCommands.MotionAlarmRaiseCommandType
+  | FacilitiesCommands.MotionAlarmEscalateCommandType
   | FacilitiesCommands.MotionAlarmResolveCommandType
   | FacilitiesCommands.MotionAlarmDismissCommandType
   | bg.Preferences.Commands.SetUserLanguageCommandType
