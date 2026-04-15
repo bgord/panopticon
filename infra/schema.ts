@@ -101,6 +101,24 @@ export const motionAlarms = sqliteTable(
   (table) => [index("idx_motion_alarms_location_status").on(table.locationId, table.status)],
 );
 
+export const locationAlarmSettings = sqliteTable(
+  "location_alarm_settings",
+  {
+    id: text("id", { length: 36 }).primaryKey(),
+    revision: integer("revision").notNull().default(0),
+    facilityId: text("facilityId", { length: 36 }).notNull(),
+    locationId: text("locationId", { length: 36 }).notNull(),
+    ownerId: text("ownerId", { length: 36 }).notNull(),
+    motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", { mode: "number" }).notNull(),
+    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", { mode: "number" }).notNull(),
+    updatedAt: integer("updatedAt", { mode: "number" }).notNull(),
+  },
+  (table) => [
+    index("location_alarm_settings_locationId_idx").on(table.locationId),
+    index("location_alarm_settings_facilityId_idx").on(table.facilityId),
+  ],
+);
+
 export const history = sqliteTable(
   "history",
   {
