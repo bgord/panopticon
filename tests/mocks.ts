@@ -563,6 +563,18 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   raisedAt: T0.ms,
 };
 
+export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
+  id: motionAlarmId,
+  facilityId,
+  locationId,
+  ownerId: userId,
+  revision: revision.value,
+  triggerFirst: frameObjectKey,
+  triggerSecond: secondframeObjectKey,
+  status: Facilities.VO.MotionAlarmStatusEnum.raised,
+  raisedAt: motionAlarmRaisedAt.ms,
+};
+
 export const IntentionalError = "intentional.error" as const;
 export const throwIntentionalError = () => {
   throw new Error(IntentionalError);

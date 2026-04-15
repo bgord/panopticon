@@ -76,10 +76,10 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("escalate - MotionAlarmCanBeEscalated - not enough time has passed", async () => {
+  test("escalate - MotionAlarmCanBeEscalated - before escalation threshold", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
-      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmRaisedNowEvent],
+      [mocks.GenericMotionAlarmRaisedNowEvent],
       di.Adapters.System,
     );
 

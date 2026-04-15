@@ -32,13 +32,15 @@ export class MotionAlarmEscalator {
     );
 
     for (const { id, ownerId, revision } of backlog) {
-      const command = bg.command(
-        Facilities.Commands.MotionAlarmEscalateCommand,
-        { revision: new tools.Revision(revision), payload: { motionAlarmId: id, ownerId } },
-        this.deps,
-      );
+      try {
+        const command = bg.command(
+          Facilities.Commands.MotionAlarmEscalateCommand,
+          { revision: new tools.Revision(revision), payload: { motionAlarmId: id, ownerId } },
+          this.deps,
+        );
 
-      await this.deps.CommandBus.emit(command);
+        await this.deps.CommandBus.emit(command);
+      } catch {}
     }
   }
 }

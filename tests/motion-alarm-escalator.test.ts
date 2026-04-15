@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -27,5 +28,40 @@ describe("MotionAlarmEscalator", async () => {
     );
 
     expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("onHourHasPassedEvent - before escalation threshold", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValueOnce([mocks.GenericMotionAlarmRaisedNowEvent]),
+    );
+    spies
+      .use(spyOn(di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery, "execute"))
+      .mockResolvedValue([mocks.motionAlarm]);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
+    );
+
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
+  test("onHourHasPassedEvent", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValueOnce([mocks.GenericMotionAlarmRaisedEvent]),
+    );
+    spies
+      .use(spyOn(di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery, "execute"))
+      .mockResolvedValue([mocks.motionAlarmToEscalate]);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
+    );
+
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmEscalatedEvent]);
   });
 });
