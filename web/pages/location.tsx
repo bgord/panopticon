@@ -107,9 +107,9 @@ export function Location() {
         data-bc="neutral-700"
         data-bs="solid"
         data-bw="hairline"
-        data-gap="3"
+        data-gap="5"
         data-my="5"
-        data-p="2"
+        data-p="3"
         data-stack="y"
       >
         <div data-cross="center" data-main="between" data-stack="x">

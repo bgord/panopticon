@@ -27,7 +27,7 @@ export function LocationChangeMotionAlarmSensitivityThreshold(props: LocationAla
   });
 
   return (
-    <form data-cross="start" data-mt="5" data-stack="y" onSubmit={mutation.handleSubmit}>
+    <form data-cross="start" data-stack="y" onSubmit={mutation.handleSubmit}>
       <label className="c-label" {...motionAlarmSimilarityThreshold.label.props}>
         Similarity threshold
       </label>

@@ -70,7 +70,7 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
           : null,
       },
       settings: {
-        id: v.parse(Facilities.VO.LocationAlarmSettingsId, locations[0].id),
+        id: v.parse(Facilities.VO.LocationAlarmSettingsId, settings[0].id),
         revision: settings[0].revision,
         facilityId: v.parse(Facilities.VO.FacilityId, settings[0].facilityId),
         locationId: v.parse(Facilities.VO.LocationId, settings[0].locationId),
