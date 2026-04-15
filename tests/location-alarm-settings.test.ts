@@ -33,4 +33,23 @@ describe("LocationAlarmSettings", async () => {
       expect(locationAlarmSettings.pullEvents()).toEqual([mocks.GenericLocationAlarmSettingsCreatedEvent]);
     });
   });
+
+  test("changeMotionAlarmSimilarityThreshold", async () => {
+    const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
+      mocks.locationAlarmSettingsId,
+      [mocks.GenericLocationAlarmSettingsCreatedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      locationAlarmSettings.changeMotionAlarmSimilarityThreshold(
+        mocks.motionDetectionNoSimilarity,
+        mocks.userId,
+      ),
+    );
+
+    expect(locationAlarmSettings.pullEvents()).toEqual([
+      mocks.GenericLocationAlarmSettingsSimilarityThresholdChangedEvent,
+    ]);
+  });
 });

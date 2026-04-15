@@ -84,8 +84,23 @@ export class LocationAlarmSettings {
 
   changeMotionAlarmSimilarityThreshold(
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
-    requesterId: Auth.VO.UserIdType,
-  ) {}
+    _requesterId: Auth.VO.UserIdType,
+  ) {
+    const event = bg.event(
+      Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEvent,
+      LocationAlarmSettings.getStream(this.id),
+      {
+        locationAlarmSettingsId: this.id,
+        locationId: this.locationid!,
+        facilityId: this.facilityId!,
+        ownerId: this.ownerId!,
+        motionAlarmSimilarityThreshold,
+      },
+      this.deps,
+    );
+
+    this.record(event);
+  }
 
   pullEvents(): ReadonlyArray<LocationAlarmSettingsEventType> {
     const events = [...this.pending];
