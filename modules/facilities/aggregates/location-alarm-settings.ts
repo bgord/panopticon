@@ -28,7 +28,7 @@ export class LocationAlarmSettings {
   locationid?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   motionAlarmSimilarityThreshold?: Facilities.VO.MotionDetectionSimilarityType;
-  motionAlarmEscalationThreshold?: tools.DurationMsType;
+  motionAlarmEscalationThreshold?: tools.Duration;
 
   private readonly pending: Array<LocationAlarmSettingsEventType> = [];
 
@@ -99,7 +99,7 @@ export class LocationAlarmSettings {
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.motionAlarmSimilarityThreshold = event.payload.motionAlarmSimilarityThreshold;
-        this.motionAlarmEscalationThreshold = event.payload.motionAlarmEscalationThreshold;
+        this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);
         break;
       }
     }

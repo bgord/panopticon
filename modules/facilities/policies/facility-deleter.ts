@@ -2,7 +2,6 @@ import * as bg from "@bgord/bun";
 import * as Facilities from "+facilities";
 
 type AcceptedEvent = Facilities.Events.FacilityDeletedEventType;
-
 type AcceptedCommand = Facilities.Commands.LocationDeleteCommandType;
 
 type Dependencies = {
