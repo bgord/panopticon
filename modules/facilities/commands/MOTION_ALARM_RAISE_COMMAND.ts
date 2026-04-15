@@ -19,6 +19,7 @@ export const MotionAlarmRaiseCommand = v.object({
     triggers: v.strictTuple([tools.ObjectKey, tools.ObjectKey]),
     similarity: Facilities.VO.MotionDetectionSimilarity,
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarity,
+    motionAlarmEscalationThreshold: tools.DurationMs,
   }),
 });
 

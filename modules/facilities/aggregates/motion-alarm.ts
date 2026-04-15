@@ -28,6 +28,7 @@ export class MotionAlarm {
   locationid?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
+  motionAlarmEscalationThreshold?: tools.Duration;
   raisedAt?: tools.TimestampValueType;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
@@ -58,6 +59,7 @@ export class MotionAlarm {
     triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
     similarity: Facilities.VO.MotionDetectionSimilarityType,
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
+    motionAlarmEscalationThreshold: tools.DurationMsType,
     raisedAt: tools.TimestampValueType,
     deps: Dependencies,
   ) {
@@ -74,6 +76,7 @@ export class MotionAlarm {
         triggers,
         similarity,
         motionAlarmSimilarityThreshold,
+        motionAlarmEscalationThreshold,
         raisedAt,
       },
       deps,
@@ -87,6 +90,7 @@ export class MotionAlarm {
   escalate(requesterId: Auth.VO.UserIdType) {
     Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
     Facilities.Invariants.MotionAlarmCanBeEscalated.enforce({
+      motionAlarmEscalationThreshold: this.motionAlarmEscalationThreshold!,
       status: this.status,
       raisedAt: this.raisedAt!,
       now: this.deps.Clock.now(),
@@ -170,6 +174,7 @@ export class MotionAlarm {
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
+        this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);
         this.raisedAt = event.payload.raisedAt;
         break;
       }

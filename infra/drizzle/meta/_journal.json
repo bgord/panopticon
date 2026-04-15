@@ -36,6 +36,13 @@
       "when": 1776254746919,
       "tag": "0004_ancient_ghost_rider",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1776255489782,
+      "tag": "0005_amazing_nightcrawler",
+      "breakpoints": true
     }
   ]
 }

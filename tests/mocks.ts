@@ -289,6 +289,8 @@ export const GenericMotionAlarmRaisedEvent = {
     triggers: [frameObjectKey, secondframeObjectKey],
     similarity: motionDetectionFullSimilarity,
     motionAlarmSimilarityThreshold: motionDetectionThreshold,
+    motionAlarmEscalationThreshold:
+      Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
     raisedAt: motionAlarmRaisedAt.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
@@ -308,6 +310,8 @@ export const GenericMotionAlarmRaisedNowEvent = {
     triggers: [frameObjectKey, secondframeObjectKey],
     similarity: motionDetectionFullSimilarity,
     motionAlarmSimilarityThreshold: motionDetectionThreshold,
+    motionAlarmEscalationThreshold:
+      Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
     raisedAt: T0.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;

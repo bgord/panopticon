@@ -93,6 +93,7 @@ export const motionAlarms = sqliteTable(
     triggerSecond: text("trigger_second").notNull(),
     similarity: integer("similarity", { mode: "number" }).notNull(),
     motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", { mode: "number" }).notNull(),
+    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", { mode: "number" }).notNull(),
     revision: integer("revision").notNull().default(0),
     status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull(),
     raisedAt: integer("raisedAt", { mode: "number" }).notNull(),

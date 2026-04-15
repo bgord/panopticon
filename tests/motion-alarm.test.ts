@@ -26,6 +26,7 @@ describe("MotionAlarm", async () => {
         [mocks.frameObjectKey, mocks.secondframeObjectKey],
         mocks.motionDetectionFullSimilarity,
         Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD,
+        Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
         mocks.motionAlarmRaisedAt.ms,
         di.Adapters.System,
       );
