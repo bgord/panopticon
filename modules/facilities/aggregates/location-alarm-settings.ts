@@ -84,8 +84,9 @@ export class LocationAlarmSettings {
 
   changeMotionAlarmSimilarityThreshold(
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
-    _requesterId: Auth.VO.UserIdType,
+    requesterId: Auth.VO.UserIdType,
   ) {
+    Facilities.Invariants.LocationAlarmSettingsChangeAllowed.enforce({ ownerId: this.ownerId, requesterId });
     Facilities.Invariants.LocationAlarmSettingsSimilarityThresholdHasChanged.enforce({
       current: this.motionAlarmSimilarityThreshold,
       incoming: motionAlarmSimilarityThreshold,
