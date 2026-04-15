@@ -52,6 +52,8 @@ export const expectAnyId = expect.stringMatching(
 
 export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureIntervalMinutes));
 
+export const motionAlarmRaisedAt = T0.subtract(tools.Duration.Hours(3).add(tools.Duration.Ms(1)));
+
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
 export const email = v.parse(tools.Email, "user@example.com");
@@ -261,6 +263,23 @@ export const GenericLocationFramesPurgedTwoLocationsEvent = {
 } satisfies Facilities.Events.LocationFramesPurgedEventType;
 
 export const GenericMotionAlarmRaisedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `motion_alarm_${motionAlarmId}`,
+  version: 1,
+  name: "MOTION_ALARM_RAISED_EVENT",
+  payload: {
+    motionAlarmId,
+    facilityId,
+    locationId,
+    ownerId: userId,
+    triggers: [frameObjectKey, secondframeObjectKey],
+    raisedAt: motionAlarmRaisedAt.ms,
+  },
+} satisfies Facilities.Events.MotionAlarmRaisedEventType;
+
+export const GenericMotionAlarmRaisedNowEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,

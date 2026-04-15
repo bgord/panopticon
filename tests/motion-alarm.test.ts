@@ -24,7 +24,7 @@ describe("MotionAlarm", async () => {
         mocks.locationId,
         mocks.userId,
         [mocks.frameObjectKey, mocks.secondframeObjectKey],
-        mocks.T0.ms,
+        mocks.motionAlarmRaisedAt.ms,
         di.Adapters.System,
       );
 
@@ -32,7 +32,7 @@ describe("MotionAlarm", async () => {
     });
   });
 
-  test("escalate - draft", async () => {
+  test("escalate - MotionAlarmBelongsToRequester - draft", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
 
     expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
@@ -40,7 +40,7 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("escalate - another user", async () => {
+  test("escalate - MotionAlarmBelongsToRequester - another user", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
@@ -52,7 +52,7 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("escalate - resolved", async () => {
+  test("escalate - MotionAlarmCanBeEscalated - resolved", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
@@ -64,10 +64,22 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("escalate - dismissed", async () => {
+  test("escalate - MotionAlarmCanBeEscalated - dismissed", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmDismissedEvent],
+      di.Adapters.System,
+    );
+
+    expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
+      Facilities.Invariants.MotionAlarmCanBeEscalated.error,
+    );
+  });
+
+  test("escalate - MotionAlarmCanBeEscalated - not enough time has passed", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmRaisedNowEvent],
       di.Adapters.System,
     );
 

@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 
 // Stryker disable all
@@ -12,11 +13,16 @@ class MotionAlarmCanBeEscalatedError extends Error {
 
 type MotionAlarmCanBeEscalatedConfigType = {
   status: Facilities.VO.MotionAlarmStatusEnum;
+  raisedAt: tools.TimestampValueType;
+  now: tools.Timestamp;
 };
 
 class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEscalatedConfigType> {
   passes(config: MotionAlarmCanBeEscalatedConfigType) {
-    return config.status === Facilities.VO.MotionAlarmStatusEnum.raised;
+    if (config.status !== Facilities.VO.MotionAlarmStatusEnum.raised) return false;
+    return config.now
+      .difference(tools.Timestamp.fromValue(config.raisedAt))
+      .isLongerThan(tools.Duration.Hours(3));
   }
 
   // Stryker disable all

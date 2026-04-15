@@ -75,7 +75,11 @@ export class MotionAlarm {
 
   escalate(requesterId: Auth.VO.UserIdType) {
     Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
-    Facilities.Invariants.MotionAlarmCanBeEscalated.enforce({ status: this.status });
+    Facilities.Invariants.MotionAlarmCanBeEscalated.enforce({
+      status: this.status,
+      raisedAt: this.raisedAt!,
+      now: this.deps.Clock.now(),
+    });
 
     const event = bg.event(
       Facilities.Events.MotionAlarmEscalatedEvent,

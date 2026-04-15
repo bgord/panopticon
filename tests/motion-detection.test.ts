@@ -112,7 +112,7 @@ describe("MotionDetection", async () => {
       saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
     );
 
-    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmRaisedEvent]);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmRaisedNowEvent]);
   });
 
   test("onMotionAlarmRaisedEvent - no contact", async () => {
