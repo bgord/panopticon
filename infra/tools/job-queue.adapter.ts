@@ -20,6 +20,11 @@ type AcceptedJob =
   | Facilities.Jobs.SendEmailJobType
   | Facilities.Jobs.LocationDeleteJobType;
 
+const retry = new bg.JobRetryPolicyCompositeStrategy([
+  new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+  new bg.JobRetryPolicyBackoffStrategy(new bg.RetryBackoffLinearStrategy(tools.Duration.Minutes(1))),
+]);
+
 export async function createJobQueue(
   Env: EnvironmentResultType,
   deps: Dependencies,
@@ -29,7 +34,7 @@ export async function createJobQueue(
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [Facilities.Jobs.LOCATION_FRAMES_CLEANUP_JOB]: {
       schema: Facilities.Jobs.LocationFramesCleanupJobSchema,
-      retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+      retry,
       handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(
         { limit: tools.Int.positive(100), batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
         deps,
@@ -37,12 +42,12 @@ export async function createJobQueue(
     },
     [Facilities.Jobs.SEND_EMAIL_JOB]: {
       schema: Facilities.Jobs.SendEmailJobSchema,
-      retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+      retry,
       handler: Facilities.JobHandlers.SendEmailJobHandler(deps),
     },
     [Facilities.Jobs.LOCATION_DELETE_JOB]: {
       schema: Facilities.Jobs.LocationDeleteJobSchema,
-      retry: new bg.JobRetryPolicyLimitStrategy(tools.Int.nonNegative(3)),
+      retry,
       handler: Facilities.JobHandlers.LocationDeleteJobHandler(
         { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
         deps,
