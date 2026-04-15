@@ -31,6 +31,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
     },
   );
+  new Facilities.Sagas.MotionAlarmEscalator({ ...deps, ...Adapters.Facilities });
 
   // Policies
   new Facilities.Policies.FacilityDeleter({
@@ -44,6 +45,5 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ...Adapters.Facilities,
     JobDispatcher: Tools.JobQueue,
   });
-  new Facilities.Policies.MotionAlarmEscalator({ ...deps, ...Adapters.Facilities });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }
