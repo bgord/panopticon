@@ -59,6 +59,7 @@ describe(`GET ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.ListLocationFramesQuery, "execute").mockResolvedValue({
       location: mocks.location,
+      settings: mocks.locationAlarmSettings,
       frames: [mocks.frame],
     });
 
@@ -66,6 +67,10 @@ describe(`GET ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual({ location: mocks.location, frames: [mocks.frame] });
+    expect(json).toEqual({
+      location: mocks.location,
+      settings: mocks.locationAlarmSettings,
+      frames: [mocks.frame],
+    });
   });
 });

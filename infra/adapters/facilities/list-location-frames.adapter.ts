@@ -27,6 +27,20 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
 
     if (!locations[0]) return null;
 
+    const settings = await db
+      .select()
+      .from(Schema.locationAlarmSettings)
+      .where(
+        and(
+          eq(Schema.locationAlarmSettings.locationId, locationId),
+          eq(Schema.locationAlarmSettings.facilityId, facilityId),
+          eq(Schema.locationAlarmSettings.ownerId, userId),
+        ),
+      )
+      .limit(1);
+
+    if (!settings[0]) return null;
+
     const frames = await db
       .select()
       .from(Schema.locationFrames)
@@ -54,6 +68,19 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
         lastFrameCapturedAt: locations[0].lastFrameCapturedAt
           ? v.parse(tools.TimestampValue, locations[0].lastFrameCapturedAt)
           : null,
+      },
+      settings: {
+        id: v.parse(Facilities.VO.LocationAlarmSettingsId, locations[0].id),
+        revision: settings[0].revision,
+        facilityId: v.parse(Facilities.VO.FacilityId, settings[0].facilityId),
+        locationId: v.parse(Facilities.VO.LocationId, settings[0].locationId),
+        ownerId: settings[0].ownerId,
+        motionAlarmSimilarityThreshold: v.parse(
+          Facilities.VO.MotionDetectionSimilarity,
+          settings[0].motionAlarmSimilarityThreshold,
+        ),
+        motionAlarmEscalationThreshold: v.parse(tools.DurationMs, settings[0].motionAlarmEscalationThreshold),
+        updatedAt: v.parse(tools.TimestampValue, settings[0].updatedAt),
       },
       frames: frames.map((frame) => ({
         key: v.parse(tools.ObjectKey, frame.key),

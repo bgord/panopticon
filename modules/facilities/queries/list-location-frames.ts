@@ -3,6 +3,7 @@ import type * as Facilities from "+facilities";
 
 export type ListLocationFramesResult = {
   location: Facilities.VO.LocationSnapshot;
+  settings: Facilities.VO.LocationAlarmSettingsSnapshot;
   frames: ReadonlyArray<Facilities.VO.FrameSnapshot>;
 };
 
