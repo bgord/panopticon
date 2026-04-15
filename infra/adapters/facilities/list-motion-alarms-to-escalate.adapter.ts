@@ -13,9 +13,13 @@ class ListMotionAlarmsToEscalateQueryDrizzle implements Facilities.Queries.ListM
 
   async execute(
     escalationThreshold: tools.Duration,
-  ): Promise<ReadonlyArray<Pick<Facilities.VO.MotionAlarmSnapshot, "id" | "ownerId">>> {
+  ): Promise<ReadonlyArray<Pick<Facilities.VO.MotionAlarmSnapshot, "id" | "ownerId" | "revision">>> {
     const result = await db
-      .select({ id: Schema.motionAlarms.id, ownerId: Schema.motionAlarms.ownerId })
+      .select({
+        id: Schema.motionAlarms.id,
+        ownerId: Schema.motionAlarms.ownerId,
+        revision: Schema.motionAlarms.revision,
+      })
       .from(Schema.motionAlarms)
       .where(
         and(
@@ -25,7 +29,11 @@ class ListMotionAlarmsToEscalateQueryDrizzle implements Facilities.Queries.ListM
       )
       .orderBy(asc(Schema.motionAlarms.raisedAt));
 
-    return result.map((row) => ({ id: v.parse(Facilities.VO.MotionAlarmId, row.id), ownerId: row.ownerId }));
+    return result.map((row) => ({
+      id: v.parse(Facilities.VO.MotionAlarmId, row.id),
+      ownerId: row.ownerId,
+      revision: row.revision,
+    }));
   }
 }
 
