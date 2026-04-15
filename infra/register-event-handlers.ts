@@ -21,7 +21,7 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   // Sagas
   new Facilities.Sagas.MotionDetection(
     {
-      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50),
+      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarity, 50),
       EMAIL_FROM: Env.EMAIL_FROM,
     },
     {

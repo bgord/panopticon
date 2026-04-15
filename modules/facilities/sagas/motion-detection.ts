@@ -11,7 +11,7 @@ type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 type AcceptedJob = Facilities.Jobs.SendEmailJobType;
 
 type Config = {
-  motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityThresholdType;
+  motionDetectionSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType;
   EMAIL_FROM: tools.EmailType;
 };
 

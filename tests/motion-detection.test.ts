@@ -14,7 +14,7 @@ describe("MotionDetection", async () => {
 
   const saga = new Facilities.Sagas.MotionDetection(
     {
-      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarityThreshold, 50),
+      motionDetectionSimilarityThreshold: v.parse(Facilities.VO.MotionDetectionSimilarity, 50),
       EMAIL_FROM: di.Env.EMAIL_FROM,
     },
     {

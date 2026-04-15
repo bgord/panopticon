@@ -19,4 +19,4 @@ export * from "./location-status";
 export * from "./motion-alarm-id";
 export * from "./motion-alarm-snapshot";
 export * from "./motion-alarm-status";
-export * from "./motion-detection-similarity-threshold";
+export * from "./motion-detection-similarity";

@@ -12,7 +12,7 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   async detect(
     current: tools.ObjectKeyType,
     previous: tools.ObjectKeyType,
-    threshold: Facilities.VO.MotionDetectionSimilarityThresholdType,
+    threshold: Facilities.VO.MotionDetectionSimilarityType,
   ): Promise<boolean> {
     const currentStream = await this.deps.RemoteFileStorage.getStream(current);
     const previousStream = await this.deps.RemoteFileStorage.getStream(previous);
@@ -47,7 +47,7 @@ class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
   async detect(
     _current: tools.ObjectKeyType,
     _previous: tools.ObjectKeyType,
-    _threshold: Facilities.VO.MotionDetectionSimilarityThresholdType,
+    _threshold: Facilities.VO.MotionDetectionSimilarityType,
   ): Promise<boolean> {
     return this.value;
   }
