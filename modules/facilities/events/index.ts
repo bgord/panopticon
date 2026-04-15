@@ -1,5 +1,6 @@
 export * from "./FACILITY_CREATED_EVENT";
 export * from "./FACILITY_DELETED_EVENT";
+export * from "./LOCATION_ALARM_SETTINGS_CREATED_EVENT";
 export * from "./LOCATION_ARMED_EVENT";
 export * from "./LOCATION_DELETED_EVENT";
 export * from "./LOCATION_DISARMED_EVENT";

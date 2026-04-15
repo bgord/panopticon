@@ -17,8 +17,12 @@ export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = v.parse(Facilities.VO.FacilityId, "00000000-1709-4c15-b40c-cd0fafaa0113");
 export const locationId = v.parse(Facilities.VO.LocationId, "11111111-1709-4c15-b40c-cd0fafaa0113");
-export const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, "22222222-1709-4c15-b40c-cd0fafaa0113");
 export const anotherLocationId = v.parse(Facilities.VO.LocationId, "22222222-1709-4c15-b40c-cd0fafaa0113");
+export const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, "33333333-1709-4c15-b40c-cd0fafaa0113");
+export const locationAlarmSettingsId = v.parse(
+  Facilities.VO.LocationAlarmSettingsId,
+  "44444444-1709-4c15-b40c-cd0fafaa0113",
+);
 
 export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
 export const locationName = v.parse(Facilities.VO.LocationName, "entrance");
@@ -57,7 +61,9 @@ export const expectAnyId = expect.stringMatching(
 export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureIntervalMinutes));
 
 export const motionAlarmRaisedAt = T0.subtract(
-  Facilities.Aggregates.MotionAlarm.MOTION_ALARM_ESCALATION_THRESHOLD.add(tools.Duration.Ms(1)),
+  Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.add(
+    tools.Duration.Ms(1),
+  ),
 );
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
@@ -350,6 +356,25 @@ export const GenericMotionAlarmDismissedEvent = {
     ownerId: userId,
   },
 } satisfies Facilities.Events.MotionAlarmDismissedEventType;
+
+export const GenericLocationAlarmSettingsCreatedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `motion_alarm_${motionAlarmId}`,
+  version: 1,
+  name: "LOCATION_ALARM_SETTINGS_CREATED_EVENT",
+  payload: {
+    locationAlarmSettingsId,
+    facilityId,
+    locationId,
+    ownerId: userId,
+    motionAlarmEscalationThreshold:
+      Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
+    motionAlarmSimilarityThreshold:
+      Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD,
+  },
+} satisfies Facilities.Events.LocationAlarmSettingsCreatedEventType;
 
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
