@@ -4,6 +4,7 @@ import type { EnvironmentResultType } from "+infra/env";
 import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetCorrespondingLocationFrameQuery } from "./get-corresponding-location-frame.adapter";
 import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
+import { GetLocationAlarmSettingsQuery } from "./get-location-alarm-settings.adapter";
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
 import { GetLocationOwnerQuery } from "./get-location-owner.adapter";
@@ -55,5 +56,6 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     LocationFramesDeleter,
     ListMotionAlarmsToEscalateQuery: createListMotionAlarmsToEscalateQuery(deps),
     LocationAlarmSettingsRepository: createLocationAlarmSettingsRepository(deps),
+    GetLocationAlarmSettingsQuery,
   };
 }
