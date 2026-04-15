@@ -23,6 +23,7 @@ type Dependencies = {
   GetLocationOwnerQuery: Facilities.Queries.GetLocationOwner;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
   MotionDetector: Facilities.Ports.MotionDetector;
+  GetLocationAlarmSettingsQuery: Facilities.Queries.GetLocationAlarmSettings;
 };
 
 export class MotionDetection {
@@ -43,26 +44,26 @@ export class MotionDetection {
   // Stryker restore all
 
   async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventV2Type) {
+    const settings = await this.deps.GetLocationAlarmSettingsQuery.execute(event.payload.locationId);
+    if (!settings) return;
+
     const correspondingFrame = await this.deps.GetCorrespondingLocationFrameQuery.execute(
       event.payload.locationId,
       event.payload.frameCaptureIntervalMinutes,
       event.payload.key,
       event.payload.timestamp,
     );
-
     if (!correspondingFrame) return;
+
+    const ownerId = await this.deps.GetLocationOwnerQuery.execute(event.payload.locationId);
+    if (!ownerId) return;
 
     const motion = await this.deps.MotionDetector.detect(
       event.payload.key,
       correspondingFrame,
-      Facilities.Aggregates.Location.MOTION_ALARM_SIMILARITY_THRESHOLD,
+      settings.motionAlarmSimilarityThreshold,
     );
-
     if (!motion.detected) return;
-
-    const ownerId = await this.deps.GetLocationOwnerQuery.execute(event.payload.locationId);
-
-    if (!ownerId) return;
 
     const command = bg.command(
       Facilities.Commands.MotionAlarmRaiseCommand,
@@ -73,6 +74,8 @@ export class MotionDetection {
           locationId: event.payload.locationId,
           ownerId,
           triggers: [event.payload.key, correspondingFrame],
+          motionAlarmSimilarityThreshold: settings.motionAlarmSimilarityThreshold,
+          motionAlarmEscalationThreshold: settings.motionAlarmEscalationThreshold,
           similarity: motion.similiarity,
         },
       },
