@@ -39,7 +39,7 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("resolve - MotionAlarmBelongsToRequester", async () => {
+  test("resolve - MotionAlarmBelongsToRequester - another user", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
@@ -75,10 +75,22 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("resolve", async () => {
+  test("resolve - raised", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
+
+    expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmResolvedEvent]);
+  });
+
+  test("resolve - escalated", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmEscalatedEvent],
       di.Adapters.System,
     );
 
@@ -95,7 +107,7 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("dismiss - MotionAlarmBelongsToRequester", async () => {
+  test("dismiss - MotionAlarmBelongsToRequester - another user", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
@@ -131,10 +143,22 @@ describe("MotionAlarm", async () => {
     );
   });
 
-  test("dismiss", async () => {
+  test("dismiss - raised", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.dismiss(mocks.userId));
+
+    expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmDismissedEvent]);
+  });
+
+  test("dismiss - escalated", async () => {
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
+      mocks.motionAlarmId,
+      [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmEscalatedEvent],
       di.Adapters.System,
     );
 

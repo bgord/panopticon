@@ -14,7 +14,10 @@ type MotionAlarmIsActionableConfigType = { status: Facilities.VO.MotionAlarmStat
 
 class MotionAlarmIsActionableFactory extends bg.Invariant<MotionAlarmIsActionableConfigType> {
   passes(config: MotionAlarmIsActionableConfigType) {
-    return [Facilities.VO.MotionAlarmStatusEnum.raised].includes(config.status);
+    return [
+      Facilities.VO.MotionAlarmStatusEnum.raised,
+      Facilities.VO.MotionAlarmStatusEnum.escalated,
+    ].includes(config.status);
   }
 
   // Stryker disable all
