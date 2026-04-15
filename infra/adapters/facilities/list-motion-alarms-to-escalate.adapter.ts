@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import { and, asc, eq, gte, sql } from "drizzle-orm";
+import { and, asc, eq, lte, sql } from "drizzle-orm";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { db } from "+infra/db";
@@ -23,9 +23,9 @@ class ListMotionAlarmsToEscalateQueryDrizzle implements Facilities.Queries.ListM
       .where(
         and(
           eq(Schema.motionAlarms.status, Facilities.VO.MotionAlarmStatusEnum.raised),
-          gte(
+          lte(
             sql`${Schema.motionAlarms.raisedAt} + ${Schema.motionAlarms.motionAlarmEscalationThreshold}`,
-            this.deps.Clock.now(),
+            this.deps.Clock.now().ms,
           ),
         ),
       )
