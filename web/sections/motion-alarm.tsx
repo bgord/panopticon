@@ -20,7 +20,7 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
       data-stack="y"
       key={props.id}
     >
-      <div data-cross="center" data-gap="5" data-stack="x">
+      <div data-cross="center" data-gap="5" data-pr="5" data-stack="x">
         <div className="c-badge" data-variant="secondary">
           {props.status}
         </div>
@@ -29,7 +29,7 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
           {new Date(props.raisedAt).toLocaleString()}
         </div>
 
-        <div data-stack="x" data-gap="3" data-fs="xs" data-ml="auto">
+        <div data-fs="xs" data-gap="3" data-ml="auto" data-stack="x">
           <div data-color="neutral-200">{props.similarity}/100%</div>
           <div data-color="neutral-300">{props.motionAlarmSimilarityThreshold}%</div>
         </div>

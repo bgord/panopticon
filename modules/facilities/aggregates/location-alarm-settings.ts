@@ -4,7 +4,9 @@ import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-export type LocationAlarmSettingsEventType = Facilities.Events.LocationAlarmSettingsCreatedEventType;
+export type LocationAlarmSettingsEventType =
+  | Facilities.Events.LocationAlarmSettingsCreatedEventType
+  | Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -13,6 +15,8 @@ export class LocationAlarmSettings {
   static readonly registry = new bg.EventValidatorRegistryAdapter<LocationAlarmSettingsEventType>({
     [Facilities.Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT]:
       Facilities.Events.LocationAlarmSettingsCreatedEvent,
+    [Facilities.Events.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT]:
+      Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEvent,
   });
   // Stryker restore all
 
@@ -77,6 +81,11 @@ export class LocationAlarmSettings {
 
     return locationAlarmSettings;
   }
+
+  changeMotionAlarmSimilarityThreshold(
+    motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
+    requesterId: Auth.VO.UserIdType,
+  ) {}
 
   pullEvents(): ReadonlyArray<LocationAlarmSettingsEventType> {
     const events = [...this.pending];

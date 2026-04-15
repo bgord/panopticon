@@ -380,6 +380,22 @@ export const GenericLocationAlarmSettingsCreatedEvent = {
   },
 } satisfies Facilities.Events.LocationAlarmSettingsCreatedEventType;
 
+export const GenericLocationAlarmSettingsSimilarityThresholdChangedEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_alarm_settings_${locationAlarmSettingsId}`,
+  version: 1,
+  name: "LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT",
+  payload: {
+    locationAlarmSettingsId,
+    facilityId,
+    locationId,
+    ownerId: userId,
+    motionAlarmSimilarityThreshold: motionDetectionNoSimilarity,
+  },
+} satisfies Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
