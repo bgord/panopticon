@@ -106,6 +106,14 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   );
 
   Tools.CommandBus.on(
+    FacilitiesCommands.LOCATION_ALARM_SETTINGS_CREATE_COMMAND,
+    FacilitiesCommandHandlers.handleLocationAlarmSettingsCreateCommand({
+      ...deps,
+      repo: Adapters.Facilities.LocationAlarmSettingsRepository,
+    }),
+  );
+
+  Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,
     bg.Preferences.CommandHandlers.handleSetUserLanguageCommand(languages, {
       ...deps,
