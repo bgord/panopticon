@@ -30,6 +30,9 @@ export const anotherFrameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCap
 export const frameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
 export const anotherFrameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 2);
 
+export const motionDetectionNoSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
+export const motionDetectionFullSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 100);
+
 export const ingestionKeyRaw = "30".repeat(32);
 export const anotherIngestionKeyRaw = "40".repeat(32);
 export const ingestionKeyHash = v.parse(

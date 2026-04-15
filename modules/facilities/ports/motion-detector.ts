@@ -6,5 +6,5 @@ export interface MotionDetector {
     first: tools.ObjectKeyType,
     second: tools.ObjectKeyType,
     threshold: Facilities.VO.MotionDetectionSimilarityType,
-  ): Promise<boolean>;
+  ): Promise<{ detected: boolean; similiarity: Facilities.VO.MotionDetectionSimilarityType }>;
 }

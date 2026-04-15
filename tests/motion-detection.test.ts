@@ -48,7 +48,9 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondframeObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(false);
+    spies
+      .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
+      .mockResolvedValue({ detected: false, similiarity: mocks.motionDetectionNoSimilarity });
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
@@ -63,7 +65,9 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondframeObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(true);
+    spies
+      .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
+      .mockResolvedValue({ detected: true, similiarity: mocks.motionDetectionFullSimilarity });
     spies
       .use(spyOn(di.Adapters.Facilities.LocationHasActiveMotionAlarmQuery, "execute"))
       .mockResolvedValue(false);
@@ -82,7 +86,9 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondframeObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(true);
+    spies
+      .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
+      .mockResolvedValue({ detected: true, similiarity: mocks.motionDetectionFullSimilarity });
     spies
       .use(spyOn(di.Adapters.Facilities.LocationHasActiveMotionAlarmQuery, "execute"))
       .mockResolvedValue(true);
@@ -102,7 +108,9 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondframeObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.MotionDetector, "detect")).mockResolvedValue(true);
+    spies
+      .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
+      .mockResolvedValue({ detected: true, similiarity: mocks.motionDetectionFullSimilarity });
     spies
       .use(spyOn(di.Adapters.Facilities.LocationHasActiveMotionAlarmQuery, "execute"))
       .mockResolvedValue(false);

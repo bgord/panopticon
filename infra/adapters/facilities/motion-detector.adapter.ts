@@ -1,10 +1,13 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import sharp from "sharp";
-import type * as Facilities from "+facilities";
+import * as v from "valibot";
+import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 
 type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
+
+const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 
 class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   constructor(private readonly deps: Dependencies) {}
@@ -13,11 +16,11 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
     current: tools.ObjectKeyType,
     previous: tools.ObjectKeyType,
     threshold: Facilities.VO.MotionDetectionSimilarityType,
-  ): Promise<boolean> {
+  ): Promise<{ detected: boolean; similiarity: Facilities.VO.MotionDetectionSimilarityType }> {
     const currentStream = await this.deps.RemoteFileStorage.getStream(current);
     const previousStream = await this.deps.RemoteFileStorage.getStream(previous);
 
-    if (!(currentStream && previousStream)) return false;
+    if (!(currentStream && previousStream)) return { detected: true, similiarity: ZERO_SIMILARITY };
 
     const currentPixels = await new Response(currentStream)
       .arrayBuffer()
@@ -27,7 +30,8 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
       .arrayBuffer()
       .then((buffer) => sharp(Buffer.from(buffer)).raw().toBuffer());
 
-    if (currentPixels.length !== previousPixels.length) return true;
+    if (currentPixels.length !== previousPixels.length)
+      return { detected: true, similiarity: ZERO_SIMILARITY };
 
     let pixelDifference = 0;
 
@@ -37,19 +41,22 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
 
     const similarity = (1 - pixelDifference / (currentPixels.length * 255)) * 100;
 
-    return similarity < threshold;
+    return {
+      detected: similarity < threshold,
+      similiarity: v.parse(Facilities.VO.MotionDetectionSimilarity, similarity),
+    };
   }
 }
 
 class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
-  constructor(private readonly value: boolean) {}
+  constructor(private readonly detected: boolean) {}
 
   async detect(
     _current: tools.ObjectKeyType,
     _previous: tools.ObjectKeyType,
     _threshold: Facilities.VO.MotionDetectionSimilarityType,
-  ): Promise<boolean> {
-    return this.value;
+  ): Promise<{ detected: boolean; similiarity: Facilities.VO.MotionDetectionSimilarityType }> {
+    return { detected: this.detected, similiarity: ZERO_SIMILARITY };
   }
 }
 
