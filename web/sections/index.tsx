@@ -6,6 +6,7 @@ export * from "./location-change-frame-retention-duration-days";
 export * from "./location-delete";
 export * from "./location-disarm";
 export * from "./location-register";
+export * from "./motion-alarm";
 export * from "./motion-alarm-dismiss";
 export * from "./motion-alarm-resolve";
 export * from "./navigation";
