@@ -142,8 +142,12 @@ export function Location() {
                       {new Date(motionAlarm.raisedAt).toLocaleString()}
                     </div>
 
-                    {motionAlarm.status === "raised" && (
-                      <div data-gap="3" data-ml="auto" data-stack="x">
+                    <div data-fs="sm" data-ml="auto">
+                      {motionAlarm.similarity}/100% | {motionAlarm.motionAlarmSimilarityThreshold}%
+                    </div>
+
+                    {["raised", "escalated"].includes(motionAlarm.status) && (
+                      <div data-gap="3" data-stack="x">
                         <Sections.MotionAlarmResolve {...motionAlarm} />
                         <Sections.MotionAlarmDismiss {...motionAlarm} />
                       </div>
