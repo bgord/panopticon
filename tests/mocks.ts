@@ -273,6 +273,7 @@ export const GenericMotionAlarmRaisedEvent = {
     locationId,
     ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
+    raisedAt: T0.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
 
@@ -538,7 +539,7 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   triggerFirst: frameObjectKey,
   triggerSecond: secondframeObjectKey,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
-  createdAt: T0.ms,
+  raisedAt: T0.ms,
 };
 
 export const IntentionalError = "intentional.error" as const;

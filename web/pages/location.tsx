@@ -140,7 +140,7 @@ export function Location() {
                     </div>
                     <div data-fs="sm">
                       {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
-                      {new Date(motionAlarm.createdAt).toLocaleString()}
+                      {new Date(motionAlarm.raisedAt).toLocaleString()}
                     </div>
 
                     {motionAlarm.status === "raised" && (

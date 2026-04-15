@@ -24,6 +24,7 @@ describe("MotionAlarm", async () => {
         mocks.locationId,
         mocks.userId,
         [mocks.frameObjectKey, mocks.secondframeObjectKey],
+        mocks.T0.ms,
         di.Adapters.System,
       );
 

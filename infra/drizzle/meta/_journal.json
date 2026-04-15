@@ -15,6 +15,13 @@
       "when": 1776162221191,
       "tag": "0001_overjoyed_jamie_braddock",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1776239756388,
+      "tag": "0002_milky_clea",
+      "breakpoints": true
     }
   ]
 }

@@ -28,6 +28,7 @@ export class MotionAlarm {
   locationid?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
+  raisedAt?: tools.TimestampValueType;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
 
@@ -55,6 +56,7 @@ export class MotionAlarm {
     locationId: Facilities.VO.LocationIdType,
     ownerId: Auth.VO.UserIdType,
     triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
+    raisedAt: tools.TimestampValueType,
     deps: Dependencies,
   ) {
     const motionAlarm = new MotionAlarm(motionAlarmId, deps);
@@ -62,7 +64,7 @@ export class MotionAlarm {
     const event = bg.event(
       Facilities.Events.MotionAlarmRaisedEvent,
       MotionAlarm.getStream(motionAlarmId),
-      { motionAlarmId, facilityId, locationId, ownerId, triggers },
+      { motionAlarmId, facilityId, locationId, ownerId, triggers, raisedAt },
       deps,
     );
 
@@ -138,6 +140,7 @@ export class MotionAlarm {
         this.locationid = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
+        this.raisedAt = event.payload.raisedAt;
         break;
       }
 

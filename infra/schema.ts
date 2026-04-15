@@ -93,7 +93,7 @@ export const motionAlarms = sqliteTable(
     triggerSecond: text("trigger_second").notNull(),
     revision: integer("revision").notNull().default(0),
     status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull(),
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    raisedAt: integer("raisedAt", { mode: "number" }).notNull(),
   },
   (table) => [index("idx_motion_alarms_location_status").on(table.locationId, table.status)],
 );

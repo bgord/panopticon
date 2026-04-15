@@ -22,7 +22,7 @@ class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLoc
           eq(Schema.motionAlarms.ownerId, creatorId),
         ),
       )
-      .orderBy(desc(Schema.motionAlarms.createdAt));
+      .orderBy(desc(Schema.motionAlarms.raisedAt));
 
     return result.map((motionAlarm) => ({
       id: v.parse(Facilities.VO.MotionAlarmId, motionAlarm.id),
@@ -33,7 +33,7 @@ class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLoc
       revision: motionAlarm.revision,
       triggerFirst: v.parse(tools.ObjectKey, motionAlarm.triggerFirst),
       triggerSecond: v.parse(tools.ObjectKey, motionAlarm.triggerSecond),
-      createdAt: v.parse(tools.TimestampValue, motionAlarm.createdAt),
+      raisedAt: v.parse(tools.TimestampValue, motionAlarm.raisedAt),
     }));
   }
 }

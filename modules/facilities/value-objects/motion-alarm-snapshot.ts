@@ -11,5 +11,5 @@ export type MotionAlarmSnapshot = {
   triggerSecond: tools.ObjectKeyType;
   revision: tools.RevisionValueType;
   status: Facilities.VO.MotionAlarmStatusEnum;
-  createdAt: tools.TimestampValueType;
+  raisedAt: tools.TimestampValueType;
 };

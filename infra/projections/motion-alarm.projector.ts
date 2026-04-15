@@ -45,7 +45,7 @@ export class MotionAlarmProjector {
       triggerFirst: event.payload.triggers[0],
       triggerSecond: event.payload.triggers[1],
       status: Facilities.VO.MotionAlarmStatusEnum.raised,
-      createdAt: event.createdAt,
+      raisedAt: event.createdAt,
     });
   }
 
