@@ -84,6 +84,13 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     }),
   );
   Tools.CommandBus.on(
+    FacilitiesCommands.MOTION_ALARM_ESCALATE_COMMAND,
+    FacilitiesCommandHandlers.handleMotionAlarmEscalateCommand({
+      ...deps,
+      repo: Adapters.Facilities.MotionAlarmRepository,
+    }),
+  );
+  Tools.CommandBus.on(
     FacilitiesCommands.MOTION_ALARM_RESOLVE_COMMAND,
     FacilitiesCommandHandlers.handleMotionAlarmResolveCommand({
       ...deps,

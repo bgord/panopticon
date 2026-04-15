@@ -8,5 +8,6 @@ export * from "./handleLocationFrameCaptureIntervalChangeCommand";
 export * from "./handleLocationFrameRetentionDurationChangeCommand";
 export * from "./handleLocationRegisterCommand";
 export * from "./handleMotionAlarmDismissCommand";
+export * from "./handleMotionAlarmEscalateCommand";
 export * from "./handleMotionAlarmRaiseCommand";
 export * from "./handleMotionAlarmResolveCommand";
