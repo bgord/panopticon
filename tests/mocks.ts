@@ -361,7 +361,7 @@ export const GenericLocationAlarmSettingsCreatedEvent = {
   id: expectAnyId,
   correlationId,
   createdAt: T0.ms,
-  stream: `motion_alarm_${motionAlarmId}`,
+  stream: `location_alarm_settings_${locationAlarmSettingsId}`,
   version: 1,
   name: "LOCATION_ALARM_SETTINGS_CREATED_EVENT",
   payload: {

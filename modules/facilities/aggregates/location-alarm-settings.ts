@@ -1,0 +1,111 @@
+import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
+import type * as Auth from "+auth";
+import * as Facilities from "+facilities";
+
+export type LocationAlarmSettingsEventType = Facilities.Events.LocationAlarmSettingsCreatedEventType;
+
+type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+
+export class LocationAlarmSettings {
+  // Stryker disable all
+  static readonly registry = new bg.EventValidatorRegistryAdapter<LocationAlarmSettingsEventType>({
+    [Facilities.Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT]:
+      Facilities.Events.LocationAlarmSettingsCreatedEvent,
+  });
+  // Stryker restore all
+
+  static readonly DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD = v.parse(
+    Facilities.VO.MotionDetectionSimilarity,
+    50,
+  );
+  static readonly DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD = tools.Duration.Hours(3);
+
+  readonly id: Facilities.VO.LocationAlarmSettingsIdType;
+  public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
+  facilityId?: Facilities.VO.FacilityIdType;
+  locationid?: Facilities.VO.LocationIdType;
+  ownerId?: Auth.VO.UserIdType;
+  motionAlarmSimilarityThreshold?: Facilities.VO.MotionDetectionSimilarityType;
+  motionAlarmEscalationThreshold?: tools.DurationMsType;
+
+  private readonly pending: Array<LocationAlarmSettingsEventType> = [];
+
+  private constructor(
+    id: Facilities.VO.LocationAlarmSettingsIdType,
+    readonly deps: Dependencies,
+  ) {
+    this.id = id;
+  }
+
+  static build(
+    id: Facilities.VO.LocationAlarmSettingsIdType,
+    events: ReadonlyArray<LocationAlarmSettingsEventType>,
+    deps: Dependencies,
+  ): LocationAlarmSettings {
+    const locationAlarmSettings = new LocationAlarmSettings(id, deps);
+    events.forEach((event) => locationAlarmSettings.apply(event));
+
+    return locationAlarmSettings;
+  }
+
+  static create(
+    locationAlarmSettingsId: Facilities.VO.LocationAlarmSettingsIdType,
+    facilityId: Facilities.VO.FacilityIdType,
+    locationId: Facilities.VO.LocationIdType,
+    ownerId: Auth.VO.UserIdType,
+    deps: Dependencies,
+  ) {
+    const locationAlarmSettings = new LocationAlarmSettings(locationAlarmSettingsId, deps);
+
+    const event = bg.event(
+      Facilities.Events.LocationAlarmSettingsCreatedEvent,
+      LocationAlarmSettings.getStream(locationAlarmSettingsId),
+      {
+        locationAlarmSettingsId,
+        facilityId,
+        locationId,
+        ownerId,
+        motionAlarmSimilarityThreshold: LocationAlarmSettings.DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD,
+        motionAlarmEscalationThreshold: LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
+      },
+      deps,
+    );
+
+    locationAlarmSettings.record(event);
+
+    return locationAlarmSettings;
+  }
+
+  pullEvents(): ReadonlyArray<LocationAlarmSettingsEventType> {
+    const events = [...this.pending];
+
+    this.pending.length = 0;
+
+    return events;
+  }
+
+  private record(event: LocationAlarmSettingsEventType): void {
+    this.apply(event);
+    this.pending.push(event);
+  }
+
+  private apply(event: LocationAlarmSettingsEventType): void {
+    switch (event.name) {
+      case Facilities.Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.facilityId = event.payload.facilityId;
+        this.locationid = event.payload.locationId;
+        this.ownerId = event.payload.ownerId;
+        this.motionAlarmSimilarityThreshold = event.payload.motionAlarmSimilarityThreshold;
+        this.motionAlarmEscalationThreshold = event.payload.motionAlarmEscalationThreshold;
+        break;
+      }
+    }
+  }
+
+  static getStream(id: Facilities.VO.LocationAlarmSettingsIdType) {
+    return `location_alarm_settings_${id}`;
+  }
+}
