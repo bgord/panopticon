@@ -112,6 +112,13 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
       repo: Adapters.Facilities.LocationAlarmSettingsRepository,
     }),
   );
+  Tools.CommandBus.on(
+    FacilitiesCommands.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND,
+    FacilitiesCommandHandlers.handleLocationAlarmSettingsSimilarityThresholdChangeCommand({
+      ...deps,
+      repo: Adapters.Facilities.LocationAlarmSettingsRepository,
+    }),
+  );
 
   Tools.CommandBus.on(
     bg.Preferences.Commands.SET_USER_LANGUAGE_COMMAND,

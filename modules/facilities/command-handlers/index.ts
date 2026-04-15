@@ -1,6 +1,7 @@
 export * from "./handleFacilityCreateCommand";
 export * from "./handleFacilityDeleteCommand";
 export * from "./handleLocationAlarmSettingsCreateCommand";
+export * from "./handleLocationAlarmSettingsSimilarityThresholdChangeCommand";
 export * from "./handleLocationArmCommand";
 export * from "./handleLocationDeleteCommand";
 export * from "./handleLocationDisarmCommand";
