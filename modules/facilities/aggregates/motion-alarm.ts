@@ -21,8 +21,6 @@ export class MotionAlarm {
   });
   // Stryker restore all
 
-  static readonly MOTION_ALARM_ESCALATION_THRESHOLD = tools.Duration.Hours(3);
-
   readonly id: Facilities.VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   status: Facilities.VO.MotionAlarmStatusEnum = Facilities.VO.MotionAlarmStatusEnum.draft;

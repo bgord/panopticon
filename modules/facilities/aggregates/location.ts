@@ -30,8 +30,6 @@ export class Location {
   });
   // Stryker restore all
 
-  static readonly MOTION_ALARM_SIMILARITY_THRESHOLD = v.parse(Facilities.VO.MotionDetectionSimilarity, 50);
-
   readonly id: Facilities.VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status: Facilities.VO.LocationStatusEnum = Facilities.VO.LocationStatusEnum.draft;
