@@ -22,7 +22,7 @@ class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEsca
     if (config.status !== Facilities.VO.MotionAlarmStatusEnum.raised) return false;
     return config.now
       .difference(tools.Timestamp.fromValue(config.raisedAt))
-      .isLongerThan(tools.Duration.Hours(3));
+      .isLongerThan(Facilities.Aggregates.MotionAlarm.MOTION_ALARM_ESCALATION_THRESHOLD);
   }
 
   // Stryker disable all

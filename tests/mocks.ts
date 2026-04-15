@@ -52,7 +52,9 @@ export const expectAnyId = expect.stringMatching(
 
 export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureIntervalMinutes));
 
-export const motionAlarmRaisedAt = T0.subtract(tools.Duration.Hours(3).add(tools.Duration.Ms(1)));
+export const motionAlarmRaisedAt = T0.subtract(
+  Facilities.Aggregates.MotionAlarm.MOTION_ALARM_ESCALATION_THRESHOLD.add(tools.Duration.Ms(1)),
+);
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 

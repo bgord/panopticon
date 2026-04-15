@@ -46,5 +46,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     JobDispatcher: Tools.JobQueue,
     ListArmedLocationsRetentionsQuery: Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
+  new Facilities.Policies.MotionAlarmEscalator(deps);
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }
