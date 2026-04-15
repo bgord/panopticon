@@ -3,7 +3,12 @@ import * as tools from "@bgord/tools";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import * as Facilities from "+facilities";
 import type { AccountCreatedEventType, AccountDeletedEventType } from "+auth/events";
-import type { FacilityEventType, LocationEventType, MotionAlarmEventType } from "+facilities/aggregates";
+import type {
+  FacilityEventType,
+  LocationAlarmSettingsEventType,
+  LocationEventType,
+  MotionAlarmEventType,
+} from "+facilities/aggregates";
 import type { LocationFramesPurgedEventType } from "+facilities/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
@@ -16,6 +21,7 @@ export type AcceptedEventType =
   | FacilityEventType
   | LocationEventType
   | MotionAlarmEventType
+  | LocationAlarmSettingsEventType
   | LocationFramesPurgedEventType
   | bg.System.Events.HourHasPassedEventType
   | bg.System.Events.SecurityViolationDetectedEventType
