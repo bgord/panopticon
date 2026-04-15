@@ -288,7 +288,7 @@ export const GenericMotionAlarmRaisedEvent = {
     ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
     similarity: motionDetectionFullSimilarity,
-    threshold: motionDetectionThreshold,
+    motionAlarmSimilarityThreshold: motionDetectionThreshold,
     raisedAt: motionAlarmRaisedAt.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
@@ -307,7 +307,7 @@ export const GenericMotionAlarmRaisedNowEvent = {
     ownerId: userId,
     triggers: [frameObjectKey, secondframeObjectKey],
     similarity: motionDetectionFullSimilarity,
-    threshold: motionDetectionThreshold,
+    motionAlarmSimilarityThreshold: motionDetectionThreshold,
     raisedAt: T0.ms,
   },
 } satisfies Facilities.Events.MotionAlarmRaisedEventType;
@@ -608,7 +608,7 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   triggerFirst: frameObjectKey,
   triggerSecond: secondframeObjectKey,
   similarity: motionDetectionFullSimilarity,
-  threshold: motionDetectionThreshold,
+  motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: T0.ms,
 };
@@ -622,7 +622,7 @@ export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
   triggerFirst: frameObjectKey,
   triggerSecond: secondframeObjectKey,
   similarity: motionDetectionFullSimilarity,
-  threshold: motionDetectionThreshold,
+  motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: motionAlarmRaisedAt.ms,
 };

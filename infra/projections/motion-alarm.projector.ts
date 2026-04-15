@@ -45,7 +45,7 @@ export class MotionAlarmProjector {
       triggerFirst: event.payload.triggers[0],
       triggerSecond: event.payload.triggers[1],
       similarity: event.payload.similarity,
-      threshold: event.payload.threshold,
+      motionAlarmSimilarityThreshold: event.payload.motionAlarmSimilarityThreshold,
       status: Facilities.VO.MotionAlarmStatusEnum.raised,
       raisedAt: event.createdAt,
     });

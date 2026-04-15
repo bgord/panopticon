@@ -21,6 +21,7 @@ export const handleMotionAlarmRaiseCommand =
       command.payload.ownerId,
       command.payload.triggers,
       command.payload.similarity,
+      command.payload.motionAlarmSimilarityThreshold,
       deps.Clock.now().ms,
       deps,
     );

@@ -57,6 +57,7 @@ export class MotionAlarm {
     ownerId: Auth.VO.UserIdType,
     triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
     similarity: Facilities.VO.MotionDetectionSimilarityType,
+    motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
     raisedAt: tools.TimestampValueType,
     deps: Dependencies,
   ) {
@@ -72,7 +73,7 @@ export class MotionAlarm {
         ownerId,
         triggers,
         similarity,
-        threshold: Facilities.Aggregates.Location.MOTION_ALARM_SIMILARITY_THRESHOLD,
+        motionAlarmSimilarityThreshold,
         raisedAt,
       },
       deps,
