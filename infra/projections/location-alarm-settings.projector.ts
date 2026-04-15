@@ -18,6 +18,10 @@ export class LocationAlarmSettingsProjector {
       deps.EventHandler.handle(this.onLocationAlarmSettingsCreatedEvent.bind(this)),
     );
     deps.EventBus.on(
+      Facilities.Events.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT,
+      deps.EventHandler.handle(this.onLocationAlarmSettingsSimilarityThresholdChangedEvent.bind(this)),
+    );
+    deps.EventBus.on(
       Facilities.Events.LOCATION_DELETED_EVENT,
       deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
@@ -35,6 +39,27 @@ export class LocationAlarmSettingsProjector {
       updatedAt: event.createdAt,
     });
   }
+
+  async onLocationAlarmSettingsSimilarityThresholdChangedEvent(
+    event: Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEventType,
+  ) {
+    await db
+      .update(Schema.locationAlarmSettings)
+      .set({
+        motionAlarmSimilarityThreshold: event.payload.motionAlarmSimilarityThreshold,
+        revision: event.revision,
+        updatedAt: event.createdAt,
+      })
+      .where(
+        and(
+          eq(Schema.locationAlarmSettings.id, event.payload.locationAlarmSettingsId),
+          eq(Schema.locationAlarmSettings.locationId, event.payload.locationId),
+          eq(Schema.locationAlarmSettings.facilityId, event.payload.facilityId),
+          eq(Schema.locationAlarmSettings.ownerId, event.payload.ownerId),
+        ),
+      );
+  }
+
   async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
     await db
       .delete(Schema.locationAlarmSettings)
