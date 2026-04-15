@@ -12,11 +12,16 @@ describe("MotionAlarmEscalator", async () => {
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
 
-  const saga = new Facilities.Sagas.MotionAlarmEscalator({
-    ...di.Adapters.System,
-    ...di.Tools,
-    ListMotionAlarmsToEscalateQuery: di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery,
-  });
+  const saga = new Facilities.Sagas.MotionAlarmEscalator(
+    { EMAIL_FROM: di.Env.EMAIL_FROM },
+    {
+      ...di.Adapters.System,
+      ...di.Tools,
+      JobDispatcher: di.Tools.JobQueue,
+      UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
+      ListMotionAlarmsToEscalateQuery: di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery,
+    },
+  );
 
   test("onHourHasPassedEvent - no motion alarms", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
@@ -63,5 +68,27 @@ describe("MotionAlarmEscalator", async () => {
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmEscalatedEvent]);
+  });
+
+  test("onMotionAlarmEscalatedEvent - no contact", async () => {
+    using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(undefined);
+    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onMotionAlarmEscalatedEvent(mocks.GenericMotionAlarmEscalatedEvent),
+    );
+
+    expect(enqueue).not.toHaveBeenCalled();
+  });
+
+  test("onMotionAlarmEscalatedEvent", async () => {
+    using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(mocks.contact);
+    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onMotionAlarmEscalatedEvent(mocks.GenericMotionAlarmEscalatedEvent),
+    );
+
+    expect(enqueue).toHaveBeenCalledWith(mocks.SendEmailJobMotionAlarmEscalated);
   });
 });

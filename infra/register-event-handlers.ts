@@ -31,7 +31,15 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
     },
   );
-  new Facilities.Sagas.MotionAlarmEscalator({ ...deps, ...Adapters.Facilities });
+  new Facilities.Sagas.MotionAlarmEscalator(
+    { EMAIL_FROM: Env.EMAIL_FROM },
+    {
+      ...deps,
+      ...Adapters.Facilities,
+      JobDispatcher: Tools.JobQueue,
+      UserContactOHQ: Adapters.Auth.UserContactOHQ,
+    },
+  );
 
   // Policies
   new Facilities.Policies.FacilityDeleter({

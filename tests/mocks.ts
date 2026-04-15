@@ -608,7 +608,7 @@ export const historyItem = {
 
 export const stream = () => new ReadableStream({ start: (controller) => controller.close() });
 
-export const GenericSendEmailJob = {
+export const SendEmailJobMotionDetected = {
   id: expectAnyId,
   correlationId: correlationId,
   createdAt: T0.ms,
@@ -617,6 +617,20 @@ export const GenericSendEmailJob = {
   payload: {
     subject: v.parse(bg.MailerSubject, "PANOPTICON - motion detected"),
     html: v.parse(bg.MailerContentHtml, `${facilityId}/${locationId}`),
+    to: contact.address,
+    from: v.parse(tools.Email, "abc@example.com"),
+  },
+} satisfies Facilities.Jobs.SendEmailJobType;
+
+export const SendEmailJobMotionAlarmEscalated = {
+  id: expectAnyId,
+  correlationId: correlationId,
+  createdAt: T0.ms,
+  name: "SEND_EMAIL_JOB",
+  revision: 0,
+  payload: {
+    subject: v.parse(bg.MailerSubject, "PANOPTICON - motion alarm escalation"),
+    html: v.parse(bg.MailerContentHtml, `${facilityId}/${locationId}/${motionAlarmId}`),
     to: contact.address,
     from: v.parse(tools.Email, "abc@example.com"),
   },

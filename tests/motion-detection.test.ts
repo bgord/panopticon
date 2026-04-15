@@ -134,6 +134,6 @@ describe("MotionDetection", async () => {
       saga.onMotionAlarmRaisedEvent(mocks.GenericMotionAlarmRaisedEvent),
     );
 
-    expect(enqueue).toHaveBeenCalledWith(mocks.GenericSendEmailJob);
+    expect(enqueue).toHaveBeenCalledWith(mocks.SendEmailJobMotionDetected);
   });
 });

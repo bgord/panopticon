@@ -6,17 +6,34 @@ import * as mocks from "./mocks";
 describe("SendEmailJobHandler", async () => {
   const di = await bootstrap();
 
-  test("happy path", async () => {
+  test("MotionDetectionNotificationComposer", async () => {
     using send = spyOn(di.Adapters.System.Mailer, "send");
 
-    await Facilities.JobHandlers.SendEmailJobHandler(di.Adapters.System)(mocks.GenericSendEmailJob);
+    await Facilities.JobHandlers.SendEmailJobHandler(di.Adapters.System)(mocks.SendEmailJobMotionDetected);
 
     expect(send).toHaveBeenCalledWith({
       attachments: undefined,
-      config: { from: di.Env.EMAIL_FROM, to: mocks.GenericSendEmailJob.payload.to },
+      config: { from: di.Env.EMAIL_FROM, to: mocks.SendEmailJobMotionDetected.payload.to },
       message: {
-        subject: mocks.GenericSendEmailJob.payload.subject,
-        html: mocks.GenericSendEmailJob.payload.html,
+        subject: mocks.SendEmailJobMotionDetected.payload.subject,
+        html: mocks.SendEmailJobMotionDetected.payload.html,
+      },
+    });
+  });
+
+  test("MotionAlarmEscalationNotificationComposer", async () => {
+    using send = spyOn(di.Adapters.System.Mailer, "send");
+
+    await Facilities.JobHandlers.SendEmailJobHandler(di.Adapters.System)(
+      mocks.SendEmailJobMotionAlarmEscalated,
+    );
+
+    expect(send).toHaveBeenCalledWith({
+      attachments: undefined,
+      config: { from: di.Env.EMAIL_FROM, to: mocks.SendEmailJobMotionAlarmEscalated.payload.to },
+      message: {
+        subject: mocks.SendEmailJobMotionAlarmEscalated.payload.subject,
+        html: mocks.SendEmailJobMotionAlarmEscalated.payload.html,
       },
     });
   });
