@@ -9,6 +9,8 @@ export type MotionAlarmSnapshot = {
   ownerId: Auth.VO.UserIdType;
   triggerFirst: tools.ObjectKeyType;
   triggerSecond: tools.ObjectKeyType;
+  similarity: Facilities.VO.MotionDetectionSimilarityType;
+  threshold: Facilities.VO.MotionDetectionSimilarityType;
   revision: tools.RevisionValueType;
   status: Facilities.VO.MotionAlarmStatusEnum;
   raisedAt: tools.TimestampValueType;

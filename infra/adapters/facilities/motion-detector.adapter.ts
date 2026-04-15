@@ -8,6 +8,7 @@ import type { EnvironmentResultType } from "+infra/env";
 type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
 
 const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
+const FULL_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 
 class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
   constructor(private readonly deps: Dependencies) {}
@@ -16,7 +17,7 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
     current: tools.ObjectKeyType,
     previous: tools.ObjectKeyType,
     threshold: Facilities.VO.MotionDetectionSimilarityType,
-  ): Promise<{ detected: boolean; similiarity: Facilities.VO.MotionDetectionSimilarityType }> {
+  ): Promise<Facilities.Ports.MotionDetectorResult> {
     const currentStream = await this.deps.RemoteFileStorage.getStream(current);
     const previousStream = await this.deps.RemoteFileStorage.getStream(previous);
 
@@ -49,22 +50,31 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
 }
 
 class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
-  constructor(private readonly detected: boolean) {}
+  constructor(private readonly result: Facilities.Ports.MotionDetectorResult) {}
 
   async detect(
     _current: tools.ObjectKeyType,
     _previous: tools.ObjectKeyType,
     _threshold: Facilities.VO.MotionDetectionSimilarityType,
-  ): Promise<{ detected: boolean; similiarity: Facilities.VO.MotionDetectionSimilarityType }> {
-    return { detected: this.detected, similiarity: ZERO_SIMILARITY };
+  ): Promise<Facilities.Ports.MotionDetectorResult> {
+    return this.result;
   }
 }
 
 export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic(true),
-    [bg.NodeEnvironmentEnum.test]: new MotionDetectorDeterministic(false),
-    [bg.NodeEnvironmentEnum.staging]: new MotionDetectorDeterministic(false),
+    [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic({
+      detected: true,
+      similiarity: FULL_SIMILARITY,
+    }),
+    [bg.NodeEnvironmentEnum.test]: new MotionDetectorDeterministic({
+      detected: false,
+      similiarity: ZERO_SIMILARITY,
+    }),
+    [bg.NodeEnvironmentEnum.staging]: new MotionDetectorDeterministic({
+      detected: false,
+      similiarity: ZERO_SIMILARITY,
+    }),
     [bg.NodeEnvironmentEnum.production]: new MotionDetectorSharpAdapter(deps),
   }[Env.type];
 }

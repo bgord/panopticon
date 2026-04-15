@@ -582,6 +582,8 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   revision: revision.value,
   triggerFirst: frameObjectKey,
   triggerSecond: secondframeObjectKey,
+  similarity: motionDetectionFullSimilarity,
+  threshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: T0.ms,
 };
@@ -594,6 +596,8 @@ export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
   revision: revision.value,
   triggerFirst: frameObjectKey,
   triggerSecond: secondframeObjectKey,
+  similarity: motionDetectionFullSimilarity,
+  threshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: motionAlarmRaisedAt.ms,
 };
