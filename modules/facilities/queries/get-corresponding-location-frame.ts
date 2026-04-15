@@ -4,8 +4,8 @@ import type * as Facilities from "+facilities";
 export interface GetCorrespondingLocationFrame {
   execute(
     locationId: Facilities.VO.LocationIdType,
-    frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType,
     key: tools.ObjectKeyType,
-    timestamp: tools.TimestampValueType,
+    minTimestamp: tools.TimestampValueType,
+    maxTimestamp: tools.TimestampValueType,
   ): Promise<tools.ObjectKeyType | null>;
 }

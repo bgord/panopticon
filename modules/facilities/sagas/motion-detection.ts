@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import type * as tools from "@bgord/tools";
+import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
@@ -47,10 +47,17 @@ export class MotionDetection {
     const settings = await this.deps.GetLocationAlarmSettingsQuery.execute(event.payload.locationId);
     if (!settings) return;
 
+    const cutoff = tools.Timestamp.fromValue(event.payload.timestamp).subtract(
+      tools.Duration.Minutes(
+        event.payload.frameCaptureIntervalMinutes *
+          Facilities.Aggregates.LocationAlarmSettings.LOOKBACK_MULTIPLIER,
+      ),
+    );
+
     const correspondingFrame = await this.deps.GetCorrespondingLocationFrameQuery.execute(
       event.payload.locationId,
-      event.payload.frameCaptureIntervalMinutes,
       event.payload.key,
+      cutoff.ms,
       event.payload.timestamp,
     );
     if (!correspondingFrame) return;

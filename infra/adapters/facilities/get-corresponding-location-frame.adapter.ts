@@ -9,13 +9,10 @@ import * as Schema from "+infra/schema";
 class GetCorrespondingLocationFrameQueryDrizzle implements GetCorrespondingLocationFrame {
   async execute(
     locationId: Facilities.VO.LocationIdType,
-    frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType,
     key: tools.ObjectKeyType,
-    timestamp: tools.TimestampValueType,
+    minTimestamp: tools.TimestampValueType,
+    maxTimestamp: tools.TimestampValueType,
   ): Promise<tools.ObjectKeyType | null> {
-    const window = tools.Duration.Minutes(frameCaptureIntervalMinutes * 2);
-    const earliestAcceptedTimestamp = tools.Timestamp.fromValue(timestamp).subtract(window).ms;
-
     const result = await db
       .select({ key: Schema.locationFrames.key })
       .from(Schema.locationFrames)
@@ -23,8 +20,8 @@ class GetCorrespondingLocationFrameQueryDrizzle implements GetCorrespondingLocat
         and(
           eq(Schema.locationFrames.locationId, locationId),
           ne(Schema.locationFrames.key, key),
-          gte(Schema.locationFrames.capturedAt, earliestAcceptedTimestamp),
-          lt(Schema.locationFrames.capturedAt, timestamp),
+          gte(Schema.locationFrames.capturedAt, minTimestamp),
+          lt(Schema.locationFrames.capturedAt, maxTimestamp),
         ),
       )
       .orderBy(desc(Schema.locationFrames.capturedAt))

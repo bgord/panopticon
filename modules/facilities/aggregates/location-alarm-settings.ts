@@ -25,6 +25,7 @@ export class LocationAlarmSettings {
     Facilities.VO.MotionAlarmSimilarityThresholdDefaultValue,
   );
   static readonly DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD = tools.Duration.Hours(3);
+  static readonly LOOKBACK_MULTIPLIER = v.parse(tools.MultiplicationFactor, 1.5);
 
   readonly id: Facilities.VO.LocationAlarmSettingsIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
