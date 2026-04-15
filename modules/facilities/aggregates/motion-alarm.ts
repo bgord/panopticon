@@ -87,7 +87,12 @@ export class MotionAlarm {
       Facilities.Events.MotionAlarmEscalatedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
-      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      {
+        facilityId: this.facilityId!,
+        locationId: this.locationid!,
+        motionAlarmId: this.id,
+        ownerId: this.ownerId!,
+      },
       this.deps,
     );
 
@@ -102,7 +107,12 @@ export class MotionAlarm {
       Facilities.Events.MotionAlarmResolvedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
-      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      {
+        facilityId: this.facilityId!,
+        locationId: this.locationid!,
+        motionAlarmId: this.id,
+        ownerId: this.ownerId!,
+      },
       this.deps,
     );
 
@@ -117,7 +127,12 @@ export class MotionAlarm {
       Facilities.Events.MotionAlarmDismissedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
-      { motionAlarmId: this.id, ownerId: this.ownerId! },
+      {
+        facilityId: this.facilityId!,
+        locationId: this.locationid!,
+        motionAlarmId: this.id,
+        ownerId: this.ownerId!,
+      },
       this.deps,
     );
 

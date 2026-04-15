@@ -305,7 +305,12 @@ export const GenericMotionAlarmEscalatedEvent = {
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
   name: "MOTION_ALARM_ESCALATED_EVENT",
-  payload: { motionAlarmId, ownerId: userId },
+  payload: {
+    facilityId,
+    locationId,
+    motionAlarmId,
+    ownerId: userId,
+  },
 } satisfies Facilities.Events.MotionAlarmEscalatedEventType;
 
 export const GenericMotionAlarmResolvedEvent = {
@@ -315,7 +320,12 @@ export const GenericMotionAlarmResolvedEvent = {
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
   name: "MOTION_ALARM_RESOLVED_EVENT",
-  payload: { motionAlarmId, ownerId: userId },
+  payload: {
+    facilityId,
+    locationId,
+    motionAlarmId,
+    ownerId: userId,
+  },
 } satisfies Facilities.Events.MotionAlarmResolvedEventType;
 
 export const GenericMotionAlarmDismissedEvent = {
@@ -325,7 +335,12 @@ export const GenericMotionAlarmDismissedEvent = {
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
   name: "MOTION_ALARM_DISMISSED_EVENT",
-  payload: { motionAlarmId, ownerId: userId },
+  payload: {
+    facilityId,
+    locationId,
+    motionAlarmId,
+    ownerId: userId,
+  },
 } satisfies Facilities.Events.MotionAlarmDismissedEventType;
 
 export const GenericHourHasPassedEvent = {
