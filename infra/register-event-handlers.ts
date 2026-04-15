@@ -26,11 +26,9 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     },
     {
       ...deps,
+      ...Adapters.Facilities,
       JobDispatcher: Tools.JobQueue,
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
-      GetCorrespondingLocationFrameQuery: Adapters.Facilities.GetCorrespondingLocationFrameQuery,
-      GetLocationOwnerQuery: Adapters.Facilities.GetLocationOwnerQuery,
-      MotionDetector: Adapters.Facilities.MotionDetector,
     },
   );
 
@@ -43,9 +41,9 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Facilities.Policies.LocationDeleter(deps);
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
+    ...Adapters.Facilities,
     JobDispatcher: Tools.JobQueue,
-    ListArmedLocationsRetentionsQuery: Adapters.Facilities.ListArmedLocationsRetentionsQuery,
   });
-  new Facilities.Policies.MotionAlarmEscalator(deps);
+  new Facilities.Policies.MotionAlarmEscalator({ ...deps, ...Adapters.Facilities });
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
 }

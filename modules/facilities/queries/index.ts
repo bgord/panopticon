@@ -11,4 +11,5 @@ export * from "./list-facility-locations";
 export * from "./list-location-frame-keys";
 export * from "./list-location-frames";
 export * from "./list-location-motion-alarms";
+export * from "./list-motion-alarms-to-escalate";
 export * from "./location-has-active-motion-alarm";
