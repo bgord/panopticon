@@ -40,9 +40,7 @@ export class MotionAlarmEscalator {
   // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
-    const backlog = await this.deps.ListMotionAlarmsToEscalateQuery.execute(
-      Facilities.Aggregates.MotionAlarm.MOTION_ALARM_ESCALATION_THRESHOLD,
-    );
+    const backlog = await this.deps.ListMotionAlarmsToEscalateQuery.execute();
 
     for (const { id, ownerId, revision } of backlog) {
       try {
