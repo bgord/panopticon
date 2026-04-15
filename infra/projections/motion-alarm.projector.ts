@@ -1,5 +1,5 @@
 import type * as bg from "@bgord/bun";
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
@@ -16,6 +16,10 @@ export class MotionAlarmProjector {
     deps.EventBus.on(
       Facilities.Events.MOTION_ALARM_RAISED_EVENT,
       deps.EventHandler.handle(this.onMotionAlarmRaisedEvent.bind(this)),
+    );
+    deps.EventBus.on(
+      Facilities.Events.MOTION_ALARM_ESCALATED_EVENT,
+      deps.EventHandler.handle(this.onMotionAlarmEscalatedEvent.bind(this)),
     );
     deps.EventBus.on(
       Facilities.Events.MOTION_ALARM_RESOLVED_EVENT,
@@ -45,18 +49,40 @@ export class MotionAlarmProjector {
     });
   }
 
+  async onMotionAlarmEscalatedEvent(event: Facilities.Events.MotionAlarmEscalatedEventType) {
+    await db
+      .update(Schema.motionAlarms)
+      .set({ status: Facilities.VO.MotionAlarmStatusEnum.escalated, revision: event.revision })
+      .where(
+        and(
+          eq(Schema.motionAlarms.id, event.payload.motionAlarmId),
+          eq(Schema.motionAlarms.ownerId, event.payload.ownerId),
+        ),
+      );
+  }
+
   async onMotionAlarmResolvedEvent(event: Facilities.Events.MotionAlarmResolvedEventType) {
     await db
       .update(Schema.motionAlarms)
       .set({ status: Facilities.VO.MotionAlarmStatusEnum.resolved, revision: event.revision })
-      .where(eq(Schema.motionAlarms.id, event.payload.motionAlarmId));
+      .where(
+        and(
+          eq(Schema.motionAlarms.id, event.payload.motionAlarmId),
+          eq(Schema.motionAlarms.ownerId, event.payload.ownerId),
+        ),
+      );
   }
 
   async onMotionAlarmDismissedEvent(event: Facilities.Events.MotionAlarmDismissedEventType) {
     await db
       .update(Schema.motionAlarms)
       .set({ status: Facilities.VO.MotionAlarmStatusEnum.dismissed, revision: event.revision })
-      .where(eq(Schema.motionAlarms.id, event.payload.motionAlarmId));
+      .where(
+        and(
+          eq(Schema.motionAlarms.id, event.payload.motionAlarmId),
+          eq(Schema.motionAlarms.ownerId, event.payload.ownerId),
+        ),
+      );
   }
 
   async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
