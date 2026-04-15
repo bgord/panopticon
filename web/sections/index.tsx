@@ -3,6 +3,7 @@ export * from "./facility-delete";
 export * from "./location-arm";
 export * from "./location-change-frame-capture-interval-minutes";
 export * from "./location-change-frame-retention-duration-days";
+export * from "./location-change-motion-alarm-sensitivity-threshold";
 export * from "./location-delete";
 export * from "./location-disarm";
 export * from "./location-register";

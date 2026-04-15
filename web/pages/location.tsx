@@ -121,6 +121,10 @@ export function Location() {
         </div>
 
         {motionAlarms.on && (
+          <Sections.LocationChangeMotionAlarmSensitivityThreshold {...locationFrames.settings} />
+        )}
+
+        {motionAlarms.on && (
           <ul data-gap="5" data-stack="y">
             {locationMotionAlarms.map((motionAlarm) => (
               <Sections.MotionAlarm key={motionAlarm.id} {...motionAlarm} />
