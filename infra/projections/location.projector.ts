@@ -42,6 +42,10 @@ export class LocationProjector {
       Facilities.Events.LOCATION_DISARMED_EVENT,
       deps.EventHandler.handle(this.onLocationDisarmedEvent.bind(this)),
     );
+    deps.EventBus.on(
+      Facilities.Events.LOCATION_SNAPSHOT_EVENT,
+      deps.EventHandler.handle(this.onLocationSnapshotEvent.bind(this)),
+    );
   }
 
   async onLocationRegisteredEvent(event: Facilities.Events.LocationRegisteredEventType) {
@@ -107,5 +111,12 @@ export class LocationProjector {
       .update(Schema.locations)
       .set({ status: Facilities.VO.LocationStatusEnum.disarmed, revision: event.revision })
       .where(eq(Schema.locations.id, event.payload.locationId));
+  }
+
+  async onLocationSnapshotEvent(event: Facilities.Events.LocationSnapshotEventType) {
+    await db
+      .update(Schema.locations)
+      .set({ revision: event.revision })
+      .where(eq(Schema.locations.id, event.payload.id));
   }
 }
