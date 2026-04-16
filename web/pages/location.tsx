@@ -14,6 +14,7 @@ export function Location() {
 
   // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
+    if (!locationFrames?.location.id) return;
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
 
     const refresh = () => router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true });
