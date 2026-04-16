@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import type * as tools from "@bgord/tools";
+import * as tools from "@bgord/tools";
 import sharp from "sharp";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
@@ -40,7 +40,9 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
       pixelDifference += Math.abs((currentPixels[i] as number) - (previousPixels[i] as number));
     }
 
-    const similarity = (1 - pixelDifference / (currentPixels.length * 255)) * 100;
+    const similarity = new tools.RoundingDownStrategy().round(
+      (1 - pixelDifference / (currentPixels.length * 255)) * 100,
+    );
 
     return {
       detected: similarity < threshold,
