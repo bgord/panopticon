@@ -28,7 +28,7 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
     if (!(currentStream && previousStream)) return { detected: true, similiarity: ZERO_SIMILARITY };
 
     const preprocess = (buffer: Buffer) =>
-      sharp(buffer).resize(100, 100, { fit: "fill" }).grayscale().blur(1).raw().toBuffer();
+      sharp(buffer).resize(100, 100, { fit: "fill" }).grayscale().normalise().blur(1).raw().toBuffer();
 
     const currentBuffer = Buffer.from(await new Response(currentStream).arrayBuffer());
     const previousBuffer = Buffer.from(await new Response(previousStream).arrayBuffer());
