@@ -11,7 +11,8 @@ export type LocationEventType =
   | Facilities.Events.LocationFrameCaptureIntervalChangedEventType
   | Facilities.Events.LocationFrameRetentionDurationChangedEventType
   | Facilities.Events.LocationArmedEventType
-  | Facilities.Events.LocationDisarmedEventType;
+  | Facilities.Events.LocationDisarmedEventType
+  | Facilities.Events.LocationSnapshotEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
@@ -27,6 +28,7 @@ export class Location {
     [Facilities.Events.LOCATION_DISARMED_EVENT]: Facilities.Events.LocationDisarmedEvent,
     [Facilities.Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT]:
       Facilities.Events.LocationFrameRetentionDurationChangedEvent,
+    [Facilities.Events.LOCATION_SNAPSHOT_EVENT]: Facilities.Events.LocationSnapshotEvent,
   });
   // Stryker restore all
 
@@ -268,6 +270,19 @@ export class Location {
       case Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.lastFrameCapturedAt = tools.Timestamp.fromValue(event.payload.timestamp);
+        break;
+      }
+
+      case Facilities.Events.LOCATION_SNAPSHOT_EVENT: {
+        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+        this.status = event.payload.status;
+        this.facilityId = event.payload.facilityId;
+        this.frameCaptureInterval = event.payload.frameCaptureInterval;
+        this.frameRetentionDuration = event.payload.frameRetentionDuration;
+        this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
+        this.lastFrameCapturedAt = tools.Timestamp.fromValue(event.payload.lastFrameCapturedAt);
+        this.name = event.payload.name;
+        this.creatorId = event.payload.creatorId;
         break;
       }
     }
