@@ -38,12 +38,12 @@
     "vite": "8.0.8"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "1.6.4",
-    "@bgord/bun": "1.17.8",
+    "@better-auth/drizzle-adapter": "1.6.5",
+    "@bgord/bun": "1.18.0",
     "@bgord/design": "1.6.11",
     "@bgord/ui": "0.8.30",
     "@tanstack/react-router": "1.168.22",
-    "better-auth": "1.6.4",
+    "better-auth": "1.6.5",
     "better-sqlite3": "12.9.0",
     "drizzle-orm": "0.45.2",
     "iconoir-react": "7.11.0",
