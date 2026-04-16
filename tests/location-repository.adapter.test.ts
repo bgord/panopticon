@@ -45,6 +45,7 @@ describe("LocationRepository", async () => {
     const location = await di.Adapters.Facilities.LocationRepository.load(mocks.locationId);
 
     expect(location.status).toEqual(Facilities.VO.LocationStatusEnum.disarmed);
+    expect(location.revision.value).toEqual(mocks.GenericLocationSnapshotEvent.revision);
     expect(eventStoreFind).toHaveBeenCalledWith(
       Facilities.Aggregates.Location.registry,
       Facilities.Aggregates.Location.getStream(mocks.locationId),

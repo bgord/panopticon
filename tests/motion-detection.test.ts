@@ -1,5 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -117,13 +118,14 @@ describe("MotionDetection", async () => {
   test("onLocationFrameCapturedEvent", async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.motionAlarmId]);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using getCorrespondingLocationFrameQuery = spyOn(
+      di.Adapters.Facilities.GetCorrespondingLocationFrameQuery,
+      "execute",
+    ).mockResolvedValue(mocks.secondframeObjectKey);
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Facilities.GetLocationAlarmSettingsQuery, "execute"))
       .mockResolvedValue(mocks.locationAlarmSettings);
-    spies
-      .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
-      .mockResolvedValue(mocks.secondframeObjectKey);
     spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
@@ -137,6 +139,16 @@ describe("MotionDetection", async () => {
       saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
     );
 
+    expect(getCorrespondingLocationFrameQuery).toHaveBeenCalledWith(
+      mocks.locationId,
+      mocks.frameObjectKey,
+      mocks.T0.subtract(
+        tools.Duration.Minutes(
+          mocks.frameCaptureIntervalMinutes * Facilities.Aggregates.LocationAlarmSettings.LOOKBACK_MULTIPLIER,
+        ),
+      ).ms,
+      mocks.T0.ms,
+    );
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmRaisedNowEvent]);
   });
 

@@ -5,7 +5,7 @@ import * as VO from "+facilities/value-objects";
 
 export const LOCATION_FRAME_CAPTURED_EVENT = "LOCATION_FRAME_CAPTURED_EVENT";
 
-export const LocationFrameCapturedEventV1 = v.object({
+const LocationFrameCapturedEventV1 = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(LOCATION_FRAME_CAPTURED_EVENT),
   payload: v.object({
@@ -31,7 +31,7 @@ export const LocationFrameCapturedEventV2 = v.object({
   }),
 });
 
-export type LocationFrameCapturedEventV1Type = v.InferOutput<typeof LocationFrameCapturedEventV1>;
+type LocationFrameCapturedEventV1Type = v.InferOutput<typeof LocationFrameCapturedEventV1>;
 export type LocationFrameCapturedEventV2Type = v.InferOutput<typeof LocationFrameCapturedEventV2>;
 
 export const LocationFrameCapturedEventUpcaster = new bg.EventUpcasterStep<

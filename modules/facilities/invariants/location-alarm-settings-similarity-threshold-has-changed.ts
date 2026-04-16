@@ -17,7 +17,6 @@ type LocationAlarmSettingsSimilarityThresholdHasChangedConfigType = {
 
 class LocationAlarmSettingsSimilarityThresholdHasChangedFactory extends bg.Invariant<LocationAlarmSettingsSimilarityThresholdHasChangedConfigType> {
   passes(config: LocationAlarmSettingsSimilarityThresholdHasChangedConfigType) {
-    if (!config.current) return false;
     return config.current !== config.incoming;
   }
 

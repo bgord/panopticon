@@ -404,7 +404,7 @@ export const GenericLocationSnapshotEvent = {
   stream: `location_${locationId}`,
   version: 1,
   name: "LOCATION_SNAPSHOT_EVENT",
-  revision: 1,
+  revision: 3,
   payload: {
     id: locationId,
     revision: 2,

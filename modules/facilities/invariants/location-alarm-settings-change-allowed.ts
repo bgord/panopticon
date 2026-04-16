@@ -17,7 +17,6 @@ type LocationAlarmSettingsChangeAllowedConfigType = {
 
 class LocationAlarmSettingsChangeAllowedFactory extends bg.Invariant<LocationAlarmSettingsChangeAllowedConfigType> {
   passes(config: LocationAlarmSettingsChangeAllowedConfigType) {
-    if (!config.ownerId) return false;
     return config.ownerId === config.requesterId;
   }
 
