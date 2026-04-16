@@ -67,10 +67,14 @@ modules/
 ├── facilities
 │   ├── aggregates
 │   │   ├── facility.ts
-│   │   └── location.ts
+│   │   ├── location-alarm-settings.ts
+│   │   ├── location.ts
+│   │   └── motion-alarm.ts
 │   ├── command-handlers
 │   │   ├── handleFacilityCreateCommand.ts
 │   │   ├── handleFacilityDeleteCommand.ts
+│   │   ├── handleLocationAlarmSettingsCreateCommand.ts
+│   │   ├── handleLocationAlarmSettingsSimilarityThresholdChangeCommand.ts
 │   │   ├── handleLocationArmCommand.ts
 │   │   ├── handleLocationDeleteCommand.ts
 │   │   ├── handleLocationDisarmCommand.ts
@@ -78,9 +82,15 @@ modules/
 │   │   ├── handleLocationFrameCaptureIntervalChangeCommand.ts
 │   │   ├── handleLocationFrameRetentionDurationChangeCommand.ts
 │   │   ├── handleLocationRegisterCommand.ts
+│   │   ├── handleMotionAlarmDismissCommand.ts
+│   │   ├── handleMotionAlarmEscalateCommand.ts
+│   │   ├── handleMotionAlarmRaiseCommand.ts
+│   │   ├── handleMotionAlarmResolveCommand.ts
 │   ├── commands
 │   │   ├── FACILITY_CREATE_COMMAND.ts
 │   │   ├── FACILITY_DELETE_COMMAND.ts
+│   │   ├── LOCATION_ALARM_SETTINGS_CREATE_COMMAND.ts
+│   │   ├── LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND.ts
 │   │   ├── LOCATION_ARM_COMMAND.ts
 │   │   ├── LOCATION_DELETE_COMMAND.ts
 │   │   ├── LOCATION_DISARM_COMMAND.ts
@@ -88,9 +98,15 @@ modules/
 │   │   ├── LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND.ts
 │   │   ├── LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND.ts
 │   │   ├── LOCATION_REGISTER_COMMAND.ts
+│   │   ├── MOTION_ALARM_DISMISS_COMMAND.ts
+│   │   ├── MOTION_ALARM_ESCALATE_COMMAND.ts
+│   │   ├── MOTION_ALARM_RAISE_COMMAND.ts
+│   │   ├── MOTION_ALARM_RESOLVE_COMMAND.ts
 │   ├── events
 │   │   ├── FACILITY_CREATED_EVENT.ts
 │   │   ├── FACILITY_DELETED_EVENT.ts
+│   │   ├── LOCATION_ALARM_SETTINGS_CREATED_EVENT.ts
+│   │   ├── LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT.ts
 │   │   ├── LOCATION_ARMED_EVENT.ts
 │   │   ├── LOCATION_DELETED_EVENT.ts
 │   │   ├── LOCATION_DISARMED_EVENT.ts
@@ -99,11 +115,18 @@ modules/
 │   │   ├── LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT.ts
 │   │   ├── LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT.ts
 │   │   ├── LOCATION_REGISTERED_EVENT.ts
+│   │   ├── LOCATION_SNAPSHOT_EVENT.ts
+│   │   ├── MOTION_ALARM_DISMISSED_EVENT.ts
+│   │   ├── MOTION_ALARM_ESCALATED_EVENT.ts
+│   │   ├── MOTION_ALARM_RAISED_EVENT.ts
+│   │   ├── MOTION_ALARM_RESOLVED_EVENT.ts
 │   ├── invariants
 │   │   ├── facilities-per-user-limit.ts
 │   │   ├── facility-is-active.ts
 │   │   ├── facility-is-owned-by-requester.ts
 │   │   ├── frame-constraints.ts
+│   │   ├── location-alarm-settings-change-allowed.ts
+│   │   ├── location-alarm-settings-similarity-threshold-has-changed.ts
 │   │   ├── location-can-be-armed.ts
 │   │   ├── location-can-be-changed.ts
 │   │   ├── location-can-be-deleted.ts
@@ -113,32 +136,56 @@ modules/
 │   │   ├── location-frame-capture-interval-has-changed.ts
 │   │   ├── location-frame-retention-duration-has-changed.ts
 │   │   ├── location-is-armed.ts
-│   │   └── locations-per-facility-limit.ts
+│   │   ├── location-motion-alarm-present.ts
+│   │   ├── locations-per-facility-limit.ts
+│   │   ├── motion-alarm-belongs-to-requester.ts
+│   │   ├── motion-alarm-can-be-escalated.ts
+│   │   └── motion-alarm-is-actionable.ts
 │   ├── job-handlers
-│   │   └── location-frames-cleanup-job.handler.ts
+│   │   ├── location-delete-job.handler.ts
+│   │   ├── location-frames-cleanup-job.handler.ts
+│   │   └── send-email-job.handler.ts
 │   ├── jobs
+│   │   ├── LOCATION_DELETE_JOB.ts
 │   │   ├── LOCATION_FRAMES_CLEANUP_JOB.ts
+│   │   ├── SEND_EMAIL_JOB.ts
 │   ├── policies
-│   │   ├── location-cleaner.ts
-│   │   └── location-cleanup-scheduler.ts
+│   │   ├── facility-deleter.ts
+│   │   ├── location-alarm-settings-creator.ts
+│   │   ├── location-cleanup-scheduler.ts
+│   │   ├── location-deleter.ts
+│   │   └── playground-creator.ts
 │   ├── ports
 │   │   ├── facility-repository.ts
-│   │   └── location-repository.ts
+│   │   ├── location-alarm-settings-repository.ts
+│   │   ├── location-frames-deleter.ts
+│   │   ├── location-repository.ts
+│   │   ├── motion-alarm-repository.ts
+│   │   └── motion-detector.ts
 │   ├── queries
+│   │   ├── get-corresponding-location-frame.ts
 │   │   ├── get-facility-count-per-user.ts
+│   │   ├── get-location-alarm-settings.ts
 │   │   ├── get-location-configuration.ts
 │   │   ├── get-location-count-per-facility.ts
+│   │   ├── get-location-owner.ts
 │   │   ├── list-armed-locations-retentions.ts
 │   │   ├── list-expired-location-frames.ts
 │   │   ├── list-facilities-for-user.ts
 │   │   ├── list-facility-location-ids.ts
 │   │   ├── list-facility-locations.ts
 │   │   ├── list-location-frame-keys.ts
-│   │   └── list-location-frames.ts
+│   │   ├── list-location-frames.ts
+│   │   ├── list-location-motion-alarms.ts
+│   │   ├── list-motion-alarms-to-escalate.ts
+│   │   └── location-has-active-motion-alarm.ts
 │   ├── sagas
-│   │   ├── facility-cleaner.ts
+│   │   ├── motion-alarm-escalator.ts
+│   │   └── motion-detection.ts
 │   ├── services
-│   │   └── location-configuration.ts
+│   │   ├── location-configuration.ts
+│   │   ├── motion-alarm-escalation-notification-composer.ts
+│   │   └── motion-detection-notification-composer.ts
 │   └── value-objects
 │       ├── facility-id.ts
 │       ├── facility-name.ts
@@ -154,10 +201,17 @@ modules/
 │       ├── frame-retention-duration.validation.ts
 │       ├── frame-side.ts
 │       ├── frame-snapshot.ts
+│       ├── location-alarm-settings-id.ts
+│       ├── location-alarm-settings-snapshot.ts
 │       ├── location-id.ts
 │       ├── location-name.ts
 │       ├── location-snapshot.ts
-│       └── location-status.ts
+│       ├── location-status.ts
+│       ├── motion-alarm-id.ts
+│       ├── motion-alarm-similarity-threshold-validation.ts
+│       ├── motion-alarm-snapshot.ts
+│       ├── motion-alarm-status.ts
+│       └── motion-detection-similarity.ts
 ├── languages.ts
 ├── preferences
 │   ├── command-handlers
@@ -193,6 +247,7 @@ app/
 │   │   ├── facility-delete.ts
 │   │   ├── facility-list-for-user.ts
 │   │   ├── facility-location-list.ts
+│   │   ├── location-alarm-settings-similarity-threshold-change.ts
 │   │   ├── location-arm.ts
 │   │   ├── location-configuration-get.ts
 │   │   ├── location-delete.ts
@@ -203,7 +258,10 @@ app/
 │   │   ├── location-frame-retention-duration-change.ts
 │   │   ├── location-frames-video.ts
 │   │   ├── location-list-frames.ts
-│   │   └── location-register.ts
+│   │   ├── location-list-motion-alarms.ts
+│   │   ├── location-register.ts
+│   │   ├── motion-alarm-dismiss.ts
+│   │   └── motion-alarm-resolve.ts
 │   ├── history
 │   │   ├── history-list.ts
 │   └── preferences
@@ -213,7 +271,8 @@ app/
 │       └── update-user-language.ts
 └── services
     ├── facility-create.form.ts
-    └── location-create.form.ts
+    ├── location-create.form.ts
+    └── motion-alarm-form.ts
 ```
 
 ## Infra:
@@ -226,9 +285,12 @@ infra/
 │   │   └── user-directory.adapter.ts
 │   ├── facilities
 │   │   ├── facility-repository.adapter.ts
+│   │   ├── get-corresponding-location-frame.adapter.ts
 │   │   ├── get-facility-count-per-user.adapter.ts
+│   │   ├── get-location-alarm-settings.adapter.ts
 │   │   ├── get-location-configuration.adapter.ts
 │   │   ├── get-location-count-per-facility.adapter.ts
+│   │   ├── get-location-owner.adapter.ts
 │   │   ├── list-armed-locations-retentions.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
 │   │   ├── list-facilities-for-user.adapter.ts
@@ -236,7 +298,14 @@ infra/
 │   │   ├── list-facility-locations.adapter.ts
 │   │   ├── list-location-frame-keys.adapter.ts
 │   │   ├── list-location-frames.adapter.ts
-│   │   └── location-repository.adapter.ts
+│   │   ├── list-location-motion-alarms.adapter.ts
+│   │   ├── list-motion-alarms-to-escalate.adapter.ts
+│   │   ├── location-alarm-settings-repository.adapter.ts
+│   │   ├── location-frames-deleter.adapter.ts
+│   │   ├── location-has-active-motion-alarm.adapter.ts
+│   │   ├── location-repository.adapter.ts
+│   │   ├── motion-alarm-repository.adapter.ts
+│   │   └── motion-detector.adapter.ts
 │   ├── history
 │   │   ├── history-projection.adapter.ts
 │   │   ├── history-reader.adapter.ts
@@ -275,8 +344,10 @@ infra/
 ├── projections
 │   ├── facility.projector.ts
 │   ├── history.projector.ts
+│   ├── location-alarm-settings.projector.ts
 │   ├── location-frame.projector.ts
 │   ├── location.projector.ts
+│   ├── motion-alarm.projector.ts
 │   ├── preferences.projector.ts
 │   └── profile-avatars.projector.ts
 ├── register-command-handlers.ts
