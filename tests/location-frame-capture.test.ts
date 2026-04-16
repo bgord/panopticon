@@ -1,4 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { bootstrap } from "+infra/bootstrap";
@@ -17,7 +18,7 @@ form.append("file", png);
 form.append("ingestionKey", mocks.ingestionKeyRaw);
 form.append("timestamp", mocks.T0.ms.toString());
 
-const temporary = tools.Filename.fromString(`${mocks.locationId}.png`);
+const temporary = tools.Filename.fromString(`${mocks.temporaryFileId}.png`);
 
 const inspection = {
   width: v.parse(tools.ImageWidth, 100),
@@ -99,7 +100,9 @@ describe(`POST ${url}`, async () => {
   test("LocationFrameCaptureAuthorization - draft", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
 
     const response = await server.request(
@@ -121,7 +124,9 @@ describe(`POST ${url}`, async () => {
 
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -138,7 +143,9 @@ describe(`POST ${url}`, async () => {
   test("LocationIsArmed - registered", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -155,7 +162,9 @@ describe(`POST ${url}`, async () => {
   test("LocationIsArmed - disarmed", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -178,7 +187,9 @@ describe(`POST ${url}`, async () => {
   test("LocationIsArmed - deleted", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -200,7 +211,9 @@ describe(`POST ${url}`, async () => {
   test("LocationFrameCaptureIntervalElapsed", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -224,7 +237,9 @@ describe(`POST ${url}`, async () => {
     const width = v.parse(tools.ImageWidth, 4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -248,7 +263,9 @@ describe(`POST ${url}`, async () => {
     const height = v.parse(tools.ImageHeight, 4100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -272,7 +289,9 @@ describe(`POST ${url}`, async () => {
     const size = tools.Size.fromMB(100);
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -296,7 +315,9 @@ describe(`POST ${url}`, async () => {
     const mime = tools.Mimes.text.mime;
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,

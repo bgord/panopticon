@@ -23,6 +23,7 @@ export const locationAlarmSettingsId = v.parse(
   Facilities.VO.LocationAlarmSettingsId,
   "44444444-1709-4c15-b40c-cd0fafaa0113",
 );
+export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
 
 export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
 export const locationName = v.parse(Facilities.VO.LocationName, "entrance");
