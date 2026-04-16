@@ -1,10 +1,12 @@
 # Changelog
+- 2026-04-16 23:25 b3cdb48 **fix: frame placeholders**
+## 2026-04-16 23:25 
 - 2026-04-16 23:18 017a4e2 **step: add motion detector with logger**
-## 2026-04-16 23:18 
 - 2026-04-16 23:13 ce64954 **fix: motion detector adapter rounding**
 - 2026-04-16 22:20 c90de40 **fix: skip location sse connection when not found**
 - 2026-04-16 22:11 6504e1b **step: temporarily enable sign up**
 - 2026-04-16 22:06 3190f45 **fix: missing spy**
+- 2026-04-16 21:18 631035c **docs: generate CHANGELOG**
 - 2026-04-16 21:14 533398f **fix: mutants**
 - 2026-04-16 20:21 7ae281e **docs: generate CHANGELOG**
 - 2026-04-16 20:11 3dc764a **docs: generate CHANGELOG**
