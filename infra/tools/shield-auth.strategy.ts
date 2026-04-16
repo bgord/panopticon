@@ -47,7 +47,7 @@ export function createShieldAuth(Env: EnvironmentResultType, deps: Dependencies)
       },
     },
     emailAndPassword: {
-      disableSignUp: tools.FeatureFlag.isDisabled(Env.SIGNUP_ENABLED),
+      disableSignUp: false,
       autoSignIn: false,
       enabled: true,
       minPasswordLength: Auth.VO.Password.MinimumLength,
