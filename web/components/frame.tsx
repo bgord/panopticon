@@ -15,7 +15,7 @@ export function Frame(props: Props) {
       {...rest}
     >
       <img
-        alt={props.frame}
+        alt="Missing frame"
         loading="lazy"
         src={`/api/digest?key=${encodeURIComponent(frame)}`}
         {...bg.Rhythm(175).times(1).width}
