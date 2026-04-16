@@ -75,7 +75,7 @@ export function LocationDelete(props: LocationSnapshot) {
               data-stack="x"
             >
               <WarningCircle data-size="md" />
-              Failed to remove location. Please try again.
+              Failed to remove location.
             </output>
           )}
 
