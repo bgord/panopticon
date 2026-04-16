@@ -397,6 +397,27 @@ export const GenericLocationAlarmSettingsSimilarityThresholdChangedEvent = {
   },
 } satisfies Facilities.Events.LocationAlarmSettingsSimilarityThresholdChangedEventType;
 
+export const GenericLocationSnapshotEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 1,
+  name: "LOCATION_SNAPSHOT_EVENT",
+  payload: {
+    id: locationId,
+    revision: 2,
+    status: Facilities.VO.LocationStatusEnum.armed,
+    facilityId,
+    frameCaptureInterval: frameCaptureIntervalMinutes,
+    frameRetentionDuration: frameRetentionDurationDays,
+    ingestionKeyHash,
+    lastFrameCapturedAt: T0.ms,
+    name: locationName,
+    creatorId: userId,
+  },
+} satisfies Facilities.Events.LocationSnapshotEventType;
+
 export const GenericHourHasPassedEvent = {
   id: expectAnyId,
   correlationId,
