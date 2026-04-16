@@ -1,6 +1,8 @@
 # Changelog
+- 2026-04-16 23:53 35fa1df **step: improve the motion detector algorithm**
+## 2026-04-16 23:53 
+- 2026-04-16 23:47 6ca0874 **step: restore sampling**
 - 2026-04-16 23:33 dbd0523 **fix: frame alt**
-## 2026-04-16 23:33 
 - 2026-04-16 23:30 cece01a **Revert "fix: frame placeholders"**
 - 2026-04-16 23:30 a160c81 **step: reenable signup enabled ff**
 - 2026-04-16 23:29 16bb0e1 **step: disable log sampling for now**
@@ -10,6 +12,7 @@
 - 2026-04-16 22:20 c90de40 **fix: skip location sse connection when not found**
 - 2026-04-16 22:11 6504e1b **step: temporarily enable sign up**
 - 2026-04-16 22:06 3190f45 **fix: missing spy**
+- 2026-04-16 21:34 c2a5052 **docs: generate CHANGELOG**
 - 2026-04-16 21:30 074a6d1 **docs: generate CHANGELOG**
 - 2026-04-16 21:26 3a630f0 **docs: generate CHANGELOG**
 - 2026-04-16 21:18 631035c **docs: generate CHANGELOG**
