@@ -1,7 +1,9 @@
 # Changelog
+- 2026-04-16 22:11 6504e1b **step: temporarily enable sign up**
+## 2026-04-16 22:11 
 - 2026-04-16 22:06 3190f45 **fix: missing spy**
-## 2026-04-16 22:06 
 - 2026-04-16 21:14 533398f **fix: mutants**
+- 2026-04-16 20:06 cb58d2b **docs: generate CHANGELOG**
 - 2026-04-16 20:01 d69e62d **docs: generate readme**
 - 2026-04-16 20:01 cfd1c9f **docs: generate CHANGELOG**
 - 2026-04-16 19:14 dfb9ffb **step: test location repository adapter**
