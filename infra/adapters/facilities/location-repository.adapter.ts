@@ -26,7 +26,7 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
   async save(aggregate: Facilities.Aggregates.Location): Promise<void> {
     const events = [...aggregate.pullEvents()];
 
-    if (aggregate.revision.value % this.config.snapshot === 0) {
+    if (aggregate.revision.value > 0 && aggregate.revision.value % this.config.snapshot === 0) {
       const snapshot = bg.event(
         Facilities.Events.LocationSnapshotEvent,
         Facilities.Aggregates.Location.getStream(aggregate.id),
