@@ -48,7 +48,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementationOnce(() => mocks.revision));
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
     spies.use(
-      spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Facilities.GetFacilityCountPerUserQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(6),
       ),
     );
@@ -75,7 +75,7 @@ describe(`POST ${url}`, async () => {
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementationOnce(() => mocks.revision));
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
     spies.use(
-      spyOn(di.Adapters.Facilities.GetFacilityCounterPerUserQuery, "execute").mockResolvedValue(
+      spyOn(di.Adapters.Facilities.GetFacilityCountPerUserQuery, "execute").mockResolvedValue(
         tools.Int.nonNegative(5),
       ),
     );

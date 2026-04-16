@@ -14,7 +14,7 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     FacilitiesCommandHandlers.handleFacilityCreateCommand({
       ...deps,
       repo: Adapters.Facilities.FacilityRepository,
-      GetFacilityCountPerUserQuery: Adapters.Facilities.GetFacilityCounterPerUserQuery,
+      GetFacilityCountPerUserQuery: Adapters.Facilities.GetFacilityCountPerUserQuery,
     }),
   );
   Tools.CommandBus.on(

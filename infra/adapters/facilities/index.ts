@@ -4,7 +4,7 @@ import type * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetCorrespondingLocationFrameQuery } from "./get-corresponding-location-frame.adapter";
-import { GetFacilityCounterPerUserQuery } from "./get-facility-count-per-user.adapter";
+import { GetFacilityCountPerUserQuery } from "./get-facility-count-per-user.adapter";
 import { GetLocationAlarmSettingsQuery } from "./get-location-alarm-settings.adapter";
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
@@ -39,7 +39,7 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     FacilityRepository: createFacilityRepository(deps),
     LocationRepository: createLocationRepository({ snapshot: tools.Int.positive(100) }, deps),
     MotionAlarmRepository: createMotionAlarmRepository(deps),
-    GetFacilityCounterPerUserQuery,
+    GetFacilityCountPerUserQuery,
     GetLocationCountPerFacilityQuery,
     ListFacilityLocationIdsQuery,
     ListLocationFrameKeysQuery,

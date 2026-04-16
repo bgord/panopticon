@@ -5,7 +5,7 @@ import type * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class GetFacilityCounterPerUserQueryDrizzle implements Facilities.Queries.GetFacilityCountPerUser {
+class GetFacilityCountPerUserQueryDrizzle implements Facilities.Queries.GetFacilityCountPerUser {
   async execute(userId: Auth.VO.UserIdType): Promise<tools.IntegerNonNegativeType> {
     const result = await db.$count(Schema.facilities, eq(Schema.facilities.creatorId, userId));
 
@@ -13,4 +13,4 @@ class GetFacilityCounterPerUserQueryDrizzle implements Facilities.Queries.GetFac
   }
 }
 
-export const GetFacilityCounterPerUserQuery = new GetFacilityCounterPerUserQueryDrizzle();
+export const GetFacilityCountPerUserQuery = new GetFacilityCountPerUserQueryDrizzle();

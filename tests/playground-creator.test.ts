@@ -21,6 +21,9 @@ describe("PlaygroundCreator", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     const ids = new bg.IdProviderDeterministicAdapter([mocks.facilityId]);
     using spies = new DisposableStack();
+    spies
+      .use(spyOn(di.Adapters.Facilities.GetFacilityCountPerUserQuery, "execute"))
+      .mockResolvedValue(tools.Int.nonNegative(0));
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
