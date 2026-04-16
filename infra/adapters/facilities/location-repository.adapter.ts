@@ -16,10 +16,16 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
   ) {}
 
   async load(id: Facilities.VO.LocationIdType): Promise<Facilities.Aggregates.Location> {
-    const history = await this.deps.EventStore.find(
-      Facilities.Aggregates.Location.registry,
-      Facilities.Aggregates.Location.getStream(id),
-    );
+    const stream = Facilities.Aggregates.Location.getStream(id);
+    const registry = new bg.EventValidatorRegistryAdapter<Facilities.Events.LocationSnapshotEventType>({
+      [Facilities.Events.LOCATION_SNAPSHOT_EVENT]: Facilities.Events.LocationSnapshotEvent,
+    });
+
+    const snapshot = await this.deps.EventStore.findLast(registry, stream);
+
+    const history = await this.deps.EventStore.find(Facilities.Aggregates.Location.registry, stream, {
+      fromRevision: snapshot?.revision,
+    });
     return Facilities.Aggregates.Location.build(id, history, this.deps);
   }
 
