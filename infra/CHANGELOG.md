@@ -1,6 +1,167 @@
 # Changelog
+- 2026-04-16 21:14 533398f **fix: mutants**
+## 2026-04-16 21:14 
+- 2026-04-16 19:14 dfb9ffb **step: test location repository adapter**
+- 2026-04-16 19:01 989eca2 **step: define GenericLocationSnapshotEvent**
+- 2026-04-16 15:50 f1361d3 **step: bail from snapshotting in tests**
+- 2026-04-16 15:42 355ee72 **step: implement snapshot loading**
+- 2026-04-16 15:39 565fa3c **fix: snapshot condition**
+- 2026-04-16 15:36 f8b4d76 **step: update event store**
+- 2026-04-16 15:34 190c537 **step: update packages**
+- 2026-04-16 13:16 a670e3c **step: safe snapshot in the same transaction as the rest**
+- 2026-04-16 13:06 9f3d3d2 **step: save snapshot event**
+- 2026-04-16 13:06 149ee51 **step: add snapshot event to projections**
+- 2026-04-16 12:53 280229e **step: apply location snapshot event in the aggregate**
+- 2026-04-16 12:49 8da5e59 **step: setup location snapshot event**
+- 2026-04-16 12:42 a57a867 **fix: possible location temporary file interference**
+- 2026-04-16 12:23 85bea8b **step: improve frame capture error path**
+- 2026-04-16 11:26 f698e3c **step: update packages**
+- 2026-04-16 11:23 cd6311e **step: make facility delete a dialog**
+- 2026-04-16 11:17 1a0e2e2 **step: make location delete a dialog**
+- 2026-04-15 23:15 6b1269b **feature: add playground creator**
+- 2026-04-15 23:03 f05888f **refactor: simplify get corresponding location frame query**
+- 2026-04-15 22:10 f7ea6ef **step: apply Facilities.Events.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT in the aggregate**
+- 2026-04-15 22:10 b8952d6 **step: use MotionAlarmSimilarityThreshold validations in the VO**
+- 2026-04-15 22:09 3f04fe1 **step: add sensitivity threshold change section**
+- 2026-04-15 22:04 9140b37 **step: add projector event handler**
+- 2026-04-15 21:59 6e293f3 **step: define motion-alarm-form**
+- 2026-04-15 21:58 bd56603 **step: define motion-alarm-similarity-threshold-validation**
+- 2026-04-15 21:48 f24ecbc **step: include settings in location list frames query**
+- 2026-04-15 17:46 b367a71 **step: setup LocationAlarmSettingsSimilarityThresholdChange**
+- 2026-04-15 17:40 741ea0f **step: add requester check**
+- 2026-04-15 17:35 770e96b **step: add LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND**
+- 2026-04-15 17:17 1402bda **step: add LocationAlarmSettingsMotionAlarmSimilarityThresholdHasChanged**
+- 2026-04-15 17:14 af0d6e1 **step: setup changeMotionAlarmSimilarityThreshold**
+- 2026-04-15 16:40 08d2554 **step: add LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT**
+- 2026-04-15 16:34 a91458e **step: always display the motion alarms section**
+- 2026-04-15 16:30 e917d6e **step: hide dismissed and resolved alarms behind a toggle**
+- 2026-04-15 16:23 dc91225 **refactor: extract motion alarm section**
+- 2026-04-15 16:21 413b304 **step: display similarity**
+- 2026-04-15 16:17 603743c **step: handle sse for MOTION_ALARM_ESCALATED_EVENT**
+- 2026-04-15 15:02 a86fd28 **step: implement GetLocationAlarmSettingsQuery**
+- 2026-04-15 14:50 dadba3b **step: setup projections**
+- 2026-04-15 14:46 f04e85a **step: add location alarm settings schema**
+- 2026-04-15 14:33 8ba0b51 **step: adjust motion detection saga**
+- 2026-04-15 14:30 470d2ad **step: setup GetLocationAlarmSettingsQuery**
+- 2026-04-15 14:28 a904e8c **step: define location alarm settings snapshot**
+- 2026-04-15 14:23 b4fb69f **step: rewrite list motion alarms to escalate**
+- 2026-04-15 14:13 8496ede **step: add motionAlarmEscalationThreshold to motion alarm raised event**
+- 2026-04-15 14:04 4cb75c2 **step: rename threshold to motionAlarmSimilarityThreshold in motion alarm raised event**
+- 2026-04-15 14:00 b23099f **step: use motionAlarmEscalationThreshold in escalation invariant**
+- 2026-04-15 13:58 883c28d **step: remove wrongly placed constants**
+- 2026-04-15 13:49 62cfb71 **step: add LocationAlarmSettingsCreator**
+- 2026-04-15 13:43 0a6bf33 **step: define handleLocationAlarmSettingsCreateCommand**
+- 2026-04-15 13:39 6f4fc28 **step: define LOCATION_ALARM_SETTINGS_CREATE_COMMAND**
+- 2026-04-15 13:37 df72df5 **step: add location alarm settings repo**
+- 2026-04-15 13:34 d97c1b2 **step: setup location alarm settings aggregate**
+- 2026-04-15 12:42 43deca8 **step: define LOCATION_ALARM_SETTINGS_CREATED_EVENT**
+- 2026-04-15 12:38 2828f2c **step: add location alarm settings id**
+- 2026-04-15 12:35 1466f62 **step: add location alarm settings creator policy**
+- 2026-04-15 12:14 3ab5fd8 **step: move similarity threshold to location**
+- 2026-04-15 11:58 ef0cf49 **step: add similarity and threshold to motion alarm**
+- 2026-04-15 11:55 b47ba54 **step: define similarity and threshold on motion alarm raised event**
+- 2026-04-15 11:53 ec1cda3 **step: define similarity and threshold on motion alarm raised event**
+- 2026-04-15 11:45 625cb21 **step: add similarity to motion detector**
+- 2026-04-15 11:38 62f5cc7 **refactor: rename motion detection similarity vo**
+- 2026-04-15 11:29 258a626 **step: handle escalation notification in the saga**
+- 2026-04-15 11:22 98661f3 **step: add facility and location ids to motion alarm events**
+- 2026-04-15 11:20 4e4eadd **step: add escalation notification**
+- 2026-04-15 10:59 4a9eb8d **step: test motion alarm escalator**
+- 2026-04-15 10:50 291472d **step: implement motion alarm escalator**
+- 2026-04-15 10:46 22cd4b9 **step: add revision to list motion alarms to escalate**
+- 2026-04-15 10:45 8e99c2e **step: add handle motion alarm escalate command**
+- 2026-04-15 10:44 9e7b917 **step: add motion alarm escalate command**
+- 2026-04-15 10:23 de24a5d **step: define ListMotionAlarmIdsToEscalateQuery**
+- 2026-04-15 10:14 b8fa69c **step: setup motion alarm escalator**
+- 2026-04-15 09:57 22569ad **step: check raised at in motion alarm can be escalated invariant**
+- 2026-04-15 09:53 00ef790 **step: add raisedAt to motion alarm raised event**
+- 2026-04-15 09:44 1a590b7 **step: add motion alarm escalate method**
+- 2026-04-15 09:43 9e11b4b **step: allow resolving and dismissing an alarm when escalated**
+- 2026-04-15 09:38 8ede522 **step: add escalation to the projector**
+- 2026-04-15 09:34 f2a02b0 **step: add motion alarm escalated event**
+- 2026-04-15 09:33 97d82e8 **step: add escalated motion alarm status**
+- 2026-04-15 09:28 08d9b8d **step: improve job retry policy**
+- 2026-04-14 23:22 0e8fcbb **step: add event store upcaster**
+- 2026-04-14 23:21 f71040e **step: define LocationFrameCapturedEventUpcaster**
+- 2026-04-14 22:01 f247c83 **step: add location frames deleter**
+- 2026-04-14 21:40 6bba8d1 **refactor: rework location delete job handler**
+- 2026-04-14 17:44 6701f0f **step: implmenet full location delete job handler**
+- 2026-04-14 17:41 663e04c **step: implement the adapters**
+- 2026-04-14 17:37 dabb159 **step: setup location motion alarms deleter port**
+- 2026-04-14 17:36 73e6677 **step: setup location deleter port**
+- 2026-04-14 17:21 a692f80 **step: setup location delete job handler**
+- 2026-04-14 17:18 ba5c682 **step: remove conflicting on location deleted event handlers**
+- 2026-04-14 17:16 16dffdc **step: make location deleter policy enqueue the job**
+- 2026-04-14 17:04 af56828 **step: add location delete job**
+- 2026-04-14 16:37 313d4ac **step: hide empty motion alarms section**
+- 2026-04-14 16:16 95be440 **step: add motion alarm projector**
+- 2026-04-14 15:23 bb91d81 **step: protect alarm related keys from expiration**
+- 2026-04-14 14:51 6cfc7c1 **step: cleanup logs**
+- 2026-04-14 14:49 ccf3e67 **step: add motion alarms toggle**
+- 2026-04-14 14:40 073a025 **fix: motion alarm projector**
+- 2026-04-14 14:20 6e5d02f **step: add sse for motion alarm raised event**
+- 2026-04-14 14:16 f4a69c0 **step: add motion alarm dismiss**
+- 2026-04-14 14:11 334627c **step: add frame component**
+- 2026-04-14 14:07 84be001 **step: add motion alarm resolve**
+- 2026-04-14 14:02 b696387 **step: display motion alarm frames**
+- 2026-04-14 13:47 c08c282 **step: add api call**
+- 2026-04-14 13:45 ac4f21f **step: test LocationListMotionAlarms endpoint**
+- 2026-04-14 13:40 0c58712 **step: add LocationListMotionAlarms endpoint**
+- 2026-04-14 13:38 db0e0f0 **step: add motion alarm to mocks**
+- 2026-04-14 13:35 8efc242 **step: implement get location motion alarms**
+- 2026-04-14 13:29 acbce83 **step: add get location motion alarms query**
+- 2026-04-14 13:28 3403996 **step: add motion alarm snapshot**
+- 2026-04-14 13:24 f56d987 **step: add link class to frames**
+- 2026-04-14 13:21 995d9ae **fix: get location owner query**
+- 2026-04-14 12:42 4c6d55d **step: add motion alarm belongs to requester**
+- 2026-04-14 12:23 8682bb0 **step: add motion alarm schema**
+- 2026-04-14 12:11 2e62eb7 **step: alarm dismiss flow**
+- 2026-04-14 11:56 b360f87 **step: add motion alarm resolve endpoint**
+- 2026-04-14 11:37 0d44aa1 **step: add motion alarm is actionable invariant**
+- 2026-04-14 11:33 7d7cd88 **step: add motion alarm resolve**
+- 2026-04-14 11:28 9709632 **step: add motion alarm status**
+- 2026-04-14 11:26 3854027 **step: add handle motion alarm resolve command**
+- 2026-04-14 11:25 5757fd6 **step: add motion resolve command**
+- 2026-04-14 11:24 3934c44 **step: add motion resolved event**
+- 2026-04-14 11:08 4387a96 **step: add send email job handler**
+- 2026-04-14 11:06 13d7b99 **step: implement send email job enqueueing**
+- 2026-04-14 10:58 3b0d9bc **step: pass email from to register event handlers**
+- 2026-04-14 10:43 8a29dfb **step: setup motion detection on motion alarm raised event**
+- 2026-04-14 10:38 b70c10e **step: plug get location owner query**
+- 2026-04-14 10:35 202ccbb **step: implement get location owner query**
+- 2026-04-14 10:31 717131d **step: add get location owner**
+- 2026-04-14 10:16 c7a5ba5 **fix: job dispatcher type issue**
+- 2026-04-14 10:14 d6b9eb7 **step: update packages**
+- 2026-04-13 23:47 1fe8974 **step: define owner id for motion alarm event and command**
+- 2026-04-13 23:40 976b977 **step: define send email job**
+- 2026-04-13 23:36 e800be2 **step: define motion detection notification composer**
+- 2026-04-13 23:20 fe039fd **step: test motion alarm**
+- 2026-04-13 23:18 ff57f6f **step: unify test imports**
+- 2026-04-13 23:14 8961055 **step: test motion detection saga**
+- 2026-04-13 22:59 323a41b **step: implement handle motion alarm raise command**
+- 2026-04-13 22:58 e9cbc26 **step: add location motion alarm present invariant**
+- 2026-04-13 22:48 9d347a2 **step: add motion alarm aggregate**
+- 2026-04-13 22:35 eec0ebf **step: add location has active motion alarm query**
+- 2026-04-13 22:28 8eadfd7 **step: define handle motion alarm raise command**
+- 2026-04-13 22:23 96bc978 **step: emit command in motion detection**
+- 2026-04-13 22:19 fd8a704 **step: add motion alarm raise command**
+- 2026-04-13 22:18 8225b7f **step: add motion alarm id vo**
+- 2026-04-13 22:02 d389002 **step: define motion alarm raised**
+- 2026-04-13 21:35 3e33f59 **step: hide video button when no frames**
+- 2026-04-13 21:31 530c978 **step: add motion detector noop**
+- 2026-04-13 21:27 2ca1f9e **step: configure motion detection saga**
+- 2026-04-13 21:20 5bff203 **step: add the adapter**
+- 2026-04-13 21:12 0716f3b **step: simplify corresponding frame query**
+- 2026-04-13 21:10 ace6ad1 **step: add capture interval to frame captured event**
+- 2026-04-13 21:03 2dcfc22 **step: define get correspondng location frame query**
+- 2026-04-13 20:51 9502a22 **step: add motion detection**
+- 2026-04-13 20:50 20b2140 **refactor: rename facility cleaner policy**
+- 2026-04-13 20:47 8076e68 **step: add motion detector adapter**
+- 2026-04-13 20:40 4845600 **step: improve location config**
+- 2026-04-13 20:35 7becc05 **step: add motion detector port**
+- 2026-04-13 20:32 726d550 **step: add motion detection similarity threshold**
+- 2026-04-13 20:23 316e08d **refactor: rename location deleter**
 - 2026-04-13 19:29 eaaa55d **step: improve frames on mobile**
-## 2026-04-13 19:29 
 - 2026-04-13 19:22 00f1562 **step: improve location inputs**
 - 2026-04-13 19:17 4ac0044 **step: improve location title**
 - 2026-04-13 19:06 edfe392 **step: add location title truncation**
@@ -8,6 +169,7 @@
 - 2026-04-13 18:58 12f910a **step: add location tile**
 - 2026-04-13 18:54 5c35dc9 **step: add go home link to facility page**
 - 2026-04-13 18:53 15d46a3 **step: improve facility tile**
+- 2026-04-13 17:35 95ce163 **docs: generate CHANGELOG**
 - 2026-04-13 15:07 2dfcd3e **step: update packages**
 - 2026-04-13 15:06 1257b61 **fix: list armed locations retentions query**
 - 2026-04-13 13:07 e01b72b **docs: generate readme**
