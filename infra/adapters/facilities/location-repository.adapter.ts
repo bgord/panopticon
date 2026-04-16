@@ -24,7 +24,7 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
   }
 
   async save(aggregate: Facilities.Aggregates.Location): Promise<void> {
-    await this.deps.EventStore.save(aggregate.pullEvents());
+    const events = [...aggregate.pullEvents()];
 
     if (aggregate.revision.value % this.config.snapshot === 0) {
       const snapshot = bg.event(
@@ -45,8 +45,10 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
         this.deps,
       );
 
-      await this.deps.EventStore.save([snapshot]);
+      events.push(snapshot);
     }
+
+    await this.deps.EventStore.save(events);
   }
 }
 
