@@ -27,21 +27,19 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
 
     if (!(currentStream && previousStream)) return { detected: true, similiarity: ZERO_SIMILARITY };
 
-    const currentPixels = await new Response(currentStream)
-      .arrayBuffer()
-      .then((buffer) => sharp(Buffer.from(buffer)).raw().toBuffer());
+    const preprocess = (buffer: Buffer) =>
+      sharp(buffer).resize(100, 100, { fit: "fill" }).grayscale().blur(1).raw().toBuffer();
 
-    const previousPixels = await new Response(previousStream)
-      .arrayBuffer()
-      .then((buffer) => sharp(Buffer.from(buffer)).raw().toBuffer());
+    const currentBuffer = Buffer.from(await new Response(currentStream).arrayBuffer());
+    const previousBuffer = Buffer.from(await new Response(previousStream).arrayBuffer());
 
-    if (currentPixels.length !== previousPixels.length)
-      return { detected: true, similiarity: ZERO_SIMILARITY };
+    const currentPixels = await preprocess(currentBuffer);
+    const previousPixels = await preprocess(previousBuffer);
 
     let pixelDifference = 0;
-
     for (let i = 0; i < currentPixels.length; i++) {
-      pixelDifference += Math.abs((currentPixels[i] as number) - (previousPixels[i] as number));
+      const diff = Math.abs(currentPixels[i]! - previousPixels[i]!);
+      pixelDifference += diff < 10 ? 0 : diff;
     }
 
     const similarity = new tools.RoundingDownStrategy().round(
