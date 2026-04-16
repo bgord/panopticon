@@ -32,7 +32,7 @@ export class Location {
 
   readonly id: Facilities.VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private status: Facilities.VO.LocationStatusEnum = Facilities.VO.LocationStatusEnum.draft;
+  status: Facilities.VO.LocationStatusEnum = Facilities.VO.LocationStatusEnum.draft;
   facilityId?: Facilities.VO.FacilityIdType;
   frameCaptureInterval?: Facilities.VO.FrameCaptureIntervalMinutesType;
   frameRetentionDuration?: Facilities.VO.FrameRetentionDurationDaysType;

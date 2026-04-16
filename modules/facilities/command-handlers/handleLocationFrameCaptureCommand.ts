@@ -15,7 +15,27 @@ type Dependencies = {
 
 export const handleLocationFrameCaptureCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.LocationFrameCaptureCommandType) => {
+    const location = await deps.LocationRepo.load(command.payload.locationId);
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
+
+    try {
+      command.revision.validate(location.revision.value);
+
+      Facilities.Invariants.LocationFrameCaptureAuthorization.enforce({
+        requestedIngestionKeyHash: command.payload.ingestionKeyHash,
+        ingestionKeyHash: location.ingestionKeyHash,
+      });
+      Facilities.Invariants.LocationIsArmed.enforce({ status: location.status });
+      Facilities.Invariants.LocationFrameCaptureIntervalElapsed.enforce({
+        timestamp: command.payload.timestamp,
+        lastFrameCapturedAt: location.lastFrameCapturedAt,
+        // biome-ignore lint: lint/style/noNonNullAssertion
+        frameCaptureIntervalMinutes: location.frameCaptureInterval!,
+      });
+    } catch (error) {
+      await deps.TemporaryFile.cleanup(temporary.getFilename());
+      throw error;
+    }
 
     const info = await deps.ImageInfo.inspect(temporary);
 
@@ -31,7 +51,6 @@ export const handleLocationFrameCaptureCommand =
       maxSide: Facilities.VO.FrameSide,
     });
 
-    const location = await deps.LocationRepo.load(command.payload.locationId);
     const key = Facilities.VO.FrameKeyFactory.stable(
       // biome-ignore lint: lint/style/noNonNullAssertion
       location.creatorId!,
@@ -43,7 +62,6 @@ export const handleLocationFrameCaptureCommand =
     await deps.TemporaryFile.cleanup(final.getFilename());
 
     try {
-      command.revision.validate(location.revision.value);
       location.captureFrame(
         command.payload.ingestionKeyHash,
         command.payload.timestamp,
