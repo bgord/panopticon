@@ -1,8 +1,10 @@
 # Changelog
+- 2026-04-16 22:20 c90de40 **fix: skip location sse connection when not found**
+## 2026-04-16 22:20 
 - 2026-04-16 22:11 6504e1b **step: temporarily enable sign up**
-## 2026-04-16 22:11 
 - 2026-04-16 22:06 3190f45 **fix: missing spy**
 - 2026-04-16 21:14 533398f **fix: mutants**
+- 2026-04-16 20:11 3dc764a **docs: generate CHANGELOG**
 - 2026-04-16 20:06 cb58d2b **docs: generate CHANGELOG**
 - 2026-04-16 20:01 d69e62d **docs: generate readme**
 - 2026-04-16 20:01 cfd1c9f **docs: generate CHANGELOG**
