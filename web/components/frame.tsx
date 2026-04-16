@@ -11,7 +11,6 @@ export function Frame(props: Props) {
       className="c-link"
       href={`/api/digest?key=${encodeURIComponent(frame)}`}
       rel="noopener"
-      style={{ ...bg.Rhythm(175).times(1).width, ...bg.Rhythm(130).times(1).height }}
       target="_blank"
       {...rest}
     >
@@ -19,7 +18,8 @@ export function Frame(props: Props) {
         alt={props.frame}
         loading="lazy"
         src={`/api/digest?key=${encodeURIComponent(frame)}`}
-        style={{ ...bg.Rhythm(175).times(1).width, ...bg.Rhythm(130).times(1).height }}
+        {...bg.Rhythm(175).times(1).width}
+        {...bg.Rhythm(130).times(1).height}
       />
     </a>
   );
