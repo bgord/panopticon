@@ -1,6 +1,8 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import * as Facilities from "+facilities";
 
+type Config = { snapshot: tools.IntegerPositiveType };
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -8,7 +10,10 @@ type Dependencies = {
 };
 
 class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryPort {
-  constructor(private readonly deps: Dependencies) {}
+  constructor(
+    private readonly config: Config,
+    private readonly deps: Dependencies,
+  ) {}
 
   async load(id: Facilities.VO.LocationIdType): Promise<Facilities.Aggregates.Location> {
     const history = await this.deps.EventStore.find(
@@ -20,9 +25,34 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
 
   async save(aggregate: Facilities.Aggregates.Location): Promise<void> {
     await this.deps.EventStore.save(aggregate.pullEvents());
+
+    if (aggregate.revision.value % this.config.snapshot === 0) {
+      const snapshot = bg.event(
+        Facilities.Events.LocationSnapshotEvent,
+        Facilities.Aggregates.Location.getStream(aggregate.id),
+        {
+          id: aggregate.id,
+          revision: aggregate.revision.value,
+          status: aggregate.status,
+          facilityId: aggregate.facilityId!,
+          frameCaptureInterval: aggregate.frameCaptureInterval!,
+          frameRetentionDuration: aggregate.frameRetentionDuration!,
+          ingestionKeyHash: aggregate.ingestionKeyHash!.get(),
+          lastFrameCapturedAt: aggregate.lastFrameCapturedAt!.ms,
+          name: aggregate.name!,
+          creatorId: aggregate.creatorId!,
+        },
+        this.deps,
+      );
+
+      await this.deps.EventStore.save([snapshot]);
+    }
   }
 }
 
-export function createLocationRepository(deps: Dependencies): Facilities.Ports.LocationRepositoryPort {
-  return new LocationRepositoryInternal(deps);
+export function createLocationRepository(
+  config: Config,
+  deps: Dependencies,
+): Facilities.Ports.LocationRepositoryPort {
+  return new LocationRepositoryInternal(config, deps);
 }

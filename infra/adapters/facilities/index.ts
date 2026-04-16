@@ -1,4 +1,5 @@
 import type * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import type * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 import { createFacilityRepository } from "./facility-repository.adapter";
@@ -36,7 +37,7 @@ type Dependencies = {
 export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
     FacilityRepository: createFacilityRepository(deps),
-    LocationRepository: createLocationRepository(deps),
+    LocationRepository: createLocationRepository({ snapshot: tools.Int.positive(100) }, deps),
     MotionAlarmRepository: createMotionAlarmRepository(deps),
     GetFacilityCounterPerUserQuery,
     GetLocationCountPerFacilityQuery,
