@@ -5,7 +5,11 @@ import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
 
-type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
+type Dependencies = {
+  RemoteFileStorage: bg.RemoteFileStoragePort;
+  Logger: bg.LoggerPort;
+  Clock: bg.ClockPort;
+};
 
 const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 const FULL_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
@@ -63,7 +67,38 @@ class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
   }
 }
 
+class MotionDetectorWithLogger implements Facilities.Ports.MotionDetector {
+  constructor(
+    private readonly deps: {
+      Logger: bg.LoggerPort;
+      inner: Facilities.Ports.MotionDetector;
+      Clock: bg.ClockPort;
+    },
+  ) {}
+
+  async detect(
+    current: tools.ObjectKeyType,
+    previous: tools.ObjectKeyType,
+    threshold: Facilities.VO.MotionDetectionSimilarityType,
+  ): Promise<Facilities.Ports.MotionDetectorResult> {
+    const stopwatch = new bg.Stopwatch(this.deps);
+    const result = await this.deps.inner.detect(current, previous, threshold);
+
+    this.deps.Logger.info({
+      message: "Motion detection result",
+      component: "infra",
+      operation: "motion_detector_detect",
+      metadata: { result, current, previous, threshold, duration: stopwatch.stop() },
+      correlationId: bg.CorrelationStorage.get(),
+    });
+
+    return result;
+  }
+}
+
 export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
+  const inner = new MotionDetectorSharpAdapter(deps);
+
   return {
     [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic({
       detected: true,
@@ -77,6 +112,6 @@ export function createMotionDetector(Env: EnvironmentResultType, deps: Dependenc
       detected: false,
       similiarity: ZERO_SIMILARITY,
     }),
-    [bg.NodeEnvironmentEnum.production]: new MotionDetectorSharpAdapter(deps),
+    [bg.NodeEnvironmentEnum.production]: new MotionDetectorWithLogger({ inner, ...deps }),
   }[Env.type];
 }

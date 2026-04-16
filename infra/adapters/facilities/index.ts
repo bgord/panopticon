@@ -28,6 +28,7 @@ import { createMotionDetector } from "./motion-detector.adapter";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  Logger: bg.LoggerPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   EventStore: bg.EventStorePort<
     Facilities.Aggregates.FacilityEventType | Facilities.Aggregates.LocationEventType
