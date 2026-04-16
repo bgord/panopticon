@@ -22,6 +22,7 @@ describe("FacilityDeleter", async () => {
   test("onFacilityDeleteEvent - single location", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent])
@@ -43,6 +44,7 @@ describe("FacilityDeleter", async () => {
   test("onFacilityDeleteEvent - multiple locations", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent])

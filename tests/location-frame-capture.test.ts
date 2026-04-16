@@ -103,6 +103,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
 
     const response = await server.request(
@@ -127,6 +128,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -146,6 +148,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
@@ -165,6 +168,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -190,6 +194,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -214,6 +219,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -240,6 +246,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -266,6 +273,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -292,6 +300,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -318,6 +327,7 @@ describe(`POST ${url}`, async () => {
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -341,6 +351,7 @@ describe(`POST ${url}`, async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -364,6 +375,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width }));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -386,6 +398,7 @@ describe(`POST ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, height }));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -410,6 +423,7 @@ describe(`POST ${url}`, async () => {
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,
@@ -452,6 +466,7 @@ describe(`POST ${url}`, async () => {
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
         mocks.GenericLocationRegisteredEvent,

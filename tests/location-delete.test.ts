@@ -91,12 +91,10 @@ describe(`DELETE ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericFacilityCreatedEvent,
-        mocks.GenericFacilityDeletedEvent,
-      ]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "findLast")).mockResolvedValue(null);
+    spies
+      .use(spyOn(di.Tools.EventStore, "find"))
+      .mockResolvedValue([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent]);
 
     const response = await server.request(
       url,
@@ -111,6 +109,7 @@ describe(`DELETE ${url}`, async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
@@ -130,6 +129,7 @@ describe(`DELETE ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
@@ -151,6 +151,7 @@ describe(`DELETE ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
@@ -172,6 +173,7 @@ describe(`DELETE ${url}`, async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
