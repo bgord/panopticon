@@ -17,11 +17,16 @@ export function Location() {
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
 
     const refresh = () => router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true });
-    const alarm = () => bg.exec([refresh, motionAlarms.enable]);
 
     source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", refresh);
-    source.addEventListener("MOTION_ALARM_RAISED_EVENT", alarm);
-    source.addEventListener("MOTION_ALARM_ESCALATED_EVENT", alarm);
+    source.addEventListener("MOTION_ALARM_RAISED_EVENT", () => {
+      refresh();
+      motionAlarms.enable();
+    });
+    source.addEventListener("MOTION_ALARM_ESCALATED_EVENT", () => {
+      refresh();
+      motionAlarms.enable();
+    });
 
     return () => source.close();
   }, []);

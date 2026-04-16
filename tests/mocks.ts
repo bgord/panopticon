@@ -404,10 +404,11 @@ export const GenericLocationSnapshotEvent = {
   stream: `location_${locationId}`,
   version: 1,
   name: "LOCATION_SNAPSHOT_EVENT",
+  revision: 1,
   payload: {
     id: locationId,
     revision: 2,
-    status: Facilities.VO.LocationStatusEnum.armed,
+    status: Facilities.VO.LocationStatusEnum.disarmed,
     facilityId,
     frameCaptureInterval: frameCaptureIntervalMinutes,
     frameRetentionDuration: frameRetentionDurationDays,
