@@ -259,7 +259,7 @@ describe("Location", async () => {
     ).toThrow(Facilities.Invariants.LocationIsArmed.error);
   });
 
-  test("captureFrame - LocationFrameCaptureIntervalElapsed", async () => {
+  test("captureFrame - LocationFrameCaptureIntervalElapsed - outside tolerance", async () => {
     const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
       [
@@ -271,7 +271,14 @@ describe("Location", async () => {
     );
 
     expect(() =>
-      location.captureFrame(mocks.ingestionKeyHash, mocks.T0.ms, mocks.frameObjectKey, mocks.etag.get()),
+      location.captureFrame(
+        mocks.ingestionKeyHash,
+        mocks.T0.add(tools.Duration.Minutes(mocks.frameCaptureIntervalMinutes))
+          .subtract(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
+          .subtract(tools.Duration.Ms(1)).ms,
+        mocks.frameObjectKey,
+        mocks.etag.get(),
+      ),
     ).toThrow(Facilities.Invariants.LocationFrameCaptureIntervalElapsed.error);
   });
 
