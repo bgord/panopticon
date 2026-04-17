@@ -32,6 +32,8 @@ export class Location {
   });
   // Stryker restore all
 
+  static readonly FRAME_CAPTURE_INTERVAL_TOLERANCE = tools.Duration.Seconds(10);
+
   readonly id: Facilities.VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   status: Facilities.VO.LocationStatusEnum = Facilities.VO.LocationStatusEnum.draft;
@@ -178,6 +180,7 @@ export class Location {
     });
     Facilities.Invariants.LocationIsArmed.enforce({ status: this.status });
     Facilities.Invariants.LocationFrameCaptureIntervalElapsed.enforce({
+      tolerance: Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
       timestamp,
       lastFrameCapturedAt: this.lastFrameCapturedAt,
       // biome-ignore lint: lint/style/noNonNullAssertion
