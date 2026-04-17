@@ -34,7 +34,7 @@
     "postcss-cli": "11.0.1",
     "shellcheck": "4.1.0",
     "terser": "5.46.1",
-    "typescript": "6.0.2",
+    "typescript": "6.0.3",
     "vite": "8.0.8"
   },
   "dependencies": {
