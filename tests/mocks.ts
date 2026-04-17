@@ -62,6 +62,9 @@ export const expectAnyId = expect.stringMatching(
 );
 
 export const secondFrameCaptureTimestamp = T0.add(tools.Duration.Minutes(frameCaptureIntervalMinutes));
+export const secondWithinToleranceFrameCaptureTimestamp = T0.add(
+  tools.Duration.Minutes(frameCaptureIntervalMinutes),
+).subtract(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE);
 
 export const motionAlarmRaisedAt = T0.subtract(
   Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.add(
@@ -103,6 +106,11 @@ export const frameObjectKey = v.parse(
 export const secondframeObjectKey = v.parse(
   tools.ObjectKey,
   `users/${userId}/facility/${facilityId}/location/${locationId}/${secondFrameCaptureTimestamp.ms}.webp`,
+);
+
+export const secondWithinToleranceObjectKey = v.parse(
+  tools.ObjectKey,
+  `users/${userId}/facility/${facilityId}/location/${locationId}/${secondWithinToleranceFrameCaptureTimestamp.ms}.webp`,
 );
 
 export const GenericFacilityCreatedEvent = {
@@ -225,6 +233,23 @@ export const GenericLocationFrameCapturedSecondEvent = {
     frameCaptureIntervalMinutes,
     timestamp: secondFrameCaptureTimestamp.ms,
     key: secondframeObjectKey,
+    etag: etag.get(),
+  },
+} satisfies Facilities.Events.LocationFrameCapturedEventV2Type;
+
+export const GenericLocationFrameCapturedSecondWithinToleranceEvent = {
+  id: expectAnyId,
+  correlationId,
+  createdAt: T0.ms,
+  stream: `location_${locationId}`,
+  version: 2,
+  name: "LOCATION_FRAME_CAPTURED_EVENT",
+  payload: {
+    facilityId,
+    locationId,
+    frameCaptureIntervalMinutes,
+    timestamp: secondWithinToleranceFrameCaptureTimestamp.ms,
+    key: secondWithinToleranceObjectKey,
     etag: etag.get(),
   },
 } satisfies Facilities.Events.LocationFrameCapturedEventV2Type;

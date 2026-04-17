@@ -206,6 +206,29 @@ describe("Location", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedSecondEvent]);
   });
 
+  test("captureFrame - second - within tolerance", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ],
+      di.Adapters.System,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      location.captureFrame(
+        mocks.ingestionKeyHash,
+        mocks.secondWithinToleranceFrameCaptureTimestamp.ms,
+        mocks.secondWithinToleranceObjectKey,
+        mocks.etag.get(),
+      ),
+    );
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCapturedSecondWithinToleranceEvent]);
+  });
+
   test("captureFrame - LocationFrameCaptureAuthorization", async () => {
     const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
