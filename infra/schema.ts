@@ -97,6 +97,7 @@ export const motionAlarms = sqliteTable(
     revision: integer("revision").notNull().default(0),
     status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull(),
     raisedAt: integer("raisedAt", { mode: "number" }).notNull(),
+    detector: text("name").notNull().default("sharp_v1"),
   },
   (table) => [index("idx_motion_alarms_location_status").on(table.locationId, table.status)],
 );

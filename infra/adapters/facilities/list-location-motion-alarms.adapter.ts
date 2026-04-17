@@ -39,6 +39,7 @@ class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLoc
         motionAlarm.motionAlarmSimilarityThreshold,
       ),
       raisedAt: v.parse(tools.TimestampValue, motionAlarm.raisedAt),
+      detector: v.parse(Facilities.VO.MotionDetectorName, motionAlarm.detector),
     }));
   }
 }
