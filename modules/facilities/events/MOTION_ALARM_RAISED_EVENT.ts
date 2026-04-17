@@ -24,6 +24,7 @@ const MotionAlarmRaisedEventV1 = v.object({
 
 export const MotionAlarmRaisedEventV2 = v.object({
   ...bg.EventEnvelopeSchema,
+  version: v.literal(2),
   name: v.literal(MOTION_ALARM_RAISED_EVENT),
   payload: v.object({ detector: VO.MotionDetectorName, ...MotionAlarmRaisedEventV1.entries.payload.entries }),
 });

@@ -307,7 +307,7 @@ export const GenericMotionAlarmRaisedEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
-  version: 1,
+  version: 2,
   name: "MOTION_ALARM_RAISED_EVENT",
   payload: {
     motionAlarmId,
@@ -329,7 +329,7 @@ export const GenericMotionAlarmRaisedNowEvent = {
   correlationId,
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
-  version: 1,
+  version: 2,
   name: "MOTION_ALARM_RAISED_EVENT",
   payload: {
     motionAlarmId,
