@@ -211,7 +211,8 @@ modules/
 │       ├── motion-alarm-similarity-threshold-validation.ts
 │       ├── motion-alarm-snapshot.ts
 │       ├── motion-alarm-status.ts
-│       └── motion-detection-similarity.ts
+│       ├── motion-detection-similarity.ts
+│       └── motion-detector-name.ts
 ├── languages.ts
 ├── preferences
 │   ├── command-handlers
