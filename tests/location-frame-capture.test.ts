@@ -2,6 +2,7 @@ import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
+import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
 import { registerEventHandlers } from "+infra/register-event-handlers";
@@ -214,6 +215,41 @@ describe(`POST ${url}`, async () => {
   });
 
   test("LocationFrameCaptureIntervalElapsed", async () => {
+    using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
+    using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate")).mockReturnValue(ids.generate());
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.correlationIdAndRevisionHeaders(3) }, body: form },
+      mocks.ip,
+    );
+
+    testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
+  });
+
+  test("LocationFrameCaptureIntervalElapsed - outside tolerance", async () => {
+    const outsideToleranceTimestamp = mocks.T0.add(tools.Duration.Minutes(mocks.frameCaptureIntervalMinutes))
+      .subtract(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
+      .subtract(tools.Duration.Ms(1));
+
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", mocks.ingestionKeyRaw);
+    form.append("timestamp", outsideToleranceTimestamp.ms.toString());
+
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
     const ids = new bg.IdProviderDeterministicAdapter([mocks.temporaryFileId]);
@@ -495,5 +531,41 @@ describe(`POST ${url}`, async () => {
     });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedSecondEvent]);
     expect(temporaryFileCleanup.mock.calls[0]?.[0].get()).toEqual(expect.stringContaining(".webp"));
+  });
+
+  test("happy path - second frame - within tolerance", async () => {
+    const form = new FormData();
+    form.append("file", png);
+    form.append("ingestionKey", mocks.ingestionKeyRaw);
+    form.append("timestamp", mocks.secondWithinToleranceFrameCaptureTimestamp.ms.toString());
+
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using remoteFileStoragePutFromPath = spyOn(di.Adapters.System.RemoteFileStorage, "putFromPath");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationFrameCapturedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.correlationIdAndRevisionHeaders(3) }, body: form },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
+      key: mocks.secondWithinToleranceObjectKey,
+      // @ts-expect-error
+      path: expect.any(tools.FilePathAbsolute),
+    });
+    expect(eventStoreSave).toHaveBeenCalledWith([
+      mocks.GenericLocationFrameCapturedSecondWithinToleranceEvent,
+    ]);
   });
 });
