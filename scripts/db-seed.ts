@@ -1,4 +1,5 @@
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
 import { eq } from "drizzle-orm";
 import * as v from "valibot";
 import * as Auth from "+auth";
@@ -94,6 +95,8 @@ const people = [
     );
 
     await di.Tools.EventStore.save(location.pullEvents());
+
+    await Bun.sleep(tools.Duration.Ms(10).ms);
 
     process.exit(0);
   });
