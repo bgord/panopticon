@@ -1,11 +1,15 @@
 # Changelog
+- 2026-04-17 15:32 3f02628 **step: add db seed event handler drainer**
+## 2026-04-17 15:32 
+- 2026-04-17 15:29 b76d690 **step: use event handler with logger safe**
+- 2026-04-17 15:28 dc8111d **step: update packages**
 - 2026-04-17 14:34 fda37b4 **step: disable log sampling**
-## 2026-04-17 14:34 
 - 2026-04-17 14:32 eb5eb10 **step: define motion alarm detector schema**
 - 2026-04-17 14:32 9c06405 **step: display detector**
 - 2026-04-17 14:28 5721a38 **step: update motion alarm raised event**
 - 2026-04-17 14:28 31ecf3b **step: define motion detector name**
 - 2026-04-17 14:27 b63ede5 **step: update packages**
+- 2026-04-17 12:34 d62ecdf **docs: generate CHANGELOG**
 - 2026-04-17 12:32 c43e8ec **docs: generate readme**
 - 2026-04-17 12:32 08827a8 **docs: generate CHANGELOG**
 - 2026-04-17 00:07 d30e08a **step: add normalization step**
