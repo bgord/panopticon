@@ -4,7 +4,7 @@ import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
 export type MotionAlarmEventType =
-  | Facilities.Events.MotionAlarmRaisedEventType
+  | Facilities.Events.MotionAlarmRaisedEventV2Type
   | Facilities.Events.MotionAlarmEscalatedEventType
   | Facilities.Events.MotionAlarmResolvedEventType
   | Facilities.Events.MotionAlarmDismissedEventType;
@@ -14,7 +14,7 @@ type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 export class MotionAlarm {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
-    [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEvent,
+    [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEventV2,
     [Facilities.Events.MOTION_ALARM_ESCALATED_EVENT]: Facilities.Events.MotionAlarmEscalatedEvent,
     [Facilities.Events.MOTION_ALARM_RESOLVED_EVENT]: Facilities.Events.MotionAlarmResolvedEvent,
     [Facilities.Events.MOTION_ALARM_DISMISSED_EVENT]: Facilities.Events.MotionAlarmDismissedEvent,
@@ -30,6 +30,7 @@ export class MotionAlarm {
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
   motionAlarmEscalationThreshold?: tools.Duration;
   raisedAt?: tools.TimestampValueType;
+  detector?: Facilities.VO.MotionDetectorNameType;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
 
@@ -61,14 +62,16 @@ export class MotionAlarm {
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
     motionAlarmEscalationThreshold: tools.DurationMsType,
     raisedAt: tools.TimestampValueType,
+    detector: Facilities.VO.MotionDetectorNameType,
     deps: Dependencies,
   ) {
     const motionAlarm = new MotionAlarm(motionAlarmId, deps);
 
     const event = bg.event(
-      Facilities.Events.MotionAlarmRaisedEvent,
+      Facilities.Events.MotionAlarmRaisedEventV2,
       MotionAlarm.getStream(motionAlarmId),
       {
+        detector,
         motionAlarmId,
         facilityId,
         locationId,
@@ -176,6 +179,7 @@ export class MotionAlarm {
         this.triggers = event.payload.triggers;
         this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);
         this.raisedAt = event.payload.raisedAt;
+        this.detector = event.payload.detector;
         break;
       }
 

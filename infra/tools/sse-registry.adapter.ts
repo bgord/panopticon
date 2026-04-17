@@ -4,7 +4,7 @@ import type * as Facilities from "+facilities";
 
 type AcceptedEvent =
   | Facilities.Events.LocationFrameCapturedEventV2Type
-  | Facilities.Events.MotionAlarmRaisedEventType
+  | Facilities.Events.MotionAlarmRaisedEventV2Type
   | Facilities.Events.MotionAlarmEscalatedEventType;
 
 export function createSseRegistry(): bg.SseRegistryPort<AcceptedEvent> {

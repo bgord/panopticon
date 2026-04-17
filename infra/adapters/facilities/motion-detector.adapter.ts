@@ -15,6 +15,8 @@ const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 const FULL_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 
 class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
+  readonly name = v.parse(Facilities.VO.MotionDetectorName, "sharp_v2");
+
   constructor(private readonly deps: Dependencies) {}
 
   async detect(
@@ -54,6 +56,8 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
 }
 
 class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
+  readonly name = v.parse(Facilities.VO.MotionDetectorName, "deterministic");
+
   constructor(private readonly result: Facilities.Ports.MotionDetectorResult) {}
 
   async detect(
@@ -66,13 +70,17 @@ class MotionDetectorDeterministic implements Facilities.Ports.MotionDetector {
 }
 
 class MotionDetectorWithLogger implements Facilities.Ports.MotionDetector {
+  readonly name: Facilities.VO.MotionDetectorNameType;
+
   constructor(
     private readonly deps: {
       Logger: bg.LoggerPort;
       inner: Facilities.Ports.MotionDetector;
       Clock: bg.ClockPort;
     },
-  ) {}
+  ) {
+    this.name = deps.inner.name;
+  }
 
   async detect(
     current: tools.ObjectKeyType,

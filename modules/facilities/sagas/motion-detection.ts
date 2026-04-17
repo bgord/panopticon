@@ -6,7 +6,7 @@ import * as Facilities from "+facilities";
 
 type AcceptedEvent =
   | Facilities.Events.LocationFrameCapturedEventV2Type
-  | Facilities.Events.MotionAlarmRaisedEventType;
+  | Facilities.Events.MotionAlarmRaisedEventV2Type;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 type AcceptedJob = Facilities.Jobs.SendEmailJobType;
 
@@ -84,6 +84,7 @@ export class MotionDetection {
           motionAlarmSimilarityThreshold: settings.motionAlarmSimilarityThreshold,
           motionAlarmEscalationThreshold: settings.motionAlarmEscalationThreshold,
           similarity: motion.similiarity,
+          detector: this.deps.MotionDetector.name,
         },
       },
       this.deps,
@@ -92,7 +93,7 @@ export class MotionDetection {
     await this.deps.CommandBus.emit(command);
   }
 
-  async onMotionAlarmRaisedEvent(event: Facilities.Events.MotionAlarmRaisedEventType) {
+  async onMotionAlarmRaisedEvent(event: Facilities.Events.MotionAlarmRaisedEventV2Type) {
     const contact = await this.deps.UserContactOHQ.getPrimary(event.payload.ownerId);
 
     if (!contact?.address) return;

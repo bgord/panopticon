@@ -28,6 +28,7 @@ describe("MotionAlarm", async () => {
         Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD,
         Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
         mocks.motionAlarmRaisedAt.ms,
+        mocks.detector,
         di.Adapters.System,
       );
 

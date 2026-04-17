@@ -7,6 +7,8 @@ export type MotionDetectorResult = {
 };
 
 export interface MotionDetector {
+  readonly name: Facilities.VO.MotionDetectorNameType;
+
   detect(
     first: tools.ObjectKeyType,
     second: tools.ObjectKeyType,

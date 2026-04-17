@@ -23,11 +23,7 @@ export const LocationFrameCapturedEventV2 = v.object({
   name: v.literal(LOCATION_FRAME_CAPTURED_EVENT),
   payload: v.object({
     frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutes,
-    facilityId: VO.FacilityId,
-    locationId: VO.LocationId,
-    timestamp: tools.TimestampValue,
-    key: tools.ObjectKey,
-    etag: bg.HashValue,
+    ...LocationFrameCapturedEventV1.entries.payload.entries,
   }),
 });
 

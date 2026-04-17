@@ -93,6 +93,7 @@ export function createEventStore(
 
   const upcaster = new bg.EventUpcasterChainAdapter({
     LOCATION_FRAME_CAPTURED_EVENT: [Facilities.Events.LocationFrameCapturedEventUpcaster],
+    MOTION_ALARM_RAISED_EVENT: [Facilities.Events.MotionAlarmRaisedEventEventUpcaster],
   });
 
   const EventStore = new bg.EventStoreAdapter<AcceptedEventType>({

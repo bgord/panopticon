@@ -20,6 +20,7 @@ export const MotionAlarmRaiseCommand = v.object({
     similarity: Facilities.VO.MotionDetectionSimilarity,
     motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarity,
     motionAlarmEscalationThreshold: tools.DurationMs,
+    detector: Facilities.VO.MotionDetectorName,
   }),
 });
 

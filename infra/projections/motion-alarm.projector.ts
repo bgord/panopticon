@@ -35,7 +35,7 @@ export class MotionAlarmProjector {
     );
   }
 
-  async onMotionAlarmRaisedEvent(event: Facilities.Events.MotionAlarmRaisedEventType) {
+  async onMotionAlarmRaisedEvent(event: Facilities.Events.MotionAlarmRaisedEventV2Type) {
     await db.insert(Schema.motionAlarms).values({
       id: event.payload.motionAlarmId,
       revision: event.revision,
@@ -49,6 +49,7 @@ export class MotionAlarmProjector {
       motionAlarmEscalationThreshold: event.payload.motionAlarmEscalationThreshold,
       status: Facilities.VO.MotionAlarmStatusEnum.raised,
       raisedAt: event.createdAt,
+      detector: event.payload.detector,
     });
   }
 

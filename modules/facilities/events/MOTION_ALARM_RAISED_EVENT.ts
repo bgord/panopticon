@@ -6,7 +6,7 @@ import * as VO from "+facilities/value-objects";
 
 export const MOTION_ALARM_RAISED_EVENT = "MOTION_ALARM_RAISED_EVENT";
 
-export const MotionAlarmRaisedEvent = v.object({
+const MotionAlarmRaisedEventV1 = v.object({
   ...bg.EventEnvelopeSchema,
   name: v.literal(MOTION_ALARM_RAISED_EVENT),
   payload: v.object({
@@ -22,4 +22,20 @@ export const MotionAlarmRaisedEvent = v.object({
   }),
 });
 
-export type MotionAlarmRaisedEventType = v.InferOutput<typeof MotionAlarmRaisedEvent>;
+export const MotionAlarmRaisedEventV2 = v.object({
+  ...bg.EventEnvelopeSchema,
+  name: v.literal(MOTION_ALARM_RAISED_EVENT),
+  payload: v.object({ detector: VO.MotionDetectorName, ...MotionAlarmRaisedEventV1.entries.payload.entries }),
+});
+
+type MotionAlarmRaisedEventV1Type = v.InferOutput<typeof MotionAlarmRaisedEventV1>;
+export type MotionAlarmRaisedEventV2Type = v.InferOutput<typeof MotionAlarmRaisedEventV2>;
+
+export const MotionAlarmRaisedEventEventUpcaster = new bg.EventUpcasterStep<
+  MotionAlarmRaisedEventV1Type,
+  MotionAlarmRaisedEventV2Type
+>({
+  fromVersion: 1,
+  toVersion: 2,
+  upcast: (payload) => ({ ...payload, detector: v.parse(VO.MotionDetectorName, "sharp_v1") }),
+});

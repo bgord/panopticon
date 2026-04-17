@@ -50,6 +50,8 @@ export const anotherIngestionKeyHash = v.parse(
   "7ba4f2a69dc1dc97b3cddedee7004cc07b8371e89501d4e501c9c83178099309",
 );
 
+export const detector = v.parse(Facilities.VO.MotionDetectorName, "deterministic");
+
 // Timestamps
 export const T0 = tools.Timestamp.fromInstant(tools.Temporal.Instant.from("2025-01-01T00:00:00Z"));
 
@@ -293,8 +295,9 @@ export const GenericMotionAlarmRaisedEvent = {
     motionAlarmEscalationThreshold:
       Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
     raisedAt: motionAlarmRaisedAt.ms,
+    detector,
   },
-} satisfies Facilities.Events.MotionAlarmRaisedEventType;
+} satisfies Facilities.Events.MotionAlarmRaisedEventV2Type;
 
 export const GenericMotionAlarmRaisedNowEvent = {
   id: expectAnyId,
@@ -314,8 +317,9 @@ export const GenericMotionAlarmRaisedNowEvent = {
     motionAlarmEscalationThreshold:
       Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
     raisedAt: T0.ms,
+    detector,
   },
-} satisfies Facilities.Events.MotionAlarmRaisedEventType;
+} satisfies Facilities.Events.MotionAlarmRaisedEventV2Type;
 
 export const GenericMotionAlarmEscalatedEvent = {
   id: expectAnyId,
@@ -654,6 +658,7 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: T0.ms,
+  detector,
 };
 
 export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
@@ -668,6 +673,7 @@ export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
   motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: motionAlarmRaisedAt.ms,
+  detector,
 };
 
 export const locationAlarmSettings: Facilities.VO.LocationAlarmSettingsSnapshot = {

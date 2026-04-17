@@ -14,4 +14,5 @@ export type MotionAlarmSnapshot = {
   revision: tools.RevisionValueType;
   status: Facilities.VO.MotionAlarmStatusEnum;
   raisedAt: tools.TimestampValueType;
+  detector: Facilities.VO.MotionDetectorNameType;
 };
