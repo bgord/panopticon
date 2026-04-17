@@ -12,6 +12,7 @@ class LocationsFrameCaptureIntervalElapsedError extends Error {
 // Stryker restore all
 
 type LocationFrameCaptureIntervalElapsedConfigType = {
+  tolerance: tools.Duration;
   lastFrameCapturedAt?: tools.Timestamp;
   timestamp: tools.TimestampValueType;
   frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesType;
@@ -23,6 +24,7 @@ class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFr
 
     return tools.Timestamp.fromValue(config.timestamp)
       .subtract(tools.Duration.Minutes(config.frameCaptureIntervalMinutes))
+      .add(config.tolerance)
       .isAfterOrEqual(config.lastFrameCapturedAt);
   }
 

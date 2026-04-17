@@ -27,6 +27,7 @@ export const handleLocationFrameCaptureCommand =
       });
       Facilities.Invariants.LocationIsArmed.enforce({ status: location.status });
       Facilities.Invariants.LocationFrameCaptureIntervalElapsed.enforce({
+        tolerance: Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
         timestamp: command.payload.timestamp,
         lastFrameCapturedAt: location.lastFrameCapturedAt,
         // biome-ignore lint: lint/style/noNonNullAssertion
