@@ -1,6 +1,11 @@
 # Changelog
+- 2026-04-17 22:38 ebfd3b8 **step: include location frame capture endpoint tests**
+## 2026-04-17 22:38 
+- 2026-04-17 22:34 70af70e **step: test within tolerance testcase**
+- 2026-04-17 22:33 d57666d **step: test outside tolerance testcase**
+- 2026-04-17 22:26 ca1a725 **step: define FRAME_CAPTURE_INTERVAL_TOLERANCE**
+- 2026-04-17 22:26 a4a4fc6 **step: add tolerance to the invariant**
 - 2026-04-17 15:32 3f02628 **step: add db seed event handler drainer**
-## 2026-04-17 15:32 
 - 2026-04-17 15:29 b76d690 **step: use event handler with logger safe**
 - 2026-04-17 15:28 dc8111d **step: update packages**
 - 2026-04-17 14:34 fda37b4 **step: disable log sampling**
@@ -9,6 +14,7 @@
 - 2026-04-17 14:28 5721a38 **step: update motion alarm raised event**
 - 2026-04-17 14:28 31ecf3b **step: define motion detector name**
 - 2026-04-17 14:27 b63ede5 **step: update packages**
+- 2026-04-17 13:35 b4515dc **docs: generate CHANGELOG**
 - 2026-04-17 12:34 d62ecdf **docs: generate CHANGELOG**
 - 2026-04-17 12:32 c43e8ec **docs: generate readme**
 - 2026-04-17 12:32 08827a8 **docs: generate CHANGELOG**
