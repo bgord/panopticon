@@ -24,9 +24,13 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
         <div className="c-badge" data-variant="secondary">
           {props.status}
         </div>
-        <div data-fs="sm">
+        <div data-color="neutral-400" data-fs="sm">
           {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
           {new Date(props.raisedAt).toLocaleString()}
+        </div>
+
+        <div data-color="neutral-300" data-fs="sm">
+          {props.detector}
         </div>
 
         <div data-fs="xs" data-gap="3" data-ml="auto" data-stack="x">
