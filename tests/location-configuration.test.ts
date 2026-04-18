@@ -27,9 +27,9 @@ describe("LocationConfiguration", async () => {
 
     expect(config.value).toEqual({
       revision: mocks.location.revision,
-      nextFrameAcceptedAt: di.Adapters.System.Clock.now().add(
-        tools.Duration.Minutes(mocks.location.frameCaptureIntervalMinutes),
-      ).ms,
+      nextFrameAcceptedAt: di.Adapters.System.Clock.now()
+        .add(tools.Duration.Minutes(mocks.location.frameCaptureIntervalMinutes))
+        .add(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE).ms,
     });
   });
 
