@@ -12,6 +12,13 @@ export function createLogger(Env: EnvironmentResultType, deps: Dependencies) {
     new bg.RedactorMask(bg.RedactorMask.DEFAULT_KEYS),
   ]);
 
+  const sampling = new bg.WoodchopperSamplingComposite([
+    new bg.WoodchopperSamplingPassLevel([bg.LogLevelEnum.error, bg.LogLevelEnum.warn, bg.LogLevelEnum.info]),
+    new bg.WoodchopperSamplingPassComponent(["infra", "security"]),
+    new bg.WoodchopperSamplingCorrelationId({ everyNth: tools.Int.positive(10) }),
+    new bg.WoodchopperSamplingEveryNth({ n: tools.Int.positive(10) }),
+  ]);
+
   return {
     [bg.NodeEnvironmentEnum.local]: new bg.Woodchopper(
       {
@@ -30,9 +37,12 @@ export function createLogger(Env: EnvironmentResultType, deps: Dependencies) {
       {
         app,
         environment: Env.type,
-        level: bg.LogLevelEnum.verbose,
+        level: Env.LOGS_LEVEL,
         redactor,
-        dispatcher: new bg.WoodchopperDispatcherAsync(new bg.WoodchopperSinkStdoutHuman()),
+        dispatcher: new bg.WoodchopperDispatcherSampling(
+          new bg.WoodchopperDispatcherAsync(new bg.WoodchopperSinkStdout()),
+          sampling,
+        ),
         diagnostics: new bg.WoodchopperDiagnosticsConsoleError(redactor),
       },
       deps,
