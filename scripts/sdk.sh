@@ -41,7 +41,7 @@ FRAME_PATH="/tmp/panopticon-$LOCATION_ID-$NOW.png"
 
 echo "Capturing frame $(date || true)"
 
-raspistill --nopreview --timeout 1000 --encoding png --output "$FRAME_PATH" || {
+libcamera-still -n -t 1000 --width 2304 --height 1296 --encoding png -o "$FRAME_PATH" || {
   echo "Failed to capture a frame"
   rm -f "$FRAME_PATH"
   exit 0
