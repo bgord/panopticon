@@ -32,7 +32,7 @@ export class Location {
   });
   // Stryker restore all
 
-  static readonly FRAME_CAPTURE_INTERVAL_TOLERANCE = tools.Duration.Seconds(10);
+  static readonly FRAME_CAPTURE_INTERVAL_TOLERANCE = tools.Duration.Seconds(15);
 
   readonly id: Facilities.VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
