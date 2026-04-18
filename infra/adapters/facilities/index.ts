@@ -9,7 +9,6 @@ import { GetLocationAlarmSettingsQuery } from "./get-location-alarm-settings.ada
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
 import { GetLocationOwnerQuery } from "./get-location-owner.adapter";
-import { ListArmedLocationsRetentionsQuery } from "./list-armed-locations-retentions.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
 import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
 import { ListFacilityLocationIdsQuery } from "./list-facility-location-ids.adapter";
@@ -17,6 +16,7 @@ import { ListFacilityLocationsQuery } from "./list-facility-locations.adapter";
 import { ListLocationFrameKeysQuery } from "./list-location-frame-keys.adapter";
 import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { ListLocationMotionAlarmsQuery } from "./list-location-motion-alarms.adapter";
+import { ListLocationsRetentionsQuery } from "./list-locations-retentions.adapter";
 import { createListMotionAlarmsToEscalateQuery } from "./list-motion-alarms-to-escalate.adapter";
 import { createLocationAlarmSettingsRepository } from "./location-alarm-settings-repository.adapter";
 import { LocationFramesDeleter } from "./location-frames-deleter.adapter";
@@ -44,7 +44,7 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     GetLocationCountPerFacilityQuery,
     ListFacilityLocationIdsQuery,
     ListLocationFrameKeysQuery,
-    ListArmedLocationsRetentionsQuery,
+    ListLocationsRetentionsQuery,
     ListExpiredLocationFramesQuery,
     ListFacilitiesForUserQuery,
     ListFacilityLocationsQuery,

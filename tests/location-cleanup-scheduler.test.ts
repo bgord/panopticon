@@ -10,12 +10,12 @@ describe("LocationCleanupScheduler", async () => {
     ...di.Tools,
     ...di.Adapters.System,
     JobDispatcher: di.Tools.JobQueue,
-    ListArmedLocationsRetentionsQuery: di.Adapters.Facilities.ListArmedLocationsRetentionsQuery,
+    ListLocationsRetentionsQuery: di.Adapters.Facilities.ListLocationsRetentionsQuery,
   });
 
   test("onHourHasPassedEvent", async () => {
     using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
-    using _ = spyOn(di.Adapters.Facilities.ListArmedLocationsRetentionsQuery, "execute").mockResolvedValue([
+    using _ = spyOn(di.Adapters.Facilities.ListLocationsRetentionsQuery, "execute").mockResolvedValue([
       { id: mocks.locationId, frameRetentionDurationDays: mocks.frameRetentionDurationDays },
     ]);
 
@@ -28,9 +28,7 @@ describe("LocationCleanupScheduler", async () => {
 
   test("onHourHasPassedEvent - no locations", async () => {
     using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
-    using _ = spyOn(di.Adapters.Facilities.ListArmedLocationsRetentionsQuery, "execute").mockResolvedValue(
-      [],
-    );
+    using _ = spyOn(di.Adapters.Facilities.ListLocationsRetentionsQuery, "execute").mockResolvedValue([]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
