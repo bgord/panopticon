@@ -12,10 +12,14 @@ if [[ -z "$LOCATION_ID" ]];   then echo "Empty argument: LOCATION_ID";   exit 1;
 if [[ -z "$INGESTION_KEY" ]]; then echo "Empty argument: INGESTION_KEY"; exit 1; fi
 if [[ -z "$BASE_URL" ]];      then echo "Empty argument: BASE_URL";      exit 1; fi
 
+echo "Making request $(date)"
+
 CONFIGURATION=$(curl --fail \
   "$BASE_URL/api/ingest/facilities/$FACILITY_ID/locations/$LOCATION_ID/config?ingestionKey=$INGESTION_KEY") || {
   exit 0
 }
+
+echo "$CONFIGURATION $(date)"
 
 NEXT_FRAME_ACCEPTED_AT=$(echo "$CONFIGURATION" | jq -r '.nextFrameAcceptedAt')
 REVISION=$(echo "$CONFIGURATION" | jq -r '.revision')
@@ -34,11 +38,15 @@ fi
 
 FRAME_PATH="/tmp/panopticon-$LOCATION_ID-$NOW.png"
 
+echo "Capturing frame $(date)"
+
 raspistill --nopreview --timeout 1000 --encoding png --output "$FRAME_PATH" || {
   echo "Failed to capture a frame"
   rm -f "$FRAME_PATH"
   exit 0
 }
+
+echo "Captured frame $(date)"
 
 curl --fail --request POST \
   --header "if-match:W/$REVISION" \
@@ -50,5 +58,7 @@ curl --fail --request POST \
   rm -f "$FRAME_PATH"
   exit 0
 }
+
+echo "Request finished $(date)"
 
 rm -f "$FRAME_PATH"
