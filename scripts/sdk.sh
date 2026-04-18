@@ -22,6 +22,7 @@ CONFIGURATION=$(curl --fail \
 }
 
 echo "$CONFIGURATION $(date || true)"
+echo "$NOW"
 
 NEXT_FRAME_ACCEPTED_AT=$(echo "$CONFIGURATION" | jq -r '.nextFrameAcceptedAt')
 REVISION=$(echo "$CONFIGURATION" | jq -r '.revision')
