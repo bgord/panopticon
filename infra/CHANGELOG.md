@@ -1,7 +1,9 @@
 # Changelog
+- 2026-04-18 14:40 edf37fa **step: setup jobs db file**
+## 2026-04-18 14:40 
 - 2026-04-18 14:38 6b65855 **fix: FRAME_CAPTURE_INTERVAL_TOLERANCE**
-## 2026-04-18 14:38 
 - 2026-04-18 14:35 e9a674b **fix: location cleanup query**
+- 2026-04-18 12:38 029c313 **docs: generate CHANGELOG**
 - 2026-04-18 12:36 cab0dd9 **docs: generate CHANGELOG**
 - 2026-04-18 12:36 9ab2881 **docs: generate readme**
 - 2026-04-17 22:52 64e708f **fix: version in MotionAlarmRaisedEventV2**
