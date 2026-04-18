@@ -14,6 +14,8 @@ if [[ -z "$BASE_URL" ]];      then echo "Empty argument: BASE_URL";      exit 1;
 
 echo "Making request $(date || true)"
 
+NOW=$(date +%s%3N)
+
 CONFIGURATION=$(curl --fail \
   "$BASE_URL/api/ingest/facilities/$FACILITY_ID/locations/$LOCATION_ID/config?ingestionKey=$INGESTION_KEY") || {
   exit 0
@@ -28,8 +30,6 @@ if [[ "$NEXT_FRAME_ACCEPTED_AT" = "null" ]]; then
   echo "Location is not armed"
   exit 0
 fi
-
-NOW=$(date +%s%3N)
 
 if (( NEXT_FRAME_ACCEPTED_AT > NOW )); then
   echo "Capture interval has not passed"
