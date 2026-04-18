@@ -169,7 +169,6 @@ modules/
 │   │   ├── get-location-configuration.ts
 │   │   ├── get-location-count-per-facility.ts
 │   │   ├── get-location-owner.ts
-│   │   ├── list-armed-locations-retentions.ts
 │   │   ├── list-expired-location-frames.ts
 │   │   ├── list-facilities-for-user.ts
 │   │   ├── list-facility-location-ids.ts
@@ -177,6 +176,7 @@ modules/
 │   │   ├── list-location-frame-keys.ts
 │   │   ├── list-location-frames.ts
 │   │   ├── list-location-motion-alarms.ts
+│   │   ├── list-locations-retentions.ts
 │   │   ├── list-motion-alarms-to-escalate.ts
 │   │   └── location-has-active-motion-alarm.ts
 │   ├── sagas
@@ -292,7 +292,6 @@ infra/
 │   │   ├── get-location-configuration.adapter.ts
 │   │   ├── get-location-count-per-facility.adapter.ts
 │   │   ├── get-location-owner.adapter.ts
-│   │   ├── list-armed-locations-retentions.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
 │   │   ├── list-facilities-for-user.adapter.ts
 │   │   ├── list-facility-location-ids.adapter.ts
@@ -300,6 +299,7 @@ infra/
 │   │   ├── list-location-frame-keys.adapter.ts
 │   │   ├── list-location-frames.adapter.ts
 │   │   ├── list-location-motion-alarms.adapter.ts
+│   │   ├── list-locations-retentions.adapter.ts
 │   │   ├── list-motion-alarms-to-escalate.adapter.ts
 │   │   ├── location-alarm-settings-repository.adapter.ts
 │   │   ├── location-frames-deleter.adapter.ts
