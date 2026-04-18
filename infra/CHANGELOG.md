@@ -1,8 +1,10 @@
 # Changelog
+- 2026-04-18 15:12 e7a32f0 **step: remove logger sampling**
+## 2026-04-18 15:12 
 - 2026-04-18 14:40 edf37fa **step: setup jobs db file**
-## 2026-04-18 14:40 
 - 2026-04-18 14:38 6b65855 **fix: FRAME_CAPTURE_INTERVAL_TOLERANCE**
 - 2026-04-18 14:35 e9a674b **fix: location cleanup query**
+- 2026-04-18 12:41 bda1ed2 **docs: generate CHANGELOG**
 - 2026-04-18 12:38 029c313 **docs: generate CHANGELOG**
 - 2026-04-18 12:36 cab0dd9 **docs: generate CHANGELOG**
 - 2026-04-18 12:36 9ab2881 **docs: generate readme**
