@@ -21,7 +21,7 @@ export class LocationConfiguration {
     const nextFrameAcceptedAt = location.lastFrameCapturedAt
       ? tools.Timestamp.fromValue(location.lastFrameCapturedAt)
           .add(tools.Duration.Minutes(location.frameCaptureIntervalMinutes))
-          .add(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
+          .subtract(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
       : deps.Clock.now();
 
     return new LocationConfiguration({
