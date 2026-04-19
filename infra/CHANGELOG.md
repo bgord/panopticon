@@ -1,6 +1,7 @@
 # Changelog
+- 2026-04-19 13:21 21023b7 **step: update packages**
+## 2026-04-19 13:21 
 - 2026-04-18 16:55 94645cc **refactor: use libcamera-still**
-## 2026-04-18 16:55 
 - 2026-04-18 16:15 2185c34 **step: add production sdk deploy**
 - 2026-04-18 16:04 6bcc84c **step: add now log**
 - 2026-04-18 15:59 210eb6d **step: unify now in sdk**
@@ -11,6 +12,7 @@
 - 2026-04-18 15:39 78c3bcc **step: improve sdk**
 - 2026-04-18 15:23 28e4dd9 **step: reduce shield rate limit ttl**
 - 2026-04-18 15:12 e7a32f0 **step: remove logger sampling**
+- 2026-04-18 14:57 47d24fe **docs: generate CHANGELOG**
 - 2026-04-18 14:40 edf37fa **step: setup jobs db file**
 - 2026-04-18 14:38 6b65855 **fix: FRAME_CAPTURE_INTERVAL_TOLERANCE**
 - 2026-04-18 14:35 e9a674b **fix: location cleanup query**
