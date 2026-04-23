@@ -1,6 +1,9 @@
 # Changelog
+- 2026-04-23 20:24 6a99ba0 **step: define explicit weak etag extractor**
+- 2026-04-23 20:24 3f0ce26 **step: update packages**
+## 2026-04-23 20:24 
 - 2026-04-19 13:21 21023b7 **step: update packages**
-## 2026-04-19 13:21 
+- 2026-04-19 11:22 4e3208e **docs: generate CHANGELOG**
 - 2026-04-18 16:55 94645cc **refactor: use libcamera-still**
 - 2026-04-18 16:15 2185c34 **step: add production sdk deploy**
 - 2026-04-18 16:04 6bcc84c **step: add now log**
