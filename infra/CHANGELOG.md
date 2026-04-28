@@ -1,7 +1,10 @@
 # Changelog
+- 2026-04-28 11:31 b998cd1 **step: update packages**
+## 2026-04-28 11:31 
+- 2026-04-28 10:05 5dfc4d0 **step: update packages**
 - 2026-04-23 20:24 6a99ba0 **step: define explicit weak etag extractor**
 - 2026-04-23 20:24 3f0ce26 **step: update packages**
-## 2026-04-23 20:24 
+- 2026-04-23 18:25 b215d69 **docs: generate CHANGELOG**
 - 2026-04-19 13:21 21023b7 **step: update packages**
 - 2026-04-19 11:22 4e3208e **docs: generate CHANGELOG**
 - 2026-04-18 16:55 94645cc **refactor: use libcamera-still**
