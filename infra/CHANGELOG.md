@@ -1,7 +1,10 @@
 # Changelog
+- 2026-04-28 11:35 763623d **step: update bun**
+## 2026-04-28 11:35 
+- 2026-04-28 11:34 080733c **step: bump bgord/scripts**
 - 2026-04-28 11:31 b998cd1 **step: update packages**
-## 2026-04-28 11:31 
 - 2026-04-28 10:05 5dfc4d0 **step: update packages**
+- 2026-04-28 09:31 0c3ea4c **docs: generate CHANGELOG**
 - 2026-04-23 20:24 6a99ba0 **step: define explicit weak etag extractor**
 - 2026-04-23 20:24 3f0ce26 **step: update packages**
 - 2026-04-23 18:25 b215d69 **docs: generate CHANGELOG**
