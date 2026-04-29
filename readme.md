@@ -143,12 +143,10 @@ modules/
 │   │   └── motion-alarm-is-actionable.ts
 │   ├── job-handlers
 │   │   ├── location-delete-job.handler.ts
-│   │   ├── location-frames-cleanup-job.handler.ts
-│   │   └── send-email-job.handler.ts
+│   │   └── location-frames-cleanup-job.handler.ts
 │   ├── jobs
 │   │   ├── LOCATION_DELETE_JOB.ts
 │   │   ├── LOCATION_FRAMES_CLEANUP_JOB.ts
-│   │   ├── SEND_EMAIL_JOB.ts
 │   ├── policies
 │   │   ├── facility-deleter.ts
 │   │   ├── location-alarm-settings-creator.ts
