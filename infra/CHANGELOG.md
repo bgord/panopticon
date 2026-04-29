@@ -1,6 +1,9 @@
 # Changelog
+- 2026-04-29 12:48 edb8ddb **step: update packages**
+## 2026-04-29 12:48 
 - 2026-04-29 10:10 06e006f **step: use send email job from bgord/bun**
-## 2026-04-29 10:10 
+- 2026-04-29 08:13 f34e60e **docs: generate CHANGELOG**
+- 2026-04-29 08:13 50310c6 **docs: generate readme**
 - 2026-04-28 12:53 6ea7309 **step: update packages**
 - 2026-04-28 12:12 fc3c357 **step: update packages**
 - 2026-04-28 11:35 763623d **step: update bun**
