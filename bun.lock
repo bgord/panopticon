@@ -6,7 +6,7 @@
       "name": "panopticon",
       "dependencies": {
         "@better-auth/drizzle-adapter": "1.6.9",
-        "@bgord/bun": "1.18.8",
+        "@bgord/bun": "1.18.9",
         "@bgord/design": "1.6.12",
         "@bgord/ui": "0.8.34",
         "@tanstack/react-router": "1.168.25",
@@ -132,7 +132,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.1.21", "", {}, "sha512-/ImESw0sskqlVR94jB+5+Pxjf+xBwDZF/N5+y2/q4EqD7IARUTSpPfIo8uf39SYpCxyOCtbyYpUrZ3F/k0zT4A=="],
 
-    "@bgord/bun": ["@bgord/bun@1.18.8", "", { "dependencies": { "@bgord/tools": "1.5.6", "emittery": "2.0.0", "hono": "4.12.15", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.6.9", "croner": "10.0.1", "csv": "6.5.1", "nodemailer": "8.0.7", "resend": "6.12.2", "sharp": "0.34.5", "yazl": "3.3.1" }, "optionalPeers": ["better-auth", "croner", "csv", "nodemailer", "resend", "sharp", "yazl"] }, "sha512-Tl4HQo/LOpaWKWpit9zB+MKShvgQrYvazPIQGptTzRpKhjMP5Z9kAZNzQRFIDUtr0LrAOytSNDv+oDiUEkNuCw=="],
+    "@bgord/bun": ["@bgord/bun@1.18.9", "", { "dependencies": { "@bgord/tools": "1.5.6", "emittery": "2.0.0", "hono": "4.12.15", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.6.9", "croner": "10.0.1", "csv": "6.5.1", "nodemailer": "8.0.7", "resend": "6.12.2", "sharp": "0.34.5", "yazl": "3.3.1" }, "optionalPeers": ["better-auth", "croner", "csv", "nodemailer", "resend", "sharp", "yazl"] }, "sha512-CUJnmFZKZCBbFysZQtYvRMmHNpVoVPjdtMQtmTiNCCp7+QAHtwLR6Llr4sY+XxtM8Z0PWedEncNsZwQ4e7P9Rg=="],
 
     "@bgord/design": ["@bgord/design@1.6.12", "", {}, "sha512-KkFnqa91/G3eAZMCNiRes7v6rPq8v5zVEABLkt87kKJR+L235UtdDLphFoSTRJ2G9yRpwW6/aEXoaQ/VB1y9pw=="],
 
