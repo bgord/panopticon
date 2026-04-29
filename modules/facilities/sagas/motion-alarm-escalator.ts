@@ -7,7 +7,7 @@ type AcceptedEvent =
   | bg.System.Events.HourHasPassedEventType
   | Facilities.Events.MotionAlarmEscalatedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmEscalateCommandType;
-type AcceptedJob = Facilities.Jobs.SendEmailJobType;
+type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 
 type Config = { EMAIL_FROM: tools.EmailType };
 
@@ -68,7 +68,7 @@ export class MotionAlarmEscalator {
     );
 
     const job = bg.job(
-      Facilities.Jobs.SendEmailJobSchema,
+      bg.System.Jobs.SendEmailJobSchema,
       { from: this.config.EMAIL_FROM, to: contact.address, ...notification },
       this.deps,
     );

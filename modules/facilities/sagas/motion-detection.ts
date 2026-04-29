@@ -8,7 +8,7 @@ type AcceptedEvent =
   | Facilities.Events.LocationFrameCapturedEventV2Type
   | Facilities.Events.MotionAlarmRaisedEventV2Type;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
-type AcceptedJob = Facilities.Jobs.SendEmailJobType;
+type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 
 type Config = { EMAIL_FROM: tools.EmailType };
 
@@ -104,7 +104,7 @@ export class MotionDetection {
     );
 
     const job = bg.job(
-      Facilities.Jobs.SendEmailJobSchema,
+      bg.System.Jobs.SendEmailJobSchema,
       { from: this.config.EMAIL_FROM, to: contact.address, ...notification },
       this.deps,
     );

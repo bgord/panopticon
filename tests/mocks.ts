@@ -743,7 +743,7 @@ export const SendEmailJobMotionDetected = {
     to: contact.address,
     from: v.parse(tools.Email, "abc@example.com"),
   },
-} satisfies Facilities.Jobs.SendEmailJobType;
+} satisfies bg.System.Jobs.SendEmailJobType;
 
 export const SendEmailJobMotionAlarmEscalated = {
   id: expectAnyId,
@@ -757,4 +757,4 @@ export const SendEmailJobMotionAlarmEscalated = {
     to: contact.address,
     from: v.parse(tools.Email, "abc@example.com"),
   },
-} satisfies Facilities.Jobs.SendEmailJobType;
+} satisfies bg.System.Jobs.SendEmailJobType;

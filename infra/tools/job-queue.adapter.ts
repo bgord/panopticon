@@ -17,7 +17,7 @@ type Dependencies = {
 
 type AcceptedJob =
   | Facilities.Jobs.LocationFramesCleanupJobType
-  | Facilities.Jobs.SendEmailJobType
+  | bg.System.Jobs.SendEmailJobType
   | Facilities.Jobs.LocationDeleteJobType;
 
 const retry = new bg.JobRetryPolicyCompositeStrategy([
@@ -40,10 +40,10 @@ export async function createJobQueue(
         deps,
       ),
     },
-    [Facilities.Jobs.SEND_EMAIL_JOB]: {
-      schema: Facilities.Jobs.SendEmailJobSchema,
+    [bg.System.Jobs.SEND_EMAIL_JOB]: {
+      schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
-      handler: Facilities.JobHandlers.SendEmailJobHandler(deps),
+      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
     },
     [Facilities.Jobs.LOCATION_DELETE_JOB]: {
       schema: Facilities.Jobs.LocationDeleteJobSchema,
