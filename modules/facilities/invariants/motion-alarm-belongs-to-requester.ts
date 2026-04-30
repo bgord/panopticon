@@ -20,9 +20,8 @@ class MotionAlarmBelongsToRequesterFactory extends bg.Invariant<MotionAlarmBelon
     return config.ownerId === config.requesterId;
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "motion.alarm.belongs.to.requester";
-  // Stryker restore all
   error = MotionAlarmBelongsToRequesterError;
   kind = bg.InvariantFailureKind.forbidden;
 }

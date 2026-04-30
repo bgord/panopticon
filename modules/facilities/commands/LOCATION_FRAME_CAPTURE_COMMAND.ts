@@ -3,9 +3,8 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const LOCATION_FRAME_CAPTURE_COMMAND = "LOCATION_FRAME_CAPTURE_COMMAND";
-// Stryker restore all
 
 export const LocationFrameCaptureCommand = v.object({
   ...bg.CommandEnvelopeSchema,

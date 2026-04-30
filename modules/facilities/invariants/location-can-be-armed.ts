@@ -17,9 +17,8 @@ class LocationCanBeArmedFactory extends bg.Invariant<LocationCanBeArmedConfigTyp
     return [Facilities.VO.LocationStatusEnum.disarmed].includes(config.status);
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.can.be.armed";
-  // Stryker restore all
   error = LocationsCanBeArmedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

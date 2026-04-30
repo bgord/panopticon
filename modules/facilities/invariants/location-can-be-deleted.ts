@@ -19,9 +19,8 @@ class LocationCanBeDeletedFactory extends bg.Invariant<LocationCanBeDeletedConfi
     );
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.can.be.deleted";
-  // Stryker restore all
   error = LocationsCanBeDeletedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

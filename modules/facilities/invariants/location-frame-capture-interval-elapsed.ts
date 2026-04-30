@@ -28,9 +28,8 @@ class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFr
       .isAfterOrEqual(config.lastFrameCapturedAt);
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.frame.capture.interval.elapsed";
-  // Stryker restore all
   error = LocationsFrameCaptureIntervalElapsedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

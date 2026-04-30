@@ -3,9 +3,8 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const FACILITY_CREATE_COMMAND = "FACILITY_CREATE_COMMAND";
-// Stryker restore all
 
 export const FacilityCreateCommand = v.object({
   ...bg.CommandEnvelopeSchema,

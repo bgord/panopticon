@@ -4,10 +4,9 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND =
   "LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND";
-// Stryker restore all
 
 export const LocationFrameRetentionDurationChangeCommand = v.object({
   ...bg.CommandEnvelopeSchema,

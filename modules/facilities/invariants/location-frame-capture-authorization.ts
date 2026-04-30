@@ -19,9 +19,8 @@ class LocationFrameCaptureAuthorizationFactory extends bg.Invariant<LocationFram
     return config.ingestionKeyHash?.matches(bg.Hash.fromValue(config.requestedIngestionKeyHash)) ?? false;
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.frame.capture.authorization";
-  // Stryker restore all
   error = LocationsFrameCaptureAuthorizationError;
   kind = bg.InvariantFailureKind.forbidden;
 }

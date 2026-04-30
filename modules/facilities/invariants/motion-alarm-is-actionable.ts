@@ -20,9 +20,8 @@ class MotionAlarmIsActionableFactory extends bg.Invariant<MotionAlarmIsActionabl
     ].includes(config.status);
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "motion.alarm.is.actionable";
-  // Stryker restore all
   error = MotionAlarmIsActionableError;
   kind = bg.InvariantFailureKind.forbidden;
 }

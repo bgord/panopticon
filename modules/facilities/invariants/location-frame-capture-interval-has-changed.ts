@@ -20,9 +20,8 @@ class LocationFrameCaptureIntervalHasChangedFactory extends bg.Invariant<Locatio
     return config.current !== config.incoming;
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.frame.capture.interval.has.changed";
-  // Stryker restore all
   error = LocationsFrameCaptureIntervalHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

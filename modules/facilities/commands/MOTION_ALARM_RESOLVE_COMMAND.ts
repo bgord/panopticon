@@ -4,9 +4,8 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const MOTION_ALARM_RESOLVE_COMMAND = "MOTION_ALARM_RESOLVE_COMMAND";
-// Stryker restore all
 
 export const MotionAlarmResolveCommand = v.object({
   ...bg.CommandEnvelopeSchema,

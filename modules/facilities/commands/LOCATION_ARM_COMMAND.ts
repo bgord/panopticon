@@ -4,9 +4,8 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable all
+// Stryker disable next-line StringLiteral
 export const LOCATION_ARM_COMMAND = "LOCATION_ARM_COMMAND";
-// Stryker restore all
 
 export const LocationArmCommand = v.object({
   ...bg.CommandEnvelopeSchema,

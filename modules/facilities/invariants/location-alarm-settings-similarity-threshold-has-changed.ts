@@ -20,9 +20,8 @@ class LocationAlarmSettingsSimilarityThresholdHasChangedFactory extends bg.Invar
     return config.current !== config.incoming;
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.alarm.settings.similarity.threshold.has.changed";
-  // Stryker restore all
   error = LocationAlarmSettingsSimilarityThresholdHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;
 }

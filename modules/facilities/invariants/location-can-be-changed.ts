@@ -19,9 +19,8 @@ class LocationCanBeChangedFactory extends bg.Invariant<LocationCanBeChangedConfi
     );
   }
 
-  // Stryker disable all
+  // Stryker disable next-line StringLiteral
   message = "location.can.be.changed";
-  // Stryker restore all
   error = LocationsCanBeChangedError;
   kind = bg.InvariantFailureKind.forbidden;
 }
