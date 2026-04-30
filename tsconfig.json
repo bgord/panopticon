@@ -15,17 +15,17 @@
     "paths": {
       "+infra": ["./infra/index"],
       "+infra/*": ["./infra/*"],
-      "+auth": ["./modules/auth/index"],
-      "+auth/*": ["./modules/auth/*"],
       "+app": ["./app/index"],
       "+app/*": ["./app/*"],
       "+languages": ["./modules/languages.ts"],
+      "+auth": ["./modules/auth/index"],
+      "+auth/*": ["./modules/auth/*"],
+      "+facilities": ["./modules/facilities/index"],
+      "+facilities/*": ["./modules/facilities/*"],
       "+system": ["./modules/system/index"],
       "+system/*": ["./modules/system/*"],
       "+preferences": ["./modules/preferences/index"],
-      "+preferences/*": ["./modules/preferences/*"],
-      "+facilities": ["./modules/facilities/index"],
-      "+facilities/*": ["./modules/facilities/*"]
+      "+preferences/*": ["./modules/preferences/*"]
     },
     "types": ["./node_modules/@bgord/design/dist/index.d.ts", "@types/bun"]
   },
