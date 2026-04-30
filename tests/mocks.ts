@@ -458,56 +458,6 @@ export const GenericHourHasPassedEvent = {
   payload: { timestamp: hourHasPassedTimestamp.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
 
-export const GenericHourHasPassedMondayUtc18Event = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: "passage_of_time",
-  version: 1,
-  name: "HOUR_HAS_PASSED_EVENT",
-  payload: { timestamp: tools.Timestamp.fromNumber(1754330400000).ms },
-} satisfies bg.System.Events.HourHasPassedEventType;
-
-export const GenericHourHasPassedMondayUtc12Event = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: "passage_of_time",
-  version: 1,
-  name: "HOUR_HAS_PASSED_EVENT",
-  payload: { timestamp: tools.Timestamp.fromNumber(1754308800000).ms },
-} satisfies bg.System.Events.HourHasPassedEventType;
-
-function getNextMonday1800UTC(): tools.Temporal.Instant {
-  const plain = tools.Temporal.Now.instant().toZonedDateTimeISO("UTC").toPlainDate();
-  const daysUntilMonday = (8 - plain.dayOfWeek) % 7;
-  const nextMonday = plain.add({ days: daysUntilMonday });
-
-  return tools.Temporal.PlainDate.from(nextMonday)
-    .toZonedDateTime({ timeZone: "UTC", plainTime: tools.Temporal.PlainTime.from({ hour: 18 }) })
-    .toInstant();
-}
-
-export const HourHasPassedNextMondayUtc18Event = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: "passage_of_time",
-  version: 1,
-  name: "HOUR_HAS_PASSED_EVENT",
-  payload: { timestamp: tools.Timestamp.fromInstant(getNextMonday1800UTC()).ms },
-} satisfies bg.System.Events.HourHasPassedEventType;
-
-export const GenericHourHasPassedWednesdayUtc18Event = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: "passage_of_time",
-  version: 1,
-  name: "HOUR_HAS_PASSED_EVENT",
-  payload: { timestamp: tools.Timestamp.fromNumber(1754503200000).ms },
-} satisfies bg.System.Events.HourHasPassedEventType;
-
 export const GenericAccountCreatedEvent = {
   id: expectAnyId,
   correlationId,
