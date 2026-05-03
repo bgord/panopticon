@@ -1,7 +1,9 @@
 # Changelog
+- 2026-05-03 09:44 73b013b **step: update packages**
+## 2026-05-03 09:44 
 - 2026-05-01 11:15 fad64a3 **step: add job pruner worker**
-## 2026-05-01 11:15 
 - 2026-05-01 11:00 ff5e918 **step: update packages**
+- 2026-05-01 09:16 6d8a16f **docs: generate CHANGELOG**
 - 2026-05-01 00:15 583b83a **fix: e2e spec**
 - 2026-04-30 23:54 6fbc38b **step: update depcruiser**
 - 2026-04-30 23:38 cad0a93 **step: add jobs backup**
