@@ -1,6 +1,8 @@
 # Changelog
+- 2026-05-08 18:12 fd3f4f9 **step: update packages**
+## 2026-05-08 18:12 
 - 2026-05-03 09:44 73b013b **step: update packages**
-## 2026-05-03 09:44 
+- 2026-05-03 07:45 fdfd62d **docs: generate CHANGELOG**
 - 2026-05-01 11:15 fad64a3 **step: add job pruner worker**
 - 2026-05-01 11:00 ff5e918 **step: update packages**
 - 2026-05-01 09:16 6d8a16f **docs: generate CHANGELOG**
