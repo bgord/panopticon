@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import sharp from "sharp";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
@@ -14,8 +13,8 @@ type Dependencies = {
 const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 const FULL_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 
-class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
-  readonly name = v.parse(Facilities.VO.MotionDetectorName, "sharp_v2");
+class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
+  readonly name = v.parse(Facilities.VO.MotionDetectorName, "bun_v1");
 
   constructor(private readonly deps: Dependencies) {}
 
@@ -29,24 +28,28 @@ class MotionDetectorSharpAdapter implements Facilities.Ports.MotionDetector {
 
     if (!(currentStream && previousStream)) return { detected: true, similiarity: ZERO_SIMILARITY };
 
-    const preprocess = (buffer: Buffer) =>
-      sharp(buffer).resize(100, 100, { fit: "fill" }).grayscale().normalise().blur(1).raw().toBuffer();
+    const preprocess = async (stream: ReadableStream) => {
+      const bytes = await new Response(stream).bytes();
 
-    const currentBuffer = Buffer.from(await new Response(currentStream).arrayBuffer());
-    const previousBuffer = Buffer.from(await new Response(previousStream).arrayBuffer());
+      return new Bun.Image(bytes)
+        .resize(100, 100, { fit: "fill" })
+        .modulate({ saturation: 0 })
+        .webp({ quality: 100 })
+        .bytes();
+    };
 
-    const currentPixels = await preprocess(currentBuffer);
-    const previousPixels = await preprocess(previousBuffer);
+    const currentPixels = await preprocess(currentStream);
+    const previousPixels = await preprocess(previousStream);
 
     let pixelDifference = 0;
-    for (let i = 0; i < currentPixels.length; i++) {
+    const len = Math.min(currentPixels.length, previousPixels.length);
+
+    for (let i = 0; i < len; i++) {
       const diff = Math.abs(currentPixels[i]! - previousPixels[i]!);
       pixelDifference += diff < 10 ? 0 : diff;
     }
 
-    const similarity = new tools.RoundingDownStrategy().round(
-      (1 - pixelDifference / (currentPixels.length * 255)) * 100,
-    );
+    const similarity = new tools.RoundingDownStrategy().round((1 - pixelDifference / (len * 255)) * 100);
 
     return {
       detected: similarity < threshold,
@@ -103,7 +106,7 @@ class MotionDetectorWithLogger implements Facilities.Ports.MotionDetector {
 }
 
 export function createMotionDetector(Env: EnvironmentResultType, deps: Dependencies) {
-  const inner = new MotionDetectorSharpAdapter(deps);
+  const inner = new MotionDetectorAdapter(deps);
 
   return {
     [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic({
