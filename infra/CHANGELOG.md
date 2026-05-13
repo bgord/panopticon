@@ -1,7 +1,10 @@
 # Changelog
+- 2026-05-13 22:04 536f77a **step: update image adapters**
+- 2026-05-13 22:04 18612bd **step: remove sharp**
+## 2026-05-13 22:04 
+- 2026-05-13 22:03 1da1963 **step: update packages**
 - 2026-05-13 15:02 ac3907c **step: bump bgord/scripts**
 - 2026-05-13 15:02 05a9df3 **step: update workflows**
-## 2026-05-13 15:02 
 - 2026-05-13 13:45 5769308 **step: bump bgord/scripts**
 - 2026-05-13 13:45 1f8d2be **step: update docs app**
 - 2026-05-13 13:35 c2be830 **step: add bunfig**
@@ -9,6 +12,7 @@
 - 2026-05-13 13:34 75c14f5 **step: bump bgord/scripts**
 - 2026-05-13 13:33 23eb218 **step: update bun**
 - 2026-05-13 13:19 ce93206 **step: add zizmor prereq**
+- 2026-05-13 13:03 e3aeeba **docs: generate CHANGELOG**
 - 2026-05-08 18:12 fd3f4f9 **step: update packages**
 - 2026-05-08 16:12 4ef6118 **docs: generate CHANGELOG**
 - 2026-05-03 09:44 73b013b **step: update packages**
