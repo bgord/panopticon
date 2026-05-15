@@ -1,6 +1,7 @@
 # Changelog
+- 2026-05-15 11:29 d5dc1c3 **refactor: remove sharp name**
+## 2026-05-15 11:29 
 - 2026-05-13 23:06 0161a76 **step: refactor motion detector**
-## 2026-05-13 23:06 
 - 2026-05-13 22:47 d85afd6 **step: update workflows**
 - 2026-05-13 22:47 b83134a **step: bump bgord/scripts**
 - 2026-05-13 22:28 d3a2a0c **step: bump bgord/scripts**
@@ -8,6 +9,7 @@
 - 2026-05-13 22:04 536f77a **step: update image adapters**
 - 2026-05-13 22:04 18612bd **step: remove sharp**
 - 2026-05-13 22:03 1da1963 **step: update packages**
+- 2026-05-13 21:07 cb69cbc **docs: generate CHANGELOG**
 - 2026-05-13 20:48 bc55a57 **docs: generate CHANGELOG**
 - 2026-05-13 20:29 a86f06e **docs: generate CHANGELOG**
 - 2026-05-13 20:04 3c3e1e0 **docs: generate CHANGELOG**
