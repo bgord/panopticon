@@ -1,6 +1,8 @@
 # Changelog
+- 2026-05-18 16:08 967c1a6 **step: update packages**
+## 2026-05-18 16:08 
 - 2026-05-15 19:31 45d23a9 **step: update packages**
-## 2026-05-15 19:31 
+- 2026-05-15 17:32 8cb7b10 **docs: generate CHANGELOG**
 - 2026-05-15 15:15 52d0f40 **step: update packages**
 - 2026-05-15 13:15 985f9a6 **docs: generate CHANGELOG**
 - 2026-05-15 11:29 d5dc1c3 **refactor: remove sharp name**
