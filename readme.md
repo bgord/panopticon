@@ -101,7 +101,7 @@ modules/
 │   │   ├── MOTION_ALARM_DISMISS_COMMAND.ts
 │   │   ├── MOTION_ALARM_ESCALATE_COMMAND.ts
 │   │   ├── MOTION_ALARM_RAISE_COMMAND.ts
-│   │   ├── MOTION_ALARM_RESOLVE_COMMAND.ts
+│   │   └── MOTION_ALARM_RESOLVE_COMMAND.ts
 │   ├── events
 │   │   ├── FACILITY_CREATED_EVENT.ts
 │   │   ├── FACILITY_DELETED_EVENT.ts
@@ -110,16 +110,16 @@ modules/
 │   │   ├── LOCATION_ARMED_EVENT.ts
 │   │   ├── LOCATION_DELETED_EVENT.ts
 │   │   ├── LOCATION_DISARMED_EVENT.ts
-│   │   ├── LOCATION_FRAMES_PURGED_EVENT.ts
-│   │   ├── LOCATION_FRAME_CAPTURED_EVENT.ts
 │   │   ├── LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT.ts
+│   │   ├── LOCATION_FRAME_CAPTURED_EVENT.ts
 │   │   ├── LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT.ts
+│   │   ├── LOCATION_FRAMES_PURGED_EVENT.ts
 │   │   ├── LOCATION_REGISTERED_EVENT.ts
 │   │   ├── LOCATION_SNAPSHOT_EVENT.ts
 │   │   ├── MOTION_ALARM_DISMISSED_EVENT.ts
 │   │   ├── MOTION_ALARM_ESCALATED_EVENT.ts
 │   │   ├── MOTION_ALARM_RAISED_EVENT.ts
-│   │   ├── MOTION_ALARM_RESOLVED_EVENT.ts
+│   │   └── MOTION_ALARM_RESOLVED_EVENT.ts
 │   ├── invariants
 │   │   ├── facilities-per-user-limit.ts
 │   │   ├── facility-is-active.ts
@@ -146,7 +146,7 @@ modules/
 │   │   └── location-frames-cleanup-job.handler.ts
 │   ├── jobs
 │   │   ├── LOCATION_DELETE_JOB.ts
-│   │   ├── LOCATION_FRAMES_CLEANUP_JOB.ts
+│   │   └── LOCATION_FRAMES_CLEANUP_JOB.ts
 │   ├── policies
 │   │   ├── facility-deleter.ts
 │   │   ├── location-alarm-settings-creator.ts
@@ -218,10 +218,10 @@ modules/
 │   │   ├── handleUpdateProfileAvatarCommand.ts
 │   ├── commands
 │   │   ├── REMOVE_PROFILE_AVATAR_COMMAND.ts
-│   │   ├── UPDATE_PROFILE_AVATAR_COMMAND.ts
+│   │   └── UPDATE_PROFILE_AVATAR_COMMAND.ts
 │   ├── events
 │   │   ├── PROFILE_AVATAR_REMOVED_EVENT.ts
-│   │   ├── PROFILE_AVATAR_UPDATED_EVENT.ts
+│   │   └── PROFILE_AVATAR_UPDATED_EVENT.ts
 │   ├── invariants
 │   │   └── profile-avatar-constraints.ts
 │   ├── policies
@@ -333,7 +333,8 @@ infra/
 │       ├── sleeper.adapter.ts
 │       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
-│       └── timeout-runner.adapter.ts
+│       ├── timeout-runner.adapter.ts
+│       └── tmp
 ├── bootstrap.ts
 ├── db.ts
 ├── depcruise.webpack.cjs
