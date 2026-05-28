@@ -4,8 +4,8 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND =
+  // Stryker disable next-line StringLiteral
   "LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND";
 
 export const LocationAlarmSettingsSimilarityThresholdChangeCommand = v.object({

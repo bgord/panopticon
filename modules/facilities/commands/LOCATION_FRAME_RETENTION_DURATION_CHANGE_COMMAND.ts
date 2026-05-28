@@ -4,8 +4,8 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import * as Facilities from "+facilities";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND =
+  // Stryker disable next-line StringLiteral
   "LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND";
 
 export const LocationFrameRetentionDurationChangeCommand = v.object({
