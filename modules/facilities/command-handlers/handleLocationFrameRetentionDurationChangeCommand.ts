@@ -5,7 +5,7 @@ type Dependencies = {
   LocationRepo: Facilities.Ports.LocationRepositoryPort;
 };
 
-export const handlehandleLocationFrameRetentionDurationChangeCommand =
+export const handleLocationFrameRetentionDurationChangeCommand =
   (deps: Dependencies) =>
   async (command: Facilities.Commands.LocationFrameRetentionDurationChangeCommandType) => {
     const facility = await deps.FacilityRepo.load(command.payload.facilityId);

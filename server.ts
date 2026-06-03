@@ -153,7 +153,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     }),
   );
   facilities.patch(
-    "/:facilityId/locations/:locationId/settings/:locationAlarmSettingsId/similarity-treshold",
+    "/:facilityId/locations/:locationId/settings/:locationAlarmSettingsId/similarity-threshold",
     Tools.ShieldCaptcha.handle(),
     HTTP.Facilities.LocationAlarmSettingsSimilarityThresholdChange(deps),
   );

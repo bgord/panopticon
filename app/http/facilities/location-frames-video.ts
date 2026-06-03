@@ -1,3 +1,4 @@
+/* cSpell:disable */
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";

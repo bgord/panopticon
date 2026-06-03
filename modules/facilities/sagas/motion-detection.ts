@@ -83,7 +83,7 @@ export class MotionDetection {
           triggers: [event.payload.key, correspondingFrame],
           motionAlarmSimilarityThreshold: settings.motionAlarmSimilarityThreshold,
           motionAlarmEscalationThreshold: settings.motionAlarmEscalationThreshold,
-          similarity: motion.similiarity,
+          similarity: motion.similarity,
           detector: this.deps.MotionDetector.name,
         },
       },

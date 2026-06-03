@@ -8,7 +8,7 @@ import { createServer } from "../server";
 import * as mocks from "./mocks";
 import * as testcases from "./testcases";
 
-const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/settings/${mocks.locationAlarmSettingsId}/similarity-treshold`;
+const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/settings/${mocks.locationAlarmSettingsId}/similarity-threshold`;
 
 const body = JSON.stringify({ motionAlarmSimilarityThreshold: mocks.motionDetectionNoSimilarity });
 
@@ -30,7 +30,7 @@ describe(`PATCH ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/facilities/id/locations/${mocks.locationId}/settings/${mocks.locationAlarmSettingsId}/similarity-treshold`,
+      `/api/facilities/id/locations/${mocks.locationId}/settings/${mocks.locationAlarmSettingsId}/similarity-threshold`,
       { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
       mocks.ip,
     );
@@ -44,7 +44,7 @@ describe(`PATCH ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/facilities/${mocks.facilityId}/locations/id/settings/${mocks.locationAlarmSettingsId}/similarity-treshold`,
+      `/api/facilities/${mocks.facilityId}/locations/id/settings/${mocks.locationAlarmSettingsId}/similarity-threshold`,
       { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
       mocks.ip,
     );
@@ -58,7 +58,7 @@ describe(`PATCH ${url}`, async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
     const response = await server.request(
-      `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/settings/id/similarity-treshold`,
+      `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/settings/id/similarity-threshold`,
       { method: "PATCH", headers: mocks.revisionHeaders(), body: JSON.stringify({}) },
       mocks.ip,
     );

@@ -26,7 +26,7 @@ class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
     const currentStream = await this.deps.RemoteFileStorage.getStream(current);
     const previousStream = await this.deps.RemoteFileStorage.getStream(previous);
 
-    if (!(currentStream && previousStream)) return { detected: true, similiarity: ZERO_SIMILARITY };
+    if (!(currentStream && previousStream)) return { detected: true, similarity: ZERO_SIMILARITY };
 
     const preprocess = async (stream: ReadableStream) => {
       const bytes = await new Response(stream).bytes();
@@ -53,7 +53,7 @@ class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
 
     return {
       detected: similarity < threshold,
-      similiarity: v.parse(Facilities.VO.MotionDetectionSimilarity, similarity),
+      similarity: v.parse(Facilities.VO.MotionDetectionSimilarity, similarity),
     };
   }
 }
@@ -111,15 +111,15 @@ export function createMotionDetector(Env: EnvironmentResultType, deps: Dependenc
   return {
     [bg.NodeEnvironmentEnum.local]: new MotionDetectorDeterministic({
       detected: true,
-      similiarity: FULL_SIMILARITY,
+      similarity: FULL_SIMILARITY,
     }),
     [bg.NodeEnvironmentEnum.test]: new MotionDetectorDeterministic({
       detected: false,
-      similiarity: ZERO_SIMILARITY,
+      similarity: ZERO_SIMILARITY,
     }),
     [bg.NodeEnvironmentEnum.staging]: new MotionDetectorDeterministic({
       detected: false,
-      similiarity: ZERO_SIMILARITY,
+      similarity: ZERO_SIMILARITY,
     }),
     [bg.NodeEnvironmentEnum.production]: new MotionDetectorWithLogger({ inner, ...deps }),
   }[Env.type];

@@ -3,7 +3,7 @@ import type * as Facilities from "+facilities";
 
 export type MotionDetectorResult = {
   detected: boolean;
-  similiarity: Facilities.VO.MotionDetectionSimilarityType;
+  similarity: Facilities.VO.MotionDetectionSimilarityType;
 };
 
 export interface MotionDetector {
