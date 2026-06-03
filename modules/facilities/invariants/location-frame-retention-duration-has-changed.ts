@@ -10,13 +10,13 @@ class LocationsFrameRetentionDurationHasChangedError extends Error {
 }
 // Stryker restore all
 
-type LocationFrameRetentionDurationhasChangedConfigType = {
+type LocationFrameRetentionDurationHasChangedConfigType = {
   current?: Facilities.VO.FrameRetentionDurationDaysType;
   incoming: Facilities.VO.FrameRetentionDurationDaysType;
 };
 
-class LocationFrameRetentionDurationHasChangedFactory extends bg.Invariant<LocationFrameRetentionDurationhasChangedConfigType> {
-  passes(config: LocationFrameRetentionDurationhasChangedConfigType) {
+class LocationFrameRetentionDurationHasChangedFactory extends bg.Invariant<LocationFrameRetentionDurationHasChangedConfigType> {
+  passes(config: LocationFrameRetentionDurationHasChangedConfigType) {
     return config.current !== config.incoming;
   }
 
