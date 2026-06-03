@@ -1,3 +1,4 @@
+/* cSpell:disable */
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
