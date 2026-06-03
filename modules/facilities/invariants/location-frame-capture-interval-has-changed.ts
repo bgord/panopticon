@@ -10,13 +10,13 @@ class LocationsFrameCaptureIntervalHasChangedError extends Error {
 }
 // Stryker restore all
 
-type LocationFrameCaptureIntervalhasChangedConfigType = {
+type LocationFrameCaptureIntervalHasChangedConfigType = {
   current?: Facilities.VO.FrameCaptureIntervalMinutesType;
   incoming: Facilities.VO.FrameCaptureIntervalMinutesType;
 };
 
-class LocationFrameCaptureIntervalHasChangedFactory extends bg.Invariant<LocationFrameCaptureIntervalhasChangedConfigType> {
-  passes(config: LocationFrameCaptureIntervalhasChangedConfigType) {
+class LocationFrameCaptureIntervalHasChangedFactory extends bg.Invariant<LocationFrameCaptureIntervalHasChangedConfigType> {
+  passes(config: LocationFrameCaptureIntervalHasChangedConfigType) {
     return config.current !== config.incoming;
   }
 

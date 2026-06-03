@@ -15,7 +15,7 @@ export function LocationChangeMotionAlarmSensitivityThreshold(props: LocationAla
   const mutation = bg.useMutation({
     perform: async () =>
       fetch(
-        `/api/facilities/${props.facilityId}/locations/${props.locationId}/settings/${props.id}/similarity-treshold`,
+        `/api/facilities/${props.facilityId}/locations/${props.locationId}/settings/${props.id}/similarity-threshold`,
         {
           method: "PATCH",
           credentials: "include",
