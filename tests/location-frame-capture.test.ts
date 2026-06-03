@@ -525,7 +525,7 @@ describe(`POST ${url}`, async () => {
       input: expect.any(tools.FilePathAbsolute),
     });
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
-      key: mocks.secondframeObjectKey,
+      key: mocks.secondFrameObjectKey,
       // @ts-expect-error
       path: expect.any(tools.FilePathAbsolute),
     });

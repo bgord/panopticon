@@ -25,7 +25,7 @@ export class MotionAlarm {
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   status: Facilities.VO.MotionAlarmStatusEnum = Facilities.VO.MotionAlarmStatusEnum.draft;
   facilityId?: Facilities.VO.FacilityIdType;
-  locationid?: Facilities.VO.LocationIdType;
+  locationId?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
   motionAlarmEscalationThreshold?: tools.Duration;
@@ -105,7 +105,7 @@ export class MotionAlarm {
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
         facilityId: this.facilityId!,
-        locationId: this.locationid!,
+        locationId: this.locationId!,
         motionAlarmId: this.id,
         ownerId: this.ownerId!,
       },
@@ -125,7 +125,7 @@ export class MotionAlarm {
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
         facilityId: this.facilityId!,
-        locationId: this.locationid!,
+        locationId: this.locationId!,
         motionAlarmId: this.id,
         ownerId: this.ownerId!,
       },
@@ -145,7 +145,7 @@ export class MotionAlarm {
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
         facilityId: this.facilityId!,
-        locationId: this.locationid!,
+        locationId: this.locationId!,
         motionAlarmId: this.id,
         ownerId: this.ownerId!,
       },
@@ -174,7 +174,7 @@ export class MotionAlarm {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = Facilities.VO.MotionAlarmStatusEnum.raised;
         this.facilityId = event.payload.facilityId;
-        this.locationid = event.payload.locationId;
+        this.locationId = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.triggers = event.payload.triggers;
         this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);

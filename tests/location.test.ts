@@ -198,7 +198,7 @@ describe("Location", async () => {
       location.captureFrame(
         mocks.ingestionKeyHash,
         mocks.secondFrameCaptureTimestamp.ms,
-        mocks.secondframeObjectKey,
+        mocks.secondFrameObjectKey,
         mocks.etag.get(),
       ),
     );

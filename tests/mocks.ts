@@ -103,7 +103,7 @@ export const frameObjectKey = v.parse(
   `users/${userId}/facility/${facilityId}/location/${locationId}/${T0.ms}.webp`,
 );
 
-export const secondframeObjectKey = v.parse(
+export const secondFrameObjectKey = v.parse(
   tools.ObjectKey,
   `users/${userId}/facility/${facilityId}/location/${locationId}/${secondFrameCaptureTimestamp.ms}.webp`,
 );
@@ -232,7 +232,7 @@ export const GenericLocationFrameCapturedSecondEvent = {
     locationId,
     frameCaptureIntervalMinutes,
     timestamp: secondFrameCaptureTimestamp.ms,
-    key: secondframeObjectKey,
+    key: secondFrameObjectKey,
     etag: etag.get(),
   },
 } satisfies Facilities.Events.LocationFrameCapturedEventV2Type;
@@ -298,7 +298,7 @@ export const GenericLocationFramesPurgedTwoLocationsEvent = {
   payload: {
     locationId,
     cutoff: T0.subtract(tools.Duration.Days(frameRetentionDurationDays)).ms,
-    keys: [frameObjectKey, secondframeObjectKey],
+    keys: [frameObjectKey, secondFrameObjectKey],
   },
 } satisfies Facilities.Events.LocationFramesPurgedEventType;
 
@@ -314,7 +314,7 @@ export const GenericMotionAlarmRaisedEvent = {
     facilityId,
     locationId,
     ownerId: userId,
-    triggers: [frameObjectKey, secondframeObjectKey],
+    triggers: [frameObjectKey, secondFrameObjectKey],
     similarity: motionDetectionFullSimilarity,
     motionAlarmSimilarityThreshold: motionDetectionThreshold,
     motionAlarmEscalationThreshold:
@@ -336,7 +336,7 @@ export const GenericMotionAlarmRaisedNowEvent = {
     facilityId,
     locationId,
     ownerId: userId,
-    triggers: [frameObjectKey, secondframeObjectKey],
+    triggers: [frameObjectKey, secondFrameObjectKey],
     similarity: motionDetectionFullSimilarity,
     motionAlarmSimilarityThreshold: motionDetectionThreshold,
     motionAlarmEscalationThreshold:
@@ -628,7 +628,7 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   ownerId: userId,
   revision: revision.value,
   triggerFirst: frameObjectKey,
-  triggerSecond: secondframeObjectKey,
+  triggerSecond: secondFrameObjectKey,
   similarity: motionDetectionFullSimilarity,
   motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
@@ -643,7 +643,7 @@ export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {
   ownerId: userId,
   revision: revision.value,
   triggerFirst: frameObjectKey,
-  triggerSecond: secondframeObjectKey,
+  triggerSecond: secondFrameObjectKey,
   similarity: motionDetectionFullSimilarity,
   motionAlarmSimilarityThreshold: motionDetectionThreshold,
   status: Facilities.VO.MotionAlarmStatusEnum.raised,

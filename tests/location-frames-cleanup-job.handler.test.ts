@@ -47,7 +47,7 @@ describe("LocationFramesCleanupJobHandler", async () => {
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using _ = spyOn(di.Adapters.Facilities.ListExpiredLocationFramesQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
-      mocks.secondframeObjectKey,
+      mocks.secondFrameObjectKey,
     ]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -55,7 +55,7 @@ describe("LocationFramesCleanupJobHandler", async () => {
     );
 
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
-    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondframeObjectKey);
+    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondFrameObjectKey);
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFramesPurgedTwoLocationsEvent]);
   });
 
@@ -66,7 +66,7 @@ describe("LocationFramesCleanupJobHandler", async () => {
       .mockImplementationOnce(mocks.throwIntentionalErrorAsync);
     using _ = spyOn(di.Adapters.Facilities.ListExpiredLocationFramesQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
-      mocks.secondframeObjectKey,
+      mocks.secondFrameObjectKey,
     ]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -84,7 +84,7 @@ describe("LocationFramesCleanupJobHandler", async () => {
     );
     using _ = spyOn(di.Adapters.Facilities.ListExpiredLocationFramesQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
-      mocks.secondframeObjectKey,
+      mocks.secondFrameObjectKey,
     ]);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>

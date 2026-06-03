@@ -30,7 +30,7 @@ export class LocationAlarmSettings {
   readonly id: Facilities.VO.LocationAlarmSettingsIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   facilityId?: Facilities.VO.FacilityIdType;
-  locationid?: Facilities.VO.LocationIdType;
+  locationId?: Facilities.VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   motionAlarmSimilarityThreshold?: Facilities.VO.MotionDetectionSimilarityType;
   motionAlarmEscalationThreshold?: tools.Duration;
@@ -98,7 +98,7 @@ export class LocationAlarmSettings {
       LocationAlarmSettings.getStream(this.id),
       {
         locationAlarmSettingsId: this.id,
-        locationId: this.locationid!,
+        locationId: this.locationId!,
         facilityId: this.facilityId!,
         ownerId: this.ownerId!,
         motionAlarmSimilarityThreshold,
@@ -127,7 +127,7 @@ export class LocationAlarmSettings {
       case Facilities.Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.facilityId = event.payload.facilityId;
-        this.locationid = event.payload.locationId;
+        this.locationId = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
         this.motionAlarmSimilarityThreshold = event.payload.motionAlarmSimilarityThreshold;
         this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);

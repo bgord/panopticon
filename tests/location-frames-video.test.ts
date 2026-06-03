@@ -1,3 +1,4 @@
+/* cSpell:disable */
 import { describe, expect, spyOn, test } from "bun:test";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";

@@ -39,7 +39,7 @@ describe("LocationDeleteJobHandler", async () => {
   test("onLocationDeletedEvent - two batches", async () => {
     using _ = spyOn(di.Adapters.Facilities.ListLocationFrameKeysQuery, "execute").mockResolvedValue([
       mocks.frameObjectKey,
-      mocks.secondframeObjectKey,
+      mocks.secondFrameObjectKey,
     ]);
     using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
     using sleeperWait = spyOn(di.Adapters.System.Sleeper, "wait");
@@ -52,7 +52,7 @@ describe("LocationDeleteJobHandler", async () => {
 
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
-    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondframeObjectKey);
+    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.secondFrameObjectKey);
     expect(sleeperWait).toHaveBeenCalledWith(interval);
     expect(sleeperWait).toHaveBeenCalledTimes(2);
     expect(locationFramesDeleter).toHaveBeenCalledWith(mocks.locationId);

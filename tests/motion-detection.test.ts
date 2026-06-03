@@ -60,7 +60,7 @@ describe("MotionDetection", async () => {
       .mockResolvedValue(mocks.locationAlarmSettings);
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
-      .mockResolvedValue(mocks.secondframeObjectKey);
+      .mockResolvedValue(mocks.secondFrameObjectKey);
     spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(null);
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
@@ -78,7 +78,7 @@ describe("MotionDetection", async () => {
       .mockResolvedValue(mocks.locationAlarmSettings);
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
-      .mockResolvedValue(mocks.secondframeObjectKey);
+      .mockResolvedValue(mocks.secondFrameObjectKey);
     spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
@@ -99,7 +99,7 @@ describe("MotionDetection", async () => {
       .mockResolvedValue(mocks.locationAlarmSettings);
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
-      .mockResolvedValue(mocks.secondframeObjectKey);
+      .mockResolvedValue(mocks.secondFrameObjectKey);
     spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
@@ -121,7 +121,7 @@ describe("MotionDetection", async () => {
     using getCorrespondingLocationFrameQuery = spyOn(
       di.Adapters.Facilities.GetCorrespondingLocationFrameQuery,
       "execute",
-    ).mockResolvedValue(mocks.secondframeObjectKey);
+    ).mockResolvedValue(mocks.secondFrameObjectKey);
     using spies = new DisposableStack();
     spies
       .use(spyOn(di.Adapters.Facilities.GetLocationAlarmSettingsQuery, "execute"))
