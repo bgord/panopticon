@@ -34,7 +34,6 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   notFoundComponent: NotFound,
 });
 
-/** @public */
 export const homeRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,

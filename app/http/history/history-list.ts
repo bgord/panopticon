@@ -19,5 +19,4 @@ export const HistoryList = (deps: Dependencies) => async (c: hono.Context<infra.
   );
 };
 
-/** @public */
 export type HistoryType = Omit<bg.History.VO.HistoryType, "createdAt"> & { createdAt: string };

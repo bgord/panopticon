@@ -180,7 +180,6 @@ export const userProfileAvatarsRelations = relations(userProfileAvatars, ({ one 
   user: one(users, { fields: [userProfileAvatars.userId], references: [users.id] }),
 }));
 
-/** @public */
 export const users = sqliteTable("users", {
   id: text("id").primaryKey(),
   name: text("name").notNull(),
@@ -199,7 +198,6 @@ export const users = sqliteTable("users", {
     .notNull(),
 });
 
-/** @public */
 export const sessions = sqliteTable("sessions", {
   id: text("id").primaryKey(),
   expiresAt: integer("expires_at", { mode: "timestamp" }).notNull(),
@@ -213,7 +211,6 @@ export const sessions = sqliteTable("sessions", {
     .references(() => users.id, { onDelete: "cascade" }),
 });
 
-/** @public */
 export const accounts = sqliteTable("accounts", {
   id: text("id").primaryKey(),
   accountId: text("account_id").notNull(),
@@ -232,7 +229,6 @@ export const accounts = sqliteTable("accounts", {
   updatedAt: integer("updated_at", { mode: "timestamp" }).notNull(),
 });
 
-/** @public */
 export const verifications = sqliteTable("verifications", {
   id: text("id").primaryKey(),
   identifier: text("identifier").notNull(),
