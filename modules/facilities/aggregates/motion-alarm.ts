@@ -1,48 +1,50 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import * as Events from "+facilities/events";
+import * as Invariants from "+facilities/invariants";
+import * as VO from "+facilities/value-objects";
 
 export type MotionAlarmEventType =
-  | Facilities.Events.MotionAlarmRaisedEventV2Type
-  | Facilities.Events.MotionAlarmEscalatedEventType
-  | Facilities.Events.MotionAlarmResolvedEventType
-  | Facilities.Events.MotionAlarmDismissedEventType;
+  | Events.MotionAlarmRaisedEventV2Type
+  | Events.MotionAlarmEscalatedEventType
+  | Events.MotionAlarmResolvedEventType
+  | Events.MotionAlarmDismissedEventType;
 
 type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
 
 export class MotionAlarm {
   // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
-    [Facilities.Events.MOTION_ALARM_RAISED_EVENT]: Facilities.Events.MotionAlarmRaisedEventV2,
-    [Facilities.Events.MOTION_ALARM_ESCALATED_EVENT]: Facilities.Events.MotionAlarmEscalatedEvent,
-    [Facilities.Events.MOTION_ALARM_RESOLVED_EVENT]: Facilities.Events.MotionAlarmResolvedEvent,
-    [Facilities.Events.MOTION_ALARM_DISMISSED_EVENT]: Facilities.Events.MotionAlarmDismissedEvent,
+    [Events.MOTION_ALARM_RAISED_EVENT]: Events.MotionAlarmRaisedEventV2,
+    [Events.MOTION_ALARM_ESCALATED_EVENT]: Events.MotionAlarmEscalatedEvent,
+    [Events.MOTION_ALARM_RESOLVED_EVENT]: Events.MotionAlarmResolvedEvent,
+    [Events.MOTION_ALARM_DISMISSED_EVENT]: Events.MotionAlarmDismissedEvent,
   });
   // Stryker restore all
 
-  readonly id: Facilities.VO.MotionAlarmIdType;
+  readonly id: VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  status: Facilities.VO.MotionAlarmStatusEnum = Facilities.VO.MotionAlarmStatusEnum.draft;
-  facilityId?: Facilities.VO.FacilityIdType;
-  locationId?: Facilities.VO.LocationIdType;
+  status: VO.MotionAlarmStatusEnum = VO.MotionAlarmStatusEnum.draft;
+  facilityId?: VO.FacilityIdType;
+  locationId?: VO.LocationIdType;
   ownerId?: Auth.VO.UserIdType;
   triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
   motionAlarmEscalationThreshold?: tools.Duration;
   raisedAt?: tools.TimestampValueType;
-  detector?: Facilities.VO.MotionDetectorNameType;
+  detector?: VO.MotionDetectorNameType;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
 
   private constructor(
-    id: Facilities.VO.MotionAlarmIdType,
+    id: VO.MotionAlarmIdType,
     readonly deps: Dependencies,
   ) {
     this.id = id;
   }
 
   static build(
-    id: Facilities.VO.MotionAlarmIdType,
+    id: VO.MotionAlarmIdType,
     events: ReadonlyArray<MotionAlarmEventType>,
     deps: Dependencies,
   ): MotionAlarm {
@@ -53,22 +55,22 @@ export class MotionAlarm {
   }
 
   static raise(
-    motionAlarmId: Facilities.VO.MotionAlarmIdType,
-    facilityId: Facilities.VO.FacilityIdType,
-    locationId: Facilities.VO.LocationIdType,
+    motionAlarmId: VO.MotionAlarmIdType,
+    facilityId: VO.FacilityIdType,
+    locationId: VO.LocationIdType,
     ownerId: Auth.VO.UserIdType,
     triggers: [tools.ObjectKeyType, tools.ObjectKeyType],
-    similarity: Facilities.VO.MotionDetectionSimilarityType,
-    motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarityType,
+    similarity: VO.MotionDetectionSimilarityType,
+    motionAlarmSimilarityThreshold: VO.MotionDetectionSimilarityType,
     motionAlarmEscalationThreshold: tools.DurationMsType,
     raisedAt: tools.TimestampValueType,
-    detector: Facilities.VO.MotionDetectorNameType,
+    detector: VO.MotionDetectorNameType,
     deps: Dependencies,
   ) {
     const motionAlarm = new MotionAlarm(motionAlarmId, deps);
 
     const event = bg.event(
-      Facilities.Events.MotionAlarmRaisedEventV2,
+      Events.MotionAlarmRaisedEventV2,
       MotionAlarm.getStream(motionAlarmId),
       {
         detector,
@@ -91,8 +93,8 @@ export class MotionAlarm {
   }
 
   escalate(requesterId: Auth.VO.UserIdType) {
-    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
-    Facilities.Invariants.MotionAlarmCanBeEscalated.enforce({
+    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    Invariants.MotionAlarmCanBeEscalated.enforce({
       motionAlarmEscalationThreshold: this.motionAlarmEscalationThreshold!,
       status: this.status,
       raisedAt: this.raisedAt!,
@@ -100,7 +102,7 @@ export class MotionAlarm {
     });
 
     const event = bg.event(
-      Facilities.Events.MotionAlarmEscalatedEvent,
+      Events.MotionAlarmEscalatedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
@@ -116,11 +118,11 @@ export class MotionAlarm {
   }
 
   resolve(requesterId: Auth.VO.UserIdType) {
-    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
-    Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
+    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(
-      Facilities.Events.MotionAlarmResolvedEvent,
+      Events.MotionAlarmResolvedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
@@ -136,11 +138,11 @@ export class MotionAlarm {
   }
 
   dismiss(requesterId: Auth.VO.UserIdType) {
-    Facilities.Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
-    Facilities.Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
+    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(
-      Facilities.Events.MotionAlarmDismissedEvent,
+      Events.MotionAlarmDismissedEvent,
       MotionAlarm.getStream(this.id),
       // biome-ignore lint: lint/style/noNonNullAssertion
       {
@@ -170,9 +172,9 @@ export class MotionAlarm {
 
   private apply(event: MotionAlarmEventType): void {
     switch (event.name) {
-      case Facilities.Events.MOTION_ALARM_RAISED_EVENT: {
+      case Events.MOTION_ALARM_RAISED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = Facilities.VO.MotionAlarmStatusEnum.raised;
+        this.status = VO.MotionAlarmStatusEnum.raised;
         this.facilityId = event.payload.facilityId;
         this.locationId = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
@@ -183,27 +185,27 @@ export class MotionAlarm {
         break;
       }
 
-      case Facilities.Events.MOTION_ALARM_ESCALATED_EVENT: {
+      case Events.MOTION_ALARM_ESCALATED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = Facilities.VO.MotionAlarmStatusEnum.escalated;
+        this.status = VO.MotionAlarmStatusEnum.escalated;
         break;
       }
 
-      case Facilities.Events.MOTION_ALARM_RESOLVED_EVENT: {
+      case Events.MOTION_ALARM_RESOLVED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = Facilities.VO.MotionAlarmStatusEnum.resolved;
+        this.status = VO.MotionAlarmStatusEnum.resolved;
         break;
       }
 
-      case Facilities.Events.MOTION_ALARM_DISMISSED_EVENT: {
+      case Events.MOTION_ALARM_DISMISSED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.status = Facilities.VO.MotionAlarmStatusEnum.dismissed;
+        this.status = VO.MotionAlarmStatusEnum.dismissed;
         break;
       }
     }
   }
 
-  static getStream(id: Facilities.VO.MotionAlarmIdType) {
+  static getStream(id: VO.MotionAlarmIdType) {
     return `motion_alarm_${id}`;
   }
 }
