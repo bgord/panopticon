@@ -1,3 +1,4 @@
+// fallow-ignore-file circular-dependencies
 import { CSS, JS, META } from "@bgord/ui";
 import {
   createRootRouteWithContext,
@@ -37,7 +38,6 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
 export const homeRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
-  // fallow-ignore-file circular-dependencies
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
   loader: async ({ context }) => ({ facilities: await Facility.getList(context.request) }),
 });
