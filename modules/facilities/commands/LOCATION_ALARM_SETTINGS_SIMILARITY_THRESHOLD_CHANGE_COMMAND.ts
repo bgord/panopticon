@@ -2,7 +2,10 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import { FacilityId } from "../value-objects/facility-id";
+import { LocationAlarmSettingsId } from "../value-objects/location-alarm-settings-id";
+import { LocationId } from "../value-objects/location-id";
+import { MotionDetectionSimilarity } from "../value-objects/motion-detection-similarity";
 
 export const LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND =
   // Stryker disable next-line StringLiteral
@@ -13,11 +16,11 @@ export const LocationAlarmSettingsSimilarityThresholdChangeCommand = v.object({
   name: v.literal(LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND),
   revision: v.instance(tools.Revision),
   payload: v.object({
-    locationAlarmSettingsId: Facilities.VO.LocationAlarmSettingsId,
-    facilityId: Facilities.VO.FacilityId,
-    locationId: Facilities.VO.LocationId,
+    locationAlarmSettingsId: LocationAlarmSettingsId,
+    facilityId: FacilityId,
+    locationId: LocationId,
     requesterId: Auth.VO.UserId,
-    motionAlarmSimilarityThreshold: Facilities.VO.MotionDetectionSimilarity,
+    motionAlarmSimilarityThreshold: MotionDetectionSimilarity,
   }),
 });
 

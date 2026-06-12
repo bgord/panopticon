@@ -1,7 +1,8 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Facilities from "+facilities";
+import { FacilityId } from "../value-objects/facility-id";
+import { LocationId } from "../value-objects/location-id";
 
 // Stryker disable next-line StringLiteral
 export const LOCATION_FRAME_CAPTURE_COMMAND = "LOCATION_FRAME_CAPTURE_COMMAND";
@@ -11,8 +12,8 @@ export const LocationFrameCaptureCommand = v.object({
   name: v.literal(LOCATION_FRAME_CAPTURE_COMMAND),
   revision: v.instance(tools.Revision),
   payload: v.object({
-    facilityId: Facilities.VO.FacilityId,
-    locationId: Facilities.VO.LocationId,
+    facilityId: FacilityId,
+    locationId: LocationId,
     timestamp: tools.TimestampValue,
     ingestionKeyHash: bg.HashValue,
     absoluteFilePath: v.pipe(v.string(), v.minLength(1)),
