@@ -1,8 +1,10 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { Copy } from "iconoir-react";
 import { facilityRoute } from "../router";
-import * as Sections from "../sections";
+import { FacilityDelete } from "../sections/facility-delete";
+import { LocationRegister } from "../sections/location-register";
 
 export function Facility() {
   const { facilityLocations } = facilityRoute.useLoaderData();
@@ -43,10 +45,10 @@ export function Facility() {
         >
           New
         </button>
-        <Sections.FacilityDelete {...facilityLocations.facility} />
+        <FacilityDelete {...facilityLocations.facility} />
       </div>
 
-      {locationRegister.on && <Sections.LocationRegister {...facilityLocations.facility} />}
+      {locationRegister.on && <LocationRegister {...facilityLocations.facility} />}
 
       {facilityLocations.locations.length === 0 && <div data-color="neutral-500">No locations</div>}
 

@@ -1,7 +1,7 @@
 import * as bg from "@bgord/ui";
 import { NavArrowDown, NavArrowUp } from "iconoir-react";
 import type { MotionAlarmSnapshot } from "../../modules/facilities/value-objects/motion-alarm-snapshot";
-import * as Components from "../components";
+import { Frame } from "../components/frame";
 import { MotionAlarmDismiss } from "../sections/motion-alarm-dismiss";
 import { MotionAlarmResolve } from "../sections/motion-alarm-resolve";
 
@@ -54,8 +54,8 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
 
       {motionAlarm.on && (
         <div data-gap="3" data-stack="x">
-          <Components.Frame frame={props.triggerFirst} />
-          <Components.Frame frame={props.triggerSecond} />
+          <Frame frame={props.triggerFirst} />
+          <Frame frame={props.triggerSecond} />
         </div>
       )}
     </li>

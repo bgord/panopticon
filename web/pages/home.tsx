@@ -1,7 +1,8 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { homeRoute } from "../router";
-import * as Sections from "../sections";
+import { FacilityCreate } from "../sections/facility-create";
 
 export function Home() {
   const { facilities } = homeRoute.useLoaderData();
@@ -16,7 +17,7 @@ export function Home() {
         </button>
       </div>
 
-      {facilityCreate.on && <Sections.FacilityCreate />}
+      {facilityCreate.on && <FacilityCreate />}
 
       {facilities.length === 0 && <div data-color="neutral-500">No facilities created yet</div>}
 

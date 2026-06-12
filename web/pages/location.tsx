@@ -1,10 +1,17 @@
+// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Copy, NavArrowDown, NavArrowUp, VideoCamera } from "iconoir-react";
 import { useEffect } from "react";
-import * as Components from "../components";
+import { Frame } from "../components/frame";
 import { locationRoute } from "../router";
-import * as Sections from "../sections";
+import { LocationArm } from "../sections/location-arm";
+import { LocationChangeFrameCaptureIntervalMinutes } from "../sections/location-change-frame-capture-interval-minutes";
+import { LocationChangeFrameRetentionDurationDays } from "../sections/location-change-frame-retention-duration-days";
+import { LocationChangeMotionAlarmSensitivityThreshold } from "../sections/location-change-motion-alarm-sensitivity-threshold";
+import { LocationDelete } from "../sections/location-delete";
+import { LocationDisarm } from "../sections/location-disarm";
+import { MotionAlarm } from "../sections/motion-alarm";
 
 export function Location() {
   const router = useRouter();
@@ -86,13 +93,9 @@ export function Location() {
         )}
 
         <div data-gap="3" data-stack="x" data-wrap="nowrap">
-          {locationFrames.location.status === "disarmed" && (
-            <Sections.LocationArm {...locationFrames.location} />
-          )}
+          {locationFrames.location.status === "disarmed" && <LocationArm {...locationFrames.location} />}
 
-          {locationFrames.location.status === "armed" && (
-            <Sections.LocationDisarm {...locationFrames.location} />
-          )}
+          {locationFrames.location.status === "armed" && <LocationDisarm {...locationFrames.location} />}
 
           <button className="c-button" data-variant="with-icon" onClick={config.toggle} type="button">
             {config.off && <NavArrowDown height={20} width={20} />}
@@ -103,9 +106,9 @@ export function Location() {
 
       {config.on && (
         <div data-cross="end" data-gap="8" data-stack="x">
-          <Sections.LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
-          <Sections.LocationChangeFrameRetentionDurationDays {...locationFrames.location} />
-          <Sections.LocationDelete {...locationFrames.location} />
+          <LocationChangeFrameCaptureIntervalMinutes {...locationFrames.location} />
+          <LocationChangeFrameRetentionDurationDays {...locationFrames.location} />
+          <LocationDelete {...locationFrames.location} />
         </div>
       )}
 
@@ -126,14 +129,12 @@ export function Location() {
           </button>
         </div>
 
-        {motionAlarms.on && (
-          <Sections.LocationChangeMotionAlarmSensitivityThreshold {...locationFrames.settings} />
-        )}
+        {motionAlarms.on && <LocationChangeMotionAlarmSensitivityThreshold {...locationFrames.settings} />}
 
         {motionAlarms.on && (
           <ul data-gap="5" data-stack="y">
             {locationMotionAlarms.map((motionAlarm) => (
-              <Sections.MotionAlarm key={motionAlarm.id} {...motionAlarm} />
+              <MotionAlarm key={motionAlarm.id} {...motionAlarm} />
             ))}
           </ul>
         )}
@@ -152,7 +153,7 @@ export function Location() {
               {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
               {new Date(frame.capturedAt).toLocaleString()}
             </div>
-            <Components.Frame frame={frame.key} />
+            <Frame frame={frame.key} />
           </li>
         ))}
       </ul>
