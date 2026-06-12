@@ -337,7 +337,6 @@ infra/
 │       └── tmp
 ├── bootstrap.ts
 ├── db.ts
-├── depcruise.webpack.cjs
 ├── e2e
 │   └── home.spec.ts
 ├── env.ts
