@@ -1,5 +1,7 @@
 import type * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { Location } from "../aggregates/location";
+import { LocationsPerFacilityLimit } from "../invariants/locations-per-facility-limit";
 
 type Dependencies = {
   FacilityRepo: Facilities.Ports.FacilityRepositoryPort;
@@ -15,9 +17,9 @@ export const handleLocationRegisterCommand =
     facility.ensureOwnedBy(command.payload.creatorId);
 
     const count = await deps.GetLocationCountPerFacilityQuery.execute(facility.id);
-    Facilities.Invariants.LocationsPerFacilityLimit.enforce({ count });
+    LocationsPerFacilityLimit.enforce({ count });
 
-    const location = Facilities.Aggregates.Location.register(
+    const location = Location.register(
       command.payload.locationId,
       command.payload.locationName,
       command.payload.facilityId,

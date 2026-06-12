@@ -1,5 +1,7 @@
 import type * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { Facility } from "../aggregates/facility";
+import { FacilitiesPerUserLimit } from "../invariants/facilities-per-user-limit";
 
 type Dependencies = {
   repo: Facilities.Ports.FacilityRepositoryPort;
@@ -12,9 +14,9 @@ export const handleFacilityCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.FacilityCreateCommandType) => {
     const count = await deps.GetFacilityCountPerUserQuery.execute(command.payload.creatorId);
 
-    Facilities.Invariants.FacilitiesPerUserLimit.enforce({ count });
+    FacilitiesPerUserLimit.enforce({ count });
 
-    const facility = Facilities.Aggregates.Facility.create(
+    const facility = Facility.create(
       command.payload.facilityId,
       command.payload.facilityName,
       command.payload.creatorId,

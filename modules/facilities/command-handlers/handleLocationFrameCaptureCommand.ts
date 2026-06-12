@@ -1,7 +1,14 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { Location } from "../aggregates/location";
+import { FrameConstraints } from "../invariants/frame-constraints";
+import { LocationFrameCaptureAuthorization } from "../invariants/location-frame-capture-authorization";
+import { LocationFrameCaptureIntervalElapsed } from "../invariants/location-frame-capture-interval-elapsed";
+import { LocationIsArmed } from "../invariants/location-is-armed";
+import { FrameKeyFactory } from "../value-objects/frame-key";
+import { FrameSide } from "../value-objects/frame-side";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -21,13 +28,13 @@ export const handleLocationFrameCaptureCommand =
     try {
       command.revision.validate(location.revision.value);
 
-      Facilities.Invariants.LocationFrameCaptureAuthorization.enforce({
+      LocationFrameCaptureAuthorization.enforce({
         requestedIngestionKeyHash: command.payload.ingestionKeyHash,
         ingestionKeyHash: location.ingestionKeyHash,
       });
-      Facilities.Invariants.LocationIsArmed.enforce({ status: location.status });
-      Facilities.Invariants.LocationFrameCaptureIntervalElapsed.enforce({
-        tolerance: Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
+      LocationIsArmed.enforce({ status: location.status });
+      LocationFrameCaptureIntervalElapsed.enforce({
+        tolerance: Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
         timestamp: command.payload.timestamp,
         lastFrameCapturedAt: location.lastFrameCapturedAt,
         // biome-ignore lint: lint/style/noNonNullAssertion
@@ -40,19 +47,19 @@ export const handleLocationFrameCaptureCommand =
 
     const info = await deps.ImageInfo.inspect(temporary);
 
-    if (!Facilities.Invariants.FrameConstraints.passes(info)) {
+    if (!FrameConstraints.passes(info)) {
       await deps.TemporaryFile.cleanup(temporary.getFilename());
-      throw new Facilities.Invariants.FrameConstraints.error();
+      throw new FrameConstraints.error();
     }
 
     const final = await deps.ImageProcessor.process({
       strategy: "in_place",
       input: temporary,
       to: v.parse(tools.Extension, "webp"),
-      maxSide: Facilities.VO.FrameSide,
+      maxSide: FrameSide,
     });
 
-    const key = Facilities.VO.FrameKeyFactory.stable(
+    const key = FrameKeyFactory.stable(
       // biome-ignore lint: lint/style/noNonNullAssertion
       location.creatorId!,
       command.payload.facilityId,

@@ -1,5 +1,6 @@
 import type * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { LocationAlarmSettings } from "../aggregates/location-alarm-settings";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -9,7 +10,7 @@ type Dependencies = {
 
 export const handleLocationAlarmSettingsCreateCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.LocationAlarmSettingsCreateCommandType) => {
-    const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.create(
+    const locationAlarmSettings = LocationAlarmSettings.create(
       command.payload.locationAlarmSettingsId,
       command.payload.facilityId,
       command.payload.locationId,
