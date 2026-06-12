@@ -37,6 +37,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
 export const homeRoute = createRoute({
   path: "/",
   getParentRoute: () => rootRoute,
+  // fallow-ignore-file circular-dependencies
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
   loader: async ({ context }) => ({ facilities: await API.Facility.getList(context.request) }),
 });

@@ -2,7 +2,8 @@ import * as bg from "@bgord/ui";
 import { NavArrowDown, NavArrowUp } from "iconoir-react";
 import type { MotionAlarmSnapshot } from "../../modules/facilities/value-objects/motion-alarm-snapshot";
 import * as Components from "../components";
-import * as Sections from "../sections";
+import { MotionAlarmDismiss } from "../sections/motion-alarm-dismiss";
+import { MotionAlarmResolve } from "../sections/motion-alarm-resolve";
 
 export function MotionAlarm(props: MotionAlarmSnapshot) {
   const motionAlarm = bg.useToggle({
@@ -40,8 +41,8 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
 
         {["raised", "escalated"].includes(props.status) && (
           <div data-gap="3" data-stack="x">
-            <Sections.MotionAlarmResolve {...props} />
-            <Sections.MotionAlarmDismiss {...props} />
+            <MotionAlarmResolve {...props} />
+            <MotionAlarmDismiss {...props} />
           </div>
         )}
 
