@@ -1,6 +1,8 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import * as Aggregates from "+facilities/aggregates";
+import * as VO from "+facilities/value-objects";
 
 type Dependencies = { Clock: bg.ClockPort };
 
@@ -13,7 +15,7 @@ export class LocationConfiguration {
   private constructor(readonly value: LocationConfigurationType) {}
 
   static fromSnapshot(location: Facilities.VO.LocationSnapshot, deps: Dependencies): LocationConfiguration {
-    const accepting = location.status === Facilities.VO.LocationStatusEnum.armed;
+    const accepting = location.status === VO.LocationStatusEnum.armed;
 
     if (!accepting)
       return new LocationConfiguration({ revision: location.revision, nextFrameAcceptedAt: null });
@@ -21,7 +23,7 @@ export class LocationConfiguration {
     const nextFrameAcceptedAt = location.lastFrameCapturedAt
       ? tools.Timestamp.fromValue(location.lastFrameCapturedAt)
           .add(tools.Duration.Minutes(location.frameCaptureIntervalMinutes))
-          .subtract(Facilities.Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
+          .subtract(Aggregates.Location.FRAME_CAPTURE_INTERVAL_TOLERANCE)
       : deps.Clock.now();
 
     return new LocationConfiguration({

@@ -1,6 +1,9 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { LocationAlarmSettingsCreateCommand } from "../commands/LOCATION_ALARM_SETTINGS_CREATE_COMMAND";
+import { LOCATION_REGISTERED_EVENT } from "../events/LOCATION_REGISTERED_EVENT";
+import { LocationAlarmSettingsId } from "../value-objects/location-alarm-settings-id";
 
 type AcceptedEvent = Facilities.Events.LocationRegisteredEventType;
 type AcceptedCommand = Facilities.Commands.LocationAlarmSettingsCreateCommandType;
@@ -17,7 +20,7 @@ export class LocationAlarmSettingsCreator {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
-      Facilities.Events.LOCATION_REGISTERED_EVENT,
+      LOCATION_REGISTERED_EVENT,
       deps.EventHandler.handle(this.onLocationRegisteredEvent.bind(this)),
     );
   }
@@ -25,13 +28,10 @@ export class LocationAlarmSettingsCreator {
 
   async onLocationRegisteredEvent(event: Facilities.Events.LocationRegisteredEventType) {
     const command = bg.command(
-      Facilities.Commands.LocationAlarmSettingsCreateCommand,
+      LocationAlarmSettingsCreateCommand,
       {
         payload: {
-          locationAlarmSettingsId: v.parse(
-            Facilities.VO.LocationAlarmSettingsId,
-            this.deps.IdProvider.generate(),
-          ),
+          locationAlarmSettingsId: v.parse(LocationAlarmSettingsId, this.deps.IdProvider.generate()),
           facilityId: event.payload.facilityId,
           locationId: event.payload.locationId,
           ownerId: event.payload.creatorId,

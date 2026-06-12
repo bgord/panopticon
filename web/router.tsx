@@ -6,7 +6,7 @@ import {
   Router,
   redirect,
 } from "@tanstack/react-router";
-import * as API from "./api";
+import { Avatar, Facility, I18N, Session } from "./api";
 import { NotFound } from "./not-found";
 import { Shell } from "./shell";
 
@@ -21,9 +21,9 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
   component: Shell,
   staleTime: Number.POSITIVE_INFINITY,
   loader: async ({ context }) => {
-    const session = await API.Session.get(context.request);
-    const i18n = await API.I18N.get(context.request);
-    const avatarEtag = await API.Avatar.getEtag(context.request);
+    const session = await Session.get(context.request);
+    const i18n = await I18N.get(context.request);
+    const avatarEtag = await Avatar.getEtag(context.request);
 
     // @ts-expect-error
     if (!(session && i18n)) throw redirect({ to: "/public/login.html" });
@@ -39,7 +39,7 @@ export const homeRoute = createRoute({
   getParentRoute: () => rootRoute,
   // fallow-ignore-file circular-dependencies
   component: lazyRouteComponent(() => import("./pages/home"), "Home"),
-  loader: async ({ context }) => ({ facilities: await API.Facility.getList(context.request) }),
+  loader: async ({ context }) => ({ facilities: await Facility.getList(context.request) }),
 });
 
 export const facilityRoute = createRoute({
@@ -47,7 +47,7 @@ export const facilityRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/facility"), "Facility"),
   loader: async ({ context, params }) => ({
-    facilityLocations: await API.Facility.getLocationList(context.request, params),
+    facilityLocations: await Facility.getLocationList(context.request, params),
   }),
 });
 
@@ -56,8 +56,8 @@ export const locationRoute = createRoute({
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/location"), "Location"),
   loader: async ({ context, params }) => ({
-    locationFrames: await API.Facility.getLocationFrameList(context.request, params),
-    locationMotionAlarms: await API.Facility.getLocationMotionAlarmList(context.request, params),
+    locationFrames: await Facility.getLocationFrameList(context.request, params),
+    locationMotionAlarms: await Facility.getLocationMotionAlarmList(context.request, params),
   }),
 });
 

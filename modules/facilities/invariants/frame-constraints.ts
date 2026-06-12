@@ -1,5 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import { FrameMaxSide } from "../value-objects/frame-max-side";
+import { FrameMaxSize } from "../value-objects/frame-max-size";
+import { FrameMimeRegistry } from "../value-objects/frame-mime-registry";
 
 class FrameConstraintsError extends Error {
   constructor() {
@@ -12,10 +14,10 @@ type FrameConstraintsConfigType = bg.ImageInfoType;
 
 class FrameConstraintsFactory extends bg.Invariant<FrameConstraintsConfigType> {
   passes(config: FrameConstraintsConfigType) {
-    if (config.height > Facilities.VO.FrameMaxSide) return false;
-    if (config.width > Facilities.VO.FrameMaxSide) return false;
-    if (config.size.isGreaterThan(Facilities.VO.FrameMaxSize)) return false;
-    return Facilities.VO.FrameMimeRegistry.hasMime(config.mime);
+    if (config.height > FrameMaxSide) return false;
+    if (config.width > FrameMaxSide) return false;
+    if (config.size.isGreaterThan(FrameMaxSize)) return false;
+    return FrameMimeRegistry.hasMime(config.mime);
   }
 
   message = "frame.constraints";

@@ -1,6 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Facilities from "+facilities";
+import { MotionAlarmStatusEnum } from "../value-objects/motion-alarm-status";
 
 // Stryker disable all
 class MotionAlarmCanBeEscalatedError extends Error {
@@ -12,7 +12,7 @@ class MotionAlarmCanBeEscalatedError extends Error {
 // Stryker restore all
 
 type MotionAlarmCanBeEscalatedConfigType = {
-  status: Facilities.VO.MotionAlarmStatusEnum;
+  status: MotionAlarmStatusEnum;
   motionAlarmEscalationThreshold: tools.Duration;
   raisedAt: tools.TimestampValueType;
   now: tools.Timestamp;
@@ -20,7 +20,7 @@ type MotionAlarmCanBeEscalatedConfigType = {
 
 class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEscalatedConfigType> {
   passes(config: MotionAlarmCanBeEscalatedConfigType) {
-    if (config.status !== Facilities.VO.MotionAlarmStatusEnum.raised) return false;
+    if (config.status !== MotionAlarmStatusEnum.raised) return false;
     return config.now
       .difference(tools.Timestamp.fromValue(config.raisedAt))
       .isLongerThan(config.motionAlarmEscalationThreshold);

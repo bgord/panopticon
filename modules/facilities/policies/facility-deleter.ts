@@ -1,5 +1,7 @@
 import * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { LocationDeleteCommand } from "../commands/LOCATION_DELETE_COMMAND";
+import { FACILITY_DELETED_EVENT } from "../events/FACILITY_DELETED_EVENT";
 
 type AcceptedEvent = Facilities.Events.FacilityDeletedEventType;
 type AcceptedCommand = Facilities.Commands.LocationDeleteCommandType;
@@ -17,10 +19,7 @@ type Dependencies = {
 export class FacilityDeleter {
   // Stryker disable all
   constructor(private readonly deps: Dependencies) {
-    deps.EventBus.on(
-      Facilities.Events.FACILITY_DELETED_EVENT,
-      deps.EventHandler.handle(this.onFacilityDeleteEvent.bind(this)),
-    );
+    deps.EventBus.on(FACILITY_DELETED_EVENT, deps.EventHandler.handle(this.onFacilityDeleteEvent.bind(this)));
   }
   // Stryker restore all
 
@@ -31,7 +30,7 @@ export class FacilityDeleter {
       const location = await this.deps.repo.load(locationId);
 
       const command = bg.command(
-        Facilities.Commands.LocationDeleteCommand,
+        LocationDeleteCommand,
         {
           revision: location.revision,
           payload: {

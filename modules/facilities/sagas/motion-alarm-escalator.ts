@@ -1,7 +1,10 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { MotionAlarmEscalateCommand } from "../commands/MOTION_ALARM_ESCALATE_COMMAND";
+import { MOTION_ALARM_ESCALATED_EVENT } from "../events/MOTION_ALARM_ESCALATED_EVENT";
+import { MotionAlarmEscalationNotificationComposer } from "../services/motion-alarm-escalation-notification-composer";
 
 type AcceptedEvent =
   | bg.System.Events.HourHasPassedEventType
@@ -33,7 +36,7 @@ export class MotionAlarmEscalator {
       deps.EventHandler.handle(this.onHourHasPassedEvent.bind(this)),
     );
     deps.EventBus.on(
-      Facilities.Events.MOTION_ALARM_ESCALATED_EVENT,
+      MOTION_ALARM_ESCALATED_EVENT,
       deps.EventHandler.handle(this.onMotionAlarmEscalatedEvent.bind(this)),
     );
   }
@@ -45,7 +48,7 @@ export class MotionAlarmEscalator {
     for (const { id, ownerId, revision } of backlog) {
       try {
         const command = bg.command(
-          Facilities.Commands.MotionAlarmEscalateCommand,
+          MotionAlarmEscalateCommand,
           { revision: new tools.Revision(revision), payload: { motionAlarmId: id, ownerId } },
           this.deps,
         );
@@ -60,7 +63,7 @@ export class MotionAlarmEscalator {
 
     if (!contact?.address) return;
 
-    const composer = new Facilities.Services.MotionAlarmEscalationNotificationComposer();
+    const composer = new MotionAlarmEscalationNotificationComposer();
     const notification = composer.compose(
       event.payload.facilityId,
       event.payload.locationId,

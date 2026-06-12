@@ -1,7 +1,10 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { FacilityCreateCommand } from "../commands/FACILITY_CREATE_COMMAND";
+import { FacilityId } from "../value-objects/facility-id";
+import { FacilityName } from "../value-objects/facility-name";
 
 type AcceptedEvent = Auth.Events.AccountCreatedEventType;
 type AcceptedCommand = Facilities.Commands.FacilityCreateCommandType;
@@ -30,11 +33,11 @@ export class PlaygroundCreator {
 
   async onAccountCreatedEvent(event: Auth.Events.AccountCreatedEventType) {
     const command = bg.command(
-      Facilities.Commands.FacilityCreateCommand,
+      FacilityCreateCommand,
       {
         payload: {
-          facilityId: v.parse(Facilities.VO.FacilityId, this.deps.IdProvider.generate()),
-          facilityName: v.parse(Facilities.VO.FacilityName, this.config.playgroundFacilityName),
+          facilityId: v.parse(FacilityId, this.deps.IdProvider.generate()),
+          facilityName: v.parse(FacilityName, this.config.playgroundFacilityName),
           creatorId: event.payload.userId,
         },
       },

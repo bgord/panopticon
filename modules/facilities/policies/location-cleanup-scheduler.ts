@@ -1,6 +1,7 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { LocationFramesCleanupJobSchema } from "../jobs/LOCATION_FRAMES_CLEANUP_JOB";
 
 type AcceptedEvent = bg.System.Events.HourHasPassedEventType;
 type AcceptedJob = Facilities.Jobs.LocationFramesCleanupJobType;
@@ -29,7 +30,7 @@ export class LocationCleanupScheduler {
 
     for (const location of locations) {
       const job = bg.job(
-        Facilities.Jobs.LocationFramesCleanupJobSchema,
+        LocationFramesCleanupJobSchema,
         {
           locationId: location.id,
           cutoff: this.deps.Clock.now().subtract(tools.Duration.Days(location.frameRetentionDurationDays)).ms,

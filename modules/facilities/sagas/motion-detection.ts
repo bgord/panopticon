@@ -2,7 +2,13 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import type * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { LocationAlarmSettings } from "../aggregates/location-alarm-settings";
+import { MotionAlarmRaiseCommand } from "../commands/MOTION_ALARM_RAISE_COMMAND";
+import { LOCATION_FRAME_CAPTURED_EVENT } from "../events/LOCATION_FRAME_CAPTURED_EVENT";
+import { MOTION_ALARM_RAISED_EVENT } from "../events/MOTION_ALARM_RAISED_EVENT";
+import { MotionDetectionNotificationComposer } from "../services/motion-detection-notification-composer";
+import { MotionAlarmId } from "../value-objects/motion-alarm-id";
 
 type AcceptedEvent =
   | Facilities.Events.LocationFrameCapturedEventV2Type
@@ -33,11 +39,11 @@ export class MotionDetection {
     private readonly deps: Dependencies,
   ) {
     deps.EventBus.on(
-      Facilities.Events.LOCATION_FRAME_CAPTURED_EVENT,
+      LOCATION_FRAME_CAPTURED_EVENT,
       deps.EventHandler.handle(this.onLocationFrameCapturedEvent.bind(this)),
     );
     deps.EventBus.on(
-      Facilities.Events.MOTION_ALARM_RAISED_EVENT,
+      MOTION_ALARM_RAISED_EVENT,
       deps.EventHandler.handle(this.onMotionAlarmRaisedEvent.bind(this)),
     );
   }
@@ -49,8 +55,7 @@ export class MotionDetection {
 
     const cutoff = tools.Timestamp.fromValue(event.payload.timestamp).subtract(
       tools.Duration.Minutes(
-        event.payload.frameCaptureIntervalMinutes *
-          Facilities.Aggregates.LocationAlarmSettings.LOOKBACK_MULTIPLIER,
+        event.payload.frameCaptureIntervalMinutes * LocationAlarmSettings.LOOKBACK_MULTIPLIER,
       ),
     );
 
@@ -73,10 +78,10 @@ export class MotionDetection {
     if (!motion.detected) return;
 
     const command = bg.command(
-      Facilities.Commands.MotionAlarmRaiseCommand,
+      MotionAlarmRaiseCommand,
       {
         payload: {
-          motionAlarmId: v.parse(Facilities.VO.MotionAlarmId, this.deps.IdProvider.generate()),
+          motionAlarmId: v.parse(MotionAlarmId, this.deps.IdProvider.generate()),
           facilityId: event.payload.facilityId,
           locationId: event.payload.locationId,
           ownerId,
@@ -98,7 +103,7 @@ export class MotionDetection {
 
     if (!contact?.address) return;
 
-    const notification = new Facilities.Services.MotionDetectionNotificationComposer().compose(
+    const notification = new MotionDetectionNotificationComposer().compose(
       event.payload.facilityId,
       event.payload.locationId,
     );

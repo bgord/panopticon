@@ -1,5 +1,5 @@
 import * as bg from "@bgord/bun";
-import * as Facilities from "+facilities";
+import { MotionAlarmStatusEnum } from "../value-objects/motion-alarm-status";
 
 // Stryker disable all
 class MotionAlarmIsActionableError extends Error {
@@ -10,14 +10,11 @@ class MotionAlarmIsActionableError extends Error {
 }
 // Stryker restore all
 
-type MotionAlarmIsActionableConfigType = { status: Facilities.VO.MotionAlarmStatusEnum };
+type MotionAlarmIsActionableConfigType = { status: MotionAlarmStatusEnum };
 
 class MotionAlarmIsActionableFactory extends bg.Invariant<MotionAlarmIsActionableConfigType> {
   passes(config: MotionAlarmIsActionableConfigType) {
-    return [
-      Facilities.VO.MotionAlarmStatusEnum.raised,
-      Facilities.VO.MotionAlarmStatusEnum.escalated,
-    ].includes(config.status);
+    return [MotionAlarmStatusEnum.raised, MotionAlarmStatusEnum.escalated].includes(config.status);
   }
 
   // Stryker disable next-line StringLiteral

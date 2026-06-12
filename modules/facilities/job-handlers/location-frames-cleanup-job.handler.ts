@@ -1,6 +1,8 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
+import { Location } from "../aggregates/location";
+import { LocationFramesPurgedEvent } from "../events/LOCATION_FRAMES_PURGED_EVENT";
 
 type Config = {
   limit: tools.IntegerPositiveType;
@@ -40,8 +42,8 @@ export const LocationFramesCleanupJobHandler =
     if (!deleted.length) return;
 
     const event = bg.event(
-      Facilities.Events.LocationFramesPurgedEvent,
-      Facilities.Aggregates.Location.getStream(job.payload.locationId),
+      LocationFramesPurgedEvent,
+      Location.getStream(job.payload.locationId),
       { keys: deleted, ...job.payload },
       deps,
     );

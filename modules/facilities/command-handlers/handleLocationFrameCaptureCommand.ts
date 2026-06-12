@@ -1,12 +1,13 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import type * as Facilities from "+facilities";
 import { Location } from "../aggregates/location";
+import type { LocationFrameCaptureCommandType } from "../commands/LOCATION_FRAME_CAPTURE_COMMAND";
 import { FrameConstraints } from "../invariants/frame-constraints";
 import { LocationFrameCaptureAuthorization } from "../invariants/location-frame-capture-authorization";
 import { LocationFrameCaptureIntervalElapsed } from "../invariants/location-frame-capture-interval-elapsed";
 import { LocationIsArmed } from "../invariants/location-is-armed";
+import type { LocationRepositoryPort } from "../ports/location-repository";
 import { FrameKeyFactory } from "../value-objects/frame-key";
 import { FrameSide } from "../value-objects/frame-side";
 
@@ -17,11 +18,11 @@ type Dependencies = {
   ImageProcessor: bg.ImageProcessorPort;
   TemporaryFile: bg.TemporaryFilePort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
-  LocationRepo: Facilities.Ports.LocationRepositoryPort;
+  LocationRepo: LocationRepositoryPort;
 };
 
 export const handleLocationFrameCaptureCommand =
-  (deps: Dependencies) => async (command: Facilities.Commands.LocationFrameCaptureCommandType) => {
+  (deps: Dependencies) => async (command: LocationFrameCaptureCommandType) => {
     const location = await deps.LocationRepo.load(command.payload.locationId);
     const temporary = tools.FilePathAbsolute.fromString(command.payload.absoluteFilePath);
 
