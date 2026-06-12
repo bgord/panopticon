@@ -1,7 +1,8 @@
 import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import * as Facilities from "+facilities";
+import { FacilityId } from "../value-objects/facility-id";
+import { FacilityName } from "../value-objects/facility-name";
 
 // Stryker disable next-line StringLiteral
 export const FACILITY_CREATE_COMMAND = "FACILITY_CREATE_COMMAND";
@@ -9,11 +10,7 @@ export const FACILITY_CREATE_COMMAND = "FACILITY_CREATE_COMMAND";
 export const FacilityCreateCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(FACILITY_CREATE_COMMAND),
-  payload: v.object({
-    facilityId: Facilities.VO.FacilityId,
-    facilityName: Facilities.VO.FacilityName,
-    creatorId: Auth.VO.UserId,
-  }),
+  payload: v.object({ facilityId: FacilityId, facilityName: FacilityName, creatorId: Auth.VO.UserId }),
 });
 
 export type FacilityCreateCommandType = v.InferOutput<typeof FacilityCreateCommand>;
