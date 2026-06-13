@@ -19,7 +19,7 @@
     "@types/js-cookie": "3.0.6",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "@typescript/native-preview": "7.0.0-dev.20260606.1",
+    "@typescript/native-preview": "7.0.0-dev.20260609.1",
     "@vitejs/plugin-react": "6.0.2",
     "cspell": "10.0.1",
     "drizzle-kit": "0.31.10",
@@ -36,12 +36,12 @@
     "vite": "8.0.16"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "1.6.15",
+    "@better-auth/drizzle-adapter": "1.6.16",
     "@bgord/bun": "1.19.5",
     "@bgord/design": "1.6.16",
     "@bgord/ui": "0.8.39",
     "@tanstack/react-router": "1.170.15",
-    "better-auth": "1.6.15",
+    "better-auth": "1.6.16",
     "better-sqlite3": "12.10.0",
     "drizzle-orm": "0.45.2",
     "iconoir-react": "7.11.0",
