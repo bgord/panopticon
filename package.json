@@ -10,7 +10,7 @@
   "author": "Bartosz Gordon",
   "license": "ISC",
   "devDependencies": {
-    "@biomejs/biome": "2.4.16",
+    "@biomejs/biome": "2.5.0",
     "@fullhuman/postcss-purgecss": "8.0.0",
     "@playwright/test": "1.60.0",
     "@stryker-mutator/core": "9.6.1",
@@ -19,7 +19,7 @@
     "@types/js-cookie": "3.0.6",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
-    "@typescript/native-preview": "7.0.0-dev.20260609.1",
+    "@typescript/native-preview": "7.0.0-dev.20260612.1",
     "@vitejs/plugin-react": "6.0.2",
     "cspell": "10.0.1",
     "drizzle-kit": "0.31.10",
@@ -36,16 +36,16 @@
     "vite": "8.0.16"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "1.6.16",
+    "@better-auth/drizzle-adapter": "1.6.17",
     "@bgord/bun": "1.19.5",
     "@bgord/design": "1.6.16",
     "@bgord/ui": "0.8.39",
     "@tanstack/react-router": "1.170.15",
-    "better-auth": "1.6.16",
+    "better-auth": "1.6.17",
     "better-sqlite3": "12.10.0",
     "drizzle-orm": "0.45.2",
     "iconoir-react": "7.11.0",
-    "nodemailer": "8.0.10",
+    "nodemailer": "8.0.11",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   }
