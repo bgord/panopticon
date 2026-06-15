@@ -60,8 +60,7 @@ export const locationRoute = createRoute({
   }),
 });
 
-/** @public */
-export const profileRoute = createRoute({
+const profileRoute = createRoute({
   path: "/profile",
   getParentRoute: () => rootRoute,
   component: lazyRouteComponent(() => import("./pages/profile"), "Profile"),
