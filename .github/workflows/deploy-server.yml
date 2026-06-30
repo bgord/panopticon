@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-26.04
     env:
       GITLEAKS_VERSION: 8.30.0
+      SKIP_CHECKS: ${{ github.event_name == 'workflow_dispatch' && inputs.fasttrack }}
     steps:
       - name: Clone repositories
         uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0
@@ -38,25 +39,25 @@ jobs:
       - name: Create .env.test file
         env:
           ENV_TEST: ${{ secrets.ENV_TEST }}
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         run: echo "${ENV_TEST}" > .env.test
 
       - name: Read Playwright version
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         id: pw
         run: |
           VERSION=$(jq -r '.devDependencies["@playwright/test"] // "unknown"' package.json)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Cache Playwright browsers
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: ~/.cache/ms-playwright
           key: ms-pw-${{ runner.os }}-${{ steps.pw.outputs.version }}
 
       - name: Cache TS buildinfo
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -66,21 +67,21 @@ jobs:
             tsbuildinfo-${{ runner.os }}-
 
       - name: Read ShellCheck wrapper version
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         id: sc
         run: |
           VERSION=$(jq -r '.devDependencies.shellcheck // "unknown"' package.json)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Cache ShellCheck
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/shellcheck/bin
           key: shellcheck-${{ runner.os }}-${{ steps.sc.outputs.version }}
 
       - name: Cache Gitleaks
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         id: gl-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
@@ -88,18 +89,58 @@ jobs:
           key: gitleaks-${{ runner.os }}-${{ env.GITLEAKS_VERSION }}
 
       - name: Install Gitleaks
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) && steps.gl-cache.outputs.cache-hit != 'true' }}
+        if: ${{ env.SKIP_CHECKS != 'true' && steps.gl-cache.outputs.cache-hit != 'true' }}
         run: |
           mkdir -p /home/runner/.local/bin
           curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" | tar -xz -C /home/runner/.local/bin gitleaks
 
       - name: Add Gitleaks to PATH
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         run: echo "/home/runner/.local/bin" >> $GITHUB_PATH
 
-      - name: Run build verify
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
-        run: ./bgord-scripts/build-verify.sh
+      - parallel:
+          - name: Typecheck
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/typecheck.sh
+          - name: E2E run
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/e2e-run.sh
+          - name: Check dead code
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-dead-code.sh
+          - name: Test
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/test.sh
+          - name: Check boundaries
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-boundaries.sh
+          - name: Check engines
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-engines.sh
+          - name: Check deps audit
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-deps-audit.sh
+          - name: Check lockfile
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-lockfile.sh
+          - name: Check shell
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-shell.sh
+          - name: Check code
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-code.sh
+          - name: Check secrets
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-secrets.sh
+          - name: Check drift
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-drift.sh
+          - name: Check deps pin
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-deps-pin.sh
+          - name: Check deps ensure
+            if: ${{ env.SKIP_CHECKS != 'true' }}
+            run: ./bgord-scripts/check-deps-ensure.sh
 
       - name: Build app
         run: ./scripts/server-build-production.sh
@@ -112,7 +153,7 @@ jobs:
       - name: Inspect app size
         env:
           PROJECT_NAME: ${{ secrets.PROJECT_NAME }}
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.fasttrack) }}
+        if: ${{ env.SKIP_CHECKS != 'true' }}
         run: ./bgord-scripts/server-inspect-production.sh "${PROJECT_NAME}"
 
       - name: Configure SSH
@@ -132,11 +173,6 @@ jobs:
           SSH_KEY: ${{ secrets.PRIVATE_KEY }}
           SSH_HOST: ${{ secrets.HOSTNAME }}
 
-      - name: Clean public
-        env:
-          PROJECT_NAME: ${{ secrets.PROJECT_NAME }}
-        run: ssh production "cd /var/www/${PROJECT_NAME} && rm -rf public/"
-
       - name: Sync source code
         env:
           PROJECT_NAME: ${{ secrets.PROJECT_NAME }}
@@ -146,3 +182,8 @@ jobs:
         env:
           PROJECT_NAME: ${{ secrets.PROJECT_NAME }}
         run: ssh production sudo systemctl restart "${PROJECT_NAME}.service"
+
+      - name: Clean stale public assets
+        env:
+          PROJECT_NAME: ${{ secrets.PROJECT_NAME }}
+        run: rsync -azP --delete output/public/ "production:/var/www/${PROJECT_NAME}/public/"
