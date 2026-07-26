@@ -7,7 +7,7 @@ import * as mocks from "./mocks";
 
 const url = `/api/facilities/${mocks.facilityId}/locations`;
 
-describe(`GET ${url}`, async () => {
+describe("GET /api/facilities/:facilityId/locations", async () => {
   const di = await bootstrap();
   const server = createServer(di);
 

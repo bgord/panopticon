@@ -10,7 +10,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/facilities/motion-alarms/${mocks.motionAlarmId}/resolve`;
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/facilities/motion-alarms/:motionAlarmId/resolve", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

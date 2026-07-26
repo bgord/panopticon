@@ -10,7 +10,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/delete`;
 
-describe(`DELETE ${url}`, async () => {
+describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

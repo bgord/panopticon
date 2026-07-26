@@ -12,7 +12,7 @@ const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/f
 
 const body = JSON.stringify({ frameCaptureIntervalMinutes: mocks.anotherFrameCaptureIntervalMinutes });
 
-describe(`PATCH ${url}`, async () => {
+describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-capture-interval-change", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

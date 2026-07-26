@@ -5,7 +5,7 @@ import * as mocks from "./mocks";
 
 const url = `/api/digest?key=${encodeURIComponent(mocks.frameObjectKey)}`;
 
-describe(`GET ${url}`, async () => {
+describe("GET /api/digest", async () => {
   const di = await bootstrap();
   const server = createServer(di);
 

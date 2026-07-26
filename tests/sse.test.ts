@@ -7,7 +7,7 @@ import * as mocks from "./mocks";
 
 const url = `/api/sse/${mocks.locationId}`;
 
-describe(`GET ${url}`, async () => {
+describe("GET /api/sse/:locationId", async () => {
   const di = await bootstrap();
   registerSseHandlers(di);
   const server = createServer(di);

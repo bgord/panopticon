@@ -28,7 +28,7 @@ const inspection = {
   size: tools.Size.fromKb(100),
 };
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-capture", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);

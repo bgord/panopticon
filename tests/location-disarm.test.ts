@@ -10,7 +10,7 @@ import * as testcases from "./testcases";
 
 const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/disarm`;
 
-describe(`POST ${url}`, async () => {
+describe("POST /api/facilities/:facilityId/locations/:locationId/disarm", async () => {
   const di = await bootstrap();
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
