@@ -23,7 +23,7 @@ describe(`GET ${url}`, async () => {
 
     const response = await server.request(
       `/api/history/${"a".repeat(129)}/list`,
-      { method: "GET", headers: mocks.revisionHeaders() },
+      { method: "GET" },
       mocks.ip,
     );
     const json = await response.json();
@@ -37,7 +37,7 @@ describe(`GET ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Adapters.History.HistoryReader, "read").mockResolvedValue([mocks.historyItem]));
 
-    const response = await server.request(url, { method: "GET", headers: mocks.revisionHeaders() }, mocks.ip);
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
@@ -49,7 +49,7 @@ describe(`GET ${url}`, async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Adapters.History.HistoryReader, "read").mockResolvedValue([]));
 
-    const response = await server.request(url, { method: "GET", headers: mocks.revisionHeaders() }, mocks.ip);
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
