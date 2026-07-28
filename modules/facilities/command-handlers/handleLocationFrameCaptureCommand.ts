@@ -14,6 +14,7 @@ import { FrameSide } from "../value-objects/frame-side";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   ImageInfo: bg.ImageInfoPort;
   ImageProcessor: bg.ImageProcessorPort;
   TemporaryFile: bg.TemporaryFilePort;

@@ -6,6 +6,7 @@ type Config = { snapshot: tools.IntegerPositiveType };
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Facilities.Aggregates.LocationEventType>;
 };
 

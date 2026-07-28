@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("MotionAlarm", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], deps);
 
     expect(motionAlarm.pullEvents()).toEqual([]);
   });
@@ -29,7 +30,7 @@ describe("MotionAlarm", async () => {
         Facilities.Aggregates.LocationAlarmSettings.DEFAULT_MOTION_ALARM_ESCALATION_THRESHOLD.ms,
         mocks.motionAlarmRaisedAt.ms,
         mocks.detector,
-        di.Adapters.System,
+        deps,
       );
 
       expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmRaisedEvent]);
@@ -37,7 +38,7 @@ describe("MotionAlarm", async () => {
   });
 
   test("escalate - MotionAlarmBelongsToRequester - draft", async () => {
-    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], deps);
 
     expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
       Facilities.Invariants.MotionAlarmBelongsToRequester.error,
@@ -48,7 +49,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.resolve(mocks.anotherUserId)).toThrow(
@@ -60,7 +61,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
@@ -72,7 +73,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmDismissedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
@@ -84,7 +85,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedNowEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.escalate(mocks.userId)).toThrow(
@@ -96,7 +97,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.escalate(mocks.userId));
@@ -105,7 +106,7 @@ describe("MotionAlarm", async () => {
   });
 
   test("resolve - MotionAlarmIsActionable - draft", async () => {
-    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], deps);
 
     expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
       Facilities.Invariants.MotionAlarmBelongsToRequester.error,
@@ -116,7 +117,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.resolve(mocks.anotherUserId)).toThrow(
@@ -128,7 +129,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
@@ -140,7 +141,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmDismissedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.resolve(mocks.userId)).toThrow(
@@ -152,7 +153,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
@@ -165,7 +166,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmEscalatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
@@ -175,7 +176,7 @@ describe("MotionAlarm", async () => {
   });
 
   test("dismiss - MotionAlarmIsActionable - draft", async () => {
-    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], di.Adapters.System);
+    const motionAlarm = Facilities.Aggregates.MotionAlarm.build(mocks.motionAlarmId, [], deps);
 
     expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
       Facilities.Invariants.MotionAlarmBelongsToRequester.error,
@@ -186,7 +187,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.dismiss(mocks.anotherUserId)).toThrow(
@@ -198,7 +199,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmResolvedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
@@ -210,7 +211,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmDismissedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => motionAlarm.dismiss(mocks.userId)).toThrow(
@@ -222,7 +223,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.dismiss(mocks.userId));
@@ -234,7 +235,7 @@ describe("MotionAlarm", async () => {
     const motionAlarm = Facilities.Aggregates.MotionAlarm.build(
       mocks.motionAlarmId,
       [mocks.GenericMotionAlarmRaisedEvent, mocks.GenericMotionAlarmEscalatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.dismiss(mocks.userId));

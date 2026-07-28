@@ -7,12 +7,13 @@ import * as mocks from "./mocks";
 
 describe("LocationAlarmSettings", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [],
-      di.Adapters.System,
+      deps,
     );
 
     expect(locationAlarmSettings.pullEvents()).toEqual([]);
@@ -27,7 +28,7 @@ describe("LocationAlarmSettings", async () => {
         mocks.facilityId,
         mocks.locationId,
         mocks.userId,
-        di.Adapters.System,
+        deps,
       );
 
       expect(locationAlarmSettings.pullEvents()).toEqual([mocks.GenericLocationAlarmSettingsCreatedEvent]);
@@ -38,7 +39,7 @@ describe("LocationAlarmSettings", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [mocks.GenericLocationAlarmSettingsCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() =>
@@ -53,7 +54,7 @@ describe("LocationAlarmSettings", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() =>
@@ -68,7 +69,7 @@ describe("LocationAlarmSettings", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [mocks.GenericLocationAlarmSettingsCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() =>
@@ -83,7 +84,7 @@ describe("LocationAlarmSettings", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [mocks.GenericLocationAlarmSettingsCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>
@@ -105,7 +106,7 @@ describe("LocationAlarmSettings", async () => {
     const locationAlarmSettings = Facilities.Aggregates.LocationAlarmSettings.build(
       mocks.locationAlarmSettingsId,
       [mocks.GenericLocationAlarmSettingsCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () =>

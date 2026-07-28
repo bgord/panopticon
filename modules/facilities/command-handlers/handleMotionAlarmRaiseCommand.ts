@@ -6,6 +6,7 @@ import { LocationMotionAlarmPresent } from "../invariants/location-motion-alarm-
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   LocationHasActiveMotionAlarmQuery: Facilities.Queries.LocationHasActiveMotionAlarm;
   repo: Facilities.Ports.MotionAlarmRepositoryPort;
 };

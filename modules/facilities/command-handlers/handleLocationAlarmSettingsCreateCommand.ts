@@ -5,6 +5,7 @@ import { LocationAlarmSettings } from "../aggregates/location-alarm-settings";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   repo: Facilities.Ports.LocationAlarmSettingsRepositoryPort;
 };
 

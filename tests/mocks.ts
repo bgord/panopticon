@@ -12,6 +12,8 @@ import type * as Preferences from "+preferences";
 // IDs
 export const correlationId = "00000000-0000-0000-0000-000000000000";
 
+export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
+
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
 export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
@@ -119,6 +121,7 @@ export const GenericFacilityCreatedEvent = {
   createdAt: T0.ms,
   stream: `facility_${facilityId}`,
   version: 1,
+  commit,
   name: "FACILITY_CREATED_EVENT",
   payload: { facilityId, facilityName, creatorId: userId },
 } satisfies Facilities.Events.FacilityCreatedEventType;
@@ -129,6 +132,7 @@ export const GenericFacilityDeletedEvent = {
   createdAt: T0.ms,
   stream: `facility_${facilityId}`,
   version: 1,
+  commit,
   name: "FACILITY_DELETED_EVENT",
   payload: { facilityId, requesterId: userId },
 } satisfies Facilities.Events.FacilityDeletedEventType;
@@ -139,6 +143,7 @@ export const GenericLocationRegisteredEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_REGISTERED_EVENT",
   payload: { locationId, locationName, facilityId, ingestionKeyHash, creatorId: userId },
 } satisfies Facilities.Events.LocationRegisteredEventType;
@@ -149,6 +154,7 @@ export const GenericAnotherLocationRegisteredEvent = {
   createdAt: T0.ms,
   stream: `location_${anotherLocationId}`,
   version: 1,
+  commit,
   name: "LOCATION_REGISTERED_EVENT",
   payload: {
     locationId: anotherLocationId,
@@ -165,6 +171,7 @@ export const GenericLocationDeletedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_DELETED_EVENT",
   payload: { locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDeletedEventType;
@@ -175,6 +182,7 @@ export const GenericAnotherLocationDeletedEvent = {
   createdAt: T0.ms,
   stream: `location_${anotherLocationId}`,
   version: 1,
+  commit,
   name: "LOCATION_DELETED_EVENT",
   payload: { locationId: anotherLocationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDeletedEventType;
@@ -185,6 +193,7 @@ export const GenericLocationFrameCaptureIntervalChangedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT",
   payload: {
     frameCaptureIntervalMinutes: anotherFrameCaptureIntervalMinutes,
@@ -199,6 +208,7 @@ export const GenericLocationFrameRetentionDurationChangedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT",
   payload: { frameRetentionDurationDays: anotherFrameRetentionDurationDays, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationFrameRetentionDurationChangedEventType;
@@ -209,6 +219,7 @@ export const GenericLocationFrameCapturedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 2,
+  commit,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
   payload: {
     facilityId,
@@ -226,6 +237,7 @@ export const GenericLocationFrameCapturedSecondEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 2,
+  commit,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
   payload: {
     facilityId,
@@ -243,6 +255,7 @@ export const GenericLocationFrameCapturedSecondWithinToleranceEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 2,
+  commit,
   name: "LOCATION_FRAME_CAPTURED_EVENT",
   payload: {
     facilityId,
@@ -260,6 +273,7 @@ export const GenericLocationArmedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_ARMED_EVENT",
   payload: { facilityId, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationArmedEventType;
@@ -270,6 +284,7 @@ export const GenericLocationDisarmedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_DISARMED_EVENT",
   payload: { facilityId, locationId, requesterId: userId },
 } satisfies Facilities.Events.LocationDisarmedEventType;
@@ -280,6 +295,7 @@ export const GenericLocationFramesPurgedEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_FRAMES_PURGED_EVENT",
   payload: {
     locationId,
@@ -294,6 +310,7 @@ export const GenericLocationFramesPurgedTwoLocationsEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_FRAMES_PURGED_EVENT",
   payload: {
     locationId,
@@ -308,6 +325,7 @@ export const GenericMotionAlarmRaisedEvent = {
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
   version: 2,
+  commit,
   name: "MOTION_ALARM_RAISED_EVENT",
   payload: {
     motionAlarmId,
@@ -330,6 +348,7 @@ export const GenericMotionAlarmRaisedNowEvent = {
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
   version: 2,
+  commit,
   name: "MOTION_ALARM_RAISED_EVENT",
   payload: {
     motionAlarmId,
@@ -352,6 +371,7 @@ export const GenericMotionAlarmEscalatedEvent = {
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
+  commit,
   name: "MOTION_ALARM_ESCALATED_EVENT",
   payload: {
     facilityId,
@@ -367,6 +387,7 @@ export const GenericMotionAlarmResolvedEvent = {
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
+  commit,
   name: "MOTION_ALARM_RESOLVED_EVENT",
   payload: {
     facilityId,
@@ -382,6 +403,7 @@ export const GenericMotionAlarmDismissedEvent = {
   createdAt: T0.ms,
   stream: `motion_alarm_${motionAlarmId}`,
   version: 1,
+  commit,
   name: "MOTION_ALARM_DISMISSED_EVENT",
   payload: {
     facilityId,
@@ -397,6 +419,7 @@ export const GenericLocationAlarmSettingsCreatedEvent = {
   createdAt: T0.ms,
   stream: `location_alarm_settings_${locationAlarmSettingsId}`,
   version: 1,
+  commit,
   name: "LOCATION_ALARM_SETTINGS_CREATED_EVENT",
   payload: {
     locationAlarmSettingsId,
@@ -416,6 +439,7 @@ export const GenericLocationAlarmSettingsSimilarityThresholdChangedEvent = {
   createdAt: T0.ms,
   stream: `location_alarm_settings_${locationAlarmSettingsId}`,
   version: 1,
+  commit,
   name: "LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT",
   payload: {
     locationAlarmSettingsId,
@@ -432,6 +456,7 @@ export const GenericLocationSnapshotEvent = {
   createdAt: T0.ms,
   stream: `location_${locationId}`,
   version: 1,
+  commit,
   name: "LOCATION_SNAPSHOT_EVENT",
   revision: 3,
   payload: {
@@ -454,6 +479,7 @@ export const GenericHourHasPassedEvent = {
   createdAt: T0.ms,
   stream: "passage_of_time",
   version: 1,
+  commit,
   name: "HOUR_HAS_PASSED_EVENT",
   payload: { timestamp: hourHasPassedTimestamp.ms },
 } satisfies bg.System.Events.HourHasPassedEventType;
@@ -464,6 +490,7 @@ export const GenericAccountCreatedEvent = {
   createdAt: T0.ms,
   stream: `account_${userId}`,
   version: 1,
+  commit,
   name: "ACCOUNT_CREATED_EVENT",
   payload: { userId, timestamp: T0.ms },
 } satisfies Auth.Events.AccountCreatedEventType;
@@ -474,6 +501,7 @@ export const GenericUserLanguageSetEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "USER_LANGUAGE_SET_EVENT",
   payload: { userId, language: languages.supported.en },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
@@ -484,6 +512,7 @@ export const GenericUserLanguageSetPLEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "USER_LANGUAGE_SET_EVENT",
   payload: { userId, language: languages.supported.pl },
 } satisfies bg.Preferences.Events.UserLanguageSetEventType;
@@ -494,6 +523,7 @@ export const GenericProfileAvatarUpdatedEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "PROFILE_AVATAR_UPDATED_EVENT",
   payload: { userId, key: profileAvatarObjectKey, etag: etag.get() },
 } satisfies Preferences.Events.ProfileAvatarUpdatedEventType;
@@ -504,6 +534,7 @@ export const GenericProfileAvatarRemovedEvent = {
   createdAt: T0.ms,
   stream: `preferences_${userId}`,
   version: 1,
+  commit,
   name: "PROFILE_AVATAR_REMOVED_EVENT",
   payload: { userId },
 } satisfies Preferences.Events.ProfileAvatarRemovedEventType;

@@ -16,7 +16,11 @@ export type LocationEventType =
   | Events.LocationDisarmedEventType
   | Events.LocationSnapshotEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Location {
   // Stryker disable all

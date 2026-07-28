@@ -7,6 +7,7 @@ type Dependencies = {
   repo: Facilities.Ports.FacilityRepositoryPort;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   GetFacilityCountPerUserQuery: Facilities.Queries.GetFacilityCountPerUser;
 };
 

@@ -7,6 +7,7 @@ type Dependencies = {
   EventStore: bg.EventStorePort<Facilities.Events.LocationFramesPurgedEventType>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
   Mailer: bg.MailerPort;

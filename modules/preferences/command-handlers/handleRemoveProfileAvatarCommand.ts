@@ -7,6 +7,7 @@ type Dependencies = {
   EventStore: bg.EventStorePort<Preferences.Events.ProfileAvatarRemovedEventType>;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   RemoteFileStorage: bg.RemoteFileStoragePort;
 };
 

@@ -4,6 +4,7 @@ import * as Facilities from "+facilities";
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   EventStore: bg.EventStorePort<Facilities.Aggregates.MotionAlarmEventType>;
 };
 

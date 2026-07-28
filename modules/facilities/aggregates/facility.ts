@@ -7,7 +7,11 @@ import * as VO from "+facilities/value-objects";
 
 export type FacilityEventType = Events.FacilityCreatedEventType | Events.FacilityDeletedEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class Facility {
   // Stryker disable all

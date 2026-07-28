@@ -7,9 +7,10 @@ import * as mocks from "./mocks";
 
 describe("Facility", async () => {
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   test("build new aggregate", () => {
-    const facility = Facilities.Aggregates.Facility.build(mocks.facilityId, [], di.Adapters.System);
+    const facility = Facilities.Aggregates.Facility.build(mocks.facilityId, [], deps);
 
     expect(facility.pullEvents()).toEqual([]);
   });
@@ -22,7 +23,7 @@ describe("Facility", async () => {
         mocks.facilityId,
         mocks.facilityName,
         mocks.userId,
-        di.Adapters.System,
+        deps,
       );
 
       expect(facility.pullEvents()).toEqual([mocks.GenericFacilityCreatedEvent]);
@@ -33,7 +34,7 @@ describe("Facility", async () => {
     const facility = Facilities.Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => facility.delete(mocks.userId));
@@ -45,7 +46,7 @@ describe("Facility", async () => {
     const facility = Facilities.Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => facility.delete(mocks.anotherUserId)).toThrow(
@@ -57,7 +58,7 @@ describe("Facility", async () => {
     const facility = Facilities.Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => facility.delete(mocks.userId)).toThrow(Facilities.Invariants.FacilityIsActive.error);
@@ -67,7 +68,7 @@ describe("Facility", async () => {
     const facility = Facilities.Aggregates.Facility.build(
       mocks.facilityId,
       [mocks.GenericFacilityCreatedEvent],
-      di.Adapters.System,
+      deps,
     );
 
     expect(() => facility.ensureOwnedBy(mocks.userId)).not.toThrow();

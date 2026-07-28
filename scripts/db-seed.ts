@@ -35,6 +35,7 @@ const people = [
   for (const table of tables) await db.delete(table);
 
   const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
 
   registerEventHandlers(di.Env, di);
   registerCommandHandlers(di);
@@ -58,7 +59,7 @@ const people = [
           Auth.Events.AccountCreatedEvent,
           `account_${result.user.id}`,
           { userId: result.user.id, timestamp: now.ms },
-          di.Adapters.System,
+          deps,
         );
 
         await di.Tools.EventStore.save([event]);
@@ -79,7 +80,7 @@ const people = [
         row.id,
         row.name,
         users[0]?.user.id as Auth.VO.UserIdType,
-        di.Adapters.System,
+        deps,
       );
 
       await di.Tools.EventStore.save(facility.pullEvents());
@@ -91,7 +92,7 @@ const people = [
       facilities[0]?.id as Facilities.VO.FacilityIdType,
       mocks.ingestionKeyHash,
       users[0]?.user.id as Auth.VO.UserIdType,
-      di.Adapters.System,
+      deps,
     );
 
     await di.Tools.EventStore.save(location.pullEvents());

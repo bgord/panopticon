@@ -10,7 +10,11 @@ export type LocationAlarmSettingsEventType =
   | Events.LocationAlarmSettingsCreatedEventType
   | Events.LocationAlarmSettingsSimilarityThresholdChangedEventType;
 
-type Dependencies = { IdProvider: bg.IdProviderPort; Clock: bg.ClockPort };
+type Dependencies = {
+  IdProvider: bg.IdProviderPort;
+  Clock: bg.ClockPort;
+  CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
+};
 
 export class LocationAlarmSettings {
   // Stryker disable all
