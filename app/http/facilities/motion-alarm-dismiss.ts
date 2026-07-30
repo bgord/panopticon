@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
@@ -17,11 +16,10 @@ export const MotionAlarmDismiss = (deps: Dependencies) => async (c: hono.Context
 
   const userId = context.identity.userId() as string;
   const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
-  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Facilities.Commands.MotionAlarmDismissCommand,
-    { revision, payload: { motionAlarmId, ownerId: userId } },
+    { revision: context.middleware.revision.fromWeakETag(), payload: { motionAlarmId, ownerId: userId } },
     deps,
   );
 

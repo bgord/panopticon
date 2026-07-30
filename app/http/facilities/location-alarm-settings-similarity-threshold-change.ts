@@ -1,5 +1,4 @@
 import * as bg from "@bgord/bun";
-import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
@@ -28,12 +27,11 @@ export const LocationAlarmSettingsSimilarityThresholdChange =
       Facilities.VO.MotionDetectionSimilarity,
       body["motionAlarmSimilarityThreshold"],
     );
-    const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
     const command = bg.command(
       Facilities.Commands.LocationAlarmSettingsSimilarityThresholdChangeCommand,
       {
-        revision,
+        revision: context.middleware.revision.fromWeakETag(),
         payload: {
           motionAlarmSimilarityThreshold,
           locationAlarmSettingsId,

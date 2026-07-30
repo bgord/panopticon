@@ -25,8 +25,6 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
   const timestamp = v.parse(tools.TimestampValue, Number(form.get("timestamp")));
 
   const ingestionKey = v.parse(bg.HashValue, form.get("ingestionKey"));
-  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
-
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
   const filename = tools.Filename.fromString(file.name).withBasename(
@@ -38,7 +36,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
   const command = bg.command(
     Facilities.Commands.LocationFrameCaptureCommand,
     {
-      revision,
+      revision: context.middleware.revision.fromWeakETag(),
       payload: {
         facilityId,
         locationId,
