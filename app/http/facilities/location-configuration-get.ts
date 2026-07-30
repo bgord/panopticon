@@ -27,7 +27,7 @@ export const LocationConfigurationGet = (deps: Dependencies) => async (c: hono.C
     ingestionKeyHash.get(),
   );
 
-  if (!snapshot) return c.notFound();
+  if (!snapshot) return new Response(null, { status: 404 });
 
   const configuration = Facilities.Services.LocationConfiguration.fromSnapshot(snapshot, deps);
 

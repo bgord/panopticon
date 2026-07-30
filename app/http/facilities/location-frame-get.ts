@@ -9,14 +9,15 @@ type Dependencies = { RemoteFileStorage: bg.RemoteFileStoragePort };
 export const LocationFrameGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const context = new bg.RequestContextHonoAdapter(c);
   const headers = context.request.headers();
+  const query = context.request.query();
 
   const userId = context.identity.userId();
-  const key = v.parse(tools.ObjectKey, c.req.query("key"));
+  const key = v.parse(tools.ObjectKey, query["key"]);
 
   if (!key.startsWith(`users/${userId}`)) return new Response(null, { status: 403 });
 
   const head = await deps.RemoteFileStorage.head(key);
-  if (!head.exists) return c.notFound();
+  if (!head.exists) return new Response(null, { status: 404 });
 
   const ifNoneMatchHeader = headers.get("if-none-match");
 
@@ -25,7 +26,7 @@ export const LocationFrameGet = (deps: Dependencies) => async (c: hono.Context<i
   }
 
   const stream = await deps.RemoteFileStorage.getStream(key);
-  if (!stream) return c.notFound();
+  if (!stream) return new Response(null, { status: 404 });
 
   return new Response(stream, { headers: bg.CacheFileMustRevalidate.fresh(head) });
 };

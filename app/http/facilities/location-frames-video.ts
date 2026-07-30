@@ -17,14 +17,16 @@ export const LocationFramesVideo = (deps: Dependencies) => async (c: hono.Contex
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
 
-  const userId = c.get("user").id as string;
+  const userId = context.identity.userId() as string;
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
   const result = await deps.ListFacilityLocationsQuery.execute(userId, facilityId);
 
-  if (!result) return c.notFound();
-  if (!result.locations.map((location) => location.id).includes(locationId)) return c.notFound();
+  if (!result) return new Response(null, { status: 404 });
+  if (!result.locations.map((location) => location.id).includes(locationId)) {
+    return new Response(null, { status: 404 });
+  }
 
   const frames = `${deps.RemoteFileStorage.root}/users/${userId}/facility/${facilityId}/location/${locationId}`;
 
