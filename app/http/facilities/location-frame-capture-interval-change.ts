@@ -13,16 +13,18 @@ type Dependencies = {
 
 export const LocationFrameCaptureIntervalChange =
   (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-    const userId = c.get("user").id;
-    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
-    const body = await c.req.json();
+    const context = new bg.RequestContextHonoAdapter(c);
+    const params = context.request.params();
+    const body = await context.request.json();
 
-    const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
-    const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
+    const userId = context.identity.userId() as string;
+    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
     const frameCaptureIntervalMinutes = v.parse(
       Facilities.VO.FrameCaptureIntervalMinutes,
-      body.frameCaptureIntervalMinutes,
+      body["frameCaptureIntervalMinutes"],
     );
+    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
     const command = bg.command(
       Facilities.Commands.LocationFrameCaptureIntervalChangeCommand,

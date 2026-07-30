@@ -13,21 +13,22 @@ type Dependencies = {
 
 export const LocationAlarmSettingsSimilarityThresholdChange =
   (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-    const userId = c.get("user").id;
-    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
-    const body = await c.req.json();
+    const context = new bg.RequestContextHonoAdapter(c);
+    const params = context.request.params();
+    const body = await context.request.json();
 
-    const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
-    const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
+    const userId = context.identity.userId() as string;
+    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
     const locationAlarmSettingsId = v.parse(
       Facilities.VO.LocationAlarmSettingsId,
-      c.req.param("locationAlarmSettingsId"),
+      params["locationAlarmSettingsId"],
     );
-
     const motionAlarmSimilarityThreshold = v.parse(
       Facilities.VO.MotionDetectionSimilarity,
-      body.motionAlarmSimilarityThreshold,
+      body["motionAlarmSimilarityThreshold"],
     );
+    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
     const command = bg.command(
       Facilities.Commands.LocationAlarmSettingsSimilarityThresholdChangeCommand,

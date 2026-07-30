@@ -14,12 +14,14 @@ type Dependencies = {
 };
 
 export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const body = await c.req.json();
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
+  const body = await context.request.json();
 
-  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const userId = context.identity.userId();
   const locationId = v.parse(Facilities.VO.LocationId, deps.IdProvider.generate());
-  const locationName = v.parse(Facilities.VO.LocationName, body.locationName);
+  const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+  const locationName = v.parse(Facilities.VO.LocationName, body["locationName"]);
 
   const secureKey = deps.SecureKeyGenerator.generate(tools.Int.positive(32));
   const ingestionKey = bg.Hash.fromBuffer(secureKey).get();
@@ -33,7 +35,7 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
         locationName,
         facilityId,
         ingestionKeyHash: ingestionKeyHash.get(),
-        creatorId: userId,
+        creatorId: userId as string,
       },
     },
     deps,

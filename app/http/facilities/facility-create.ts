@@ -11,11 +11,12 @@ type Dependencies = {
 };
 
 export const FacilityCreate = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const body = await c.req.json();
+  const context = new bg.RequestContextHonoAdapter(c);
+  const body = await context.request.json();
 
+  const userId = context.identity.userId() as string;
   const facilityId = v.parse(Facilities.VO.FacilityId, deps.IdProvider.generate());
-  const facilityName = v.parse(Facilities.VO.FacilityName, body.facilityName);
+  const facilityName = v.parse(Facilities.VO.FacilityName, body["facilityName"]);
 
   const command = bg.command(
     Facilities.Commands.FacilityCreateCommand,

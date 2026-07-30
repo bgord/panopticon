@@ -1,5 +1,5 @@
 /* cSpell:disable */
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
@@ -14,9 +14,12 @@ type Dependencies = {
 };
 
 export const LocationFramesVideo = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
-  const locationId = v.parse(Facilities.VO.LocationId, c.req.param("locationId"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
+
+  const userId = c.get("user").id as string;
+  const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+  const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
   const result = await deps.ListFacilityLocationsQuery.execute(userId, facilityId);
 

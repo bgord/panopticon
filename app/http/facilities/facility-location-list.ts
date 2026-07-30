@@ -1,3 +1,4 @@
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as v from "valibot";
@@ -7,8 +8,11 @@ import type * as infra from "+infra";
 type Dependencies = { ListFacilityLocationsQuery: Facilities.Queries.ListFacilityLocations };
 
 export const FacilityLocationList = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
+
+  const userId = context.identity.userId() as string;
+  const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
 
   const result = await deps.ListFacilityLocationsQuery.execute(userId, facilityId);
 

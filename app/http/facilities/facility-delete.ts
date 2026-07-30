@@ -12,10 +12,12 @@ type Dependencies = {
 };
 
 export const FacilityDelete = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
 
-  const facilityId = v.parse(Facilities.VO.FacilityId, c.req.param("facilityId"));
+  const userId = context.identity.userId() as string;
+  const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const command = bg.command(
     Facilities.Commands.FacilityDeleteCommand,

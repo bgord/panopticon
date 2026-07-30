@@ -12,10 +12,12 @@ type Dependencies = {
 };
 
 export const MotionAlarmResolve = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const userId = c.get("user").id;
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const context = new bg.RequestContextHonoAdapter(c);
+  const params = context.request.params();
 
-  const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, c.req.param("motionAlarmId"));
+  const userId = context.identity.userId() as string;
+  const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
+  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const command = bg.command(
     Facilities.Commands.MotionAlarmResolveCommand,
