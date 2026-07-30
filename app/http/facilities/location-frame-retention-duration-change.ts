@@ -24,7 +24,7 @@ export const LocationFrameRetentionDurationChange =
       Facilities.VO.FrameRetentionDurationDays,
       body["frameRetentionDurationDays"],
     );
-    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+    const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
     const command = bg.command(
       Facilities.Commands.LocationFrameRetentionDurationChangeCommand,

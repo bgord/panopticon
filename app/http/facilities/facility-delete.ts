@@ -17,7 +17,7 @@ export const FacilityDelete = (deps: Dependencies) => async (c: hono.Context<inf
 
   const userId = context.identity.userId() as string;
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Facilities.Commands.FacilityDeleteCommand,

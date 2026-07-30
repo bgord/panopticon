@@ -28,7 +28,7 @@ export const LocationAlarmSettingsSimilarityThresholdChange =
       Facilities.VO.MotionDetectionSimilarity,
       body["motionAlarmSimilarityThreshold"],
     );
-    const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+    const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
     const command = bg.command(
       Facilities.Commands.LocationAlarmSettingsSimilarityThresholdChangeCommand,

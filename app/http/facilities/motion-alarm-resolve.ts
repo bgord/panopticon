@@ -17,7 +17,7 @@ export const MotionAlarmResolve = (deps: Dependencies) => async (c: hono.Context
 
   const userId = context.identity.userId() as string;
   const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
-  const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
+  const revision = tools.Revision.fromWeakETag(context.middleware.weakETag());
 
   const command = bg.command(
     Facilities.Commands.MotionAlarmResolveCommand,
