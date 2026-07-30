@@ -16,16 +16,15 @@ type Dependencies = {
 export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
-
-  const body = await c.req.raw.clone().formData();
+  const form = await context.request.form();
 
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
-  const file = body.get("file") as File;
-  const timestamp = v.parse(tools.TimestampValue, Number(body.get("timestamp")));
+  const file = form.get("file") as File;
+  const timestamp = v.parse(tools.TimestampValue, Number(form.get("timestamp")));
 
-  const ingestionKey = v.parse(bg.HashValue, body.get("ingestionKey"));
+  const ingestionKey = v.parse(bg.HashValue, form.get("ingestionKey"));
   const revision = tools.Revision.fromWeakETag(c.get("WeakETag"));
 
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);

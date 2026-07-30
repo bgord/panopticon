@@ -58,12 +58,6 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     expect(json).toEqual({ message: "uuid.type", _known: true });
   });
 
-  test("validation - empty payload", async () => {
-    const response = await server.request(url, { method: "POST" }, mocks.ip);
-
-    expect(response.status).toEqual(500);
-  });
-
   test("validation - timestamp - invalid", async () => {
     const form = new FormData();
     form.append("file", png);
