@@ -7,7 +7,9 @@ import * as mocks from "./mocks";
 
 const url = `/api/ingest/facilities/${mocks.facilityId}/locations/${mocks.locationId}/config`;
 
-describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", async () => {
+const body = JSON.stringify({ ingestionKey: mocks.ingestionKeyRaw });
+
+describe("QUERY /api/ingest/facilities/:facilityId/locations/:locationId/config", async () => {
   const di = await bootstrap();
   const server = createServer(di);
 
@@ -16,7 +18,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
 
     const response = await server.request(
       `/api/ingest/facilities/id/locations/${mocks.locationId}/config`,
-      { method: "GET" },
+      { method: "QUERY", body: JSON.stringify({}) },
       mocks.ip,
     );
     const json = await response.json();
@@ -30,7 +32,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
 
     const response = await server.request(
       `/api/ingest/facilities/${mocks.facilityId}/locations/id/config`,
-      { method: "GET" },
+      { method: "QUERY", body: JSON.stringify({}) },
       mocks.ip,
     );
     const json = await response.json();
@@ -42,7 +44,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
   test("validation - missing ingestion key", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
-    const response = await server.request(url, { method: "GET" }, mocks.ip);
+    const response = await server.request(url, { method: "QUERY", body: JSON.stringify({}) }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(400);
@@ -52,7 +54,11 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
   test("validation - invalid ingestion key", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
 
-    const response = await server.request(`${url}?ingestionKey=abc`, { method: "GET" }, mocks.ip);
+    const response = await server.request(
+      url,
+      { method: "QUERY", body: JSON.stringify({ ingestionKey: "abc" }) },
+      mocks.ip,
+    );
     const json = await response.json();
 
     expect(response.status).toEqual(400);
@@ -63,11 +69,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.GetLocationConfigurationQuery, "execute").mockResolvedValue(null);
 
-    const response = await server.request(
-      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
-      { method: "GET" },
-      mocks.ip,
-    );
+    const response = await server.request(url, { method: "QUERY", body }, mocks.ip);
 
     expect(response.status).toEqual(404);
   });
@@ -80,11 +82,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
       lastFrameCapturedAt: null,
     });
 
-    const response = await server.request(
-      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
-      { method: "GET" },
-      mocks.ip,
-    );
+    const response = await server.request(url, { method: "QUERY", body }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
@@ -101,11 +99,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
       status: Facilities.VO.LocationStatusEnum.armed,
     });
 
-    const response = await server.request(
-      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
-      { method: "GET" },
-      mocks.ip,
-    );
+    const response = await server.request(url, { method: "QUERY", body }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
@@ -123,11 +117,7 @@ describe("GET /api/ingest/facilities/:facilityId/locations/:locationId/config", 
       mocks.location,
     );
 
-    const response = await server.request(
-      `${url}?ingestionKey=${mocks.ingestionKeyRaw}`,
-      { method: "GET" },
-      mocks.ip,
-    );
+    const response = await server.request(url, { method: "QUERY", body }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);

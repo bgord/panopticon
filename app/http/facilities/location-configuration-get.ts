@@ -13,11 +13,11 @@ type Dependencies = {
 export const LocationConfigurationGet = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
-  const query = context.request.query();
+  const body = await context.request.json();
 
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
-  const ingestionKey = v.parse(bg.HashValue, query["ingestionKey"]);
+  const ingestionKey = v.parse(bg.HashValue, body["ingestionKey"]);
 
   const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 

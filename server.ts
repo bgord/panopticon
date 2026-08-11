@@ -171,7 +171,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
 
   server.route("/facilities", facilities);
 
-  server.get(
+  server.query(
     "/ingest/facilities/:facilityId/locations/:locationId/config",
     Tools.ShieldRateLimit.handle(),
     HTTP.Facilities.LocationConfigurationGet({

@@ -17,8 +17,10 @@ echo "Making request $(date || true)"
 
 NOW=$(date +%s%3N)
 
-CONFIGURATION=$(curl --fail \
-  "$BASE_URL/api/ingest/facilities/$FACILITY_ID/locations/$LOCATION_ID/config?ingestionKey=$INGESTION_KEY") || {
+CONFIGURATION=$(curl --fail --request QUERY \
+  --header "content-type: application/json" \
+  --data "{\"ingestionKey\":\"$INGESTION_KEY\"}" \
+  "$BASE_URL/api/ingest/facilities/$FACILITY_ID/locations/$LOCATION_ID/config") || {
   exit 0
 }
 
