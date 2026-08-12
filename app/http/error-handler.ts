@@ -24,6 +24,7 @@ const validationErrors = [
   tools.ObjectKeyError.Type,
   tools.LanguageError.Type,
   tools.TimestampValueError.Invalid,
+  tools.TimestampValueError.Type,
 ] as Array<string>;
 
 const invariants = Object.values({

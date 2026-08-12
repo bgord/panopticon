@@ -53,7 +53,7 @@ export class MotionDetection {
     const settings = await this.deps.GetLocationAlarmSettingsQuery.execute(event.payload.locationId);
     if (!settings) return;
 
-    const cutoff = tools.Timestamp.fromValue(event.payload.timestamp).subtract(
+    const cutoff = tools.Timestamp.fromValueSafe(event.payload.timestamp).subtract(
       tools.Duration.Minutes(
         event.payload.frameCaptureIntervalMinutes * LocationAlarmSettings.LOOKBACK_MULTIPLIER,
       ),

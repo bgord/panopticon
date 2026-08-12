@@ -22,7 +22,7 @@ class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEsca
   passes(config: MotionAlarmCanBeEscalatedConfigType) {
     if (config.status !== MotionAlarmStatusEnum.raised) return false;
     return config.now
-      .difference(tools.Timestamp.fromValue(config.raisedAt))
+      .difference(tools.Timestamp.fromValueSafe(config.raisedAt))
       .isLongerThan(config.motionAlarmEscalationThreshold);
   }
 

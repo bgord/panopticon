@@ -54,7 +54,7 @@ describe("GET /api/facilities/:facilityId/locations", async () => {
       locations: [
         {
           ...mocks.location,
-          createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(mocks.facility.createdAt)),
+          createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValueSafe(mocks.facility.createdAt)),
         },
       ],
     });

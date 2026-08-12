@@ -16,7 +16,7 @@ export const FacilityListForUser = (deps: Dependencies) => async (c: hono.Contex
   return c.json(
     list.map((facility) => ({
       ...facility,
-      createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(facility.createdAt)),
+      createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValueSafe(facility.createdAt)),
     })),
   );
 };

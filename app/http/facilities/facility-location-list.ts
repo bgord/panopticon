@@ -22,7 +22,7 @@ export const FacilityLocationList = (deps: Dependencies) => async (c: hono.Conte
     ...result,
     locations: result.locations.map((location) => ({
       ...location,
-      createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(location.createdAt)),
+      createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValueSafe(location.createdAt)),
     })),
   });
 };

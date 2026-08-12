@@ -32,7 +32,7 @@ describe(`GET ${url}`, async () => {
     expect(json).toEqual([
       {
         ...mocks.facility,
-        createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValue(mocks.facility.createdAt)),
+        createdAt: tools.DateFormatter.datetime(tools.Timestamp.fromValueSafe(mocks.facility.createdAt)),
       },
     ]);
   });

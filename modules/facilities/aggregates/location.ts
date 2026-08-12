@@ -277,7 +277,7 @@ export class Location {
 
       case Events.LOCATION_FRAME_CAPTURED_EVENT: {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
-        this.lastFrameCapturedAt = tools.Timestamp.fromValue(event.payload.timestamp);
+        this.lastFrameCapturedAt = tools.Timestamp.fromValueSafe(event.payload.timestamp);
         break;
       }
 
@@ -288,7 +288,7 @@ export class Location {
         this.frameCaptureInterval = event.payload.frameCaptureInterval;
         this.frameRetentionDuration = event.payload.frameRetentionDuration;
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
-        this.lastFrameCapturedAt = tools.Timestamp.fromValue(event.payload.lastFrameCapturedAt);
+        this.lastFrameCapturedAt = tools.Timestamp.fromValueSafe(event.payload.lastFrameCapturedAt);
         this.name = event.payload.name;
         this.creatorId = event.payload.creatorId;
         break;

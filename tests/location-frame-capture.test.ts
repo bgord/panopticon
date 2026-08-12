@@ -72,7 +72,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.invalid", _known: true });
+    expect(json).toEqual({ message: "timestamp.type", _known: true });
   });
 
   test("validation - ingestion key - invalid", async () => {

@@ -22,7 +22,7 @@ class LocationFrameCaptureIntervalElapsedFactory extends bg.Invariant<LocationFr
   passes(config: LocationFrameCaptureIntervalElapsedConfigType) {
     if (!config.lastFrameCapturedAt) return true;
 
-    return tools.Timestamp.fromValue(config.timestamp)
+    return tools.Timestamp.fromValueSafe(config.timestamp)
       .subtract(tools.Duration.Minutes(config.frameCaptureIntervalMinutes))
       .add(config.tolerance)
       .isAfterOrEqual(config.lastFrameCapturedAt);
