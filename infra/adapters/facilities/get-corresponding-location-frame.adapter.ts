@@ -1,6 +1,5 @@
-import * as tools from "@bgord/tools";
+import type * as tools from "@bgord/tools";
 import { and, desc, eq, gte, lt, ne } from "drizzle-orm";
-import * as v from "valibot";
 import type * as Facilities from "+facilities";
 import type { GetCorrespondingLocationFrame } from "+facilities/queries/get-corresponding-location-frame";
 import { db } from "+infra/db";
@@ -27,7 +26,7 @@ class GetCorrespondingLocationFrameQueryDrizzle implements GetCorrespondingLocat
       .orderBy(desc(Schema.locationFrames.capturedAt))
       .limit(1);
 
-    return result[0] ? v.parse(tools.ObjectKey, result[0].key) : null;
+    return result[0]?.key ?? null;
   }
 }
 

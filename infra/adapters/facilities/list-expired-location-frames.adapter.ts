@@ -1,7 +1,6 @@
-import * as tools from "@bgord/tools";
+import type * as tools from "@bgord/tools";
 import { and, eq, lte, notInArray } from "drizzle-orm";
-import * as v from "valibot";
-import type * as Facilities from "+facilities";
+import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -17,7 +16,12 @@ class ListExpiredLocationFramesQueryDrizzle implements Facilities.Queries.ListEx
         triggerSecond: Schema.motionAlarms.triggerSecond,
       })
       .from(Schema.motionAlarms)
-      .where(and(eq(Schema.motionAlarms.locationId, locationId), eq(Schema.motionAlarms.status, "raised")));
+      .where(
+        and(
+          eq(Schema.motionAlarms.locationId, locationId),
+          eq(Schema.motionAlarms.status, Facilities.VO.MotionAlarmStatusEnum.raised),
+        ),
+      );
 
     const protectedKeys = raisedAlarms.flatMap((alarm) => [alarm.triggerFirst, alarm.triggerSecond]);
 
@@ -33,7 +37,7 @@ class ListExpiredLocationFramesQueryDrizzle implements Facilities.Queries.ListEx
       )
       .limit(limit);
 
-    return frames.map((frame) => v.parse(tools.ObjectKey, frame.key));
+    return frames.map((frame) => frame.key);
   }
 }
 

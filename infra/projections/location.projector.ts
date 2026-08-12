@@ -58,8 +58,8 @@ export class LocationProjector {
       createdAt: event.createdAt,
       ingestionKeyHash: event.payload.ingestionKeyHash,
       status: Facilities.VO.LocationStatusEnum.disarmed,
-      frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDaysDefaultValue,
-      frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesDefaultValue,
+      frameRetentionDurationDays: Facilities.VO.FrameRetentionDurationDaysDefault,
+      frameCaptureIntervalMinutes: Facilities.VO.FrameCaptureIntervalMinutesDefault,
       lastFrameCapturedAt: null,
     });
   }

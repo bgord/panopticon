@@ -1,6 +1,5 @@
 import type * as bg from "@bgord/bun";
 import { and, asc, eq, lte, sql } from "drizzle-orm";
-import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
@@ -31,11 +30,7 @@ class ListMotionAlarmsToEscalateQueryDrizzle implements Facilities.Queries.ListM
       )
       .orderBy(asc(Schema.motionAlarms.raisedAt));
 
-    return result.map((row) => ({
-      id: v.parse(Facilities.VO.MotionAlarmId, row.id),
-      ownerId: row.ownerId,
-      revision: row.revision,
-    }));
+    return result;
   }
 }
 

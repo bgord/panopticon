@@ -1,6 +1,5 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
@@ -229,14 +228,8 @@ export class Location {
         this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
-        this.frameCaptureInterval = v.parse(
-          VO.FrameCaptureIntervalMinutes,
-          VO.FrameCaptureIntervalMinutesDefaultValue,
-        );
-        this.frameRetentionDuration = v.parse(
-          VO.FrameRetentionDurationDays,
-          VO.FrameRetentionDurationDaysDefaultValue,
-        );
+        this.frameCaptureInterval = VO.FrameCaptureIntervalMinutesDefault;
+        this.frameRetentionDuration = VO.FrameRetentionDurationDaysDefault;
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.name = event.payload.locationName;
         this.status = VO.LocationStatusEnum.disarmed;
@@ -288,7 +281,10 @@ export class Location {
         this.frameCaptureInterval = event.payload.frameCaptureInterval;
         this.frameRetentionDuration = event.payload.frameRetentionDuration;
         this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
-        this.lastFrameCapturedAt = tools.Timestamp.fromValueSafe(event.payload.lastFrameCapturedAt);
+        this.lastFrameCapturedAt =
+          event.payload.lastFrameCapturedAt === null
+            ? undefined
+            : tools.Timestamp.fromValueSafe(event.payload.lastFrameCapturedAt);
         this.name = event.payload.name;
         this.creatorId = event.payload.creatorId;
         break;

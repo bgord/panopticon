@@ -38,9 +38,6 @@ export const LocationFrameCapturedEventUpcaster = new bg.EventUpcasterStep<
   toVersion: 2,
   upcast: (payload) => ({
     ...payload,
-    frameCaptureIntervalMinutes: v.parse(
-      VO.FrameCaptureIntervalMinutes,
-      VO.FrameCaptureIntervalMinutesDefaultValue,
-    ),
+    frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutesDefault,
   }),
 });

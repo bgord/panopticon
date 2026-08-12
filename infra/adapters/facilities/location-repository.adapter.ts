@@ -45,7 +45,7 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
           frameCaptureInterval: aggregate.frameCaptureInterval!,
           frameRetentionDuration: aggregate.frameRetentionDuration!,
           ingestionKeyHash: aggregate.ingestionKeyHash!.get(),
-          lastFrameCapturedAt: aggregate.lastFrameCapturedAt!.ms,
+          lastFrameCapturedAt: aggregate.lastFrameCapturedAt?.ms ?? null,
           name: aggregate.name!,
           creatorId: aggregate.creatorId!,
         },

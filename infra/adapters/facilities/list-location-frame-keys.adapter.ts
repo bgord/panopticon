@@ -1,6 +1,5 @@
-import * as tools from "@bgord/tools";
+import type * as tools from "@bgord/tools";
 import { eq } from "drizzle-orm";
-import * as v from "valibot";
 import type * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
@@ -12,7 +11,7 @@ class ListLocationFrameKeysQueryDrizzle implements Facilities.Queries.ListLocati
       .from(Schema.locationFrames)
       .where(eq(Schema.locationFrames.locationId, locationId));
 
-    return frames.map((frame) => v.parse(tools.ObjectKey, frame.key));
+    return frames.map((frame) => frame.key);
   }
 }
 

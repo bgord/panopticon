@@ -1,6 +1,5 @@
 import { eq } from "drizzle-orm";
-import * as v from "valibot";
-import * as Facilities from "+facilities";
+import type * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -13,7 +12,7 @@ class ListFacilityLocationIdsQueryDrizzle implements Facilities.Queries.ListFaci
       .from(Schema.locations)
       .where(eq(Schema.locations.facilityId, facilityId));
 
-    return locations.map((location) => v.parse(Facilities.VO.LocationId, location.id));
+    return locations.map((location) => location.id);
   }
 }
 

@@ -17,7 +17,7 @@ export const LocationSnapshotEvent = v.object({
     frameCaptureInterval: VO.FrameCaptureIntervalMinutes,
     frameRetentionDuration: VO.FrameRetentionDurationDays,
     ingestionKeyHash: bg.HashValue,
-    lastFrameCapturedAt: tools.TimestampValue,
+    lastFrameCapturedAt: v.nullable(tools.TimestampValue),
     name: VO.LocationName,
     creatorId: Auth.VO.UserId,
   }),

@@ -1,15 +1,33 @@
 /* cSpell:disable */
 import type * as bg from "@bgord/bun";
+import type * as tools from "@bgord/tools";
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { FacilityIdType } from "../modules/facilities/value-objects/facility-id";
+import type { FacilityNameType } from "../modules/facilities/value-objects/facility-name";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
+import type { FrameCaptureIntervalMinutesType } from "../modules/facilities/value-objects/frame-capture-interval-minutes";
+import type { FrameRetentionDurationDaysType } from "../modules/facilities/value-objects/frame-retention-duration";
+import type { LocationAlarmSettingsIdType } from "../modules/facilities/value-objects/location-alarm-settings-id";
+import type { LocationIdType } from "../modules/facilities/value-objects/location-id";
+import type { LocationNameType } from "../modules/facilities/value-objects/location-name";
 import { LocationStatusEnum } from "../modules/facilities/value-objects/location-status";
+import type { MotionAlarmIdType } from "../modules/facilities/value-objects/motion-alarm-id";
 import { MotionAlarmStatusEnum } from "../modules/facilities/value-objects/motion-alarm-status";
-import { SupportedLanguages } from "../modules/supported-languages";
+import type { MotionDetectionSimilarityType } from "../modules/facilities/value-objects/motion-detection-similarity";
+import type { MotionDetectorNameType } from "../modules/facilities/value-objects/motion-detector-name";
 
 const id = text("id", { length: 36 })
   .primaryKey()
   .$defaultFn(() => crypto.randomUUID());
+
+const identifier = <T extends string>() =>
+  text("id", { length: 36 })
+    .primaryKey()
+    .$defaultFn(() => crypto.randomUUID())
+    .$type<T>();
+
+const timestamp = (name: string) => integer(name, { mode: "number" }).$type<tools.TimestampValueType>();
 
 const toEnumList = (value: Record<string, string>) => ({
   enum: Object.keys(value) as [string, ...ReadonlyArray<string>],
@@ -37,12 +55,12 @@ export const events = sqliteTable(
 export const facilities = sqliteTable(
   "facilities",
   {
-    id: text("id", { length: 36 }).primaryKey(),
+    id: identifier<FacilityIdType>(),
     revision: integer("revision").notNull().default(0),
-    name: text("name").notNull(),
+    name: text("name").notNull().$type<FacilityNameType>(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
-    status: text("status", toEnumList(FacilityStatusEnum)).notNull(),
+    createdAt: timestamp("createdAt").notNull(),
+    status: text("status", toEnumList(FacilityStatusEnum)).notNull().$type<FacilityStatusEnum>(),
   },
   (table) => [index("facilities_creatorId_idx").on(table.creatorId)],
 );
@@ -50,17 +68,25 @@ export const facilities = sqliteTable(
 export const locations = sqliteTable(
   "locations",
   {
-    id: text("id", { length: 36 }).primaryKey(),
+    id: identifier<LocationIdType>(),
     revision: integer("revision").notNull().default(0),
-    facilityId: text("facilityId", { length: 36 }).notNull(),
+    facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
-    name: text("name").notNull(),
-    status: text("status", toEnumList(LocationStatusEnum)).notNull(),
-    ingestionKeyHash: text("ingestionKeyHash", { length: 64 }).notNull(),
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
-    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes", { mode: "number" }).notNull(),
-    frameRetentionDurationDays: integer("frameRetentionDurationDays", { mode: "number" }).notNull(),
-    lastFrameCapturedAt: integer("lastFrameCapturedAt", { mode: "number" }),
+    name: text("name").notNull().$type<LocationNameType>(),
+    status: text("status", toEnumList(LocationStatusEnum)).notNull().$type<LocationStatusEnum>(),
+    ingestionKeyHash: text("ingestionKeyHash", { length: 64 }).notNull().$type<bg.HashValueType>(),
+    createdAt: timestamp("createdAt").notNull(),
+    frameCaptureIntervalMinutes: integer("frameCaptureIntervalMinutes", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<FrameCaptureIntervalMinutesType>(),
+    frameRetentionDurationDays: integer("frameRetentionDurationDays", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<FrameRetentionDurationDaysType>(),
+    lastFrameCapturedAt: timestamp("lastFrameCapturedAt"),
   },
   (table) => [
     index("locations_facilityId_idx").on(table.facilityId),
@@ -72,11 +98,11 @@ export const locations = sqliteTable(
 export const locationFrames = sqliteTable(
   "location_frames",
   {
-    key: text("key").primaryKey(),
-    locationId: text("locationId", { length: 36 }).notNull(),
-    facilityId: text("facilityId", { length: 36 }).notNull(),
-    etag: text("etag").notNull(),
-    capturedAt: integer("capturedAt", { mode: "number" }).notNull(),
+    key: text("key").primaryKey().$type<tools.ObjectKeyType>(),
+    locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
+    facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
+    etag: text("etag").notNull().$type<bg.HashValueType>(),
+    capturedAt: timestamp("capturedAt").notNull(),
   },
   (table) => [
     index("location_frames_locationId_idx").on(table.locationId),
@@ -87,19 +113,27 @@ export const locationFrames = sqliteTable(
 export const motionAlarms = sqliteTable(
   "motion_alarms",
   {
-    id: text("id").primaryKey(),
-    locationId: text("locationId", { length: 36 }).notNull(),
-    facilityId: text("facilityId", { length: 36 }).notNull(),
+    id: identifier<MotionAlarmIdType>(),
+    locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
+    facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
     ownerId: text("ownerId", { length: 36 }).notNull(),
-    triggerFirst: text("trigger_first").notNull(),
-    triggerSecond: text("trigger_second").notNull(),
-    similarity: integer("similarity", { mode: "number" }).notNull(),
-    motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", { mode: "number" }).notNull(),
-    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", { mode: "number" }).notNull(),
+    triggerFirst: text("trigger_first").notNull().$type<tools.ObjectKeyType>(),
+    triggerSecond: text("trigger_second").notNull().$type<tools.ObjectKeyType>(),
+    similarity: integer("similarity", { mode: "number" }).notNull().$type<MotionDetectionSimilarityType>(),
+    motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<MotionDetectionSimilarityType>(),
+    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<tools.DurationMsType>(),
     revision: integer("revision").notNull().default(0),
-    status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull(),
-    raisedAt: integer("raisedAt", { mode: "number" }).notNull(),
-    detector: text("name").notNull().default("sharp_v1"),
+    status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull().$type<MotionAlarmStatusEnum>(),
+    raisedAt: timestamp("raisedAt").notNull(),
+    detector: text("name").notNull().default("sharp_v1").$type<MotionDetectorNameType>(),
   },
   (table) => [index("idx_motion_alarms_location_status").on(table.locationId, table.status)],
 );
@@ -107,14 +141,22 @@ export const motionAlarms = sqliteTable(
 export const locationAlarmSettings = sqliteTable(
   "location_alarm_settings",
   {
-    id: text("id", { length: 36 }).primaryKey(),
+    id: identifier<LocationAlarmSettingsIdType>(),
     revision: integer("revision").notNull().default(0),
-    facilityId: text("facilityId", { length: 36 }).notNull(),
-    locationId: text("locationId", { length: 36 }).notNull(),
+    facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
+    locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
     ownerId: text("ownerId", { length: 36 }).notNull(),
-    motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", { mode: "number" }).notNull(),
-    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", { mode: "number" }).notNull(),
-    updatedAt: integer("updatedAt", { mode: "number" }).notNull(),
+    motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<MotionDetectionSimilarityType>(),
+    motionAlarmEscalationThreshold: integer("motionAlarmEscalationThreshold", {
+      mode: "number",
+    })
+      .notNull()
+      .$type<tools.DurationMsType>(),
+    updatedAt: timestamp("updatedAt").notNull(),
   },
   (table) => [
     index("location_alarm_settings_locationId_idx").on(table.locationId),
@@ -126,7 +168,7 @@ export const history = sqliteTable(
   "history",
   {
     id,
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    createdAt: timestamp("createdAt").notNull(),
     subject: text("subject").notNull(),
     operation: text("operation").notNull(),
     payload: text("payload"),
@@ -145,9 +187,9 @@ export const userPreferences = sqliteTable(
     userId: text("userId", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    preference: text("preference", SupportedLanguages).notNull(),
+    preference: text("preference", { enum: ["language"] }).notNull(),
     value: text("value").notNull(),
-    updatedAt: integer("updatedAt", { mode: "number" }).notNull(),
+    updatedAt: timestamp("updatedAt").notNull(),
   },
   (table) => [
     uniqueIndex("user_preferences_userId_preference_uidx").on(table.userId, table.preference),
@@ -157,7 +199,10 @@ export const userPreferences = sqliteTable(
 );
 
 export const userPreferencesRelations = relations(userPreferences, ({ one }) => ({
-  user: one(users, { fields: [userPreferences.userId], references: [users.id] }),
+  user: one(users, {
+    fields: [userPreferences.userId],
+    references: [users.id],
+  }),
 }));
 
 export const userProfileAvatars = sqliteTable(
@@ -167,9 +212,9 @@ export const userProfileAvatars = sqliteTable(
     userId: text("userId", { length: 36 })
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    key: text("key").notNull(),
-    etag: text("etag").notNull(),
-    createdAt: integer("createdAt", { mode: "number" }).notNull(),
+    key: text("key").notNull().$type<tools.ObjectKeyType>(),
+    etag: text("etag").notNull().$type<bg.HashValueType>(),
+    createdAt: timestamp("createdAt").notNull(),
   },
   (table) => [
     index("user_profile_avatars_userId_idx").on(table.userId),
@@ -178,7 +223,10 @@ export const userProfileAvatars = sqliteTable(
 );
 
 export const userProfileAvatarsRelations = relations(userProfileAvatars, ({ one }) => ({
-  user: one(users, { fields: [userProfileAvatars.userId], references: [users.id] }),
+  user: one(users, {
+    fields: [userProfileAvatars.userId],
+    references: [users.id],
+  }),
 }));
 
 export const users = sqliteTable("users", {
@@ -222,8 +270,12 @@ export const accounts = sqliteTable("accounts", {
   accessToken: text("access_token"),
   refreshToken: text("refresh_token"),
   idToken: text("id_token"),
-  accessTokenExpiresAt: integer("access_token_expires_at", { mode: "timestamp" }),
-  refreshTokenExpiresAt: integer("refresh_token_expires_at", { mode: "timestamp" }),
+  accessTokenExpiresAt: integer("access_token_expires_at", {
+    mode: "timestamp",
+  }),
+  refreshTokenExpiresAt: integer("refresh_token_expires_at", {
+    mode: "timestamp",
+  }),
   scope: text("scope"),
   password: text("password"),
   createdAt: integer("created_at", { mode: "timestamp" }).notNull(),

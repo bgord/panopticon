@@ -1,10 +1,13 @@
 import * as v from "valibot";
 import {
+  FrameCaptureIntervalMinutesDefaultValue,
   FrameCaptureIntervalMinutesMax,
   FrameCaptureIntervalMinutesMin,
 } from "./frame-capture-interval-minutes.validation";
 
-export const FrameCaptureIntervalMinutesErrors = { MinMax: "frame.capture.interval.minutes.min.max" };
+export const FrameCaptureIntervalMinutesErrors = {
+  MinMax: "frame.capture.interval.minutes.min.max",
+};
 
 export const FrameCaptureIntervalMinutes = v.pipe(
   v.number(FrameCaptureIntervalMinutesErrors.MinMax),
@@ -16,3 +19,8 @@ export const FrameCaptureIntervalMinutes = v.pipe(
 );
 
 export type FrameCaptureIntervalMinutesType = v.InferOutput<typeof FrameCaptureIntervalMinutes>;
+
+export const FrameCaptureIntervalMinutesDefault = v.parse(
+  FrameCaptureIntervalMinutes,
+  FrameCaptureIntervalMinutesDefaultValue,
+);
