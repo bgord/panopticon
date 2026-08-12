@@ -10,7 +10,7 @@ import { languages } from "+languages";
 import type * as Preferences from "+preferences";
 
 // IDs
-export const correlationId = "00000000-0000-0000-0000-000000000000";
+export const correlationId = v.parse(bg.CorrelationId, "00000000-0000-0000-0000-000000000000");
 
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 

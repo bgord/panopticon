@@ -1,4 +1,5 @@
 /* cSpell:disable */
+import type * as bg from "@bgord/bun";
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
@@ -18,7 +19,7 @@ export const events = sqliteTable(
   "events",
   {
     id,
-    correlationId: text("correlationId").notNull(),
+    correlationId: text("correlationId").notNull().$type<bg.CorrelationIdType>(),
     createdAt: integer("createdAt").default(sql`now`).notNull(),
     name: text("name").notNull(),
     stream: text("stream").notNull(),
