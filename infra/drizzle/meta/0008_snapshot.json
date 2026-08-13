@@ -105,12 +105,8 @@
           "name": "accounts_user_id_users_id_fk",
           "tableFrom": "accounts",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -184,17 +180,12 @@
       "indexes": {
         "stream_idx": {
           "name": "stream_idx",
-          "columns": [
-            "stream"
-          ],
+          "columns": ["stream"],
           "isUnique": false
         },
         "stream_revision_uidx": {
           "name": "stream_revision_uidx",
-          "columns": [
-            "stream",
-            "revision"
-          ],
+          "columns": ["stream", "revision"],
           "isUnique": true
         }
       },
@@ -253,9 +244,7 @@
       "indexes": {
         "facilities_creatorId_idx": {
           "name": "facilities_creatorId_idx",
-          "columns": [
-            "creatorId"
-          ],
+          "columns": ["creatorId"],
           "isUnique": false
         }
       },
@@ -306,25 +295,17 @@
       "indexes": {
         "history_subject_createdAt": {
           "name": "history_subject_createdAt",
-          "columns": [
-            "subject",
-            "\"createdAt\" desc"
-          ],
+          "columns": ["subject", "\"createdAt\" desc"],
           "isUnique": false
         },
         "history_operation_createdAt": {
           "name": "history_operation_createdAt",
-          "columns": [
-            "operation",
-            "\"createdAt\" desc"
-          ],
+          "columns": ["operation", "\"createdAt\" desc"],
           "isUnique": false
         },
         "history_createdAt": {
           "name": "history_createdAt",
-          "columns": [
-            "\"createdAt\" desc"
-          ],
+          "columns": ["\"createdAt\" desc"],
           "isUnique": false
         }
       },
@@ -397,16 +378,12 @@
       "indexes": {
         "location_alarm_settings_locationId_idx": {
           "name": "location_alarm_settings_locationId_idx",
-          "columns": [
-            "locationId"
-          ],
+          "columns": ["locationId"],
           "isUnique": false
         },
         "location_alarm_settings_facilityId_idx": {
           "name": "location_alarm_settings_facilityId_idx",
-          "columns": [
-            "facilityId"
-          ],
+          "columns": ["facilityId"],
           "isUnique": false
         }
       },
@@ -457,17 +434,12 @@
       "indexes": {
         "location_frames_locationId_idx": {
           "name": "location_frames_locationId_idx",
-          "columns": [
-            "locationId"
-          ],
+          "columns": ["locationId"],
           "isUnique": false
         },
         "location_frames_locationId_capturedAt_idx": {
           "name": "location_frames_locationId_capturedAt_idx",
-          "columns": [
-            "locationId",
-            "capturedAt"
-          ],
+          "columns": ["locationId", "capturedAt"],
           "isUnique": false
         }
       },
@@ -561,23 +533,17 @@
       "indexes": {
         "locations_facilityId_idx": {
           "name": "locations_facilityId_idx",
-          "columns": [
-            "facilityId"
-          ],
+          "columns": ["facilityId"],
           "isUnique": false
         },
         "locations_creatorId_idx": {
           "name": "locations_creatorId_idx",
-          "columns": [
-            "creatorId"
-          ],
+          "columns": ["creatorId"],
           "isUnique": false
         },
         "locations_status_idx": {
           "name": "locations_status_idx",
-          "columns": [
-            "status"
-          ],
+          "columns": ["status"],
           "isUnique": false
         }
       },
@@ -686,10 +652,7 @@
       "indexes": {
         "idx_motion_alarms_location_status": {
           "name": "idx_motion_alarms_location_status",
-          "columns": [
-            "locationId",
-            "status"
-          ],
+          "columns": ["locationId", "status"],
           "isUnique": false
         }
       },
@@ -761,9 +724,7 @@
       "indexes": {
         "sessions_token_unique": {
           "name": "sessions_token_unique",
-          "columns": [
-            "token"
-          ],
+          "columns": ["token"],
           "isUnique": true
         }
       },
@@ -772,12 +733,8 @@
           "name": "sessions_user_id_users_id_fk",
           "tableFrom": "sessions",
           "tableTo": "users",
-          "columnsFrom": [
-            "user_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["user_id"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -828,24 +785,17 @@
       "indexes": {
         "user_preferences_userId_preference_uidx": {
           "name": "user_preferences_userId_preference_uidx",
-          "columns": [
-            "userId",
-            "preference"
-          ],
+          "columns": ["userId", "preference"],
           "isUnique": true
         },
         "user_preferences_userId_idx": {
           "name": "user_preferences_userId_idx",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": false
         },
         "user_preferences_preference_idx": {
           "name": "user_preferences_preference_idx",
-          "columns": [
-            "preference"
-          ],
+          "columns": ["preference"],
           "isUnique": false
         }
       },
@@ -854,12 +804,8 @@
           "name": "user_preferences_userId_users_id_fk",
           "tableFrom": "user_preferences",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -910,16 +856,12 @@
       "indexes": {
         "user_profile_avatars_userId_idx": {
           "name": "user_profile_avatars_userId_idx",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": false
         },
         "user_profile_avatars_userId_uniq": {
           "name": "user_profile_avatars_userId_uniq",
-          "columns": [
-            "userId"
-          ],
+          "columns": ["userId"],
           "isUnique": true
         }
       },
@@ -928,12 +870,8 @@
           "name": "user_profile_avatars_userId_users_id_fk",
           "tableFrom": "user_profile_avatars",
           "tableTo": "users",
-          "columnsFrom": [
-            "userId"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["userId"],
+          "columnsTo": ["id"],
           "onDelete": "cascade",
           "onUpdate": "no action"
         }
@@ -998,9 +936,7 @@
       "indexes": {
         "users_email_unique": {
           "name": "users_email_unique",
-          "columns": [
-            "email"
-          ],
+          "columns": ["email"],
           "isUnique": true
         }
       },
