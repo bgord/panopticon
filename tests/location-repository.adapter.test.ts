@@ -1,5 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
+import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import * as mocks from "./mocks";
@@ -43,7 +45,7 @@ describe("LocationRepository", async () => {
 
     const location = Facilities.Aggregates.Location.build(
       mocks.locationId,
-      [{ ...mocks.GenericLocationRegisteredEvent, revision: 100 }],
+      [{ ...mocks.GenericLocationRegisteredEvent, revision: v.parse(tools.RevisionValue, 100) }],
       { ...di.Adapters.System, ...di.Tools },
     );
 

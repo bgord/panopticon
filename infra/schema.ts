@@ -38,11 +38,13 @@ export const events = sqliteTable(
   {
     id,
     correlationId: text("correlationId").notNull().$type<bg.CorrelationIdType>(),
-    createdAt: integer("createdAt").default(sql`now`).notNull(),
+    createdAt: integer("createdAt")
+      .default(sql`now`)
+      .notNull(),
     name: text("name").notNull(),
     stream: text("stream").notNull(),
     version: integer("version").notNull(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     payload: text("payload").notNull(),
   },
   (table) => [
@@ -56,7 +58,7 @@ export const facilities = sqliteTable(
   "facilities",
   {
     id: identifier<FacilityIdType>(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     name: text("name").notNull().$type<FacilityNameType>(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     createdAt: timestamp("createdAt").notNull(),
@@ -69,7 +71,7 @@ export const locations = sqliteTable(
   "locations",
   {
     id: identifier<LocationIdType>(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
     creatorId: text("creatorId", { length: 36 }).notNull(),
     name: text("name").notNull().$type<LocationNameType>(),
@@ -130,7 +132,7 @@ export const motionAlarms = sqliteTable(
     })
       .notNull()
       .$type<tools.DurationMsType>(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     status: text("status", toEnumList(MotionAlarmStatusEnum)).notNull().$type<MotionAlarmStatusEnum>(),
     raisedAt: timestamp("raisedAt").notNull(),
     detector: text("name").notNull().default("sharp_v1").$type<MotionDetectorNameType>(),
@@ -142,7 +144,7 @@ export const locationAlarmSettings = sqliteTable(
   "location_alarm_settings",
   {
     id: identifier<LocationAlarmSettingsIdType>(),
-    revision: integer("revision").notNull().default(0),
+    revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
     locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
     ownerId: text("ownerId", { length: 36 }).notNull(),

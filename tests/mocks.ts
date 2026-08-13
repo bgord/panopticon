@@ -11,6 +11,7 @@ import type * as Preferences from "+preferences";
 
 // IDs
 export const correlationId = v.parse(bg.CorrelationId, "00000000-0000-0000-0000-000000000000");
+export const revision = new tools.Revision(0);
 
 export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
@@ -81,12 +82,12 @@ export const email = v.parse(tools.Email, "user@example.com");
 export const contact = { type: "email", address: email } as const;
 export const anotherEmail = "another@example.com";
 
-export const revision = new tools.Revision(0);
-
-export const revisionHeaders = (revision: tools.RevisionValueType = 0) => ({ "if-match": `W/${revision}` });
+export const revisionHeaders = (revision = 0) => ({
+  "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
+});
 export const correlationIdHeaders = { "correlation-id": correlationId };
-export const correlationIdAndRevisionHeaders = (revision: tools.RevisionValueType = 0) => ({
-  "if-match": `W/${revision}`,
+export const correlationIdAndRevisionHeaders = (revision = 0) => ({
+  "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
   "correlation-id": correlationId,
 });
 
@@ -459,10 +460,10 @@ export const GenericLocationSnapshotEvent = {
   version: 1,
   commit,
   name: "LOCATION_SNAPSHOT_EVENT",
-  revision: 3,
+  revision: v.parse(tools.RevisionValue, 3),
   payload: {
     id: locationId,
-    revision: 2,
+    revision: v.parse(tools.RevisionValue, 2),
     status: Facilities.VO.LocationStatusEnum.disarmed,
     facilityId,
     frameCaptureInterval: frameCaptureIntervalMinutes,
@@ -545,7 +546,7 @@ export const GenericLocationFramesCleanupJob = {
   correlationId,
   createdAt: T0.ms,
   name: "LOCATION_FRAMES_CLEANUP_JOB",
-  revision: 0,
+  revision: revision.value,
   payload: {
     locationId,
     cutoff: T0.subtract(tools.Duration.Days(frameRetentionDurationDays)).ms,
@@ -557,7 +558,7 @@ export const GenericLocationDeleteJob = {
   correlationId,
   createdAt: T0.ms,
   name: "LOCATION_DELETE_JOB",
-  revision: 0,
+  revision: revision.value,
   payload: { locationId },
 } satisfies Facilities.Jobs.LocationDeleteJobType;
 
@@ -718,7 +719,7 @@ export const SendEmailJobMotionDetected = {
   correlationId: correlationId,
   createdAt: T0.ms,
   name: "SEND_EMAIL_JOB",
-  revision: 0,
+  revision: revision.value,
   payload: {
     subject: v.parse(bg.MailerSubject, "PANOPTICON - motion detected"),
     html: v.parse(bg.MailerContentHtml, `${facilityId}/${locationId}`),
@@ -732,7 +733,7 @@ export const SendEmailJobMotionAlarmEscalated = {
   correlationId: correlationId,
   createdAt: T0.ms,
   name: "SEND_EMAIL_JOB",
-  revision: 0,
+  revision: revision.value,
   payload: {
     subject: v.parse(bg.MailerSubject, "PANOPTICON - motion alarm escalation"),
     html: v.parse(bg.MailerContentHtml, `${facilityId}/${locationId}/${motionAlarmId}`),
