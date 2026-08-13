@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
@@ -209,7 +210,7 @@ export class MotionAlarm {
     }
   }
 
-  static getStream(id: VO.MotionAlarmIdType) {
-    return `motion_alarm_${id}`;
+  static getStream(id: VO.MotionAlarmIdType): bg.EventStreamType {
+    return v.parse(bg.EventStream, `motion_alarm_${id}`);
   }
 }

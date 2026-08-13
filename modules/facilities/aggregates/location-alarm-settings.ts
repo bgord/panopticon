@@ -146,7 +146,7 @@ export class LocationAlarmSettings {
     }
   }
 
-  static getStream(id: VO.LocationAlarmSettingsIdType) {
-    return `location_alarm_settings_${id}`;
+  static getStream(id: VO.LocationAlarmSettingsIdType): bg.EventStreamType {
+    return v.parse(bg.EventStream, `location_alarm_settings_${id}`);
   }
 }

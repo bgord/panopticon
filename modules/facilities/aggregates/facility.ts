@@ -1,5 +1,6 @@
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Events from "+facilities/events";
 import * as Invariants from "+facilities/invariants";
@@ -119,7 +120,7 @@ export class Facility {
     }
   }
 
-  static getStream(id: VO.FacilityIdType) {
-    return `facility_${id}`;
+  static getStream(id: VO.FacilityIdType): bg.EventStreamType {
+    return v.parse(bg.EventStream, `facility_${id}`);
   }
 }
