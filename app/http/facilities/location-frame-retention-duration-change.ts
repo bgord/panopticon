@@ -1,8 +1,6 @@
 import * as bg from "@bgord/bun";
-import type hono from "hono";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
-import type * as infra from "+infra";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -11,8 +9,8 @@ type Dependencies = {
 };
 
 export const LocationFrameRetentionDurationChange =
-  (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-    const context = new bg.RequestContextHonoAdapter(c);
+  (deps: Dependencies): bg.EndpointPort =>
+  async (context) => {
     const params = context.request.params();
     const body = await context.request.json();
 

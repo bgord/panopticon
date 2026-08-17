@@ -1,8 +1,6 @@
 import * as bg from "@bgord/bun";
-import type hono from "hono";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
-import type * as infra from "+infra";
 
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
@@ -10,20 +8,21 @@ type Dependencies = {
   CommandBus: bg.CommandBusPort<Facilities.Commands.MotionAlarmResolveCommandType>;
 };
 
-export const MotionAlarmResolve = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
-  const context = new bg.RequestContextHonoAdapter(c);
-  const params = context.request.params();
+export const MotionAlarmResolve =
+  (deps: Dependencies): bg.EndpointPort =>
+  async (context) => {
+    const params = context.request.params();
 
-  const userId = context.identity.authenticatedUserId();
-  const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
+    const userId = context.identity.authenticatedUserId();
+    const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
 
-  const command = bg.command(
-    Facilities.Commands.MotionAlarmResolveCommand,
-    { revision: context.middleware.revision.fromWeakETag(), payload: { motionAlarmId, ownerId: userId } },
-    deps,
-  );
+    const command = bg.command(
+      Facilities.Commands.MotionAlarmResolveCommand,
+      { revision: context.middleware.revision.fromWeakETag(), payload: { motionAlarmId, ownerId: userId } },
+      deps,
+    );
 
-  await deps.CommandBus.emit(command);
+    await deps.CommandBus.emit(command);
 
-  return new Response();
-};
+    return new Response();
+  };

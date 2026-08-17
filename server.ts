@@ -93,80 +93,92 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   facilities.use("*", Tools.Auth.ShieldAuth.attach, Tools.Auth.ShieldAuth.verify);
   facilities.get(
     "/list",
-    HTTP.Facilities.FacilityListForUser({
-      ListFacilitiesForUserQuery: Adapters.Facilities.ListFacilitiesForUserQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.FacilityListForUser({
+        ListFacilitiesForUserQuery: Adapters.Facilities.ListFacilitiesForUserQuery,
+      }),
+    ),
   );
   facilities.get(
     "/:facilityId/locations",
-    HTTP.Facilities.FacilityLocationList({
-      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.FacilityLocationList({
+        ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
+      }),
+    ),
   );
-  facilities.post("/create", Tools.ShieldCaptcha.handle(), HTTP.Facilities.FacilityCreate(deps));
+  facilities.post(
+    "/create",
+    Tools.ShieldCaptcha.handle(),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.FacilityCreate(deps)),
+  );
   facilities.get(
     "/:facilityId/locations/:locationId/frames",
-    HTTP.Facilities.LocationListFrames({
-      ListLocationFramesQuery: Adapters.Facilities.ListLocationFramesQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.LocationListFrames({
+        ListLocationFramesQuery: Adapters.Facilities.ListLocationFramesQuery,
+      }),
+    ),
   );
   facilities.delete(
     "/:facilityId/delete",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.FacilityDelete(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.FacilityDelete(deps)),
   );
   facilities.post(
     "/:facilityId/locations/register",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationRegister(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationRegister(deps)),
   );
   facilities.delete(
     "/:facilityId/locations/:locationId/delete",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationDelete(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationDelete(deps)),
   );
   facilities.patch(
     "/:facilityId/locations/:locationId/frame-capture-interval-change",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationFrameCaptureIntervalChange(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationFrameCaptureIntervalChange(deps)),
   );
   facilities.patch(
     "/:facilityId/locations/:locationId/frame-retention-duration-change",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationFrameRetentionDurationChange(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationFrameRetentionDurationChange(deps)),
   );
   facilities.post(
     "/:facilityId/locations/:locationId/arm",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationArm(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationArm(deps)),
   );
   facilities.post(
     "/:facilityId/locations/:locationId/disarm",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationDisarm(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationDisarm(deps)),
   );
   facilities.get(
     "/:facilityId/locations/:locationId/motion-alarms",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationListMotionAlarms({
-      ...deps,
-      ListLocationMotionAlarmsQuery: Adapters.Facilities.ListLocationMotionAlarmsQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.LocationListMotionAlarms({
+        ...deps,
+        ListLocationMotionAlarmsQuery: Adapters.Facilities.ListLocationMotionAlarmsQuery,
+      }),
+    ),
   );
   facilities.patch(
     "/:facilityId/locations/:locationId/settings/:locationAlarmSettingsId/similarity-threshold",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.LocationAlarmSettingsSimilarityThresholdChange(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationAlarmSettingsSimilarityThresholdChange(deps)),
   );
   facilities.post(
     "/motion-alarms/:motionAlarmId/resolve",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.MotionAlarmResolve(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.MotionAlarmResolve(deps)),
   );
   facilities.post(
     "/motion-alarms/:motionAlarmId/dismiss",
     Tools.ShieldCaptcha.handle(),
-    HTTP.Facilities.MotionAlarmDismiss(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.MotionAlarmDismiss(deps)),
   );
 
   server.route("/facilities", facilities);
@@ -174,10 +186,12 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   server.query(
     "/ingest/facilities/:facilityId/locations/:locationId/config",
     Tools.ShieldRateLimit.handle(),
-    HTTP.Facilities.LocationConfigurationGet({
-      ...deps,
-      GetLocationConfigurationQuery: Adapters.Facilities.GetLocationConfigurationQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.LocationConfigurationGet({
+        ...deps,
+        GetLocationConfigurationQuery: Adapters.Facilities.GetLocationConfigurationQuery,
+      }),
+    ),
   );
   server.post(
     "/ingest/facilities/:facilityId/locations/:locationId/frame-capture",
@@ -188,23 +202,25 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Facilities.VO.FrameMimeRegistry,
       maxSize: Facilities.VO.FrameMaxSize,
     }).handle(),
-    HTTP.Facilities.LocationFrameCapture(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationFrameCapture(deps)),
   );
   server.get(
     "/digest",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Facilities.LocationFrameGet(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Facilities.LocationFrameGet(deps)),
   );
   server.get(
     "/digest/facilities/:facilityId/locations/:locationId/video",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
     Tools.ShieldRateLimit.handle(),
-    HTTP.Facilities.LocationFramesVideo({
-      ...deps,
-      ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
-    }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.Facilities.LocationFramesVideo({
+        ...deps,
+        ListFacilityLocationsQuery: Adapters.Facilities.ListFacilityLocationsQuery,
+      }),
+    ),
   );
 
   //Preferences =================
@@ -213,7 +229,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Preferences.UpdateUserLanguage(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateUserLanguage(deps)),
   );
   server.post(
     "/preferences/profile-avatar/update",
@@ -225,20 +241,20 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       MimeRegistry: Preferences.VO.ProfileAvatarMimeRegistry,
       maxSize: Preferences.VO.ProfileAvatarMaxSize,
     }).handle(),
-    HTTP.Preferences.UpdateProfileAvatar(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.UpdateProfileAvatar(deps)),
   );
   server.get(
     "/profile-avatar/get",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Preferences.GetProfileAvatar(Adapters.System),
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.GetProfileAvatar(Adapters.System)),
   );
   server.delete(
     "/preferences/profile-avatar",
     Tools.ShieldCaptcha.handle(),
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.Preferences.RemoveProfileAvatar(deps),
+    bg.EndpointHonoAdapter.adapt(HTTP.Preferences.RemoveProfileAvatar(deps)),
   );
   // =============================
 
@@ -247,7 +263,9 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
     "/history/:subject/list",
     Tools.Auth.ShieldAuth.attach,
     Tools.Auth.ShieldAuth.verify,
-    HTTP.History.HistoryList({ ...Adapters.System, HistoryReader: Adapters.History.HistoryReader }),
+    bg.EndpointHonoAdapter.adapt(
+      HTTP.History.HistoryList({ ...Adapters.System, HistoryReader: Adapters.History.HistoryReader }),
+    ),
   );
   // =============================
 
