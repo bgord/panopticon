@@ -18,7 +18,7 @@ export const FacilityLocationList = (deps: Dependencies) => async (c: hono.Conte
 
   if (!result) return new Response(null, { status: 404 });
 
-  return c.json({
+  return Response.json({
     ...result,
     locations: result.locations.map((location) => ({
       ...location,

@@ -31,5 +31,5 @@ export const LocationConfigurationGet = (deps: Dependencies) => async (c: hono.C
 
   const configuration = Facilities.Services.LocationConfiguration.fromSnapshot(snapshot, deps);
 
-  return c.json(configuration.value);
+  return Response.json(configuration.value);
 };

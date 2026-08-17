@@ -18,5 +18,5 @@ export const LocationListFrames = (deps: Dependencies) => async (c: hono.Context
 
   if (!result) return new Response(null, { status: 404 });
 
-  return c.json(result);
+  return Response.json(result);
 };

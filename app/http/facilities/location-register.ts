@@ -43,5 +43,5 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
 
   await deps.CommandBus.emit(command);
 
-  return c.json({ ingestionKey });
+  return Response.json({ ingestionKey });
 };

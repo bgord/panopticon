@@ -16,5 +16,5 @@ export const LocationListMotionAlarms = (deps: Dependencies) => async (c: hono.C
 
   const result = await deps.ListLocationMotionAlarmsQuery.execute(facilityId, locationId, userId);
 
-  return c.json(result);
+  return Response.json(result);
 };
