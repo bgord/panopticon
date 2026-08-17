@@ -54,11 +54,9 @@ describe("LocationRepository", async () => {
     );
 
     const [saved] = eventStoreSave.mock.calls[0]!;
-    const snapshot = saved.find(
-      (event) => event.name === Facilities.Events.LOCATION_SNAPSHOT_EVENT,
-    ) as Facilities.Events.LocationSnapshotEventType;
+    const snapshot = saved.find((event) => event.name === Facilities.Events.LOCATION_SNAPSHOT_EVENT);
 
-    expect(snapshot.payload.lastFrameCapturedAt).toBeNull();
+    expect(snapshot?.payload.lastFrameCapturedAt).toBeNull();
   });
 
   test("snapshot", async () => {

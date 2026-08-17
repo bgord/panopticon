@@ -21,7 +21,7 @@ export const LocationFrameCapture = (deps: Dependencies) => async (c: hono.Conte
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
-  const file = form.get("file") as File;
+  const file = v.parse(v.instance(File), form.get("file"));
   const timestamp = v.parse(tools.TimestampValue, Number(form.get("timestamp")));
 
   const ingestionKey = v.parse(bg.HashValue, form.get("ingestionKey"));

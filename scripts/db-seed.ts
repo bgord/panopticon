@@ -79,7 +79,7 @@ const people = [
       const facility = Facilities.Aggregates.Facility.create(
         row.id,
         row.name,
-        users[0]?.user.id as Auth.VO.UserIdType,
+        v.parse(Auth.VO.UserId, users[0]?.user.id),
         deps,
       );
 
@@ -89,9 +89,9 @@ const people = [
     const location = Facilities.Aggregates.Location.register(
       v.parse(Facilities.VO.LocationId, di.Adapters.System.IdProvider.generate()),
       v.parse(Facilities.VO.LocationName, "Door_entrance"),
-      facilities[0]?.id as Facilities.VO.FacilityIdType,
+      v.parse(Facilities.VO.FacilityId, facilities[0]?.id),
       mocks.ingestionKeyHash,
-      users[0]?.user.id as Auth.VO.UserIdType,
+      v.parse(Auth.VO.UserId, users[0]?.user.id),
       deps,
     );
 

@@ -44,7 +44,7 @@ export const LocationFramesVideo = (deps: Dependencies) => async (c: hono.Contex
       "-pix_fmt",
       "yuv420p",
       "-f",
-      format.extensions[0]?.toString() as string,
+      format.extensions[0],
       "-movflags",
       "frag_keyframe+empty_moov",
       "pipe:1",
