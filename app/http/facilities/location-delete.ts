@@ -14,7 +14,7 @@ export const LocationDelete = (deps: Dependencies) => async (c: hono.Context<inf
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
 
-  const userId = context.identity.userId() as bg.UUIDType;
+  const userId = context.identity.authenticatedUserId();
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 

@@ -9,7 +9,7 @@ type Dependencies = { ListFacilitiesForUserQuery: Facilities.Queries.ListFacilit
 export const FacilityListForUser = (deps: Dependencies) => async (c: hono.Context<infra.Config>) => {
   const context = new bg.RequestContextHonoAdapter(c);
 
-  const userId = context.identity.userId() as bg.UUIDType;
+  const userId = context.identity.authenticatedUserId();
 
   const list = await deps.ListFacilitiesForUserQuery.execute(userId);
 
