@@ -3,6 +3,7 @@ import type * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 import { desc, relations, sql } from "drizzle-orm";
 import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import type { UserIdType } from "../modules/auth/value-objects/user-id";
 import type { FacilityIdType } from "../modules/facilities/value-objects/facility-id";
 import type { FacilityNameType } from "../modules/facilities/value-objects/facility-name";
 import { FacilityStatusEnum } from "../modules/facilities/value-objects/facility-status";
@@ -36,7 +37,7 @@ const toEnumList = (value: Record<string, string>) => ({
 export const events = sqliteTable(
   "events",
   {
-    id,
+    id: identifier<bg.UUIDType>(),
     correlationId: text("correlationId").notNull().$type<bg.CorrelationIdType>(),
     createdAt: integer("createdAt").default(sql`now`).notNull(),
     name: text("name").notNull(),
@@ -58,7 +59,7 @@ export const facilities = sqliteTable(
     id: identifier<FacilityIdType>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     name: text("name").notNull().$type<FacilityNameType>(),
-    creatorId: text("creatorId", { length: 36 }).notNull(),
+    creatorId: text("creatorId", { length: 36 }).notNull().$type<UserIdType>(),
     createdAt: timestamp("createdAt").notNull(),
     status: text("status", toEnumList(FacilityStatusEnum)).notNull().$type<FacilityStatusEnum>(),
   },
@@ -71,7 +72,7 @@ export const locations = sqliteTable(
     id: identifier<LocationIdType>(),
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
-    creatorId: text("creatorId", { length: 36 }).notNull(),
+    creatorId: text("creatorId", { length: 36 }).notNull().$type<UserIdType>(),
     name: text("name").notNull().$type<LocationNameType>(),
     status: text("status", toEnumList(LocationStatusEnum)).notNull().$type<LocationStatusEnum>(),
     ingestionKeyHash: text("ingestionKeyHash", { length: 64 }).notNull().$type<bg.HashValueType>(),
@@ -116,7 +117,7 @@ export const motionAlarms = sqliteTable(
     id: identifier<MotionAlarmIdType>(),
     locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
     facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
-    ownerId: text("ownerId", { length: 36 }).notNull(),
+    ownerId: text("ownerId", { length: 36 }).notNull().$type<UserIdType>(),
     triggerFirst: text("trigger_first").notNull().$type<tools.ObjectKeyType>(),
     triggerSecond: text("trigger_second").notNull().$type<tools.ObjectKeyType>(),
     similarity: integer("similarity", { mode: "number" }).notNull().$type<MotionDetectionSimilarityType>(),
@@ -145,7 +146,7 @@ export const locationAlarmSettings = sqliteTable(
     revision: integer("revision").notNull().default(0).$type<tools.RevisionValueType>(),
     facilityId: text("facilityId", { length: 36 }).notNull().$type<FacilityIdType>(),
     locationId: text("locationId", { length: 36 }).notNull().$type<LocationIdType>(),
-    ownerId: text("ownerId", { length: 36 }).notNull(),
+    ownerId: text("ownerId", { length: 36 }).notNull().$type<UserIdType>(),
     motionAlarmSimilarityThreshold: integer("motionAlarmSimilarityThreshold", {
       mode: "number",
     })
@@ -167,11 +168,11 @@ export const locationAlarmSettings = sqliteTable(
 export const history = sqliteTable(
   "history",
   {
-    id,
+    id: identifier<bg.History.VO.HistoryIdType>(),
     createdAt: timestamp("createdAt").notNull(),
-    subject: text("subject").notNull(),
-    operation: text("operation").notNull(),
-    payload: text("payload"),
+    subject: text("subject").notNull().$type<bg.History.VO.HistorySubjectType>(),
+    operation: text("operation").notNull().$type<bg.History.VO.HistoryOperationType>(),
+    payload: text("payload").$type<bg.History.VO.HistoryPayloadParsedType>(),
   },
   (table) => [
     index("history_subject_createdAt").on(table.subject, desc(table.createdAt)),
@@ -186,7 +187,8 @@ export const userPreferences = sqliteTable(
     id,
     userId: text("userId", { length: 36 })
       .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+      .references(() => users.id, { onDelete: "cascade" })
+      .$type<UserIdType>(),
     preference: text("preference", { enum: ["language"] }).notNull(),
     value: text("value").notNull(),
     updatedAt: timestamp("updatedAt").notNull(),
@@ -211,7 +213,8 @@ export const userProfileAvatars = sqliteTable(
     id,
     userId: text("userId", { length: 36 })
       .notNull()
-      .references(() => users.id, { onDelete: "cascade" }),
+      .references(() => users.id, { onDelete: "cascade" })
+      .$type<UserIdType>(),
     key: text("key").notNull().$type<tools.ObjectKeyType>(),
     etag: text("etag").notNull().$type<bg.HashValueType>(),
     createdAt: timestamp("createdAt").notNull(),
@@ -230,7 +233,7 @@ export const userProfileAvatarsRelations = relations(userProfileAvatars, ({ one 
 }));
 
 export const users = sqliteTable("users", {
-  id: text("id").primaryKey(),
+  id: text("id").primaryKey().$type<UserIdType>(),
   name: text("name").notNull(),
   email: text("email").notNull().unique(),
   emailVerified: integer("email_verified", { mode: "boolean" })

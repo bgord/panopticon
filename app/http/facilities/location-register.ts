@@ -18,7 +18,7 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
   const params = context.request.params();
   const body = await context.request.json();
 
-  const userId = context.identity.userId();
+  const userId = context.identity.userId() as bg.UUIDType;
   const locationId = v.parse(Facilities.VO.LocationId, deps.IdProvider.generate());
   const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
   const locationName = v.parse(Facilities.VO.LocationName, body["locationName"]);
@@ -35,7 +35,7 @@ export const LocationRegister = (deps: Dependencies) => async (c: hono.Context<i
         locationName,
         facilityId,
         ingestionKeyHash: ingestionKeyHash.get(),
-        creatorId: userId as string,
+        creatorId: userId,
       },
     },
     deps,

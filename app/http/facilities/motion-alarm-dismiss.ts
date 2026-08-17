@@ -14,7 +14,7 @@ export const MotionAlarmDismiss = (deps: Dependencies) => async (c: hono.Context
   const context = new bg.RequestContextHonoAdapter(c);
   const params = context.request.params();
 
-  const userId = context.identity.userId() as string;
+  const userId = context.identity.userId() as bg.UUIDType;
   const motionAlarmId = v.parse(Facilities.VO.MotionAlarmId, params["motionAlarmId"]);
 
   const command = bg.command(

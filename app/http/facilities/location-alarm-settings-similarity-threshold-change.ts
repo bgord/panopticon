@@ -16,7 +16,7 @@ export const LocationAlarmSettingsSimilarityThresholdChange =
     const params = context.request.params();
     const body = await context.request.json();
 
-    const userId = context.identity.userId() as string;
+    const userId = context.identity.userId() as bg.UUIDType;
     const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
     const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
     const locationAlarmSettingsId = v.parse(

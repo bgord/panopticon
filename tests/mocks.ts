@@ -17,7 +17,7 @@ export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
-export const historyId = v.parse(bg.UUID, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
+export const historyId = v.parse(bg.History.VO.HistoryId, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = v.parse(Facilities.VO.FacilityId, "00000000-1709-4c15-b40c-cd0fafaa0113");
 export const locationId = v.parse(Facilities.VO.LocationId, "11111111-1709-4c15-b40c-cd0fafaa0113");
 export const anotherLocationId = v.parse(Facilities.VO.LocationId, "22222222-1709-4c15-b40c-cd0fafaa0113");
@@ -26,7 +26,7 @@ export const locationAlarmSettingsId = v.parse(
   Facilities.VO.LocationAlarmSettingsId,
   "44444444-1709-4c15-b40c-cd0fafaa0113",
 );
-export const temporaryFileId = "55555555-1709-4c15-b40c-cd0fafaa0113";
+export const temporaryFileId = v.parse(bg.UUID, "55555555-1709-4c15-b40c-cd0fafaa0113");
 
 export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
 export const locationName = v.parse(Facilities.VO.LocationName, "entrance");
@@ -705,10 +705,10 @@ export const throwIntentionalErrorAsync = async () => {
 };
 
 export const historyItem = {
-  id: correlationId,
-  operation: "location.armed",
-  subject: locationId,
-  payload: {},
+  id: v.parse(bg.History.VO.HistoryId, correlationId),
+  operation: v.parse(bg.History.VO.HistoryOperation, "location.armed"),
+  subject: v.parse(bg.History.VO.HistorySubject, locationId),
+  payload: v.parse(bg.History.VO.HistoryPayload, {}),
   createdAt: T0.ms,
 };
 
