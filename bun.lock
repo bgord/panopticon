@@ -6,7 +6,7 @@
       "name": "panopticon",
       "dependencies": {
         "@better-auth/drizzle-adapter": "1.6.28",
-        "@bgord/bun": "1.21.9",
+        "@bgord/bun": "1.21.10",
         "@bgord/design": "1.7.1",
         "@bgord/ui": "0.10.1",
         "@tanstack/react-router": "1.170.28",
@@ -135,7 +135,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.1", "", {}, "sha512-ABkD1WhyfPZprKRQI3bhATjeiFuNWC9PXhfGWqL+sg/gKrM977oFrYkdb4msM3hgUGonr7KlOsOFT5TU2rht9g=="],
 
-    "@bgord/bun": ["@bgord/bun@1.21.9", "", { "dependencies": { "@bgord/tools": "1.6.7", "emittery": "2.0.0", "hono": "4.13.2", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.6.28", "csv": "6.6.3", "nodemailer": "9.0.5", "yazl": "3.3.1" }, "optionalPeers": ["better-auth", "csv", "nodemailer", "yazl"] }, "sha512-dJupWGVlZh8BV3PXok0fsh0wZebnlw9t2CdCr4ldzbwFicOF5YCW4isIHt8Fvge0woHunQa9xPh7dHmiQQYvtQ=="],
+    "@bgord/bun": ["@bgord/bun@1.21.10", "", { "dependencies": { "@bgord/tools": "1.6.7", "emittery": "2.0.0", "hono": "4.13.2", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.6.28", "csv": "6.6.3", "nodemailer": "9.0.5", "yazl": "3.3.1" }, "optionalPeers": ["better-auth", "csv", "nodemailer", "yazl"] }, "sha512-UFgUitVqH5HbU2nbK77g6d6jFmKPUZ8h7cLjs+n3MYeGT2tPrXNI7bHBa7nNU7NPnSwo9KA6fdKrgcit/GraAw=="],
 
     "@bgord/design": ["@bgord/design@1.7.1", "", {}, "sha512-pxWjk013YJUgb2tvBwofOILe1qGWUaBJLltJZ5igV294OTxdtZDSbdEQvcEdZAznRCcjGmJ7ln0la0YXTZFiFQ=="],
 
