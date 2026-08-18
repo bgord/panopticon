@@ -108,6 +108,20 @@ describe("POST /api/facilities/motion-alarms/:motionAlarmId/resolve", async () =
     await testcases.assertInvariantError(response, 403, "motion.alarm.is.actionable");
   });
 
+  test("revision mismatch", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericMotionAlarmRaisedEvent]));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(99) },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
   test("happy path", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

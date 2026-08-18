@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import { MotionAlarmStatusEnum } from "../value-objects/motion-alarm-status";
 
-// Stryker disable all
-class MotionAlarmIsActionableError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, MotionAlarmIsActionableError.prototype);
-  }
-}
-// Stryker restore all
+class MotionAlarmIsActionableError extends Error {}
 
 type MotionAlarmIsActionableConfigType = { status: MotionAlarmStatusEnum };
 

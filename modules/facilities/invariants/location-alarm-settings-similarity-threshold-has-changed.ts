@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Facilities from "+facilities";
 
-// Stryker disable all
-class LocationAlarmSettingsSimilarityThresholdHasChangedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationAlarmSettingsSimilarityThresholdHasChangedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationAlarmSettingsSimilarityThresholdHasChangedError extends Error {}
 
 type LocationAlarmSettingsSimilarityThresholdHasChangedConfigType = {
   current?: Facilities.VO.MotionDetectionSimilarityType;

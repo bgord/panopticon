@@ -3,12 +3,7 @@ import { FrameMaxSide } from "../value-objects/frame-max-side";
 import { FrameMaxSize } from "../value-objects/frame-max-size";
 import { FrameMimeRegistry } from "../value-objects/frame-mime-registry";
 
-class FrameConstraintsError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, FrameConstraintsError.prototype);
-  }
-}
+class FrameConstraintsError extends Error {}
 
 type FrameConstraintsConfigType = bg.ImageInfoType;
 

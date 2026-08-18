@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import { FacilityStatusEnum } from "../value-objects/facility-status";
 
-// Stryker disable all
-class FacilityIsActiveError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, FacilityIsActiveError.prototype);
-  }
-}
-// Stryker restore all
+class FacilityIsActiveError extends Error {}
 
 type FacilityIsActiveConfigType = { status: FacilityStatusEnum };
 

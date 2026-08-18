@@ -1,13 +1,6 @@
 import * as bg from "@bgord/bun";
 
-// Stryker disable all
-class LocationMotionAlarmPresentError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationMotionAlarmPresentError.prototype);
-  }
-}
-// Stryker restore all
+class LocationMotionAlarmPresentError extends Error {}
 
 type LocationMotionAlarmPresentConfigType = { hasActiveAlarms: boolean };
 

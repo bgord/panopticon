@@ -2,14 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type * as Facilities from "+facilities";
 
-// Stryker disable all
-class LocationsFrameCaptureIntervalElapsedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationsFrameCaptureIntervalElapsedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationsFrameCaptureIntervalElapsedError extends Error {}
 
 type LocationFrameCaptureIntervalElapsedConfigType = {
   tolerance: tools.Duration;

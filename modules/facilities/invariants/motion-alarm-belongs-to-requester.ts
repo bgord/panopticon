@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 
-// Stryker disable all
-class MotionAlarmBelongsToRequesterError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, MotionAlarmBelongsToRequesterError.prototype);
-  }
-}
-// Stryker restore all
+class MotionAlarmBelongsToRequesterError extends Error {}
 
 type MotionAlarmBelongsToRequesterConfigType = {
   ownerId?: Auth.VO.UserIdType;

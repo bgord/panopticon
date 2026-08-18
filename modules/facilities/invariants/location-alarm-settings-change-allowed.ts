@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 
-// Stryker disable all
-class LocationAlarmSettingsChangeAllowedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationAlarmSettingsChangeAllowedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationAlarmSettingsChangeAllowedError extends Error {}
 
 type LocationAlarmSettingsChangeAllowedConfigType = {
   ownerId?: Auth.VO.UserIdType;

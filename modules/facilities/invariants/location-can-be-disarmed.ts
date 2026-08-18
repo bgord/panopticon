@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import { LocationStatusEnum } from "../value-objects/location-status";
 
-// Stryker disable all
-class LocationsCanBeDisarmedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationsCanBeDisarmedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationsCanBeDisarmedError extends Error {}
 
 type LocationCanBeDisarmedConfigType = { status: LocationStatusEnum };
 

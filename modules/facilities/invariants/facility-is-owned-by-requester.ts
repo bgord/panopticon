@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Auth from "+auth";
 
-// Stryker disable all
-class FacilityIsOwnedByRequesterError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, FacilityIsOwnedByRequesterError.prototype);
-  }
-}
-// Stryker restore all
+class FacilityIsOwnedByRequesterError extends Error {}
 
 type FacilityIsOwnedByRequesterConfigType = {
   creatorId?: Auth.VO.UserIdType;

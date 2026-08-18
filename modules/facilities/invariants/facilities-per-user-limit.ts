@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as tools from "@bgord/tools";
 
-// Stryker disable all
-class FacilitiesPerUserLimitError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, FacilitiesPerUserLimitError.prototype);
-  }
-}
-// Stryker restore all
+class FacilitiesPerUserLimitError extends Error {}
 
 type FacilitiesPerUserLimitConfigType = { count: tools.IntegerNonNegativeType };
 

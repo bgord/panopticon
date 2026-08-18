@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
+import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { bootstrap } from "+infra/bootstrap";
 import { registerCommandHandlers } from "+infra/register-command-handlers";
@@ -68,6 +69,23 @@ describe("MotionAlarmEscalator", async () => {
     );
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericMotionAlarmEscalatedEvent]);
+  });
+
+  test("onHourHasPassedEvent - revision mismatch", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValueOnce([mocks.GenericMotionAlarmRaisedEvent]),
+    );
+    spies
+      .use(spyOn(di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery, "execute"))
+      .mockResolvedValue([{ ...mocks.motionAlarmToEscalate, revision: v.parse(tools.RevisionValue, 99) }]);
+
+    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
+      saga.onHourHasPassedEvent(mocks.GenericHourHasPassedEvent),
+    );
+
+    expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
   test("onMotionAlarmEscalatedEvent - no contact", async () => {

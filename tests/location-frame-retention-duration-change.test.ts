@@ -183,6 +183,25 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     await testcases.assertInvariantError(response, 403, "location.frame.retention.duration.has.changed");
   });
 
+  test("revision mismatch", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "PATCH", headers: mocks.correlationIdAndRevisionHeaders(99), body },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
   test("happy path - registered", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();

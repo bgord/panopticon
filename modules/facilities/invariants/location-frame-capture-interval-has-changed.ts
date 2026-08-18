@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Facilities from "+facilities";
 
-// Stryker disable all
-class LocationsFrameCaptureIntervalHasChangedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationsFrameCaptureIntervalHasChangedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationsFrameCaptureIntervalHasChangedError extends Error {}
 
 type LocationFrameCaptureIntervalHasChangedConfigType = {
   current?: Facilities.VO.FrameCaptureIntervalMinutesType;

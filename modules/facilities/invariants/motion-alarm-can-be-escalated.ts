@@ -2,14 +2,7 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import { MotionAlarmStatusEnum } from "../value-objects/motion-alarm-status";
 
-// Stryker disable all
-class MotionAlarmCanBeEscalatedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, MotionAlarmCanBeEscalatedError.prototype);
-  }
-}
-// Stryker restore all
+class MotionAlarmCanBeEscalatedError extends Error {}
 
 type MotionAlarmCanBeEscalatedConfigType = {
   status: MotionAlarmStatusEnum;

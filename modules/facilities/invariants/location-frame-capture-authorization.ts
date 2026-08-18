@@ -1,13 +1,6 @@
 import * as bg from "@bgord/bun";
 
-// Stryker disable all
-class LocationsFrameCaptureAuthorizationError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationsFrameCaptureAuthorizationError.prototype);
-  }
-}
-// Stryker restore all
+class LocationsFrameCaptureAuthorizationError extends Error {}
 
 type LocationFrameCaptureAuthorizationConfigType = {
   ingestionKeyHash?: bg.Hash;

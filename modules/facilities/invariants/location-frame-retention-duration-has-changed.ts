@@ -1,14 +1,7 @@
 import * as bg from "@bgord/bun";
 import type * as Facilities from "+facilities";
 
-// Stryker disable all
-class LocationsFrameRetentionDurationHasChangedError extends Error {
-  constructor() {
-    super();
-    Object.setPrototypeOf(this, LocationsFrameRetentionDurationHasChangedError.prototype);
-  }
-}
-// Stryker restore all
+class LocationsFrameRetentionDurationHasChangedError extends Error {}
 
 type LocationFrameRetentionDurationHasChangedConfigType = {
   current?: Facilities.VO.FrameRetentionDurationDaysType;

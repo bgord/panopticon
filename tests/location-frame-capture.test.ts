@@ -400,6 +400,27 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
   });
 
+  test("revision mismatch", async () => {
+    const width = v.parse(tools.ImageWidth, 4000);
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue({ ...inspection, width }));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.correlationIdAndRevisionHeaders(99) }, body: form },
+      mocks.ip,
+    );
+
+    await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
   test("happy path - max width", async () => {
     const width = v.parse(tools.ImageWidth, 4000);
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");

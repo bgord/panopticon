@@ -30,16 +30,22 @@ describe("Facility", async () => {
     });
   });
 
-  test("delete", async () => {
-    const facility = Facilities.Aggregates.Facility.build(
-      mocks.facilityId,
-      [mocks.GenericFacilityCreatedEvent],
-      deps,
-    );
+  test("delete - after create on the same instance", async () => {
+    await bg.CorrelationStorage.run(mocks.correlationId, () => {
+      const facility = Facilities.Aggregates.Facility.create(
+        mocks.facilityId,
+        mocks.facilityName,
+        mocks.userId,
+        deps,
+      );
 
-    await bg.CorrelationStorage.run(mocks.correlationId, () => facility.delete(mocks.userId));
+      facility.delete(mocks.userId);
 
-    expect(facility.pullEvents()).toEqual([mocks.GenericFacilityDeletedEvent]);
+      expect(facility.pullEvents()).toEqual([
+        mocks.GenericFacilityCreatedEvent,
+        mocks.GenericFacilityDeletedEvent,
+      ]);
+    });
   });
 
   test("delete - FacilityIsOwnedByRequester", async () => {
