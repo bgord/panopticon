@@ -2,7 +2,7 @@ import * as bg from "@bgord/bun";
 import type * as FacilitiesCommands from "+facilities/commands";
 import type * as PreferencesCommands from "+preferences/commands";
 
-type Dependencies = { Logger: bg.LoggerPort };
+type Dependencies = { Logger: bg.LoggerPort; Clock: bg.ClockPort };
 
 type AcceptedCommand =
   | FacilitiesCommands.FacilityCreateCommandType

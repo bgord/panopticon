@@ -15,7 +15,11 @@ import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
 import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
 
-type Dependencies = { EventBus: bg.EventBusPort<AcceptedEventType>; Logger: bg.LoggerPort };
+type Dependencies = {
+  EventBus: bg.EventBusPort<AcceptedEventType>;
+  Logger: bg.LoggerPort;
+  Clock: bg.ClockPort;
+};
 
 export type AcceptedEventType =
   | FacilityEventType
