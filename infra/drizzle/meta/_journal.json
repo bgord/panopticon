@@ -64,6 +64,13 @@
       "when": 1786613299933,
       "tag": "0008_slow_sunfire",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1787991722508,
+      "tag": "0009_odd_nitro",
+      "breakpoints": true
     }
   ]
 }
