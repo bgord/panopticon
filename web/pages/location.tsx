@@ -24,15 +24,16 @@ export function Location() {
     if (!locationFrames?.location.id) return;
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
 
-    const refresh = () => router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true });
+    const refresh = async () =>
+      router.invalidate({ filter: (route) => route.id === locationRoute.id, sync: true });
 
     source.addEventListener("LOCATION_FRAME_CAPTURED_EVENT", refresh);
-    source.addEventListener("MOTION_ALARM_RAISED_EVENT", () => {
-      refresh();
+    source.addEventListener("MOTION_ALARM_RAISED_EVENT", async () => {
+      await refresh();
       motionAlarms.enable();
     });
-    source.addEventListener("MOTION_ALARM_ESCALATED_EVENT", () => {
-      refresh();
+    source.addEventListener("MOTION_ALARM_ESCALATED_EVENT", async () => {
+      await refresh();
       motionAlarms.enable();
     });
 

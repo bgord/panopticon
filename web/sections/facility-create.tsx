@@ -15,8 +15,8 @@ export function FacilityCreate() {
         credentials: "include",
         body: JSON.stringify({ facilityName: facilityName.value }),
       }),
-    onSuccess: (_, context) => {
-      router.invalidate({ filter: (r) => r.id === homeRoute.id, sync: true });
+    onSuccess: async (_, context) => {
+      await router.invalidate({ filter: (r) => r.id === homeRoute.id, sync: true });
       bg.Fields.clearAll([facilityName]);
       context.form?.reset();
     },

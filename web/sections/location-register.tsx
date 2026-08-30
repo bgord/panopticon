@@ -23,7 +23,7 @@ export function LocationRegister(props: FacilitySnapshot) {
       const json = await response.json();
       setIngestionKey(json.ingestionKey);
 
-      router.invalidate({ filter: (r) => r.id === facilityRoute.id, sync: true });
+      await router.invalidate({ filter: (r) => r.id === facilityRoute.id, sync: true });
       bg.Fields.clearAll([locationName]);
       context.form?.reset();
     },

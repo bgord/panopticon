@@ -152,7 +152,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.is.armed");
+    await testcases.assertInvariantError(response, 403, "location.is.armed");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -178,7 +178,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.is.armed");
+    await testcases.assertInvariantError(response, 403, "location.is.armed");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -203,7 +203,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.is.armed");
+    await testcases.assertInvariantError(response, 403, "location.is.armed");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -229,7 +229,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
+    await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
@@ -264,7 +264,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       mocks.ip,
     );
 
-    testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
+    await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
     expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
