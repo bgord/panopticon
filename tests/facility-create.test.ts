@@ -23,7 +23,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "facility.name.type", _known: true });
+    expect(json).toEqual({ message: "facility.name.type" });
   });
 
   test("facility name - validation - invalid", async () => {
@@ -37,7 +37,7 @@ describe(`POST ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "facility.name.invalid", _known: true });
+    expect(json).toEqual({ message: "facility.name.invalid" });
   });
 
   test("FacilitiesPerUserLimit", async () => {

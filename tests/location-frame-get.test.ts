@@ -1,4 +1,5 @@
 import { describe, expect, spyOn, test } from "bun:test";
+import * as bg from "@bgord/bun";
 import { bootstrap } from "+infra/bootstrap";
 import { createServer } from "../server";
 import * as mocks from "./mocks";
@@ -14,7 +15,7 @@ describe("GET /api/digest", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json._known).toEqual(true);
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - missing key", async () => {
@@ -23,7 +24,7 @@ describe("GET /api/digest", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ _known: true, message: "object.key.type" });
+    expect(json).toEqual({ message: "object.key.type" });
   });
 
   test("validation - another user", async () => {

@@ -24,7 +24,7 @@ describe("QUERY /api/ingest/facilities/:facilityId/locations/:locationId/config"
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - invalid location id", async () => {
@@ -38,7 +38,7 @@ describe("QUERY /api/ingest/facilities/:facilityId/locations/:locationId/config"
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - missing ingestion key", async () => {
@@ -48,7 +48,7 @@ describe("QUERY /api/ingest/facilities/:facilityId/locations/:locationId/config"
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "hash.value.type", _known: true });
+    expect(json).toEqual({ message: "hash.value.type" });
   });
 
   test("validation - invalid ingestion key", async () => {
@@ -62,7 +62,7 @@ describe("QUERY /api/ingest/facilities/:facilityId/locations/:locationId/config"
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "hash.value.invalid.hex", _known: true });
+    expect(json).toEqual({ message: "hash.value.invalid.hex" });
   });
 
   test("not found", async () => {

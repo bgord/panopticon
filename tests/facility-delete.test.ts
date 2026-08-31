@@ -21,11 +21,12 @@ describe("DELETE /api/facilities/:facilityId/delete", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect id", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       "/api/facilities/id/delete",
@@ -35,7 +36,8 @@ describe("DELETE /api/facilities/:facilityId/delete", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "validation" }));
   });
 
   test("validation - FacilityIsOwnedByRequester", async () => {
@@ -43,6 +45,7 @@ describe("DELETE /api/facilities/:facilityId/delete", async () => {
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericFacilityCreatedEvent]));
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
 
     const response = await server.request(
       url,
@@ -51,6 +54,7 @@ describe("DELETE /api/facilities/:facilityId/delete", async () => {
     );
 
     await testcases.assertInvariantError(response, 403, "facility.is.owned.by.requester");
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "domain_error" }));
   });
 
   test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
@@ -85,6 +89,24 @@ describe("DELETE /api/facilities/:facilityId/delete", async () => {
     );
 
     await testcases.assertInvariantError(response, 412, "revision.mismatch");
+  });
+
+  test("unknown error", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockImplementation(mocks.throwIntentionalErrorAsync));
+    using loggerError = spyOn(di.Adapters.System.Logger, "error");
+
+    const response = await server.request(
+      url,
+      { method: "DELETE", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+    const json = await response.json();
+
+    expect(response.status).toEqual(500);
+    expect(json).toEqual({ message: "general.unknown" });
+    expect(loggerError).toHaveBeenCalledWith(expect.objectContaining({ operation: "unknown_error" }));
   });
 
   test("happy path", async () => {

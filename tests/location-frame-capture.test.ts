@@ -43,7 +43,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - incorrect location id", async () => {
@@ -55,7 +55,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - timestamp - invalid", async () => {
@@ -72,7 +72,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "timestamp.type", _known: true });
+    expect(json).toEqual({ message: "timestamp.type" });
   });
 
   test("validation - ingestion key - invalid", async () => {
@@ -89,7 +89,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "hash.value.invalid.hex", _known: true });
+    expect(json).toEqual({ message: "hash.value.invalid.hex" });
   });
 
   test("LocationFrameCaptureAuthorization - draft", async () => {

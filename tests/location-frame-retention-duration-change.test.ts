@@ -23,7 +23,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect facility id", async () => {
@@ -37,7 +37,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - incorrect location id", async () => {
@@ -51,7 +51,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - frame capture interval - empty", async () => {
@@ -65,7 +65,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.retention.duration.days.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.retention.duration.days.min.max" });
   });
 
   test("validation - frame capture interval - too small", async () => {
@@ -83,7 +83,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.retention.duration.days.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.retention.duration.days.min.max" });
   });
 
   test("validation - frame capture interval - too big", async () => {
@@ -101,7 +101,7 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-retentio
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "frame.retention.duration.days.min.max", _known: true });
+    expect(json).toEqual({ message: "frame.retention.duration.days.min.max" });
   });
 
   test("validation - FacilityIsOwnedByRequester", async () => {

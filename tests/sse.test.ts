@@ -17,7 +17,7 @@ describe("GET /api/sse/:locationId", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("happy path - SseRegistry receives LOCATION_FRAME_CAPTURED_EVENT from EventBus", async () => {

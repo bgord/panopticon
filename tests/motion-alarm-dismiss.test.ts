@@ -21,7 +21,7 @@ describe("POST /api/facilities/motion-alarms/:motionAlarmId/dismiss", async () =
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect motion alarm id", async () => {
@@ -35,7 +35,7 @@ describe("POST /api/facilities/motion-alarms/:motionAlarmId/dismiss", async () =
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - MotionAlarmIsActionable - draft", async () => {

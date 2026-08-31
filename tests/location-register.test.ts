@@ -21,7 +21,7 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect id", async () => {
@@ -35,7 +35,7 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - location name - empty", async () => {
@@ -45,7 +45,7 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "location.name.type", _known: true });
+    expect(json).toEqual({ message: "location.name.type" });
   });
 
   test("validation - location name - invalid", async () => {
@@ -59,7 +59,7 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "location.name.invalid", _known: true });
+    expect(json).toEqual({ message: "location.name.invalid" });
   });
 
   test("validation - FacilityIsOwnedByRequester", async () => {

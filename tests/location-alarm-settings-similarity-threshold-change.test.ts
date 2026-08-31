@@ -23,7 +23,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(401);
-    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected, _known: true });
+    expect(json).toEqual({ message: bg.ShieldAuthStrategyError.Rejected });
   });
 
   test("validation - incorrect facility id", async () => {
@@ -37,7 +37,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - incorrect location id", async () => {
@@ -51,7 +51,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - incorrect location Alarm Settings Id", async () => {
@@ -65,7 +65,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "uuid.type", _known: true });
+    expect(json).toEqual({ message: "uuid.type" });
   });
 
   test("validation - motion alarm similarity threshold - empty", async () => {
@@ -79,7 +79,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "motion.detection.similarity.min.max", _known: true });
+    expect(json).toEqual({ message: "motion.detection.similarity.min.max" });
   });
 
   test("validation - motion alarm similarity threshold - too small", async () => {
@@ -97,7 +97,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "motion.detection.similarity.min.max", _known: true });
+    expect(json).toEqual({ message: "motion.detection.similarity.min.max" });
   });
 
   test("validation - motion alarm similarity threshold - too big", async () => {
@@ -115,7 +115,7 @@ describe(`PATCH ${url}`, async () => {
     const json = await response.json();
 
     expect(response.status).toEqual(400);
-    expect(json).toEqual({ message: "motion.detection.similarity.min.max", _known: true });
+    expect(json).toEqual({ message: "motion.detection.similarity.min.max" });
   });
 
   test("validation - LocationAlarmSettingsChangeAllowed - not changed", async () => {
