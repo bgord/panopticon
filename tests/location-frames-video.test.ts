@@ -14,7 +14,7 @@ describe("GET /api/digest/facilities/:facilityId/locations/:locationId/video", a
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
-    expect(response.status).toEqual(403);
+    expect(response.status).toEqual(401);
     expect(json._known).toEqual(true);
   });
 
