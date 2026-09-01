@@ -18,20 +18,15 @@ const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionEr
 
 const validation = new bg.ErrorClassifierValidationStrategy([
   bg.HashValueError,
-  bg.HashValueError,
   bg.History.VO.HistorySubjectError,
   bg.UUIDError,
   tools.LanguageError,
   tools.MimeValueError,
-  tools.MimeValueError,
   tools.ObjectKeyError,
   tools.TimestampValueError,
-  tools.TimestampValueError,
-  Facilities.VO.FacilityNameError,
   Facilities.VO.FacilityNameError,
   Facilities.VO.FrameCaptureIntervalMinutesErrors,
   Facilities.VO.FrameRetentionDurationDaysErrors,
-  Facilities.VO.LocationNameError,
   Facilities.VO.LocationNameError,
   Facilities.VO.MotionDetectionSimilarityErrors,
 ]);
