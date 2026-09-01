@@ -14,56 +14,38 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
   [tools.RevisionError.Mismatch]: { message: "revision.mismatch", status: 412 },
 });
 
-const http = new bg.ErrorClassifierHttpExceptionHonoStrategy({
-  known: [
-    bg.ShieldAuthStrategyError.Rejected,
-    bg.ShieldBasicAuthStrategyError.Rejected,
-    bg.ShieldCsrfStrategyError.Rejected,
-    bg.ShieldRateLimitStrategyError.Rejected,
-    bg.ShieldTimeoutStrategyError.Rejected,
-    bg.FileUploaderError.MissingFile,
-    bg.FileUploaderError.EmptyFile,
-    bg.FileUploaderError.InvalidMime,
-    bg.FileUploaderError.SizeLimit,
-  ],
-});
+const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
-const validation = new bg.ErrorClassifierValidationStrategy({
-  validationErrors: [
-    bg.HashValueError.InvalidHex,
-    bg.HashValueError.Type,
-    bg.History.VO.HistorySubjectError.TooLong,
-    bg.UUIDError.Type,
-    tools.LanguageError.Type,
-    tools.MimeValueError.Invalid,
-    tools.MimeValueError.Type,
-    tools.ObjectKeyError.Type,
-    tools.TimestampValueError.Invalid,
-    tools.TimestampValueError.Type,
-    Facilities.VO.FacilityNameError.Invalid,
-    Facilities.VO.FacilityNameError.Type,
-    Facilities.VO.FrameCaptureIntervalMinutesErrors.MinMax,
-    Facilities.VO.FrameRetentionDurationDaysErrors.MinMax,
-    Facilities.VO.LocationNameError.Invalid,
-    Facilities.VO.LocationNameError.Type,
-    Facilities.VO.MotionDetectionSimilarityErrors.MinMax,
-  ],
-});
+const validation = new bg.ErrorClassifierValidationStrategy([
+  bg.HashValueError,
+  bg.HashValueError,
+  bg.History.VO.HistorySubjectError,
+  bg.UUIDError,
+  tools.LanguageError,
+  tools.MimeValueError,
+  tools.MimeValueError,
+  tools.ObjectKeyError,
+  tools.TimestampValueError,
+  tools.TimestampValueError,
+  Facilities.VO.FacilityNameError,
+  Facilities.VO.FacilityNameError,
+  Facilities.VO.FrameCaptureIntervalMinutesErrors,
+  Facilities.VO.FrameRetentionDurationDaysErrors,
+  Facilities.VO.LocationNameError,
+  Facilities.VO.LocationNameError,
+  Facilities.VO.MotionDetectionSimilarityErrors,
+]);
 
-const invariants = new bg.ErrorClassifierInvariantStrategy({
-  invariants: Object.values({
-    ...bg.Preferences.Invariants,
-    ...Facilities.Invariants,
-    ...Preferences.Invariants,
-  }),
-});
-
-const unknown = new bg.ErrorClassifierUnknownStrategy();
+const invariants = new bg.ErrorClassifierInvariantStrategy([
+  bg.Preferences.Invariants,
+  Facilities.Invariants,
+  Preferences.Invariants,
+]);
 
 export class ErrorHandler {
   static handle: (deps: Dependencies) => hono.ErrorHandler = (deps) =>
-    new bg.ErrorHonoHandler({
-      classifiers: [
+    new bg.ErrorHonoHandler(
+      [
         messages,
         http,
         new bg.ErrorClassifierWithLoggerStrategy({ operation: "validation" }, { inner: validation, ...deps }),
@@ -72,9 +54,6 @@ export class ErrorHandler {
           { inner: invariants, ...deps },
         ),
       ],
-      fallback: new bg.ErrorClassifierWithLoggerStrategy(
-        { operation: "unknown_error" },
-        { inner: unknown, ...deps },
-      ),
-    }).handle();
+      deps,
+    ).handle();
 }
