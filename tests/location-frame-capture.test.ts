@@ -12,10 +12,8 @@ import * as testcases from "./testcases";
 
 const url = `/api/ingest/facilities/${mocks.facilityId}/locations/${mocks.locationId}/frame-capture`;
 
-const png = new File(["image"], "image.png");
-
 const form = new FormData();
-form.append("file", png);
+form.append("file", mocks.png);
 form.append("ingestionKey", mocks.ingestionKeyRaw);
 form.append("timestamp", mocks.T0.ms.toString());
 
@@ -60,7 +58,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
 
   test("validation - timestamp - invalid", async () => {
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", mocks.ingestionKeyRaw);
     form.append("timestamp", "abc");
 
@@ -77,7 +75,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
 
   test("validation - ingestion key - invalid", async () => {
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", "abc");
     form.append("timestamp", mocks.T0.ms.toString());
 
@@ -108,13 +106,13 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.authorization");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
   test("LocationFrameCaptureAuthorization - different", async () => {
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", mocks.anotherIngestionKeyRaw);
     form.append("timestamp", mocks.T0.ms.toString());
 
@@ -133,7 +131,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.authorization");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -153,7 +151,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.is.armed");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -179,7 +177,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.is.armed");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -204,7 +202,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.is.armed");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -230,7 +228,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -240,7 +238,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       .subtract(tools.Duration.Ms(1));
 
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", mocks.ingestionKeyRaw);
     form.append("timestamp", outsideToleranceTimestamp.ms.toString());
 
@@ -265,7 +263,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 403, "location.frame.capture.interval.elapsed");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -292,7 +290,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 400, "frame.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -319,7 +317,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 400, "frame.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -346,7 +344,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 400, "frame.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -373,7 +371,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     );
 
     await testcases.assertInvariantError(response, 400, "frame.constraints");
-    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, png);
+    expect(temporaryFileWrite).toHaveBeenCalledWith(temporary, mocks.png);
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
@@ -507,7 +505,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
 
   test("happy path - second frame", async () => {
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", mocks.ingestionKeyRaw);
     form.append("timestamp", mocks.secondFrameCaptureTimestamp.ms.toString());
 
@@ -550,7 +548,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
 
   test("happy path - second frame - within tolerance", async () => {
     const form = new FormData();
-    form.append("file", png);
+    form.append("file", mocks.png);
     form.append("ingestionKey", mocks.ingestionKeyRaw);
     form.append("timestamp", mocks.secondWithinToleranceFrameCaptureTimestamp.ms.toString());
 
