@@ -57,4 +57,5 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     deps,
   );
   new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new Preferences.Policies.ProfileAvatarEraser(deps);
 }
