@@ -17,6 +17,11 @@ const messages = new bg.ErrorClassifierMessageMapStrategy({
 const http = new bg.ErrorClassifierHttpExceptionHonoStrategy([bg.HttpExceptionErrors]);
 
 const validation = new bg.ErrorClassifierValidationStrategy([
+  Facilities.VO.FacilityNameError,
+  Facilities.VO.FrameCaptureIntervalMinutesErrors,
+  Facilities.VO.FrameRetentionDurationDaysErrors,
+  Facilities.VO.LocationNameError,
+  Facilities.VO.MotionDetectionSimilarityErrors,
   bg.HashValueError,
   bg.History.VO.HistorySubjectError,
   bg.UUIDError,
@@ -24,17 +29,12 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   tools.MimeValueError,
   tools.ObjectKeyError,
   tools.TimestampValueError,
-  Facilities.VO.FacilityNameError,
-  Facilities.VO.FrameCaptureIntervalMinutesErrors,
-  Facilities.VO.FrameRetentionDurationDaysErrors,
-  Facilities.VO.LocationNameError,
-  Facilities.VO.MotionDetectionSimilarityErrors,
 ]);
 
 const invariants = new bg.ErrorClassifierInvariantStrategy([
-  bg.Preferences.Invariants,
   Facilities.Invariants,
   Preferences.Invariants,
+  bg.Preferences.Invariants,
 ]);
 
 export class ErrorHandler {
