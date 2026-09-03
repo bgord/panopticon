@@ -71,6 +71,13 @@
       "when": 1787991722508,
       "tag": "0009_odd_nitro",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1788465750927,
+      "tag": "0010_wise_jackpot",
+      "breakpoints": true
     }
   ]
 }
