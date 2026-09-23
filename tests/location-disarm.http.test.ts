@@ -1,0 +1,167 @@
+import { describe, expect, spyOn, test } from "bun:test";
+import * as tools from "@bgord/tools";
+import { bootstrap } from "+infra/bootstrap";
+import { registerCommandHandlers } from "+infra/register-command-handlers";
+import { registerEventHandlers } from "+infra/register-event-handlers";
+import { createServer } from "../server";
+import * as mocks from "./mocks";
+import * as testcases from "./testcases";
+
+const url = `/api/facilities/${mocks.facilityId}/locations/${mocks.locationId}/disarm`;
+
+describe("POST /api/facilities/:facilityId/locations/:locationId/disarm", async () => {
+  const di = await bootstrap();
+  registerEventHandlers(di.Env, di);
+  registerCommandHandlers(di);
+  const server = createServer(di);
+
+  test("validation - AccessDeniedAuthShieldError", async () => {
+    const response = await server.request(url, { method: "POST" }, mocks.ip);
+
+    await testcases.assertAuthResponse(response);
+  });
+
+  test("validation - incorrect facility id", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      `/api/facilities/id/locations/${mocks.locationId}/disarm`,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
+  });
+
+  test("validation - incorrect location id", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(
+      `/api/facilities/${mocks.facilityId}/locations/id/disarm`,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 400, "uuid.type");
+  });
+
+  test("validation - FacilityIsOwnedByRequester", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericFacilityCreatedEvent]));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+  });
+
+  test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericFacilityCreatedEvent,
+        mocks.GenericFacilityDeletedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.revisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+  });
+
+  test("validation - LocationCanBeDisarmed - disarmed", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([
+          mocks.GenericLocationRegisteredEvent,
+          mocks.GenericLocationArmedEvent,
+          mocks.GenericLocationDisarmedEvent,
+        ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "location.can.be.disarmed");
+  });
+
+  test("validation - LocationCanBeDisarmed - deleted", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "location.can.be.disarmed");
+  });
+
+  test("revision mismatch", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders(99) },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 412, "revision.mismatch");
+  });
+
+  test("happy path", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
+    );
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: mocks.correlationIdAndRevisionHeaders() },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationDisarmedEvent]);
+  });
+});

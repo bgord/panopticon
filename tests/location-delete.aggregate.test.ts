@@ -1,0 +1,66 @@
+import { describe, expect, test } from "bun:test";
+import * as bg from "@bgord/bun";
+import * as Facilities from "+facilities";
+import { bootstrap } from "+infra/bootstrap";
+import * as mocks from "./mocks";
+
+describe("Location.delete", async () => {
+  const di = await bootstrap();
+  const deps = { ...di.Adapters.System, ...di.Tools };
+
+  test("happy path - registered", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.delete(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
+  });
+
+  test("happy path - armed", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.delete(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
+  });
+
+  test("happy path - disarmed", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDisarmedEvent,
+      ],
+      deps,
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () => location.delete(mocks.userId));
+
+    expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
+  });
+
+  test("LocationCanBeDeleted - draft", async () => {
+    const location = Facilities.Aggregates.Location.build(mocks.locationId, [], deps);
+
+    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.can.be.deleted");
+  });
+
+  test("LocationCanBeDeleted - deleted", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      deps,
+    );
+
+    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.can.be.deleted");
+  });
+});
