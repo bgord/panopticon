@@ -26,6 +26,7 @@ const validation = new bg.ErrorClassifierValidationStrategy([
   bg.HashValueError,
   bg.History.VO.HistorySubjectError,
   bg.UUIDError,
+  tools.ExtensionError,
   tools.LanguageError,
   tools.MimeValueError,
   tools.ObjectKeyError,
