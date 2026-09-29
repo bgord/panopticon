@@ -26,9 +26,8 @@ export const LocationFrameCapture =
     const ingestionKey = v.parse(bg.HashValue, form.get("ingestionKey"));
     const ingestionKeyHash = await deps.HashContent.hash(ingestionKey);
 
-    const filename = tools.Filename.fromString(file.name).withBasename(
-      v.parse(tools.Basename, deps.IdProvider.generate()),
-    );
+    const extension = v.parse(tools.Extension, file.name.match(/\.([^.]+)$/)?.[1]);
+    const filename = tools.Filename.fromParts(deps.IdProvider.generate(), extension);
 
     const temporary = await deps.TemporaryFile.write(filename, file);
 
