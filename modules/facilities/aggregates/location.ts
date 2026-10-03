@@ -224,9 +224,10 @@ export class Location {
   }
 
   private apply(event: LocationEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.LOCATION_REGISTERED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.creatorId = event.payload.creatorId;
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = VO.FrameCaptureIntervalMinutesDefault;
@@ -238,19 +239,16 @@ export class Location {
       }
 
       case Events.LOCATION_ARMED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.LocationStatusEnum.armed;
         break;
       }
 
       case Events.LOCATION_DISARMED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.LocationStatusEnum.disarmed;
         break;
       }
 
       case Events.LOCATION_DELETED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.facilityId = undefined;
         this.name = undefined;
         this.status = VO.LocationStatusEnum.deleted;
@@ -258,25 +256,21 @@ export class Location {
       }
 
       case Events.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.frameCaptureInterval = event.payload.frameCaptureIntervalMinutes;
         break;
       }
 
       case Events.LOCATION_FRAME_RETENTION_DURATION_CHANGED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.frameRetentionDuration = event.payload.frameRetentionDurationDays;
         break;
       }
 
       case Events.LOCATION_FRAME_CAPTURED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.lastFrameCapturedAt = tools.Timestamp.fromValueSafe(event.payload.timestamp);
         break;
       }
 
       case Events.LOCATION_SNAPSHOT_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = event.payload.status;
         this.facilityId = event.payload.facilityId;
         this.frameCaptureInterval = event.payload.frameCaptureInterval;

@@ -176,9 +176,10 @@ export class MotionAlarm {
   }
 
   private apply(event: MotionAlarmEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.MOTION_ALARM_RAISED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.MotionAlarmStatusEnum.raised;
         this.facilityId = event.payload.facilityId;
         this.locationId = event.payload.locationId;
@@ -191,19 +192,16 @@ export class MotionAlarm {
       }
 
       case Events.MOTION_ALARM_ESCALATED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.MotionAlarmStatusEnum.escalated;
         break;
       }
 
       case Events.MOTION_ALARM_RESOLVED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.MotionAlarmStatusEnum.resolved;
         break;
       }
 
       case Events.MOTION_ALARM_DISMISSED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.status = VO.MotionAlarmStatusEnum.dismissed;
         break;
       }

@@ -128,9 +128,10 @@ export class LocationAlarmSettings {
   }
 
   private apply(event: LocationAlarmSettingsEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.facilityId = event.payload.facilityId;
         this.locationId = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
@@ -139,7 +140,6 @@ export class LocationAlarmSettings {
         break;
       }
       case Events.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT: {
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.motionAlarmSimilarityThreshold = event.payload.motionAlarmSimilarityThreshold;
         break;
       }

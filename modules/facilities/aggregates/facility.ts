@@ -101,18 +101,18 @@ export class Facility {
   }
 
   private apply(event: FacilityEventType): void {
+    this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
+
     switch (event.name) {
       case Events.FACILITY_CREATED_EVENT: {
         this.status = VO.FacilityStatusEnum.active;
         this.creatorId = event.payload.creatorId;
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = event.payload.facilityName;
         break;
       }
 
       case Events.FACILITY_DELETED_EVENT: {
         this.status = VO.FacilityStatusEnum.deleted;
-        this.revision = new tools.Revision(event.revision ?? this.revision.next().value);
         this.name = undefined;
 
         break;
