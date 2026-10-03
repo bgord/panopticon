@@ -85,6 +85,13 @@
       "when": 1789414832504,
       "tag": "0011_panoramic_titanium_man",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1791009371916,
+      "tag": "0012_colorful_black_widow",
+      "breakpoints": true
     }
   ]
 }
