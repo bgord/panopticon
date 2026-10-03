@@ -30,14 +30,12 @@ export class MotionAlarm {
 
   readonly id: VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  status: VO.MotionAlarmStatusEnum = VO.MotionAlarmStatusEnum.draft;
-  facilityId?: VO.FacilityIdType;
-  locationId?: VO.LocationIdType;
-  ownerId?: Auth.VO.UserIdType;
-  triggers?: [tools.ObjectKeyType, tools.ObjectKeyType];
-  motionAlarmEscalationThreshold?: tools.Duration;
-  raisedAt?: tools.TimestampValueType;
-  detector?: VO.MotionDetectorNameType;
+  private status: VO.MotionAlarmStatusEnum = VO.MotionAlarmStatusEnum.draft;
+  private facilityId?: VO.FacilityIdType;
+  private locationId?: VO.LocationIdType;
+  private ownerId?: Auth.VO.UserIdType;
+  private motionAlarmEscalationThreshold?: tools.Duration;
+  private raisedAt?: tools.TimestampValueType;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
 
@@ -184,10 +182,8 @@ export class MotionAlarm {
         this.facilityId = event.payload.facilityId;
         this.locationId = event.payload.locationId;
         this.ownerId = event.payload.ownerId;
-        this.triggers = event.payload.triggers;
         this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);
         this.raisedAt = event.payload.raisedAt;
-        this.detector = event.payload.detector;
         break;
       }
 

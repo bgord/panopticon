@@ -1,14 +1,9 @@
 import type * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
-import { Location } from "../aggregates/location";
 import type { LocationFrameCaptureCommandType } from "../commands/LOCATION_FRAME_CAPTURE_COMMAND";
 import { FrameConstraints } from "../invariants/frame-constraints";
-import { LocationFrameCaptureAuthorization } from "../invariants/location-frame-capture-authorization";
-import { LocationFrameCaptureIntervalElapsed } from "../invariants/location-frame-capture-interval-elapsed";
-import { LocationIsArmed } from "../invariants/location-is-armed";
 import type { LocationRepositoryPort } from "../ports/location-repository";
-import { FrameKeyFactory } from "../value-objects/frame-key";
 import { FrameSide } from "../value-objects/frame-side";
 
 type Dependencies = {
@@ -29,19 +24,7 @@ export const handleLocationFrameCaptureCommand =
 
     try {
       command.revision.validate(location.revision.value);
-
-      LocationFrameCaptureAuthorization.enforce({
-        requestedIngestionKeyHash: command.payload.ingestionKeyHash,
-        ingestionKeyHash: location.ingestionKeyHash,
-      });
-      LocationIsArmed.enforce({ status: location.status });
-      LocationFrameCaptureIntervalElapsed.enforce({
-        tolerance: Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
-        timestamp: command.payload.timestamp,
-        lastFrameCapturedAt: location.lastFrameCapturedAt,
-        // biome-ignore lint: lint/style/noNonNullAssertion
-        frameCaptureIntervalMinutes: location.frameCaptureInterval!,
-      });
+      location.ensureCanCaptureFrame(command.payload.ingestionKeyHash, command.payload.timestamp);
     } catch (error) {
       await deps.TemporaryFile.cleanup(temporary.getFilename());
       throw error;
@@ -61,13 +44,7 @@ export const handleLocationFrameCaptureCommand =
       maxSide: FrameSide,
     });
 
-    const key = FrameKeyFactory.stable(
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      location.creatorId!,
-      command.payload.facilityId,
-      command.payload.locationId,
-      command.payload.timestamp,
-    );
+    const key = location.frameKey(command.payload.facilityId, command.payload.timestamp);
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
     await deps.TemporaryFile.cleanup(final.getFilename());
 

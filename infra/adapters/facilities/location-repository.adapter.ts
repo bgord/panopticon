@@ -37,18 +37,7 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
       const snapshot = bg.event(
         Facilities.Events.LocationSnapshotEvent,
         Facilities.Aggregates.Location.getStream(aggregate.id),
-        {
-          id: aggregate.id,
-          revision: aggregate.revision.value,
-          status: aggregate.status,
-          facilityId: aggregate.facilityId!,
-          frameCaptureInterval: aggregate.frameCaptureInterval!,
-          frameRetentionDuration: aggregate.frameRetentionDuration!,
-          ingestionKeyHash: aggregate.ingestionKeyHash!.get(),
-          lastFrameCapturedAt: aggregate.lastFrameCapturedAt?.ms ?? null,
-          name: aggregate.name!,
-          creatorId: aggregate.creatorId!,
-        },
+        aggregate.toSnapshot(),
         this.deps,
       );
 

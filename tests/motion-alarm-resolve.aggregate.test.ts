@@ -17,7 +17,7 @@ describe("MotionAlarm.resolve", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
 
-    expect(motionAlarm.status).toEqual(Facilities.VO.MotionAlarmStatusEnum.resolved);
+    expect(motionAlarm["status"]).toEqual(Facilities.VO.MotionAlarmStatusEnum.resolved);
     expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmResolvedEvent]);
   });
 
@@ -30,7 +30,7 @@ describe("MotionAlarm.resolve", async () => {
 
     await bg.CorrelationStorage.run(mocks.correlationId, () => motionAlarm.resolve(mocks.userId));
 
-    expect(motionAlarm.status).toEqual(Facilities.VO.MotionAlarmStatusEnum.resolved);
+    expect(motionAlarm["status"]).toEqual(Facilities.VO.MotionAlarmStatusEnum.resolved);
     expect(motionAlarm.pullEvents()).toEqual([mocks.GenericMotionAlarmResolvedEvent]);
   });
 

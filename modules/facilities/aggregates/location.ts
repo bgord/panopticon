@@ -41,14 +41,14 @@ export class Location {
 
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
-  facilityId?: VO.FacilityIdType;
-  frameCaptureInterval?: VO.FrameCaptureIntervalMinutesType;
-  frameRetentionDuration?: VO.FrameRetentionDurationDaysType;
-  ingestionKeyHash?: bg.Hash;
-  lastFrameCapturedAt?: tools.Timestamp;
-  name?: VO.LocationNameType;
-  creatorId?: Auth.VO.UserIdType;
+  private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
+  private facilityId?: VO.FacilityIdType;
+  private frameCaptureInterval?: VO.FrameCaptureIntervalMinutesType;
+  private frameRetentionDuration?: VO.FrameRetentionDurationDaysType;
+  private ingestionKeyHash?: bg.Hash;
+  private lastFrameCapturedAt?: tools.Timestamp;
+  private name?: VO.LocationNameType;
+  private creatorId?: Auth.VO.UserIdType;
 
   private readonly pending: Array<LocationEventType> = [];
 
@@ -173,12 +173,7 @@ export class Location {
     this.record(event);
   }
 
-  captureFrame(
-    requestedIngestionKeyHash: bg.HashValueType,
-    timestamp: tools.TimestampValueType,
-    key: tools.ObjectKeyType,
-    etag: bg.HashValueType,
-  ) {
+  ensureCanCaptureFrame(requestedIngestionKeyHash: bg.HashValueType, timestamp: tools.TimestampValueType) {
     Invariants.LocationFrameCaptureAuthorization.enforce({
       requestedIngestionKeyHash,
       ingestionKeyHash: this.ingestionKeyHash,
@@ -191,6 +186,20 @@ export class Location {
       // biome-ignore lint: lint/style/noNonNullAssertion
       frameCaptureIntervalMinutes: this.frameCaptureInterval!,
     });
+  }
+
+  frameKey(facilityId: VO.FacilityIdType, timestamp: tools.TimestampValueType): tools.ObjectKeyType {
+    // biome-ignore lint: lint/style/noNonNullAssertion
+    return VO.FrameKeyFactory.stable(this.creatorId!, facilityId, this.id, timestamp);
+  }
+
+  captureFrame(
+    requestedIngestionKeyHash: bg.HashValueType,
+    timestamp: tools.TimestampValueType,
+    key: tools.ObjectKeyType,
+    etag: bg.HashValueType,
+  ) {
+    this.ensureCanCaptureFrame(requestedIngestionKeyHash, timestamp);
 
     const event = bg.event(
       Events.LocationFrameCapturedEventV2,
@@ -285,6 +294,27 @@ export class Location {
         break;
       }
     }
+  }
+
+  toSnapshot(): Events.LocationSnapshotEventType["payload"] {
+    return {
+      id: this.id,
+      revision: this.revision.value,
+      status: this.status,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      facilityId: this.facilityId!,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      frameCaptureInterval: this.frameCaptureInterval!,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      frameRetentionDuration: this.frameRetentionDuration!,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      ingestionKeyHash: this.ingestionKeyHash!.get(),
+      lastFrameCapturedAt: this.lastFrameCapturedAt?.ms ?? null,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      name: this.name!,
+      // biome-ignore lint: lint/style/noNonNullAssertion
+      creatorId: this.creatorId!,
+    };
   }
 
   static getStream(id: VO.LocationIdType): bg.EventStreamType {

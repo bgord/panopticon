@@ -25,8 +25,7 @@ export class Facility {
   readonly id: VO.FacilityIdType;
   private status: VO.FacilityStatusEnum = VO.FacilityStatusEnum.draft;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  creatorId?: Auth.VO.UserIdType;
-  name?: VO.FacilityNameType;
+  private creatorId?: Auth.VO.UserIdType;
 
   private readonly pending: Array<FacilityEventType> = [];
 
@@ -107,14 +106,11 @@ export class Facility {
       case Events.FACILITY_CREATED_EVENT: {
         this.status = VO.FacilityStatusEnum.active;
         this.creatorId = event.payload.creatorId;
-        this.name = event.payload.facilityName;
         break;
       }
 
       case Events.FACILITY_DELETED_EVENT: {
         this.status = VO.FacilityStatusEnum.deleted;
-        this.name = undefined;
-
         break;
       }
     }
