@@ -4,20 +4,13 @@ import { languages } from "+languages";
 import * as Preferences from "+preferences";
 import type { BootstrapType } from "+infra/bootstrap";
 import type { EnvironmentResultType } from "+infra/env";
-import * as Projections from "+infra/projections";
+import { registerProjectors } from "+infra/register-projectors";
 
 export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, Tools }: BootstrapType) {
   const deps = { ...Adapters.System, ...Tools };
 
   // Projections
-  new Projections.HistoryProjector({ ...deps, ...Adapters.History });
-  new Projections.PreferencesProjector(deps);
-  new Projections.ProfileAvatarsProjector(deps);
-  new Projections.FacilityProjector(deps);
-  new Projections.LocationProjector(deps);
-  new Projections.LocationFrameProjector(deps);
-  new Projections.MotionAlarmProjector(deps);
-  new Projections.LocationAlarmSettingsProjector(deps);
+  registerProjectors({ Adapters, Tools });
 
   // Sagas
   new Facilities.Sagas.MotionDetection(
