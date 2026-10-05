@@ -1,8 +1,7 @@
-import type * as bg from "@bgord/bun";
+import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
-import type * as Facilities from "+facilities";
+import * as Facilities from "+facilities";
 import type { EnvironmentResultType } from "+infra/env";
-import { createFacilityRepository } from "./facility-repository.adapter";
 import { GetCorrespondingLocationFrameQuery } from "./get-corresponding-location-frame.adapter";
 import { GetFacilityCountPerUserQuery } from "./get-facility-count-per-user.adapter";
 import { GetLocationAlarmSettingsQuery } from "./get-location-alarm-settings.adapter";
@@ -18,11 +17,9 @@ import { ListLocationFramesQuery } from "./list-location-frames.adapter";
 import { ListLocationMotionAlarmsQuery } from "./list-location-motion-alarms.adapter";
 import { ListLocationsRetentionsQuery } from "./list-locations-retentions.adapter";
 import { createListMotionAlarmsToEscalateQuery } from "./list-motion-alarms-to-escalate.adapter";
-import { createLocationAlarmSettingsRepository } from "./location-alarm-settings-repository.adapter";
 import { LocationFramesDeleter } from "./location-frames-deleter.adapter";
 import { LocationHasActiveMotionAlarmQuery } from "./location-has-active-motion-alarm.adapter";
 import { createLocationRepository } from "./location-repository.adapter";
-import { createMotionAlarmRepository } from "./motion-alarm-repository.adapter";
 import { createMotionDetector } from "./motion-detector.adapter";
 
 type Dependencies = {
@@ -38,9 +35,15 @@ type Dependencies = {
 
 export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Dependencies) {
   return {
-    FacilityRepository: createFacilityRepository(deps),
+    FacilityRepository: new bg.EventSourcedRepositoryAdapter(
+      { aggregate: Facilities.Aggregates.Facility },
+      deps,
+    ),
     LocationRepository: createLocationRepository({ snapshot: tools.Int.positive(100) }, deps),
-    MotionAlarmRepository: createMotionAlarmRepository(deps),
+    MotionAlarmRepository: new bg.EventSourcedRepositoryAdapter(
+      { aggregate: Facilities.Aggregates.MotionAlarm },
+      deps,
+    ),
     GetFacilityCountPerUserQuery,
     GetLocationCountPerFacilityQuery,
     ListFacilityLocationIdsQuery,
@@ -58,7 +61,10 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     ListLocationMotionAlarmsQuery,
     LocationFramesDeleter,
     ListMotionAlarmsToEscalateQuery: createListMotionAlarmsToEscalateQuery(deps),
-    LocationAlarmSettingsRepository: createLocationAlarmSettingsRepository(deps),
+    LocationAlarmSettingsRepository: new bg.EventSourcedRepositoryAdapter(
+      { aggregate: Facilities.Aggregates.LocationAlarmSettings },
+      deps,
+    ),
     GetLocationAlarmSettingsQuery,
   };
 }

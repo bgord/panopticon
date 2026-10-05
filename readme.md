@@ -284,7 +284,6 @@ infra/
 │   │   ├── user-contact.adapter.ts
 │   │   └── user-directory.adapter.ts
 │   ├── facilities
-│   │   ├── facility-repository.adapter.ts
 │   │   ├── get-corresponding-location-frame.adapter.ts
 │   │   ├── get-facility-count-per-user.adapter.ts
 │   │   ├── get-location-alarm-settings.adapter.ts
@@ -300,11 +299,9 @@ infra/
 │   │   ├── list-location-motion-alarms.adapter.ts
 │   │   ├── list-locations-retentions.adapter.ts
 │   │   ├── list-motion-alarms-to-escalate.adapter.ts
-│   │   ├── location-alarm-settings-repository.adapter.ts
 │   │   ├── location-frames-deleter.adapter.ts
 │   │   ├── location-has-active-motion-alarm.adapter.ts
 │   │   ├── location-repository.adapter.ts
-│   │   ├── motion-alarm-repository.adapter.ts
 │   │   └── motion-detector.adapter.ts
 │   ├── history
 │   │   ├── history-projection.adapter.ts
