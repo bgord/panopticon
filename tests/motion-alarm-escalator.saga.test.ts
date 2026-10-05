@@ -18,7 +18,7 @@ describe("MotionAlarmEscalator", async () => {
     {
       ...di.Adapters.System,
       ...di.Tools,
-      JobDispatcher: di.Tools.JobQueue,
+      JobDispatcher: di.Tools.JobDispatcher,
       UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
       ListMotionAlarmsToEscalateQuery: di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery,
     },
@@ -90,7 +90,7 @@ describe("MotionAlarmEscalator", async () => {
 
   test("onMotionAlarmEscalatedEvent - no contact", async () => {
     using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(undefined);
-    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onMotionAlarmEscalatedEvent(mocks.GenericMotionAlarmEscalatedEvent),
@@ -101,7 +101,7 @@ describe("MotionAlarmEscalator", async () => {
 
   test("onMotionAlarmEscalatedEvent", async () => {
     using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(mocks.contact);
-    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onMotionAlarmEscalatedEvent(mocks.GenericMotionAlarmEscalatedEvent),

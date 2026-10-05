@@ -25,7 +25,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     {
       ...deps,
       ...Adapters.Facilities,
-      JobDispatcher: Tools.JobQueue,
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
     },
   );
@@ -34,7 +33,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     {
       ...deps,
       ...Adapters.Facilities,
-      JobDispatcher: Tools.JobQueue,
       UserContactOHQ: Adapters.Auth.UserContactOHQ,
     },
   );
@@ -50,7 +48,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,
     ...Adapters.Facilities,
-    JobDispatcher: Tools.JobQueue,
   });
   new Facilities.Policies.PlaygroundCreator(
     { playgroundFacilityName: v.parse(Facilities.VO.FacilityName, "Playground") },

@@ -8,7 +8,7 @@ type AcceptedJob = Facilities.Jobs.LocationDeleteJobType;
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEvent>;
-  JobQueue: bg.JobDispatcherPort<AcceptedJob>;
+  JobDispatcher: bg.JobDispatcherPort<AcceptedJob>;
   EventHandler: bg.EventHandlerStrategy;
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -27,6 +27,6 @@ export class LocationDeleter {
   async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
     const job = bg.job(LocationDeleteJobSchema, { locationId: event.payload.locationId }, this.deps);
 
-    await this.deps.JobQueue.enqueue(job);
+    await this.deps.JobDispatcher.enqueue(job);
   }
 }

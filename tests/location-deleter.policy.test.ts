@@ -14,7 +14,7 @@ describe("LocationDeleter", async () => {
   const policy = new Facilities.Policies.LocationDeleter({ ...di.Adapters.System, ...di.Tools });
 
   test("onLocationDeletedEvent", async () => {
-    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       policy.onLocationDeletedEvent(mocks.GenericLocationDeletedEvent),

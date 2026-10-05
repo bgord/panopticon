@@ -29,7 +29,10 @@ type Dependencies = {
   Logger: bg.LoggerPort;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   EventStore: bg.EventStorePort<
-    Facilities.Aggregates.FacilityEventType | Facilities.Aggregates.LocationEventType
+    | Facilities.Aggregates.FacilityEventType
+    | Facilities.Aggregates.LocationEventType
+    | Facilities.Aggregates.MotionAlarmEventType
+    | Facilities.Aggregates.LocationAlarmSettingsEventType
   >;
 };
 

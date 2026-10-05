@@ -18,7 +18,7 @@ describe("MotionDetection", async () => {
       ...di.Adapters.System,
       ...di.Tools,
       ...di.Adapters.Facilities,
-      JobDispatcher: di.Tools.JobQueue,
+      JobDispatcher: di.Tools.JobDispatcher,
       UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
     },
   );
@@ -154,7 +154,7 @@ describe("MotionDetection", async () => {
 
   test("onMotionAlarmRaisedEvent - no contact", async () => {
     using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(undefined);
-    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onMotionAlarmRaisedEvent(mocks.GenericMotionAlarmRaisedEvent),
@@ -165,7 +165,7 @@ describe("MotionDetection", async () => {
 
   test("onMotionAlarmRaisedEvent", async () => {
     using _ = spyOn(di.Adapters.Auth.UserContactOHQ, "getPrimary").mockResolvedValue(mocks.contact);
-    using enqueue = spyOn(di.Tools.JobQueue, "enqueue");
+    using enqueue = spyOn(di.Tools.JobDispatcher, "enqueue");
 
     await bg.CorrelationStorage.run(mocks.correlationId, async () =>
       saga.onMotionAlarmRaisedEvent(mocks.GenericMotionAlarmRaisedEvent),
