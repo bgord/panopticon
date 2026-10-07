@@ -7,7 +7,7 @@
       "dependencies": {
         "@bgord/bun": "1.24.2",
         "@bgord/design": "1.8.0",
-        "@bgord/ui": "0.10.9",
+        "@bgord/ui": "0.10.13",
         "@tanstack/react-router": "1.170.41",
         "better-auth": "1.7.7",
         "drizzle-orm": "0.45.3",
@@ -136,7 +136,7 @@
 
     "@bgord/tools": ["@bgord/tools@1.6.14", "", { "dependencies": { "valibot": "1.5.0" } }, "sha512-oXUOJLm6bYl1UNH7WMS7926wauTYi87a2ZYOajzMXlfAHMFfH4DWDUaTYt4OAcE4YDqqJxRuLXwgkj9LQYmYCw=="],
 
-    "@bgord/ui": ["@bgord/ui@0.10.9", "", { "dependencies": { "polish-plurals": "1.1.0", "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.0", "react-dom": "19.3.0" } }, "sha512-YLTzaa7ce2uSR76Wxdy0/mbxQbYcqjIziPR9Z3cGXZzII7DhooqYG7pxn4/+jcXSaMISL0jGckxDy9mNX6/plw=="],
+    "@bgord/ui": ["@bgord/ui@0.10.13", "", { "dependencies": { "polish-plurals": "1.1.0", "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.0", "react-dom": "19.3.0" } }, "sha512-ozSnnykdSVbHuahwnMhRC4c/9JQgJhORShCVz6bYrPh6wKXivWW76SfTDZInv/JZjtOg2y9EPu+/3t3sTBlO3A=="],
 
     "@biomejs/biome": ["@biomejs/biome@2.5.15", "", { "optionalDependencies": { "@biomejs/cli-darwin-arm64": "2.5.15", "@biomejs/cli-darwin-x64": "2.5.15", "@biomejs/cli-linux-arm64": "2.5.15", "@biomejs/cli-linux-arm64-musl": "2.5.15", "@biomejs/cli-linux-x64": "2.5.15", "@biomejs/cli-linux-x64-musl": "2.5.15", "@biomejs/cli-win32-arm64": "2.5.15", "@biomejs/cli-win32-x64": "2.5.15" }, "bin": { "biome": "bin/biome" } }, "sha512-WZTW4slm/pdkh92K6t/3aEN++44JD1PQ7squ7RCMLI1flHGl43DVOIGXvCjHiZgBMO1V4uYxoFNtqrIA4qGuIQ=="],
 
