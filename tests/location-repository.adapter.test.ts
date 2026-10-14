@@ -59,6 +59,26 @@ describe("LocationRepository", async () => {
     expect(snapshot?.payload.lastFrameCapturedAt).toBeNull();
   });
 
+  test("snapshot - deleted location", async () => {
+    using _ = spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null);
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [
+        mocks.GenericLocationRegisteredEvent,
+        { ...mocks.GenericLocationDeletedEvent, revision: v.parse(tools.RevisionValue, 100) },
+      ],
+      { ...di.Adapters.System, ...di.Tools },
+    );
+
+    await bg.CorrelationStorage.run(mocks.correlationId, () =>
+      di.Adapters.Facilities.LocationRepository.save(location),
+    );
+
+    expect(eventStoreSave).toHaveBeenCalledWith([]);
+  });
+
   test("snapshot", async () => {
     using _ = spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(mocks.GenericLocationSnapshotEvent);
     using eventStoreFind = spyOn(di.Tools.EventStore, "find").mockResolvedValue([

@@ -4,7 +4,7 @@ import type * as Facilities from "+facilities";
 class LocationsFrameCaptureIntervalHasChangedError extends Error {}
 
 type LocationFrameCaptureIntervalHasChangedConfigType = {
-  current?: Facilities.VO.FrameCaptureIntervalMinutesType;
+  current: Facilities.VO.FrameCaptureIntervalMinutesType;
   incoming: Facilities.VO.FrameCaptureIntervalMinutesType;
 };
 

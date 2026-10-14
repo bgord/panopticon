@@ -34,14 +34,18 @@ class LocationRepositoryInternal implements Facilities.Ports.LocationRepositoryP
     const events = [...aggregate.pullEvents()];
 
     if (aggregate.revision.value > 0 && aggregate.revision.value % this.config.snapshot === 0) {
-      const snapshot = bg.event(
-        Facilities.Events.LocationSnapshotEvent,
-        Facilities.Aggregates.Location.getStream(aggregate.id),
-        aggregate.toSnapshot(),
-        this.deps,
-      );
+      const snapshot = aggregate.toSnapshot();
 
-      events.push(snapshot);
+      if (snapshot) {
+        events.push(
+          bg.event(
+            Facilities.Events.LocationSnapshotEvent,
+            Facilities.Aggregates.Location.getStream(aggregate.id),
+            snapshot,
+            this.deps,
+          ),
+        );
+      }
     }
 
     await this.deps.EventStore.save(events);

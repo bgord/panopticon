@@ -10,6 +10,12 @@ export type LocationAlarmSettingsEventType =
   | Events.LocationAlarmSettingsCreatedEventType
   | Events.LocationAlarmSettingsSimilarityThresholdChangedEventType;
 
+type LocationAlarmSettingsState = {
+  facilityId: VO.FacilityIdType;
+  locationId: VO.LocationIdType;
+  ownerId: Auth.VO.UserIdType;
+};
+
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -34,9 +40,7 @@ export class LocationAlarmSettings {
 
   readonly id: VO.LocationAlarmSettingsIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
-  private facilityId?: VO.FacilityIdType;
-  private locationId?: VO.LocationIdType;
-  private ownerId?: Auth.VO.UserIdType;
+  private state?: LocationAlarmSettingsState;
   private motionAlarmSimilarityThreshold?: VO.MotionDetectionSimilarityType;
 
   private readonly pending: Array<LocationAlarmSettingsEventType> = [];
@@ -91,7 +95,10 @@ export class LocationAlarmSettings {
     motionAlarmSimilarityThreshold: VO.MotionDetectionSimilarityType,
     requesterId: Auth.VO.UserIdType,
   ) {
-    Invariants.LocationAlarmSettingsChangeAllowed.enforce({ ownerId: this.ownerId, requesterId });
+    const { locationAlarmSettings } = Invariants.LocationAlarmSettingsChangeAllowed.enforce({
+      locationAlarmSettings: this.state,
+      requesterId,
+    });
     Invariants.LocationAlarmSettingsSimilarityThresholdHasChanged.enforce({
       current: this.motionAlarmSimilarityThreshold,
       incoming: motionAlarmSimilarityThreshold,
@@ -102,9 +109,9 @@ export class LocationAlarmSettings {
       LocationAlarmSettings.getStream(this.id),
       {
         locationAlarmSettingsId: this.id,
-        locationId: this.locationId!,
-        facilityId: this.facilityId!,
-        ownerId: this.ownerId!,
+        locationId: locationAlarmSettings.locationId,
+        facilityId: locationAlarmSettings.facilityId,
+        ownerId: locationAlarmSettings.ownerId,
         motionAlarmSimilarityThreshold,
       },
       this.deps,
@@ -131,9 +138,11 @@ export class LocationAlarmSettings {
 
     switch (event.name) {
       case Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT: {
-        this.facilityId = event.payload.facilityId;
-        this.locationId = event.payload.locationId;
-        this.ownerId = event.payload.ownerId;
+        this.state = {
+          facilityId: event.payload.facilityId,
+          locationId: event.payload.locationId,
+          ownerId: event.payload.ownerId,
+        };
         this.motionAlarmSimilarityThreshold = event.payload.motionAlarmSimilarityThreshold;
         break;
       }

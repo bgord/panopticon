@@ -4,13 +4,20 @@ import type * as Auth from "+auth";
 class MotionAlarmBelongsToRequesterError extends Error {}
 
 type MotionAlarmBelongsToRequesterConfigType = {
-  ownerId?: Auth.VO.UserIdType;
+  motionAlarm: { ownerId: Auth.VO.UserIdType } | undefined;
+  requesterId: Auth.VO.UserIdType;
+};
+type MotionAlarmBelongsToRequesterPassedConfigType = {
+  motionAlarm: { ownerId: Auth.VO.UserIdType };
   requesterId: Auth.VO.UserIdType;
 };
 
-class MotionAlarmBelongsToRequesterFactory extends bg.Invariant<MotionAlarmBelongsToRequesterConfigType> {
+class MotionAlarmBelongsToRequesterFactory extends bg.Invariant<
+  MotionAlarmBelongsToRequesterConfigType,
+  MotionAlarmBelongsToRequesterPassedConfigType
+> {
   passes(config: MotionAlarmBelongsToRequesterConfigType) {
-    return config.ownerId === config.requesterId;
+    return config.motionAlarm?.ownerId === config.requesterId;
   }
 
   // Stryker disable next-line StringLiteral

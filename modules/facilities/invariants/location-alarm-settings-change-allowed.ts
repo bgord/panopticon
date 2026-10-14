@@ -4,13 +4,20 @@ import type * as Auth from "+auth";
 class LocationAlarmSettingsChangeAllowedError extends Error {}
 
 type LocationAlarmSettingsChangeAllowedConfigType = {
-  ownerId?: Auth.VO.UserIdType;
+  locationAlarmSettings: { ownerId: Auth.VO.UserIdType } | undefined;
+  requesterId: Auth.VO.UserIdType;
+};
+type LocationAlarmSettingsChangeAllowedPassedConfigType = {
+  locationAlarmSettings: { ownerId: Auth.VO.UserIdType };
   requesterId: Auth.VO.UserIdType;
 };
 
-class LocationAlarmSettingsChangeAllowedFactory extends bg.Invariant<LocationAlarmSettingsChangeAllowedConfigType> {
+class LocationAlarmSettingsChangeAllowedFactory extends bg.Invariant<
+  LocationAlarmSettingsChangeAllowedConfigType,
+  LocationAlarmSettingsChangeAllowedPassedConfigType
+> {
   passes(config: LocationAlarmSettingsChangeAllowedConfigType) {
-    return config.ownerId === config.requesterId;
+    return config.locationAlarmSettings?.ownerId === config.requesterId;
   }
 
   // Stryker disable next-line StringLiteral

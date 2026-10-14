@@ -12,6 +12,14 @@ export type MotionAlarmEventType =
   | Events.MotionAlarmResolvedEventType
   | Events.MotionAlarmDismissedEventType;
 
+type MotionAlarmState = {
+  facilityId: VO.FacilityIdType;
+  locationId: VO.LocationIdType;
+  ownerId: Auth.VO.UserIdType;
+  motionAlarmEscalationThreshold: tools.Duration;
+  raisedAt: tools.TimestampValueType;
+};
+
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -31,11 +39,7 @@ export class MotionAlarm {
   readonly id: VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status: VO.MotionAlarmStatusEnum = VO.MotionAlarmStatusEnum.draft;
-  private facilityId?: VO.FacilityIdType;
-  private locationId?: VO.LocationIdType;
-  private ownerId?: Auth.VO.UserIdType;
-  private motionAlarmEscalationThreshold?: tools.Duration;
-  private raisedAt?: tools.TimestampValueType;
+  private state?: MotionAlarmState;
 
   private readonly pending: Array<MotionAlarmEventType> = [];
 
@@ -96,23 +100,25 @@ export class MotionAlarm {
   }
 
   escalate(requesterId: Auth.VO.UserIdType) {
-    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    const { motionAlarm } = Invariants.MotionAlarmBelongsToRequester.enforce({
+      motionAlarm: this.state,
+      requesterId,
+    });
     Invariants.MotionAlarmCanBeEscalated.enforce({
-      motionAlarmEscalationThreshold: this.motionAlarmEscalationThreshold!,
+      motionAlarmEscalationThreshold: motionAlarm.motionAlarmEscalationThreshold,
       status: this.status,
-      raisedAt: this.raisedAt!,
+      raisedAt: motionAlarm.raisedAt,
       now: this.deps.Clock.now(),
     });
 
     const event = bg.event(
       Events.MotionAlarmEscalatedEvent,
       MotionAlarm.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
       {
-        facilityId: this.facilityId!,
-        locationId: this.locationId!,
+        facilityId: motionAlarm.facilityId,
+        locationId: motionAlarm.locationId,
         motionAlarmId: this.id,
-        ownerId: this.ownerId!,
+        ownerId: motionAlarm.ownerId,
       },
       this.deps,
     );
@@ -121,18 +127,20 @@ export class MotionAlarm {
   }
 
   resolve(requesterId: Auth.VO.UserIdType) {
-    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    const { motionAlarm } = Invariants.MotionAlarmBelongsToRequester.enforce({
+      motionAlarm: this.state,
+      requesterId,
+    });
     Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(
       Events.MotionAlarmResolvedEvent,
       MotionAlarm.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
       {
-        facilityId: this.facilityId!,
-        locationId: this.locationId!,
+        facilityId: motionAlarm.facilityId,
+        locationId: motionAlarm.locationId,
         motionAlarmId: this.id,
-        ownerId: this.ownerId!,
+        ownerId: motionAlarm.ownerId,
       },
       this.deps,
     );
@@ -141,18 +149,20 @@ export class MotionAlarm {
   }
 
   dismiss(requesterId: Auth.VO.UserIdType) {
-    Invariants.MotionAlarmBelongsToRequester.enforce({ ownerId: this.ownerId!, requesterId });
+    const { motionAlarm } = Invariants.MotionAlarmBelongsToRequester.enforce({
+      motionAlarm: this.state,
+      requesterId,
+    });
     Invariants.MotionAlarmIsActionable.enforce({ status: this.status });
 
     const event = bg.event(
       Events.MotionAlarmDismissedEvent,
       MotionAlarm.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
       {
-        facilityId: this.facilityId!,
-        locationId: this.locationId!,
+        facilityId: motionAlarm.facilityId,
+        locationId: motionAlarm.locationId,
         motionAlarmId: this.id,
-        ownerId: this.ownerId!,
+        ownerId: motionAlarm.ownerId,
       },
       this.deps,
     );
@@ -179,11 +189,13 @@ export class MotionAlarm {
     switch (event.name) {
       case Events.MOTION_ALARM_RAISED_EVENT: {
         this.status = VO.MotionAlarmStatusEnum.raised;
-        this.facilityId = event.payload.facilityId;
-        this.locationId = event.payload.locationId;
-        this.ownerId = event.payload.ownerId;
-        this.motionAlarmEscalationThreshold = tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold);
-        this.raisedAt = event.payload.raisedAt;
+        this.state = {
+          facilityId: event.payload.facilityId,
+          locationId: event.payload.locationId,
+          ownerId: event.payload.ownerId,
+          motionAlarmEscalationThreshold: tools.Duration.Ms(event.payload.motionAlarmEscalationThreshold),
+          raisedAt: event.payload.raisedAt,
+        };
         break;
       }
 

@@ -4,7 +4,7 @@ import type * as Facilities from "+facilities";
 class LocationsFrameRetentionDurationHasChangedError extends Error {}
 
 type LocationFrameRetentionDurationHasChangedConfigType = {
-  current?: Facilities.VO.FrameRetentionDurationDaysType;
+  current: Facilities.VO.FrameRetentionDurationDaysType;
   incoming: Facilities.VO.FrameRetentionDurationDaysType;
 };
 

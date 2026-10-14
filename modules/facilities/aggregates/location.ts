@@ -16,6 +16,13 @@ export type LocationEventType =
   | Events.LocationDisarmedEventType
   | Events.LocationSnapshotEventType;
 
+type LocationState = {
+  facilityId: VO.FacilityIdType;
+  ingestionKeyHash: bg.Hash;
+  name: VO.LocationNameType;
+  creatorId: Auth.VO.UserIdType;
+};
+
 type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
@@ -42,13 +49,10 @@ export class Location {
   readonly id: VO.LocationIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);
   private status: VO.LocationStatusEnum = VO.LocationStatusEnum.draft;
-  private facilityId?: VO.FacilityIdType;
-  private frameCaptureInterval?: VO.FrameCaptureIntervalMinutesType;
-  private frameRetentionDuration?: VO.FrameRetentionDurationDaysType;
-  private ingestionKeyHash?: bg.Hash;
+  private state?: LocationState;
+  private frameCaptureInterval: VO.FrameCaptureIntervalMinutesType = VO.FrameCaptureIntervalMinutesDefault;
+  private frameRetentionDuration: VO.FrameRetentionDurationDaysType = VO.FrameRetentionDurationDaysDefault;
   private lastFrameCapturedAt?: tools.Timestamp;
-  private name?: VO.LocationNameType;
-  private creatorId?: Auth.VO.UserIdType;
 
   private readonly pending: Array<LocationEventType> = [];
 
@@ -94,12 +98,12 @@ export class Location {
 
   arm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeArmed.enforce({ status: this.status });
+    const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
     const event = bg.event(
       Events.LocationArmedEvent,
       Location.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      { facilityId: this.facilityId!, locationId: this.id, requesterId },
+      { facilityId: location.facilityId, locationId: this.id, requesterId },
       this.deps,
     );
 
@@ -108,12 +112,12 @@ export class Location {
 
   disarm(requesterId: Auth.VO.UserIdType) {
     Invariants.LocationCanBeDisarmed.enforce({ status: this.status });
+    const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
     const event = bg.event(
       Events.LocationDisarmedEvent,
       Location.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      { facilityId: this.facilityId!, locationId: this.id, requesterId },
+      { facilityId: location.facilityId, locationId: this.id, requesterId },
       this.deps,
     );
 
@@ -176,21 +180,21 @@ export class Location {
   ensureCanCaptureFrame(requestedIngestionKeyHash: bg.HashValueType, timestamp: tools.TimestampValueType) {
     Invariants.LocationFrameCaptureAuthorization.enforce({
       requestedIngestionKeyHash,
-      ingestionKeyHash: this.ingestionKeyHash,
+      ingestionKeyHash: this.state?.ingestionKeyHash,
     });
     Invariants.LocationIsArmed.enforce({ status: this.status });
     Invariants.LocationFrameCaptureIntervalElapsed.enforce({
       tolerance: Location.FRAME_CAPTURE_INTERVAL_TOLERANCE,
       timestamp,
       lastFrameCapturedAt: this.lastFrameCapturedAt,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      frameCaptureIntervalMinutes: this.frameCaptureInterval!,
+      frameCaptureIntervalMinutes: this.frameCaptureInterval,
     });
   }
 
   frameKey(facilityId: VO.FacilityIdType, timestamp: tools.TimestampValueType): tools.ObjectKeyType {
-    // biome-ignore lint: lint/style/noNonNullAssertion
-    return VO.FrameKeyFactory.stable(this.creatorId!, facilityId, this.id, timestamp);
+    const { location } = Invariants.LocationExists.enforce({ location: this.state });
+
+    return VO.FrameKeyFactory.stable(location.creatorId, facilityId, this.id, timestamp);
   }
 
   captureFrame(
@@ -200,14 +204,14 @@ export class Location {
     etag: bg.HashValueType,
   ) {
     this.ensureCanCaptureFrame(requestedIngestionKeyHash, timestamp);
+    const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
     const event = bg.event(
       Events.LocationFrameCapturedEventV2,
       Location.getStream(this.id),
-      // biome-ignore lint: lint/style/noNonNullAssertion
       {
-        facilityId: this.facilityId!,
-        frameCaptureIntervalMinutes: this.frameCaptureInterval!,
+        facilityId: location.facilityId,
+        frameCaptureIntervalMinutes: this.frameCaptureInterval,
         locationId: this.id,
         timestamp,
         key,
@@ -237,12 +241,12 @@ export class Location {
 
     switch (event.name) {
       case Events.LOCATION_REGISTERED_EVENT: {
-        this.creatorId = event.payload.creatorId;
-        this.facilityId = event.payload.facilityId;
-        this.frameCaptureInterval = VO.FrameCaptureIntervalMinutesDefault;
-        this.frameRetentionDuration = VO.FrameRetentionDurationDaysDefault;
-        this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
-        this.name = event.payload.locationName;
+        this.state = {
+          creatorId: event.payload.creatorId,
+          facilityId: event.payload.facilityId,
+          ingestionKeyHash: bg.Hash.fromValue(event.payload.ingestionKeyHash),
+          name: event.payload.locationName,
+        };
         this.status = VO.LocationStatusEnum.disarmed;
         break;
       }
@@ -258,8 +262,6 @@ export class Location {
       }
 
       case Events.LOCATION_DELETED_EVENT: {
-        this.facilityId = undefined;
-        this.name = undefined;
         this.status = VO.LocationStatusEnum.deleted;
         break;
       }
@@ -281,39 +283,39 @@ export class Location {
 
       case Events.LOCATION_SNAPSHOT_EVENT: {
         this.status = event.payload.status;
-        this.facilityId = event.payload.facilityId;
+        this.state = {
+          creatorId: event.payload.creatorId,
+          facilityId: event.payload.facilityId,
+          ingestionKeyHash: bg.Hash.fromValue(event.payload.ingestionKeyHash),
+          name: event.payload.name,
+        };
         this.frameCaptureInterval = event.payload.frameCaptureInterval;
         this.frameRetentionDuration = event.payload.frameRetentionDuration;
-        this.ingestionKeyHash = bg.Hash.fromValue(event.payload.ingestionKeyHash);
         this.lastFrameCapturedAt =
           event.payload.lastFrameCapturedAt === null
             ? undefined
             : tools.Timestamp.fromValueSafe(event.payload.lastFrameCapturedAt);
-        this.name = event.payload.name;
-        this.creatorId = event.payload.creatorId;
         break;
       }
     }
   }
 
-  toSnapshot(): Events.LocationSnapshotEventType["payload"] {
+  toSnapshot(): Events.LocationSnapshotEventType["payload"] | null {
+    if (this.status === VO.LocationStatusEnum.deleted) return null;
+
+    const { location } = Invariants.LocationExists.enforce({ location: this.state });
+
     return {
       id: this.id,
       revision: this.revision.value,
       status: this.status,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      facilityId: this.facilityId!,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      frameCaptureInterval: this.frameCaptureInterval!,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      frameRetentionDuration: this.frameRetentionDuration!,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      ingestionKeyHash: this.ingestionKeyHash!.get(),
+      facilityId: location.facilityId,
+      frameCaptureInterval: this.frameCaptureInterval,
+      frameRetentionDuration: this.frameRetentionDuration,
+      ingestionKeyHash: location.ingestionKeyHash.get(),
       lastFrameCapturedAt: this.lastFrameCapturedAt?.ms ?? null,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      name: this.name!,
-      // biome-ignore lint: lint/style/noNonNullAssertion
-      creatorId: this.creatorId!,
+      name: location.name,
+      creatorId: location.creatorId,
     };
   }
 
