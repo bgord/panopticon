@@ -11,8 +11,7 @@ import { MotionDetectionNotificationComposer } from "../services/motion-detectio
 import { MotionAlarmId } from "../value-objects/motion-alarm-id";
 
 type AcceptedEvent =
-  | Facilities.Events.LocationFrameCapturedEventV2Type
-  | Facilities.Events.MotionAlarmRaisedEventV2Type;
+  Facilities.Events.LocationFrameCapturedEventV2Type | Facilities.Events.MotionAlarmRaisedEventV2Type;
 type AcceptedCommand = Facilities.Commands.MotionAlarmRaiseCommandType;
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 

@@ -7,8 +7,7 @@ import { MOTION_ALARM_ESCALATED_EVENT } from "../events/MOTION_ALARM_ESCALATED_E
 import { MotionAlarmEscalationNotificationComposer } from "../services/motion-alarm-escalation-notification-composer";
 
 type AcceptedEvent =
-  | bg.System.Events.HourHasPassedEventType
-  | Facilities.Events.MotionAlarmEscalatedEventType;
+  bg.System.Events.HourHasPassedEventType | Facilities.Events.MotionAlarmEscalatedEventType;
 type AcceptedCommand = Facilities.Commands.MotionAlarmEscalateCommandType;
 type AcceptedJob = bg.System.Jobs.SendEmailJobType;
 
