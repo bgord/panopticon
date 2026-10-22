@@ -131,6 +131,7 @@ modules/
 │   │   ├── location-can-be-changed.ts
 │   │   ├── location-can-be-deleted.ts
 │   │   ├── location-can-be-disarmed.ts
+│   │   ├── location-exists.ts
 │   │   ├── location-frame-capture-authorization.ts
 │   │   ├── location-frame-capture-interval-elapsed.ts
 │   │   ├── location-frame-capture-interval-has-changed.ts
