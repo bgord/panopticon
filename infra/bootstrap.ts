@@ -6,6 +6,7 @@ import { createSystemAdapters } from "+infra/adapters/system";
 import { createEnvironmentLoader } from "+infra/env";
 import { createTools } from "+infra/tools";
 import { createJobQueue } from "+infra/tools/job-queue.adapter";
+import { createShieldAuth } from "+infra/tools/shield-auth.strategy";
 
 export async function bootstrap() {
   const EnvironmentLoader = await createEnvironmentLoader();
@@ -28,7 +29,14 @@ export async function bootstrap() {
   return {
     Env,
     Adapters: { Auth, Facilities, History, Preferences, System },
-    Tools: { ...Tools, JobQueue, JobDispatcher, JobQueueStatsProvider, JobPruner },
+    Tools: {
+      ...Tools,
+      Auth: createShieldAuth(Env, { ...System, ...Tools, JobDispatcher }),
+      JobQueue,
+      JobDispatcher,
+      JobQueueStatsProvider,
+      JobPruner,
+    },
   };
 }
 
