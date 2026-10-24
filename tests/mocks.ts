@@ -6,8 +6,6 @@ import type { Session, User } from "better-auth";
 import * as v from "valibot";
 import type * as Auth from "+auth";
 import * as Facilities from "+facilities";
-import { languages } from "+languages";
-import type * as Preferences from "+preferences";
 
 // IDs
 export const correlationId = v.parse(bg.CorrelationId, "00000000-0000-0000-0000-000000000000");
@@ -497,61 +495,6 @@ export const GenericAccountCreatedEvent = {
   payload: { userId, timestamp: T0.ms },
 } satisfies Auth.Events.AccountCreatedEventType;
 
-export const GenericAccountDeletedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `account_${userId}`),
-  version: 1,
-  commit,
-  name: "ACCOUNT_DELETED_EVENT",
-  payload: { userId, timestamp: T0.ms },
-} satisfies Auth.Events.AccountDeletedEventType;
-
-export const GenericUserLanguageSetEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.en },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
-
-export const GenericUserLanguageSetPLEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "USER_LANGUAGE_SET_EVENT",
-  payload: { userId, language: languages.supported.pl },
-} satisfies bg.Preferences.Events.UserLanguageSetEventType;
-
-export const GenericProfileAvatarUpdatedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "PROFILE_AVATAR_UPDATED_EVENT",
-  payload: { userId, key: profileAvatarObjectKey, etag: etag.get() },
-} satisfies Preferences.Events.ProfileAvatarUpdatedEventType;
-
-export const GenericProfileAvatarRemovedEvent = {
-  id: expectAnyId,
-  correlationId,
-  createdAt: T0.ms,
-  stream: v.parse(bg.EventStream, `preferences_${userId}`),
-  version: 1,
-  commit,
-  name: "PROFILE_AVATAR_REMOVED_EVENT",
-  payload: { userId },
-} satisfies Preferences.Events.ProfileAvatarRemovedEventType;
-
 export const GenericLocationFramesCleanupJob = {
   id: expectAnyId,
   correlationId,
@@ -754,11 +697,6 @@ export const SendEmailJobMotionAlarmEscalated = {
 } satisfies bg.System.Jobs.SendEmailJobType;
 
 export const png = new File([new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])], "image.png");
-
-export const pngWithSpaces = new File(
-  [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
-  "My Photo.png",
-);
 
 export const fileWithoutExtension = new File(
   [new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],

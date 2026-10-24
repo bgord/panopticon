@@ -2,7 +2,6 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import type hono from "hono";
 import * as Facilities from "+facilities";
-import * as Preferences from "+preferences";
 
 type Dependencies = { Logger: bg.LoggerPort };
 
@@ -35,7 +34,6 @@ const validation = new bg.ErrorClassifierValidationStrategy([
 
 const invariants = new bg.ErrorClassifierInvariantStrategy([
   Facilities.Invariants,
-  Preferences.Invariants,
   bg.Preferences.Invariants,
 ]);
 

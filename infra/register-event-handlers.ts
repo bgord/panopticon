@@ -1,3 +1,4 @@
+import * as bg from "@bgord/bun";
 import * as v from "valibot";
 import * as Facilities from "+facilities";
 import { languages } from "+languages";
@@ -46,6 +47,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     { playgroundFacilityName: v.parse(Facilities.VO.FacilityName, "Playground") },
     deps,
   );
-  new Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
-  new Preferences.Policies.ProfileAvatarEraser(deps);
+  new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Preferences.Policies.ProfileAvatarEraser(Preferences.VO.ProfileAvatar, deps);
 }

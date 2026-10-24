@@ -13,7 +13,6 @@ import type { LocationFramesPurgedEventType } from "+facilities/events";
 import { db } from "+infra/db";
 import type { EnvironmentResultType } from "+infra/env";
 import * as schema from "+infra/schema";
-import type { ProfileAvatarRemovedEventType, ProfileAvatarUpdatedEventType } from "+preferences/events";
 
 type Dependencies = {
   EventBus: bg.EventBusPort<AcceptedEventType>;
@@ -34,8 +33,8 @@ export type AcceptedEventType =
   | bg.History.Events.HistoryClearedEventType
   | bg.History.Events.HistoryPopulatedEventType
   | bg.Preferences.Events.UserLanguageSetEventType
-  | ProfileAvatarUpdatedEventType
-  | ProfileAvatarRemovedEventType;
+  | bg.Preferences.Events.ProfileAvatarUpdatedEventType
+  | bg.Preferences.Events.ProfileAvatarRemovedEventType;
 
 export function createEventStore(
   Env: EnvironmentResultType,
