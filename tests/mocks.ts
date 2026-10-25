@@ -15,7 +15,6 @@ export const commit = bg.CommitSha.fromString("a".repeat(40)).value;
 
 export const userId = v.parse(bg.UUID, "60aac9b2-2c16-4e94-b024-0951723e0bed");
 export const anotherUserId = v.parse(bg.UUID, "cd74d060-d5de-4a81-8ffb-b2dc46cd4451");
-export const historyId = v.parse(bg.History.VO.HistoryId, "8d79bd87-1709-4c15-b40c-cd0fafaa0113");
 export const facilityId = v.parse(Facilities.VO.FacilityId, "00000000-1709-4c15-b40c-cd0fafaa0113");
 export const locationId = v.parse(Facilities.VO.LocationId, "11111111-1709-4c15-b40c-cd0fafaa0113");
 export const anotherLocationId = v.parse(Facilities.VO.LocationId, "22222222-1709-4c15-b40c-cd0fafaa0113");
@@ -28,7 +27,7 @@ export const temporaryFileId = v.parse(bg.UUID, "55555555-1709-4c15-b40c-cd0fafa
 
 export const facilityName = v.parse(Facilities.VO.FacilityName, "house");
 export const locationName = v.parse(Facilities.VO.LocationName, "entrance");
-export const anotherLocationName = v.parse(Facilities.VO.LocationName, "exit");
+const anotherLocationName = v.parse(Facilities.VO.LocationName, "exit");
 
 export const frameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCaptureIntervalMinutes, 5);
 export const anotherFrameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCaptureIntervalMinutes, 10);
@@ -57,9 +56,9 @@ export const detector = v.parse(Facilities.VO.MotionDetectorName, "deterministic
 export const T0 = tools.Timestamp.fromInstant(Temporal.Instant.from("2025-01-01T00:00:00Z"));
 export const T0Date = "Wed, 01 Jan 2025 00:00:00 GMT";
 
-export const hourHasPassedTimestamp = T0;
+const hourHasPassedTimestamp = T0;
 
-export const expectAnyId = expect.stringMatching(
+const expectAnyId = expect.stringMatching(
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/,
 );
 
@@ -76,9 +75,9 @@ export const motionAlarmRaisedAt = T0.subtract(
 
 export const ip = { server: { requestIP: () => ({ address: "127.0.0.1" }) } };
 
-export const email = v.parse(tools.Email, "user@example.com");
+const email = v.parse(tools.Email, "user@example.com");
 export const contact = { type: "email", address: email } as const;
-export const anotherEmail = "another@example.com";
+const anotherEmail = "another@example.com";
 
 export const revisionHeaders = (revision = 0) => ({
   "if-match": `W/${v.parse(tools.RevisionValue, revision)}`,
@@ -516,7 +515,7 @@ export const GenericLocationDeleteJob = {
   payload: { locationId },
 } satisfies Facilities.Jobs.LocationDeleteJobType;
 
-export const user = {
+const user = {
   name: email,
   email: email,
   emailVerified: false,
@@ -528,7 +527,7 @@ export const user = {
   id: userId,
 } satisfies User;
 
-export const anotherUser = {
+const anotherUser = {
   name: anotherEmail,
   email: anotherEmail,
   emailVerified: false,
@@ -540,7 +539,7 @@ export const anotherUser = {
   id: anotherUserId,
 } satisfies User;
 
-export const session: Session = {
+const session: Session = {
   // biome-ignore lint: lint/style/noRestrictedGlobals
   expiresAt: new Date(),
   token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
@@ -554,7 +553,7 @@ export const session: Session = {
   id: "JUFCrqCBwFT3MCJV0mAVYSXtLJOkNBVN",
 };
 
-export const anotherSession: Session = {
+const anotherSession: Session = {
   // biome-ignore lint: lint/style/noRestrictedGlobals
   expiresAt: new Date(),
   token: "XFgejTtN28QI8cDEmE9Yb09yxRwQuGj0",
@@ -650,10 +649,7 @@ export const locationAlarmSettings: Facilities.VO.LocationAlarmSettingsSnapshot 
   updatedAt: T0.ms,
 };
 
-export const IntentionalError = "intentional.error" as const;
-export const throwIntentionalError = () => {
-  throw new Error(IntentionalError);
-};
+const IntentionalError = "intentional.error" as const;
 export const throwIntentionalErrorAsync = async () => {
   throw new Error(IntentionalError);
 };
