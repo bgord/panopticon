@@ -43,7 +43,7 @@ export const LocationFramesVideo =
         "-pix_fmt",
         "yuv420p",
         "-f",
-        format.extensions[0],
+        format.extension,
         "-movflags",
         "frag_keyframe+empty_moov",
         "pipe:1",
