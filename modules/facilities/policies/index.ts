@@ -1,3 +1,4 @@
+export * from "./facilities-eraser";
 export * from "./facility-deleter";
 export * from "./location-alarm-settings-creator";
 export * from "./location-cleanup-scheduler";

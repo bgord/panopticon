@@ -38,6 +38,11 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     ListFacilityLocationIdsQuery: Adapters.Facilities.ListFacilityLocationIdsQuery,
     repo: Adapters.Facilities.LocationRepository,
   });
+  new Facilities.Policies.FacilitiesEraser({
+    ...deps,
+    ListFacilitiesForUserQuery: Adapters.Facilities.ListFacilitiesForUserQuery,
+    repo: Adapters.Facilities.FacilityRepository,
+  });
   new Facilities.Policies.LocationDeleter(deps);
   new Facilities.Policies.LocationCleanupScheduler({
     ...deps,

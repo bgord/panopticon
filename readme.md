@@ -154,6 +154,7 @@ modules/
 │   │   ├── LOCATION_DELETE_JOB.ts
 │   │   └── LOCATION_FRAMES_CLEANUP_JOB.ts
 │   ├── policies
+│   │   ├── facilities-eraser.ts
 │   │   ├── facility-deleter.ts
 │   │   ├── location-alarm-settings-creator.ts
 │   │   ├── location-cleanup-scheduler.ts
