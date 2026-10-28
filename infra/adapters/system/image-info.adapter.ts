@@ -1,8 +1,8 @@
 import * as bg from "@bgord/bun";
-import * as Preferences from "+preferences";
+import { ImageMimeRegistry } from "./image-mime-registry";
 
 type Dependencies = { FileInspection: bg.FileInspectionPort };
 
 export function createImageInfo(deps: Dependencies): bg.ImageInfoPort {
-  return new bg.ImageInfoAdapter({ MimeRegistry: Preferences.VO.ProfileAvatar.MimeRegistry, ...deps });
+  return new bg.ImageInfoAdapter({ MimeRegistry: ImageMimeRegistry, ...deps });
 }

@@ -305,6 +305,7 @@ infra/
 │       ├── hash-file.adapter.ts
 │       ├── id-provider.adapter.ts
 │       ├── image-info.adapter.ts
+│       ├── image-mime-registry.ts
 │       ├── image-processor.adapter.ts
 │       ├── logger.adapter.ts
 │       ├── mailer.adapter.ts
