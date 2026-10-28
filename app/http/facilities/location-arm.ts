@@ -14,14 +14,14 @@ export const LocationArm =
     const params = context.request.params();
 
     const userId = context.identity.authenticatedUserId();
-    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    v.parse(Facilities.VO.FacilityId, params["facilityId"]);
     const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
     const command = bg.command(
       Facilities.Commands.LocationArmCommand,
       {
         revision: context.middleware.revision.fromWeakETag(),
-        payload: { locationId, facilityId, requesterId: userId },
+        payload: { locationId, requesterId: userId },
       },
       deps,
     );

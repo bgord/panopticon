@@ -2,7 +2,6 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import { FacilityId } from "../value-objects/facility-id";
 import { FrameRetentionDurationDays } from "../value-objects/frame-retention-duration";
 import { LocationId } from "../value-objects/location-id";
 
@@ -16,7 +15,6 @@ export const LocationFrameRetentionDurationChangeCommand = v.object({
   revision: v.instance(tools.Revision),
   payload: v.object({
     frameRetentionDurationDays: FrameRetentionDurationDays,
-    facilityId: FacilityId,
     locationId: LocationId,
     requesterId: Auth.VO.UserId,
   }),

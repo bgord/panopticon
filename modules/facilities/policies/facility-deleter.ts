@@ -33,11 +33,7 @@ export class FacilityDeleter {
         LocationDeleteCommand,
         {
           revision: location.revision,
-          payload: {
-            facilityId: event.payload.facilityId,
-            locationId: location.id,
-            requesterId: event.payload.requesterId,
-          },
+          payload: { locationId: location.id, requesterId: event.payload.requesterId },
         },
         this.deps,
       );

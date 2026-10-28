@@ -15,7 +15,7 @@ export const LocationFrameRetentionDurationChange =
     const body = await context.request.json();
 
     const userId = context.identity.authenticatedUserId();
-    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    v.parse(Facilities.VO.FacilityId, params["facilityId"]);
     const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
     const frameRetentionDurationDays = v.parse(
       Facilities.VO.FrameRetentionDurationDays,
@@ -26,7 +26,7 @@ export const LocationFrameRetentionDurationChange =
       Facilities.Commands.LocationFrameRetentionDurationChangeCommand,
       {
         revision: context.middleware.revision.fromWeakETag(),
-        payload: { facilityId, locationId, frameRetentionDurationDays, requesterId: userId },
+        payload: { locationId, frameRetentionDurationDays, requesterId: userId },
       },
       deps,
     );

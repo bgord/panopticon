@@ -17,7 +17,7 @@ export const LocationFrameCapture =
     const params = context.request.params();
     const form = await context.request.form();
 
-    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    v.parse(Facilities.VO.FacilityId, params["facilityId"]);
     const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
 
     const file = v.parse(v.instance(File), form.get("file"));
@@ -36,7 +36,6 @@ export const LocationFrameCapture =
       {
         revision: context.middleware.revision.fromWeakETag(),
         payload: {
-          facilityId,
           locationId,
           timestamp,
           ingestionKeyHash: ingestionKeyHash.get(),

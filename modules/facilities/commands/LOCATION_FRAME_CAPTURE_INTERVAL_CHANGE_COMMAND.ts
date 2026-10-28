@@ -2,7 +2,6 @@ import * as bg from "@bgord/bun";
 import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import * as Auth from "+auth";
-import { FacilityId } from "../value-objects/facility-id";
 import { FrameCaptureIntervalMinutes } from "../value-objects/frame-capture-interval-minutes";
 import { LocationId } from "../value-objects/location-id";
 
@@ -16,7 +15,6 @@ export const LocationFrameCaptureIntervalChangeCommand = v.object({
   revision: v.instance(tools.Revision),
   payload: v.object({
     frameCaptureIntervalMinutes: FrameCaptureIntervalMinutes,
-    facilityId: FacilityId,
     locationId: LocationId,
     requesterId: Auth.VO.UserId,
   }),

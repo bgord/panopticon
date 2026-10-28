@@ -15,7 +15,7 @@ export const LocationFrameCaptureIntervalChange =
     const body = await context.request.json();
 
     const userId = context.identity.authenticatedUserId();
-    const facilityId = v.parse(Facilities.VO.FacilityId, params["facilityId"]);
+    v.parse(Facilities.VO.FacilityId, params["facilityId"]);
     const locationId = v.parse(Facilities.VO.LocationId, params["locationId"]);
     const frameCaptureIntervalMinutes = v.parse(
       Facilities.VO.FrameCaptureIntervalMinutes,
@@ -26,7 +26,7 @@ export const LocationFrameCaptureIntervalChange =
       Facilities.Commands.LocationFrameCaptureIntervalChangeCommand,
       {
         revision: context.middleware.revision.fromWeakETag(),
-        payload: { facilityId, locationId, frameCaptureIntervalMinutes, requesterId: userId },
+        payload: { locationId, frameCaptureIntervalMinutes, requesterId: userId },
       },
       deps,
     );
