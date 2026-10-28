@@ -11,7 +11,7 @@ export const MotionAlarmResolveCommand = v.object({
   ...bg.CommandEnvelopeSchema,
   name: v.literal(MOTION_ALARM_RESOLVE_COMMAND),
   revision: v.instance(tools.Revision),
-  payload: v.object({ motionAlarmId: MotionAlarmId, ownerId: Auth.VO.UserId }),
+  payload: v.object({ motionAlarmId: MotionAlarmId, requesterId: Auth.VO.UserId }),
 });
 
 export type MotionAlarmResolveCommandType = v.InferOutput<typeof MotionAlarmResolveCommand>;

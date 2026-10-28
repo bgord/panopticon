@@ -48,7 +48,10 @@ export class MotionAlarmEscalator {
       try {
         const command = bg.command(
           MotionAlarmEscalateCommand,
-          { revision: new tools.Revision(revision), payload: { motionAlarmId: id, ownerId } },
+          {
+            revision: new tools.Revision(revision),
+            payload: { motionAlarmId: id, requesterId: ownerId },
+          },
           this.deps,
         );
 

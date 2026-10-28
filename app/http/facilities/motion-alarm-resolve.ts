@@ -18,7 +18,10 @@ export const MotionAlarmResolve =
 
     const command = bg.command(
       Facilities.Commands.MotionAlarmResolveCommand,
-      { revision: context.middleware.revision.fromWeakETag(), payload: { motionAlarmId, ownerId: userId } },
+      {
+        revision: context.middleware.revision.fromWeakETag(),
+        payload: { motionAlarmId, requesterId: userId },
+      },
       deps,
     );
 
