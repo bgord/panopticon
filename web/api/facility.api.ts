@@ -1,8 +1,8 @@
 import * as bg from "@bgord/ui";
 import type { ListFacilityLocationsResult } from "../../modules/facilities/queries/list-facility-locations";
 import type { ListLocationFramesResult } from "../../modules/facilities/queries/list-location-frames";
+import type { LocationMotionAlarmListItem } from "../../modules/facilities/queries/list-location-motion-alarms";
 import type { FacilitySnapshot } from "../../modules/facilities/value-objects/facility-snapshot";
-import type { MotionAlarmSnapshot } from "../../modules/facilities/value-objects/motion-alarm-snapshot";
 
 export class Facility {
   static async getList(request: Request | null): Promise<ReadonlyArray<FacilitySnapshot>> {
@@ -34,8 +34,8 @@ export class Facility {
   static async getLocationMotionAlarmList(
     request: Request | null,
     params: { facilityId: string; locationId: string },
-  ): Promise<ReadonlyArray<MotionAlarmSnapshot>> {
-    return bg.ApiClient.json<ReadonlyArray<MotionAlarmSnapshot>>(
+  ): Promise<ReadonlyArray<LocationMotionAlarmListItem>> {
+    return bg.ApiClient.json<ReadonlyArray<LocationMotionAlarmListItem>>(
       `/api/facilities/${params.facilityId}/locations/${params.locationId}/motion-alarms`,
       request,
       [],

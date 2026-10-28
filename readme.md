@@ -187,7 +187,9 @@ modules/
 │   │   ├── motion-alarm-escalator.ts
 │   │   └── motion-detection.ts
 │   ├── services
+│   │   ├── location-actions.ts
 │   │   ├── location-configuration.ts
+│   │   ├── motion-alarm-actions.ts
 │   │   ├── motion-alarm-escalation-notification-composer.ts
 │   │   └── motion-detection-notification-composer.ts
 │   └── value-objects

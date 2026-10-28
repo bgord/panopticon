@@ -1,14 +1,14 @@
 import * as bg from "@bgord/ui";
 import { NavArrowDown, NavArrowUp } from "iconoir-react";
-import type { MotionAlarmSnapshot } from "../../modules/facilities/value-objects/motion-alarm-snapshot";
+import type { LocationMotionAlarmListItem } from "../../modules/facilities/queries/list-location-motion-alarms";
 import { Frame } from "../components/frame";
 import { MotionAlarmDismiss } from "../sections/motion-alarm-dismiss";
 import { MotionAlarmResolve } from "../sections/motion-alarm-resolve";
 
-export function MotionAlarm(props: MotionAlarmSnapshot) {
+export function MotionAlarm(props: LocationMotionAlarmListItem) {
   const motionAlarm = bg.useToggle({
     name: `motion-alarm-${props.id}`,
-    defaultValue: ["raised", "escalated"].includes(props.status),
+    defaultValue: props.actions.resolve.available || props.actions.dismiss.available,
   });
 
   return (
@@ -39,10 +39,10 @@ export function MotionAlarm(props: MotionAlarmSnapshot) {
           <div data-color="neutral-300">{props.motionAlarmSimilarityThreshold}%</div>
         </div>
 
-        {["raised", "escalated"].includes(props.status) && (
+        {(props.actions.resolve.available || props.actions.dismiss.available) && (
           <div data-gap="3" data-stack="x">
-            <MotionAlarmResolve {...props} />
-            <MotionAlarmDismiss {...props} />
+            {props.actions.resolve.available && <MotionAlarmResolve {...props} />}
+            {props.actions.dismiss.available && <MotionAlarmDismiss {...props} />}
           </div>
         )}
 

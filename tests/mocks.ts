@@ -610,6 +610,15 @@ export const location: Facilities.VO.LocationSnapshot = {
   lastFrameCapturedAt: T0.ms,
 };
 
+export const actionAvailable: bg.ActionState = { available: true, enabled: true, hints: [] };
+
+export const actionUnavailable: bg.ActionState = { available: false, enabled: false, hints: [] };
+
+export const locationFramesLocation: Facilities.Queries.ListLocationFramesLocation = {
+  ...location,
+  actions: { arm: actionAvailable, disarm: actionUnavailable },
+};
+
 export const frame: Facilities.VO.FrameSnapshot = {
   key: frameObjectKey,
   facilityId,
@@ -631,6 +640,11 @@ export const motionAlarm: Facilities.VO.MotionAlarmSnapshot = {
   status: Facilities.VO.MotionAlarmStatusEnum.raised,
   raisedAt: T0.ms,
   detector,
+};
+
+export const locationMotionAlarmListItem: Facilities.Queries.LocationMotionAlarmListItem = {
+  ...motionAlarm,
+  actions: { resolve: actionAvailable, dismiss: actionAvailable },
 };
 
 export const motionAlarmToEscalate: Facilities.VO.MotionAlarmSnapshot = {

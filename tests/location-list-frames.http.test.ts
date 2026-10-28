@@ -52,7 +52,7 @@ describe("GET /api/facilities/:facilityId/locations/:locationId/frames", async (
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.ListLocationFramesQuery, "execute").mockResolvedValue({
-      location: mocks.location,
+      location: mocks.locationFramesLocation,
       settings: mocks.locationAlarmSettings,
       frames: [mocks.frame],
     });
@@ -62,7 +62,7 @@ describe("GET /api/facilities/:facilityId/locations/:locationId/frames", async (
 
     expect(response.status).toEqual(200);
     expect(json).toEqual({
-      location: mocks.location,
+      location: mocks.locationFramesLocation,
       settings: mocks.locationAlarmSettings,
       frames: [mocks.frame],
     });

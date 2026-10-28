@@ -1,6 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import type * as Auth from "+auth";
-import type * as Facilities from "+facilities";
+import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -44,7 +44,12 @@ class ListLocationFramesQueryDrizzle implements Facilities.Queries.ListLocationF
       .where(and(eq(Schema.locationFrames.locationId, locationId)))
       .orderBy(desc(Schema.locationFrames.capturedAt));
 
-    return { location: locations[0], settings: settings[0], frames };
+    const location = {
+      ...locations[0],
+      actions: new Facilities.Services.LocationActions({ status: locations[0].status }).calculate(),
+    };
+
+    return { location, settings: settings[0], frames };
   }
 }
 

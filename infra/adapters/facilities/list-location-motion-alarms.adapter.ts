@@ -1,6 +1,6 @@
 import { and, desc, eq } from "drizzle-orm";
 import type * as Auth from "+auth";
-import type * as Facilities from "+facilities";
+import * as Facilities from "+facilities";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
@@ -9,8 +9,8 @@ class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLoc
     facilityId: Facilities.VO.FacilityIdType,
     locationId: Facilities.VO.LocationIdType,
     creatorId: Auth.VO.UserIdType,
-  ): Promise<ReadonlyArray<Facilities.VO.MotionAlarmSnapshot>> {
-    return db
+  ): Promise<ReadonlyArray<Facilities.Queries.LocationMotionAlarmListItem>> {
+    const motionAlarms = await db
       .select()
       .from(Schema.motionAlarms)
       .where(
@@ -21,6 +21,11 @@ class ListLocationMotionAlarmsQueryDrizzle implements Facilities.Queries.ListLoc
         ),
       )
       .orderBy(desc(Schema.motionAlarms.raisedAt));
+
+    return motionAlarms.map((motionAlarm) => ({
+      ...motionAlarm,
+      actions: new Facilities.Services.MotionAlarmActions({ status: motionAlarm.status }).calculate(),
+    }));
   }
 }
 

@@ -43,13 +43,13 @@ describe("GET /api/facilities/:facilityId/locations/:locationId/motion-alarms", 
   test("happy path", async () => {
     using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
     using __ = spyOn(di.Adapters.Facilities.ListLocationMotionAlarmsQuery, "execute").mockResolvedValue([
-      mocks.motionAlarm,
+      mocks.locationMotionAlarmListItem,
     ]);
 
     const response = await server.request(url, { method: "GET" }, mocks.ip);
     const json = await response.json();
 
     expect(response.status).toEqual(200);
-    expect(json).toEqual([mocks.motionAlarm]);
+    expect(json).toEqual([mocks.locationMotionAlarmListItem]);
   });
 });

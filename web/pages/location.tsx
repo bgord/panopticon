@@ -94,9 +94,11 @@ export function Location() {
         )}
 
         <div data-gap="3" data-stack="x" data-wrap="nowrap">
-          {locationFrames.location.status === "disarmed" && <LocationArm {...locationFrames.location} />}
+          {locationFrames.location.actions.arm.available && <LocationArm {...locationFrames.location} />}
 
-          {locationFrames.location.status === "armed" && <LocationDisarm {...locationFrames.location} />}
+          {locationFrames.location.actions.disarm.available && (
+            <LocationDisarm {...locationFrames.location} />
+          )}
 
           <button className="c-button" data-variant="with-icon" onClick={config.toggle} type="button">
             {config.off && <NavArrowDown height={20} width={20} />}
