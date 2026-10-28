@@ -1,9 +1,10 @@
 import * as v from "valibot";
+import { LocationNameMax, LocationNameMin } from "./location-name.validation";
 
 export const LocationNameError = { Type: "location.name.type", Invalid: "location.name.invalid" };
 
 // 3 to 64 letters or digits, or underscores allowed
-const CHARS_WHITELIST = /^[a-zA-Z0-9_]{3,64}$/;
+const CHARS_WHITELIST = new RegExp(`^[a-zA-Z0-9_]{${LocationNameMin},${LocationNameMax}}$`);
 
 export const LocationName = v.pipe(
   v.string(LocationNameError.Type),

@@ -1,5 +1,6 @@
 export * from "./facility-id";
 export * from "./facility-name";
+export * from "./facility-name.validation";
 export * from "./facility-snapshot";
 export * from "./facility-status";
 export * from "./frame-capture-interval-minutes";
@@ -16,6 +17,7 @@ export * from "./location-alarm-settings-id";
 export * from "./location-alarm-settings-snapshot";
 export * from "./location-id";
 export * from "./location-name";
+export * from "./location-name.validation";
 export * from "./location-snapshot";
 export * from "./location-status";
 export * from "./motion-alarm-id";

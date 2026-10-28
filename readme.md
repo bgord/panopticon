@@ -195,6 +195,7 @@ modules/
 │   └── value-objects
 │       ├── facility-id.ts
 │       ├── facility-name.ts
+│       ├── facility-name.validation.ts
 │       ├── facility-snapshot.ts
 │       ├── facility-status.ts
 │       ├── frame-capture-interval-minutes.ts
@@ -211,6 +212,7 @@ modules/
 │       ├── location-alarm-settings-snapshot.ts
 │       ├── location-id.ts
 │       ├── location-name.ts
+│       ├── location-name.validation.ts
 │       ├── location-snapshot.ts
 │       ├── location-status.ts
 │       ├── motion-alarm-id.ts

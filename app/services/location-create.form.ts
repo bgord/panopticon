@@ -8,9 +8,13 @@ import {
   FrameRetentionDurationDaysMax,
   FrameRetentionDurationDaysMin,
 } from "../../modules/facilities/value-objects/frame-retention-duration.validation";
+import {
+  LocationNameMax,
+  LocationNameMin,
+} from "../../modules/facilities/value-objects/location-name.validation";
 
 export const Form = {
-  locationName: { pattern: { min: 3, max: 64 }, field: { name: "locationName" } },
+  locationName: { pattern: { min: LocationNameMin, max: LocationNameMax }, field: { name: "locationName" } },
 
   frameCaptureIntervalMinutes: {
     pattern: { min: FrameCaptureIntervalMinutesMin, max: FrameCaptureIntervalMinutesMax },
