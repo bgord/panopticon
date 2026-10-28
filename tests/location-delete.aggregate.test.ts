@@ -48,10 +48,30 @@ describe("Location.delete", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationDeletedEvent]);
   });
 
-  test("LocationCanBeDeleted - draft", async () => {
+  test("LocationIsOwnedByRequester", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - already deleted", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      deps,
+    );
+
+    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - draft", async () => {
     const location = Facilities.Aggregates.Location.build(mocks.locationId, [], deps);
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.can.be.deleted");
+    expect(() => location.delete(mocks.userId)).toThrow("location.is.owned.by.requester");
   });
 
   test("LocationCanBeDeleted - deleted", async () => {
@@ -61,6 +81,6 @@ describe("Location.delete", async () => {
       deps,
     );
 
-    expect(() => location.delete(mocks.anotherUserId)).toThrow("location.can.be.deleted");
+    expect(() => location.delete(mocks.userId)).toThrow("location.can.be.deleted");
   });
 });

@@ -54,12 +54,24 @@ describe("Location.changeFrameCaptureInterval", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameCaptureIntervalChangedEvent]);
   });
 
-  test("LocationCanBeChanged - draft", async () => {
+  test("LocationIsOwnedByRequester", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    expect(() =>
+      location.changeFrameCaptureInterval(mocks.anotherFrameCaptureIntervalMinutes, mocks.anotherUserId),
+    ).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - draft", async () => {
     const location = Facilities.Aggregates.Location.build(mocks.locationId, [], deps);
 
     expect(() =>
       location.changeFrameCaptureInterval(mocks.frameCaptureIntervalMinutes, mocks.userId),
-    ).toThrow("location.can.be.changed");
+    ).toThrow("location.is.owned.by.requester");
   });
 
   test("LocationCanBeChanged - deleted", async () => {

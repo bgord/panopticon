@@ -45,12 +45,12 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
-  test("validation - FacilityIsOwnedByRequester", async () => {
+  test("validation - LocationIsOwnedByRequester", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericFacilityCreatedEvent]));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
       url,
@@ -58,18 +58,18 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+    await testcases.assertErrorResponse(response, 403, "location.is.owned.by.requester");
   });
 
-  test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
+  test("validation - LocationIsOwnedByRequester - already deleted", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericFacilityCreatedEvent,
-        mocks.GenericFacilityDeletedEvent,
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationDeletedEvent,
       ]),
     );
 
@@ -79,7 +79,7 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+    await testcases.assertErrorResponse(response, 403, "location.is.owned.by.requester");
   });
 
   test("validation - LocationCanBeArmed - armed", async () => {
@@ -88,9 +88,10 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
     );
 
     const response = await server.request(
@@ -108,9 +109,10 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationDeletedEvent,
+      ]),
     );
 
     const response = await server.request(
@@ -126,11 +128,7 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
       url,
@@ -146,11 +144,7 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
     const response = await server.request(
@@ -169,13 +163,11 @@ describe("POST /api/facilities/:facilityId/locations/:locationId/arm", async () 
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([
-          mocks.GenericLocationRegisteredEvent,
-          mocks.GenericLocationArmedEvent,
-          mocks.GenericLocationDisarmedEvent,
-        ]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDisarmedEvent,
+      ]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 

@@ -141,6 +141,7 @@ modules/
 │   │   ├── location-frame-capture-interval-has-changed.ts
 │   │   ├── location-frame-retention-duration-has-changed.ts
 │   │   ├── location-is-armed.ts
+│   │   ├── location-is-owned-by-requester.ts
 │   │   ├── location-motion-alarm-present.ts
 │   │   ├── locations-per-facility-limit.ts
 │   │   ├── motion-alarm-belongs-to-requester.ts

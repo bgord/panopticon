@@ -26,7 +26,6 @@ describe("FacilityDeleter", async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent])
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
@@ -48,10 +47,8 @@ describe("FacilityDeleter", async () => {
     spies.use(
       spyOn(di.Tools.EventStore, "find")
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent])
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
         .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent])
         .mockResolvedValueOnce([mocks.GenericAnotherLocationRegisteredEvent])
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
         .mockResolvedValueOnce([mocks.GenericAnotherLocationRegisteredEvent]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));

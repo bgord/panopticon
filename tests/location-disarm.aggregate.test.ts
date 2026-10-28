@@ -26,6 +26,26 @@ describe("Location.disarm", async () => {
     ]);
   });
 
+  test("LocationIsOwnedByRequester", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    expect(() => location.disarm(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - already deleted", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      deps,
+    );
+
+    expect(() => location.disarm(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
   test("LocationCanBeDisarmed - disarmed", async () => {
     const location = Facilities.Aggregates.Location.build(
       mocks.locationId,

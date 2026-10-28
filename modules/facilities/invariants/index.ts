@@ -14,6 +14,7 @@ export * from "./location-frame-capture-interval-elapsed";
 export * from "./location-frame-capture-interval-has-changed";
 export * from "./location-frame-retention-duration-has-changed";
 export * from "./location-is-armed";
+export * from "./location-is-owned-by-requester";
 export * from "./location-motion-alarm-present";
 export * from "./locations-per-facility-limit";
 export * from "./motion-alarm-belongs-to-requester";

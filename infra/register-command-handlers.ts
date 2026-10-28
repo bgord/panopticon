@@ -32,14 +32,12 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
   Tools.CommandBus.on(
     FacilitiesCommands.LOCATION_DELETE_COMMAND,
     FacilitiesCommandHandlers.handleLocationDeleteCommand({
-      FacilityRepo: Adapters.Facilities.FacilityRepository,
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
   Tools.CommandBus.on(
     FacilitiesCommands.LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND,
     FacilitiesCommandHandlers.handleLocationFrameCaptureIntervalChangeCommand({
-      FacilityRepo: Adapters.Facilities.FacilityRepository,
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
@@ -54,7 +52,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     FacilitiesCommands.LOCATION_ARM_COMMAND,
     FacilitiesCommandHandlers.handleLocationArmCommand({
       ...deps,
-      FacilityRepo: Adapters.Facilities.FacilityRepository,
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
@@ -62,7 +59,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     FacilitiesCommands.LOCATION_DISARM_COMMAND,
     FacilitiesCommandHandlers.handleLocationDisarmCommand({
       ...deps,
-      FacilityRepo: Adapters.Facilities.FacilityRepository,
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );
@@ -70,7 +66,6 @@ export function registerCommandHandlers({ Adapters, Tools }: BootstrapType) {
     FacilitiesCommands.LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND,
     FacilitiesCommandHandlers.handleLocationFrameRetentionDurationChangeCommand({
       ...deps,
-      FacilityRepo: Adapters.Facilities.FacilityRepository,
       LocationRepo: Adapters.Facilities.LocationRepository,
     }),
   );

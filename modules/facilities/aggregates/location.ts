@@ -97,6 +97,7 @@ export class Location {
   }
 
   arm(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.state?.creatorId, requesterId });
     Invariants.LocationCanBeArmed.enforce({ status: this.status });
     const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
@@ -111,6 +112,7 @@ export class Location {
   }
 
   disarm(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.state?.creatorId, requesterId });
     Invariants.LocationCanBeDisarmed.enforce({ status: this.status });
     const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
@@ -128,6 +130,7 @@ export class Location {
     frameCaptureIntervalMinutes: VO.FrameCaptureIntervalMinutesType,
     requesterId: Auth.VO.UserIdType,
   ) {
+    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.state?.creatorId, requesterId });
     Invariants.LocationCanBeChanged.enforce({ status: this.status });
     Invariants.LocationFrameCaptureIntervalHasChanged.enforce({
       current: this.frameCaptureInterval,
@@ -148,6 +151,7 @@ export class Location {
     frameRetentionDurationDays: VO.FrameRetentionDurationDaysType,
     requesterId: Auth.VO.UserIdType,
   ) {
+    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.state?.creatorId, requesterId });
     Invariants.LocationCanBeChanged.enforce({ status: this.status });
     Invariants.LocationFrameRetentionDurationHasChanged.enforce({
       incoming: frameRetentionDurationDays,
@@ -165,6 +169,7 @@ export class Location {
   }
 
   delete(requesterId: Auth.VO.UserIdType) {
+    Invariants.LocationIsOwnedByRequester.enforce({ creatorId: this.state?.creatorId, requesterId });
     Invariants.LocationCanBeDeleted.enforce({ status: this.status });
 
     const event = bg.event(
@@ -191,10 +196,10 @@ export class Location {
     });
   }
 
-  frameKey(facilityId: VO.FacilityIdType, timestamp: tools.TimestampValueType): tools.ObjectKeyType {
+  frameKey(timestamp: tools.TimestampValueType): tools.ObjectKeyType {
     const { location } = Invariants.LocationExists.enforce({ location: this.state });
 
-    return VO.FrameKeyFactory.stable(location.creatorId, facilityId, this.id, timestamp);
+    return VO.FrameKeyFactory.stable(location.creatorId, location.facilityId, this.id, timestamp);
   }
 
   captureFrame(

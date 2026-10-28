@@ -54,12 +54,24 @@ describe("Location.changeFrameRetentionDuration", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationFrameRetentionDurationChangedEvent]);
   });
 
-  test("LocationCanBeChanged - draft", async () => {
+  test("LocationIsOwnedByRequester", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    expect(() =>
+      location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.anotherUserId),
+    ).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - draft", async () => {
     const location = Facilities.Aggregates.Location.build(mocks.locationId, [], deps);
 
     expect(() =>
       location.changeFrameRetentionDuration(mocks.anotherFrameRetentionDurationDays, mocks.userId),
-    ).toThrow("location.can.be.changed");
+    ).toThrow("location.is.owned.by.requester");
   });
 
   test("LocationCanBeChanged - deleted", async () => {

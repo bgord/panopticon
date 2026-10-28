@@ -45,11 +45,11 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     await testcases.assertErrorResponse(response, 400, "uuid.type");
   });
 
-  test("validation - FacilityIsOwnedByRequester", async () => {
+  test("validation - LocationIsOwnedByRequester", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
-    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericFacilityCreatedEvent]));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
       url,
@@ -57,17 +57,17 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+    await testcases.assertErrorResponse(response, 403, "location.is.owned.by.requester");
   });
 
-  test("validation - FacilityIsOwnedByRequester - already deleted", async () => {
+  test("validation - LocationIsOwnedByRequester - already deleted", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.anotherAuth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(
       spyOn(di.Tools.EventStore, "find").mockResolvedValue([
-        mocks.GenericFacilityCreatedEvent,
-        mocks.GenericFacilityDeletedEvent,
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationDeletedEvent,
       ]),
     );
 
@@ -77,17 +77,15 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
+    await testcases.assertErrorResponse(response, 403, "location.is.owned.by.requester");
   });
 
-  test("validation - LocationCanBeDeleted - draft", async () => {
+  test("validation - LocationIsOwnedByRequester - draft", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast")).mockResolvedValue(null);
-    spies
-      .use(spyOn(di.Tools.EventStore, "find"))
-      .mockResolvedValue([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent]);
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([]));
 
     const response = await server.request(
       url,
@@ -95,7 +93,7 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
       mocks.ip,
     );
 
-    await testcases.assertErrorResponse(response, 403, "location.can.be.deleted");
+    await testcases.assertErrorResponse(response, 403, "location.is.owned.by.requester");
   });
 
   test("validation - LocationCanBeDeleted - deleted", async () => {
@@ -104,9 +102,10 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent, mocks.GenericFacilityDeletedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationDeletedEvent,
+      ]),
     );
 
     const response = await server.request(
@@ -122,11 +121,7 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
 
     const response = await server.request(
       url,
@@ -142,11 +137,7 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
-    spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent]),
-    );
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericLocationRegisteredEvent]));
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
     const response = await server.request(
@@ -165,9 +156,10 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+      ]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 
@@ -187,13 +179,11 @@ describe("DELETE /api/facilities/:facilityId/locations/:locationId/delete", asyn
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
     spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
     spies.use(
-      spyOn(di.Tools.EventStore, "find")
-        .mockResolvedValueOnce([mocks.GenericFacilityCreatedEvent])
-        .mockResolvedValueOnce([
-          mocks.GenericLocationRegisteredEvent,
-          mocks.GenericLocationArmedEvent,
-          mocks.GenericLocationDisarmedEvent,
-        ]),
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericLocationRegisteredEvent,
+        mocks.GenericLocationArmedEvent,
+        mocks.GenericLocationDisarmedEvent,
+      ]),
     );
     spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
 

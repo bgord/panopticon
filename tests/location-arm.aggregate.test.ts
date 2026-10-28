@@ -32,6 +32,26 @@ describe("Location.arm", async () => {
     expect(location.pullEvents()).toEqual([mocks.GenericLocationArmedEvent]);
   });
 
+  test("LocationIsOwnedByRequester", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent],
+      deps,
+    );
+
+    expect(() => location.arm(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
+  test("LocationIsOwnedByRequester - already deleted", async () => {
+    const location = Facilities.Aggregates.Location.build(
+      mocks.locationId,
+      [mocks.GenericLocationRegisteredEvent, mocks.GenericLocationDeletedEvent],
+      deps,
+    );
+
+    expect(() => location.arm(mocks.anotherUserId)).toThrow("location.is.owned.by.requester");
+  });
+
   test("LocationCanBeArmed - armed", async () => {
     const location = Facilities.Aggregates.Location.build(
       mocks.locationId,

@@ -44,7 +44,7 @@ export const handleLocationFrameCaptureCommand =
       maxSide: FrameSide,
     });
 
-    const key = location.frameKey(command.payload.facilityId, command.payload.timestamp);
+    const key = location.frameKey(command.payload.timestamp);
     const object = await deps.RemoteFileStorage.putFromPath({ key, path: final });
     await deps.TemporaryFile.cleanup(final.getFilename());
 
