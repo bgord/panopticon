@@ -1,11 +1,10 @@
 import type * as tools from "@bgord/tools";
 import { and, desc, eq, gte, lt, ne } from "drizzle-orm";
 import type * as Facilities from "+facilities";
-import type { GetCorrespondingLocationFrame } from "+facilities/queries/get-corresponding-location-frame";
 import { db } from "+infra/db";
 import * as Schema from "+infra/schema";
 
-class GetCorrespondingLocationFrameQueryDrizzle implements GetCorrespondingLocationFrame {
+class GetCorrespondingLocationFrameQueryDrizzle implements Facilities.Queries.GetCorrespondingLocationFrame {
   async execute(
     locationId: Facilities.VO.LocationIdType,
     key: tools.ObjectKeyType,
