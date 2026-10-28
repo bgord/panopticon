@@ -173,7 +173,6 @@ modules/
 │   │   ├── get-location-alarm-settings.ts
 │   │   ├── get-location-configuration.ts
 │   │   ├── get-location-count-per-facility.ts
-│   │   ├── get-location-owner.ts
 │   │   ├── list-expired-location-frames.ts
 │   │   ├── list-facilities-for-user.ts
 │   │   ├── list-facility-location-ids.ts
@@ -273,7 +272,6 @@ infra/
 │   │   ├── get-location-alarm-settings.adapter.ts
 │   │   ├── get-location-configuration.adapter.ts
 │   │   ├── get-location-count-per-facility.adapter.ts
-│   │   ├── get-location-owner.adapter.ts
 │   │   ├── list-expired-location-frames.adapter.ts
 │   │   ├── list-facilities-for-user.adapter.ts
 │   │   ├── list-facility-location-ids.adapter.ts

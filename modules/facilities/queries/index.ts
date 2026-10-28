@@ -3,7 +3,6 @@ export * from "./get-facility-count-per-user";
 export * from "./get-location-alarm-settings";
 export * from "./get-location-configuration";
 export * from "./get-location-count-per-facility";
-export * from "./get-location-owner";
 export * from "./list-expired-location-frames";
 export * from "./list-facilities-for-user";
 export * from "./list-facility-location-ids";

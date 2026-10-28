@@ -7,7 +7,6 @@ import { GetFacilityCountPerUserQuery } from "./get-facility-count-per-user.adap
 import { GetLocationAlarmSettingsQuery } from "./get-location-alarm-settings.adapter";
 import { GetLocationConfigurationQuery } from "./get-location-configuration.adapter";
 import { GetLocationCountPerFacilityQuery } from "./get-location-count-per-facility.adapter";
-import { GetLocationOwnerQuery } from "./get-location-owner.adapter";
 import { ListExpiredLocationFramesQuery } from "./list-expired-location-frames.adapter";
 import { ListFacilitiesForUserQuery } from "./list-facilities-for-user.adapter";
 import { ListFacilityLocationIdsQuery } from "./list-facility-location-ids.adapter";
@@ -60,7 +59,6 @@ export function createFacilitiesAdapters(Env: EnvironmentResultType, deps: Depen
     MotionDetector: createMotionDetector(Env, deps),
     GetCorrespondingLocationFrameQuery,
     LocationHasActiveMotionAlarmQuery,
-    GetLocationOwnerQuery,
     ListLocationMotionAlarmsQuery,
     LocationFramesDeleter,
     ListMotionAlarmsToEscalateQuery: createListMotionAlarmsToEscalateQuery(deps),

@@ -25,7 +25,6 @@ type Dependencies = {
   IdProvider: bg.IdProviderPort;
   Clock: bg.ClockPort;
   GetCorrespondingLocationFrameQuery: Facilities.Queries.GetCorrespondingLocationFrame;
-  GetLocationOwnerQuery: Facilities.Queries.GetLocationOwner;
   UserContactOHQ: Auth.OHQ.UserContactOHQ;
   MotionDetector: Facilities.Ports.MotionDetector;
   GetLocationAlarmSettingsQuery: Facilities.Queries.GetLocationAlarmSettings;
@@ -66,9 +65,6 @@ export class MotionDetection {
     );
     if (!correspondingFrame) return;
 
-    const ownerId = await this.deps.GetLocationOwnerQuery.execute(event.payload.locationId);
-    if (!ownerId) return;
-
     const motion = await this.deps.MotionDetector.detect(
       event.payload.key,
       correspondingFrame,
@@ -83,7 +79,7 @@ export class MotionDetection {
           motionAlarmId: v.parse(MotionAlarmId, this.deps.IdProvider.generate()),
           facilityId: event.payload.facilityId,
           locationId: event.payload.locationId,
-          ownerId,
+          ownerId: settings.ownerId,
           triggers: [event.payload.key, correspondingFrame],
           motionAlarmSimilarityThreshold: settings.motionAlarmSimilarityThreshold,
           motionAlarmEscalationThreshold: settings.motionAlarmEscalationThreshold,

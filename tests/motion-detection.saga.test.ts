@@ -52,24 +52,6 @@ describe("MotionDetection", async () => {
     expect(eventStoreSave).not.toHaveBeenCalled();
   });
 
-  test("onLocationFrameCapturedEvent - missing owner", async () => {
-    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
-    using spies = new DisposableStack();
-    spies
-      .use(spyOn(di.Adapters.Facilities.GetLocationAlarmSettingsQuery, "execute"))
-      .mockResolvedValue(mocks.locationAlarmSettings);
-    spies
-      .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
-      .mockResolvedValue(mocks.secondFrameObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(null);
-
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      saga.onLocationFrameCapturedEvent(mocks.GenericLocationFrameCapturedEvent),
-    );
-
-    expect(eventStoreSave).not.toHaveBeenCalled();
-  });
-
   test("onLocationFrameCapturedEvent - no motion detected", async () => {
     using eventStoreSave = spyOn(di.Tools.EventStore, "save");
     using spies = new DisposableStack();
@@ -79,7 +61,6 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondFrameObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
       .mockResolvedValue({ detected: false, similarity: mocks.motionDetectionNoSimilarity });
@@ -100,7 +81,6 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetCorrespondingLocationFrameQuery, "execute"))
       .mockResolvedValue(mocks.secondFrameObjectKey);
-    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
       .mockResolvedValue({ detected: true, similarity: mocks.motionDetectionFullSimilarity });
@@ -126,7 +106,6 @@ describe("MotionDetection", async () => {
     spies
       .use(spyOn(di.Adapters.Facilities.GetLocationAlarmSettingsQuery, "execute"))
       .mockResolvedValue(mocks.locationAlarmSettings);
-    spies.use(spyOn(di.Adapters.Facilities.GetLocationOwnerQuery, "execute")).mockResolvedValue(mocks.userId);
     spies
       .use(spyOn(di.Adapters.Facilities.MotionDetector, "detect"))
       .mockResolvedValue({ detected: true, similarity: mocks.motionDetectionFullSimilarity });
