@@ -15,7 +15,7 @@ type Dependencies = {
 export const handleLocationRegisterCommand =
   (deps: Dependencies) => async (command: Facilities.Commands.LocationRegisterCommandType) => {
     const facility = await deps.FacilityRepo.load(command.payload.facilityId);
-    facility.ensureOwnedBy(command.payload.creatorId);
+    facility.ensureCanRegisterLocation(command.payload.creatorId);
 
     const count = await deps.GetLocationCountPerFacilityQuery.execute(facility.id);
     LocationsPerFacilityLimit.enforce({ count });

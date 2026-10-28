@@ -86,6 +86,11 @@ export class Facility {
     Invariants.FacilityIsOwnedByRequester.enforce({ creatorId: this.creatorId, requesterId });
   }
 
+  ensureCanRegisterLocation(requesterId: Auth.VO.UserIdType) {
+    this.ensureOwnedBy(requesterId);
+    Invariants.FacilityIsActive.enforce({ status: this.status });
+  }
+
   pullEvents(): ReadonlyArray<FacilityEventType> {
     const events = [...this.pending];
 

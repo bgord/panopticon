@@ -97,6 +97,30 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     await testcases.assertErrorResponse(response, 403, "facility.is.owned.by.requester");
   });
 
+  test("validation - FacilityIsActive", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find").mockResolvedValue([
+        mocks.GenericFacilityCreatedEvent,
+        mocks.GenericFacilityDeletedEvent,
+      ]),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.revisionHeaders(),
+        body: JSON.stringify({ locationName: mocks.locationName }),
+      },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "facility.is.active");
+  });
+
   test("validation - LocationsPerFacilityLimit", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
