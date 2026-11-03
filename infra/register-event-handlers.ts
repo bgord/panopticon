@@ -53,5 +53,6 @@ export function registerEventHandlers(Env: EnvironmentResultType, { Adapters, To
     deps,
   );
   new bg.Preferences.Policies.SetDefaultUserLanguage(languages.fallback, deps);
+  new bg.Auth.Policies.EventStreamEraser(deps);
   new bg.Preferences.Policies.ProfileAvatarEraser(Preferences.VO.ProfileAvatar, deps);
 }
