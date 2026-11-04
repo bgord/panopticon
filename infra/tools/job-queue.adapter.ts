@@ -35,7 +35,9 @@ export async function createJobQueue(
   JobQueueStatsProvider: bg.JobQueueStatsProviderPort;
   JobPruner: bg.JobPrunerPort;
 }> {
-  const store = new bg.JobQueueSqliteStore({ database: "jobs.db" });
+  const store = new bg.JobQueueSqliteStore({
+    database: Env.type === bg.NodeEnvironmentEnum.test ? ":memory:" : "jobs.db",
+  });
   await new bg.JobRecovererSqliteAdapter({ db: store.db }).recover();
 
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
