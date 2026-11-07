@@ -5,7 +5,7 @@
     "": {
       "name": "panopticon",
       "dependencies": {
-        "@bgord/bun": "1.24.20",
+        "@bgord/bun": "1.24.24",
         "@bgord/design": "1.8.0",
         "@bgord/ui": "0.10.23",
         "@tanstack/react-router": "1.170.46",
@@ -129,11 +129,11 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.2", "", {}, "sha512-Gs7n99b5tqUC6cQAPbV0uED3IraHB6xQbHLQ/C3l7ZFafHScOx9pQ+DYmP5blbLFShVWLqxNUlI9wi4xU/X+ow=="],
 
-    "@bgord/bun": ["@bgord/bun@1.24.20", "", { "dependencies": { "@bgord/tools": "1.6.17", "emittery": "2.2.0", "hono": "4.13.16", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.7.14", "nodemailer": "10.3.1" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-v+L2u0Yf4A9f2EaF6AjHelylsN6O85E15jnV9iLeP5aUA33aVYVJEdcmKjicqAmlm31coGjle42fHrrXS/e0AA=="],
+    "@bgord/bun": ["@bgord/bun@1.24.24", "", { "dependencies": { "@bgord/tools": "1.6.18", "hono": "4.13.16", "node-cache": "5.1.2" }, "peerDependencies": { "better-auth": "1.7.14", "nodemailer": "10.3.1" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-3vOMdZBmZw47lQ436xpA8z7H5ztec7gfzz3nZIlDp/A4re1lk4VfAETR5ALIE0v0lny6+EnQEniJXKatc0qi4w=="],
 
     "@bgord/design": ["@bgord/design@1.8.0", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-97Nr5fXdR1K1aDD899ofHCbrk671KFDy1cLvtC06Awjj8y7pUZWdUNuZvmlFx6AezXoWMsfoA1EmU+vE8oFt0g=="],
 
-    "@bgord/tools": ["@bgord/tools@1.6.17", "", { "dependencies": { "valibot": "1.5.0" } }, "sha512-ADiQhzAgBQni9vlVJ1HKJ7+/37gCsDr+L6846cnWB/5fPco9PhzQB1OPnXVk/mhKChG2iwAn+Fnpp3tBJUewOQ=="],
+    "@bgord/tools": ["@bgord/tools@1.6.18", "", { "dependencies": { "valibot": "1.5.0" } }, "sha512-vzDcxLkdBb+w0n9EWO/vNQVdc5UzO2SBpTmSbNDEzTRqOrPSEMWqOgfx6nLzs89eZhASnxMYoCI2LBy5BlRdEA=="],
 
     "@bgord/ui": ["@bgord/ui@0.10.23", "", { "dependencies": { "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-d8C71F9tveDubosH1GPf0bzhNDabTPLbNFWvpwUTxVwEj/lr+/95sfVEK1YlGWOEXkpQT8BJptMoT0N8G5bDlw=="],
 
@@ -670,8 +670,6 @@
     "dunder-proto": ["dunder-proto@1.0.1", "", { "dependencies": { "call-bind-apply-helpers": "^1.0.1", "es-errors": "^1.3.0", "gopd": "^1.2.0" } }, "sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A=="],
 
     "electron-to-chromium": ["electron-to-chromium@1.5.412", "", {}, "sha512-z4rMe3esBzlzovKHj4gxJnsCGZRK5l4baUvm+gCGJBPE+gsyUMKsuU9tnEUtI1dOebXz1ytAPGjvXhmQ7rIPwA=="],
-
-    "emittery": ["emittery@2.2.0", "", {}, "sha512-zpmLSuVIqrtTPDR2IYiTbxXB6XgrS7+rRk5uT4w6qgmxeNvtdnSaAOGNNbVokgm+0F6zrRufshUfSlnsPc7d8g=="],
 
     "emoji-regex": ["emoji-regex@10.6.0", "", {}, "sha512-toUI84YS5YmxW219erniWD0CIVOo46xGKColeNQRgOzDorgBi1v4D71/OFzgD9GO2UGKIv1C3Sp8DAn0+j5w7A=="],
 
