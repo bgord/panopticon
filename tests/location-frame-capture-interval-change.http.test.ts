@@ -164,6 +164,14 @@ describe("PATCH /api/facilities/:facilityId/locations/:locationId/frame-capture-
     await testcases.assertErrorResponse(response, 403, "location.frame.capture.interval.has.changed");
   });
 
+  test("revision missing", async () => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth);
+
+    const response = await server.request(url, { method: "PATCH", body }, mocks.ip);
+
+    await testcases.assertErrorResponse(response, 428, "revision.missing");
+  });
+
   test("revision mismatch", async () => {
     using spies = new DisposableStack();
     spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
