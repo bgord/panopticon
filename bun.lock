@@ -5,7 +5,7 @@
     "": {
       "name": "panopticon",
       "dependencies": {
-        "@bgord/bun": "1.24.30",
+        "@bgord/bun": "1.24.31",
         "@bgord/design": "1.8.0",
         "@bgord/ui": "0.10.25",
         "@tanstack/react-router": "1.170.46",
@@ -128,7 +128,7 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.3", "", {}, "sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg=="],
 
-    "@bgord/bun": ["@bgord/bun@1.24.30", "", { "dependencies": { "@bgord/tools": "1.7.1", "@hono/bun": "1.0.1", "hono": "4.13.18" }, "peerDependencies": { "better-auth": "1.7.18", "nodemailer": "10.5.0" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-5XfG0c57t8frl4iqc2qDicz1PhKiRdZp+SNOI4WozycMhxdKyE2t8FqEaCHPQLHcM9CnZFws9yxsWjkPS3SmxQ=="],
+    "@bgord/bun": ["@bgord/bun@1.24.31", "", { "dependencies": { "@bgord/tools": "1.7.1", "@hono/bun": "1.0.1", "hono": "4.13.18" }, "peerDependencies": { "better-auth": "1.7.18", "nodemailer": "10.5.0" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-e/DT+QVmgjgGeR68gnl+AcDW4jGu1s5VS7woSN9h/hox9vLQSBqEOyU/VbBw1ZvOpe+IAsAEhBs7+NEifU3NoQ=="],
 
     "@bgord/design": ["@bgord/design@1.8.0", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-97Nr5fXdR1K1aDD899ofHCbrk671KFDy1cLvtC06Awjj8y7pUZWdUNuZvmlFx6AezXoWMsfoA1EmU+vE8oFt0g=="],
 
