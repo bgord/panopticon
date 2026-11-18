@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# cSpell:disable
 
 set -eo pipefail
 
