@@ -1,10 +1,8 @@
 # panopticon
 
-[![Deploy](https://github.com/bgord/panopticon/actions/workflows/deploy-server.yml/badge.svg)](https://github.com/bgord/panopticon/actions/workflows/deploy-server.yml)
+[![Build](https://github.com/bgord/panopticon/actions/workflows/server-build.yml/badge.svg)](https://github.com/bgord/panopticon/actions/workflows/server-build.yml)
 
 [![Healthcheck](https://github.com/bgord/panopticon/actions/workflows/healthcheck.yml/badge.svg)](https://github.com/bgord/panopticon/actions/workflows/healthcheck.yml)
-
-[Check status](https://bgord.github.io/statuses/history/panopticon)
 
 ## Configuration:
 
