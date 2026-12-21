@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { Link, useRouter } from "@tanstack/react-router";
 import { Copy, NavArrowDown, NavArrowUp, VideoCamera } from "iconoir-react";

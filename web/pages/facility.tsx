@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import * as bg from "@bgord/ui";
 import { Link } from "@tanstack/react-router";
 import { Copy } from "iconoir-react";

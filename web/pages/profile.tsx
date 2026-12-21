@@ -1,4 +1,3 @@
-// fallow-ignore-file unused-export
 import { useTranslations } from "@bgord/ui";
 import { Separator } from "../components";
 import { rootRoute } from "../router";
