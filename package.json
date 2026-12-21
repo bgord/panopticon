@@ -22,7 +22,7 @@
     "@bgord/design": "1.8.0",
     "@bgord/ui": "0.10.27",
     "@tanstack/react-router": "1.171.0",
-    "better-auth": "1.7.18",
+    "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
     "iconoir-react": "7.12.2",
     "nodemailer": "10.6.7",
