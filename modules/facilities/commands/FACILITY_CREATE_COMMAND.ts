@@ -4,7 +4,6 @@ import * as Auth from "+auth";
 import { FacilityId } from "../value-objects/facility-id";
 import { FacilityName } from "../value-objects/facility-name";
 
-// Stryker disable next-line StringLiteral
 export const FACILITY_CREATE_COMMAND = "FACILITY_CREATE_COMMAND";
 
 export const FacilityCreateCommand = v.object({

@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { LocationId } from "../value-objects/location-id";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_DELETE_COMMAND = "LOCATION_DELETE_COMMAND";
 
 export const LocationDeleteCommand = v.object({

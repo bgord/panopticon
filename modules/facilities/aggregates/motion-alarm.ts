@@ -27,14 +27,12 @@ type Dependencies = {
 };
 
 export class MotionAlarm {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<MotionAlarmEventType>({
     [Events.MOTION_ALARM_RAISED_EVENT]: Events.MotionAlarmRaisedEventV2,
     [Events.MOTION_ALARM_ESCALATED_EVENT]: Events.MotionAlarmEscalatedEvent,
     [Events.MOTION_ALARM_RESOLVED_EVENT]: Events.MotionAlarmResolvedEvent,
     [Events.MOTION_ALARM_DISMISSED_EVENT]: Events.MotionAlarmDismissedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.MotionAlarmIdType;
   public revision: tools.Revision = new tools.Revision(tools.Revision.INITIAL);

@@ -23,13 +23,11 @@ type Dependencies = {
 };
 
 export class LocationAlarmSettings {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<LocationAlarmSettingsEventType>({
     [Events.LOCATION_ALARM_SETTINGS_CREATED_EVENT]: Events.LocationAlarmSettingsCreatedEvent,
     [Events.LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGED_EVENT]:
       Events.LocationAlarmSettingsSimilarityThresholdChangedEvent,
   });
-  // Stryker restore all
 
   static readonly DEFAULT_MOTION_ALARM_SIMILARITY_THRESHOLD = v.parse(
     VO.MotionDetectionSimilarity,

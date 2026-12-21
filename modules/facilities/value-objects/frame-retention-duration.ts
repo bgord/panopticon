@@ -14,7 +14,6 @@ export const FrameRetentionDurationDays = v.pipe(
   v.integer(FrameRetentionDurationDaysErrors.MinMax),
   v.minValue(FrameRetentionDurationDaysMin, FrameRetentionDurationDaysErrors.MinMax),
   v.maxValue(FrameRetentionDurationDaysMax, FrameRetentionDurationDaysErrors.MinMax),
-  // Stryker disable next-line StringLiteral
   v.brand("FrameRetentionDurationDays"),
 );
 

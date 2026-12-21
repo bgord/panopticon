@@ -6,7 +6,6 @@ import { FrameRetentionDurationDays } from "../value-objects/frame-retention-dur
 import { LocationId } from "../value-objects/location-id";
 
 export const LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND =
-  // Stryker disable next-line StringLiteral
   "LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND";
 
 export const LocationFrameRetentionDurationChangeCommand = v.object({

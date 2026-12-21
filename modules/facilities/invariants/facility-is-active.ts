@@ -10,7 +10,6 @@ class FacilityIsActiveFactory extends bg.Invariant<FacilityIsActiveConfigType> {
     return config.status === FacilityStatusEnum.active;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "facility.is.active";
   error = FacilityIsActiveError;
   kind = bg.InvariantFailureKind.forbidden;

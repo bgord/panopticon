@@ -6,7 +6,6 @@ import { FrameCaptureIntervalMinutes } from "../value-objects/frame-capture-inte
 import { LocationId } from "../value-objects/location-id";
 
 export const LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND =
-  // Stryker disable next-line StringLiteral
   "LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND";
 
 export const LocationFrameCaptureIntervalChangeCommand = v.object({

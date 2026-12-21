@@ -5,7 +5,6 @@ import { FacilityId } from "../value-objects/facility-id";
 import { LocationId } from "../value-objects/location-id";
 import { LocationName } from "../value-objects/location-name";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_REGISTER_COMMAND = "LOCATION_REGISTER_COMMAND";
 
 export const LocationRegisterCommand = v.object({

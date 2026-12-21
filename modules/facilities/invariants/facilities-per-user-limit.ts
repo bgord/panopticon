@@ -10,7 +10,6 @@ class FacilitiesPerUserLimitFactory extends bg.Invariant<FacilitiesPerUserLimitC
     return config.count <= 5;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "facilities.per.user.limit";
   error = FacilitiesPerUserLimitError;
   kind = bg.InvariantFailureKind.forbidden;

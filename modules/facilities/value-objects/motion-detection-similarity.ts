@@ -11,7 +11,6 @@ export const MotionDetectionSimilarity = v.pipe(
   v.integer(MotionDetectionSimilarityErrors.MinMax),
   v.minValue(MotionAlarmSimilarityThresholdMin, MotionDetectionSimilarityErrors.MinMax),
   v.maxValue(MotionAlarmSimilarityThresholdMax, MotionDetectionSimilarityErrors.MinMax),
-  // Stryker disable next-line StringLiteral
   v.brand("MotionDetectionSimilarity"),
 );
 

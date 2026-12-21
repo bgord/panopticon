@@ -8,7 +8,6 @@ import { MotionAlarmId } from "../value-objects/motion-alarm-id";
 import { MotionDetectionSimilarity } from "../value-objects/motion-detection-similarity";
 import { MotionDetectorName } from "../value-objects/motion-detector-name";
 
-// Stryker disable next-line StringLiteral
 export const MOTION_ALARM_RAISE_COMMAND = "MOTION_ALARM_RAISE_COMMAND";
 
 export const MotionAlarmRaiseCommand = v.object({

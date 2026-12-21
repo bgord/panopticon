@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { MotionAlarmId } from "../value-objects/motion-alarm-id";
 
-// Stryker disable next-line StringLiteral
 export const MOTION_ALARM_DISMISS_COMMAND = "MOTION_ALARM_DISMISS_COMMAND";
 
 export const MotionAlarmDismissCommand = v.object({

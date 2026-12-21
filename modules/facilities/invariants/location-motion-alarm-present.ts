@@ -9,7 +9,6 @@ class LocationMotionAlarmPresentFactory extends bg.Invariant<LocationMotionAlarm
     return !config.hasActiveAlarms;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.motion.alarm.present";
   error = LocationMotionAlarmPresentError;
   kind = bg.InvariantFailureKind.forbidden;

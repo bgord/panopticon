@@ -17,11 +17,9 @@ type Dependencies = {
 };
 
 export class FacilityDeleter {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(FACILITY_DELETED_EVENT, deps.EventHandler.handle(this.onFacilityDeleteEvent.bind(this)));
   }
-  // Stryker restore all
 
   async onFacilityDeleteEvent(event: Facilities.Events.FacilityDeletedEventType) {
     const locationIds = await this.deps.ListFacilityLocationIdsQuery.execute(event.payload.facilityId);

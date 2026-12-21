@@ -10,7 +10,6 @@ class LocationExistsFactory extends bg.Invariant<LocationExistsConfigType, Locat
     return config.location !== undefined;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.exists";
   error = LocationExistsError;
   kind = bg.InvariantFailureKind.not_found;

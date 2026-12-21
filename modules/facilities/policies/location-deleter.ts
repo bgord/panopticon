@@ -15,14 +15,12 @@ type Dependencies = {
 };
 
 export class LocationDeleter {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       LOCATION_DELETED_EVENT,
       deps.EventHandler.handle(this.onLocationDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onLocationDeletedEvent(event: Facilities.Events.LocationDeletedEventType) {
     const job = bg.job(LocationDeleteJobSchema, { locationId: event.payload.locationId }, this.deps);

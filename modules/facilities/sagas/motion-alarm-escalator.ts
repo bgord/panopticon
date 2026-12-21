@@ -25,7 +25,6 @@ type Dependencies = {
 };
 
 export class MotionAlarmEscalator {
-  // Stryker disable all
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
@@ -39,7 +38,6 @@ export class MotionAlarmEscalator {
       deps.EventHandler.handle(this.onMotionAlarmEscalatedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onHourHasPassedEvent(_event: bg.System.Events.HourHasPassedEventType) {
     const backlog = await this.deps.ListMotionAlarmsToEscalateQuery.execute();

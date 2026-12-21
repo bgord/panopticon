@@ -38,6 +38,5 @@ export const MotionAlarmRaisedEventEventUpcaster = new bg.EventUpcasterStep<
 >({
   fromVersion: 1,
   toVersion: 2,
-  // Stryker disable next-line StringLiteral
   upcast: (payload) => ({ ...payload, detector: v.parse(VO.MotionDetectorName, "sharp_v1") }),
 });

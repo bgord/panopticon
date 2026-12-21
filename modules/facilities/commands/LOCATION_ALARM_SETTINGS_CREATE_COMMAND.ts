@@ -5,7 +5,6 @@ import { FacilityId } from "../value-objects/facility-id";
 import { LocationAlarmSettingsId } from "../value-objects/location-alarm-settings-id";
 import { LocationId } from "../value-objects/location-id";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_ALARM_SETTINGS_CREATE_COMMAND = "LOCATION_ALARM_SETTINGS_CREATE_COMMAND";
 
 export const LocationAlarmSettingsCreateCommand = v.object({

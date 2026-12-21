@@ -9,7 +9,6 @@ const CHARS_WHITELIST = new RegExp(`^[a-zA-Z0-9_]{${LocationNameMin},${LocationN
 export const LocationName = v.pipe(
   v.string(LocationNameError.Type),
   v.regex(CHARS_WHITELIST, LocationNameError.Invalid),
-  // Stryker disable next-line StringLiteral
   v.brand("LocationName"),
 );
 

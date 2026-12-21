@@ -17,14 +17,12 @@ type Dependencies = {
 };
 
 export class FacilitiesEraser {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       Auth.Events.ACCOUNT_DELETED_EVENT,
       deps.EventHandler.handle(this.onAccountDeletedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onAccountDeletedEvent(event: Auth.Events.AccountDeletedEventType) {
     const facilities = await this.deps.ListFacilitiesForUserQuery.execute(event.payload.userId);

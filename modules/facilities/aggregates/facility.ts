@@ -15,12 +15,10 @@ type Dependencies = {
 };
 
 export class Facility {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<FacilityEventType>({
     [Events.FACILITY_CREATED_EVENT]: Events.FacilityCreatedEvent,
     [Events.FACILITY_DELETED_EVENT]: Events.FacilityDeletedEvent,
   });
-  // Stryker restore all
 
   readonly id: VO.FacilityIdType;
   private status: VO.FacilityStatusEnum = VO.FacilityStatusEnum.draft;

@@ -13,7 +13,6 @@ class FacilityIsOwnedByRequesterFactory extends bg.Invariant<FacilityIsOwnedByRe
     return config.creatorId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "facility.is.owned.by.requester";
   error = FacilityIsOwnedByRequesterError;
   kind = bg.InvariantFailureKind.forbidden;

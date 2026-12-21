@@ -10,7 +10,6 @@ class LocationCanBeDeletedFactory extends bg.Invariant<LocationCanBeDeletedConfi
     return [LocationStatusEnum.disarmed, LocationStatusEnum.armed].includes(config.status);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.can.be.deleted";
   error = LocationsCanBeDeletedError;
   kind = bg.InvariantFailureKind.forbidden;

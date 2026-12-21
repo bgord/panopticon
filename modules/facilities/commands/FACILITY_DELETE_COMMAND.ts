@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { FacilityId } from "../value-objects/facility-id";
 
-// Stryker disable next-line StringLiteral
 export const FACILITY_DELETE_COMMAND = "FACILITY_DELETE_COMMAND";
 
 export const FacilityDeleteCommand = v.object({

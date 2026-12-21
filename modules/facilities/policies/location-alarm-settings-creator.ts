@@ -17,14 +17,12 @@ type Dependencies = {
 };
 
 export class LocationAlarmSettingsCreator {
-  // Stryker disable all
   constructor(private readonly deps: Dependencies) {
     deps.EventBus.on(
       LOCATION_REGISTERED_EVENT,
       deps.EventHandler.handle(this.onLocationRegisteredEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onLocationRegisteredEvent(event: Facilities.Events.LocationRegisteredEventType) {
     const command = bg.command(

@@ -13,7 +13,6 @@ class LocationFrameRetentionDurationHasChangedFactory extends bg.Invariant<Locat
     return config.current !== config.incoming;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.frame.retention.duration.has.changed";
   error = LocationsFrameRetentionDurationHasChangedError;
   kind = bg.InvariantFailureKind.forbidden;

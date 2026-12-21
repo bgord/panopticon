@@ -19,7 +19,6 @@ type Dependencies = {
 };
 
 export class PlaygroundCreator {
-  // Stryker disable all
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
@@ -29,7 +28,6 @@ export class PlaygroundCreator {
       deps.EventHandler.handle(this.onAccountCreatedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onAccountCreatedEvent(event: Auth.Events.AccountCreatedEventType) {
     const command = bg.command(

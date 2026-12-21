@@ -3,7 +3,6 @@ import * as tools from "@bgord/tools";
 import * as v from "valibot";
 import { LocationId } from "../value-objects/location-id";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_FRAME_CAPTURE_COMMAND = "LOCATION_FRAME_CAPTURE_COMMAND";
 
 export const LocationFrameCaptureCommand = v.object({

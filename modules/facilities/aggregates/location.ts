@@ -30,7 +30,6 @@ type Dependencies = {
 };
 
 export class Location {
-  // Stryker disable all
   static readonly registry = new bg.EventValidatorRegistryAdapter<LocationEventType>({
     [Events.LOCATION_REGISTERED_EVENT]: Events.LocationRegisteredEvent,
     [Events.LOCATION_DELETED_EVENT]: Events.LocationDeletedEvent,
@@ -42,7 +41,6 @@ export class Location {
       Events.LocationFrameRetentionDurationChangedEvent,
     [Events.LOCATION_SNAPSHOT_EVENT]: Events.LocationSnapshotEvent,
   });
-  // Stryker restore all
 
   static readonly FRAME_CAPTURE_INTERVAL_TOLERANCE = tools.Duration.Seconds(15);
 

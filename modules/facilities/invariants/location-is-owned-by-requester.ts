@@ -13,7 +13,6 @@ class LocationIsOwnedByRequesterFactory extends bg.Invariant<LocationIsOwnedByRe
     return config.creatorId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.is.owned.by.requester";
   error = LocationIsOwnedByRequesterError;
   kind = bg.InvariantFailureKind.forbidden;

@@ -10,7 +10,6 @@ class LocationIsArmedFactory extends bg.Invariant<LocationIsArmedConfigType> {
     return config.status === LocationStatusEnum.armed;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.is.armed";
   error = LocationsIsArmedError;
   kind = bg.InvariantFailureKind.forbidden;

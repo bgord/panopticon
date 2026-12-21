@@ -31,7 +31,6 @@ type Dependencies = {
 };
 
 export class MotionDetection {
-  // Stryker disable all
   constructor(
     private readonly config: Config,
     private readonly deps: Dependencies,
@@ -45,7 +44,6 @@ export class MotionDetection {
       deps.EventHandler.handle(this.onMotionAlarmRaisedEvent.bind(this)),
     );
   }
-  // Stryker restore all
 
   async onLocationFrameCapturedEvent(event: Facilities.Events.LocationFrameCapturedEventV2Type) {
     const settings = await this.deps.GetLocationAlarmSettingsQuery.execute(event.payload.locationId);

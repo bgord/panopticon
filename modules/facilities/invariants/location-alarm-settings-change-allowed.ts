@@ -20,7 +20,6 @@ class LocationAlarmSettingsChangeAllowedFactory extends bg.Invariant<
     return config.locationAlarmSettings?.ownerId === config.requesterId;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "location.alarm.settings.change.allowed.error";
   error = LocationAlarmSettingsChangeAllowedError;
   kind = bg.InvariantFailureKind.forbidden;

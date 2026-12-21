@@ -8,7 +8,6 @@ import { LocationId } from "../value-objects/location-id";
 import { MotionDetectionSimilarity } from "../value-objects/motion-detection-similarity";
 
 export const LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND =
-  // Stryker disable next-line StringLiteral
   "LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND";
 
 export const LocationAlarmSettingsSimilarityThresholdChangeCommand = v.object({

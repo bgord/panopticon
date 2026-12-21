@@ -10,7 +10,6 @@ class LocationsPerFacilityLimitFactory extends bg.Invariant<LocationsPerFacility
     return config.count <= 5;
   }
 
-  // Stryker disable next-line StringLiteral
   message = "locations.per.facility.limit";
   error = LocationsPerFacilityLimitError;
   kind = bg.InvariantFailureKind.forbidden;

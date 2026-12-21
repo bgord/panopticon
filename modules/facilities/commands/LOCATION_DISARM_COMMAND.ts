@@ -4,7 +4,6 @@ import * as v from "valibot";
 import * as Auth from "+auth";
 import { LocationId } from "../value-objects/location-id";
 
-// Stryker disable next-line StringLiteral
 export const LOCATION_DISARM_COMMAND = "LOCATION_DISARM_COMMAND";
 
 export const LocationDisarmCommand = v.object({

@@ -19,7 +19,6 @@ class MotionAlarmCanBeEscalatedFactory extends bg.Invariant<MotionAlarmCanBeEsca
       .isLongerThan(config.motionAlarmEscalationThreshold);
   }
 
-  // Stryker disable next-line StringLiteral
   message = "motion.alarm.can.be.escalated.error";
   error = MotionAlarmCanBeEscalatedError;
   kind = bg.InvariantFailureKind.forbidden;
