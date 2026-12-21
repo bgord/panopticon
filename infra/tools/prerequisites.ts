@@ -75,7 +75,7 @@ export function createPrerequisites(
       new bg.Prerequisite(
         "bun",
         new bg.PrerequisiteVerifierBunAdapter({
-          version: tools.PackageVersion.fromVersionString("1.4.5"),
+          version: tools.PackageVersion.fromVersionString("1.5.0"),
           current: Bun.version,
         }),
       ),
