@@ -17,7 +17,7 @@
       "note": "modules/facilities/commands/LOCATION_ALARM_SETTINGS_CREATE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
     {
-      "review_key": "3e9fefc0b099b6bb",
+      "review_key": "b91ea1316eb85f1d",
       "verdict": "equivalent",
       "note": "modules/facilities/commands/LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
@@ -42,12 +42,12 @@
       "note": "modules/facilities/commands/LOCATION_FRAME_CAPTURE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
     {
-      "review_key": "dd07f3ea4129fd57",
+      "review_key": "bdbfa251eead1a04",
       "verdict": "equivalent",
       "note": "modules/facilities/commands/LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
     {
-      "review_key": "f4a7138e24f1e965",
+      "review_key": "e343fb2f6bb53a20",
       "verdict": "equivalent",
       "note": "modules/facilities/commands/LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
@@ -77,7 +77,7 @@
       "note": "modules/facilities/commands/MOTION_ALARM_RESOLVE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
     },
     {
-      "review_key": "a5e206eee1460b69",
+      "review_key": "f18d598022dfdd64",
       "verdict": "equivalent",
       "note": "modules/facilities/invariants/location-motion-alarm-present.ts - invariant is only used with .passes(), its message is never enforced"
     },
@@ -87,17 +87,17 @@
       "note": "modules/facilities/value-objects/facility-id.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "9d822d06f05b1033",
+      "review_key": "298f49d8856ac69b",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/facility-name.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "8cbce96cf9451db0",
+      "review_key": "5e546a73a8ff4afb",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/frame-capture-interval-minutes.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "2cd2de8d89a69425",
+      "review_key": "700561a121d81cc8",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/frame-retention-duration.ts - v.brand name is a type-level label with no runtime effect"
     },
@@ -112,7 +112,7 @@
       "note": "modules/facilities/value-objects/location-id.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "ddbbe8e3706e9b09",
+      "review_key": "42bb26a90dd25a9f",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/location-name.ts - v.brand name is a type-level label with no runtime effect"
     },
@@ -122,12 +122,12 @@
       "note": "modules/facilities/value-objects/motion-alarm-id.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "c148911dd8e20fca",
+      "review_key": "5e1c0ba8862339dd",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/motion-detection-similarity.ts - v.brand name is a type-level label with no runtime effect"
     },
     {
-      "review_key": "ccf562d802603348",
+      "review_key": "a000e0db4c43b699",
       "verdict": "equivalent",
       "note": "modules/facilities/value-objects/motion-detector-name.ts - v.brand name is a type-level label with no runtime effect"
     }
