@@ -33,4 +33,15 @@ describe("PlaygroundCreator", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericFacilityCreatedEvent]);
   });
+
+  test("subscribes to ACCOUNT_CREATED_EVENT", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Facilities.Policies.PlaygroundCreator(
+      { playgroundFacilityName: mocks.facilityName },
+      { ...di.Adapters.System, ...di.Tools },
+    );
+
+    expect(on).toHaveBeenCalledWith("ACCOUNT_CREATED_EVENT", expect.any(Function));
+  });
 });

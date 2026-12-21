@@ -109,4 +109,21 @@ describe("MotionAlarmEscalator", async () => {
 
     expect(enqueue).toHaveBeenCalledWith(mocks.SendEmailJobMotionAlarmEscalated);
   });
+
+  test("subscribes to HOUR_HAS_PASSED_EVENT", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Facilities.Sagas.MotionAlarmEscalator(
+      { EMAIL_FROM: di.Env.EMAIL_FROM },
+      {
+        ...di.Adapters.System,
+        ...di.Tools,
+        JobDispatcher: di.Tools.JobDispatcher,
+        UserContactOHQ: di.Adapters.Auth.UserContactOHQ,
+        ListMotionAlarmsToEscalateQuery: di.Adapters.Facilities.ListMotionAlarmsToEscalateQuery,
+      },
+    );
+
+    expect(on).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });

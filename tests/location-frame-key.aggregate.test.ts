@@ -10,7 +10,7 @@ describe("Location.frameKey", async () => {
   test("LocationExists", async () => {
     const location = Facilities.Aggregates.Location.build(mocks.locationId, [], deps);
 
-    expect(() => location.frameKey(mocks.T0.ms)).toThrow(Facilities.Invariants.LocationExists.error);
+    expect(() => location.frameKey(mocks.T0.ms)).toThrow("location.exists");
   });
 
   test("happy path", async () => {

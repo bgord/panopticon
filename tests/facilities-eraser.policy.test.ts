@@ -47,4 +47,17 @@ describe("FacilitiesEraser", async () => {
 
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericFacilityDeletedEvent]);
   });
+
+  test("subscribes to ACCOUNT_DELETED_EVENT", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Facilities.Policies.FacilitiesEraser({
+      ...di.Adapters.System,
+      ...di.Tools,
+      ListFacilitiesForUserQuery: di.Adapters.Facilities.ListFacilitiesForUserQuery,
+      repo: di.Adapters.Facilities.FacilityRepository,
+    });
+
+    expect(on).toHaveBeenCalledWith("ACCOUNT_DELETED_EVENT", expect.any(Function));
+  });
 });

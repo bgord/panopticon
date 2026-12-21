@@ -36,4 +36,17 @@ describe("LocationCleanupScheduler", async () => {
 
     expect(enqueue).not.toHaveBeenCalled();
   });
+
+  test("subscribes to HOUR_HAS_PASSED_EVENT", () => {
+    using on = spyOn(di.Tools.EventBus, "on");
+
+    new Facilities.Policies.LocationCleanupScheduler({
+      ...di.Tools,
+      ...di.Adapters.System,
+      JobDispatcher: di.Tools.JobDispatcher,
+      ListLocationsRetentionsQuery: di.Adapters.Facilities.ListLocationsRetentionsQuery,
+    });
+
+    expect(on).toHaveBeenCalledWith("HOUR_HAS_PASSED_EVENT", expect.any(Function));
+  });
 });
