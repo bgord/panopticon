@@ -173,4 +173,33 @@ describe("POST /api/facilities/:facilityId/locations/register", async () => {
     expect(await response.json()).toEqual({ ingestionKey: mocks.ingestionKeyRaw });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationRegisteredEvent]);
   });
+
+  test("happy path - below limit", async () => {
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    const ids = new bg.IdProviderDeterministicAdapter([mocks.locationId]);
+    spies.use(spyOn(di.Adapters.System.IdProvider, "generate").mockReturnValue(ids.generate()));
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Tools.EventStore, "find").mockResolvedValue([mocks.GenericFacilityCreatedEvent]));
+    spies.use(spyOn(tools.Revision.prototype, "next").mockImplementation(() => mocks.revision));
+    spies.use(
+      spyOn(di.Adapters.Facilities.GetLocationCountPerFacilityQuery, "execute").mockResolvedValue(
+        tools.Int.nonNegative(4),
+      ),
+    );
+
+    const response = await server.request(
+      url,
+      {
+        method: "POST",
+        headers: mocks.correlationIdAndRevisionHeaders(),
+        body: JSON.stringify({ locationName: mocks.locationName }),
+      },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(await response.json()).toEqual({ ingestionKey: mocks.ingestionKeyRaw });
+    expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationRegisteredEvent]);
+  });
 });
