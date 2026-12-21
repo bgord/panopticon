@@ -34,7 +34,7 @@ export const anotherFrameCaptureIntervalMinutes = v.parse(Facilities.VO.FrameCap
 export const frameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 1);
 export const anotherFrameRetentionDurationDays = v.parse(Facilities.VO.FrameRetentionDurationDays, 2);
 
-export const motionDetectionThreshold = v.parse(Facilities.VO.MotionDetectionSimilarity, 50);
+export const motionDetectionThreshold = v.parse(Facilities.VO.MotionDetectionSimilarity, 97);
 export const motionDetectionNoSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 export const motionDetectionFullSimilarity = v.parse(Facilities.VO.MotionDetectionSimilarity, 100);
 

@@ -13,8 +13,22 @@ type Dependencies = {
 const ZERO_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 const FULL_SIMILARITY = v.parse(Facilities.VO.MotionDetectionSimilarity, 0);
 
+const FRAME_SIDE = 100;
+const PIXELS = FRAME_SIDE * FRAME_SIDE;
+const PIXEL_TOLERANCE = 25;
+
+// Normalization evens out exposure changes, blur evens out sensor noise
+const FILTERS = [
+  `scale=${FRAME_SIDE}:${FRAME_SIDE}`,
+  "normalize=smoothing=0:independence=0",
+  "format=gray",
+  "gblur=sigma=1",
+].join(",");
+
+const MotionDetectorError = { UnreadableFrame: "motion.detector.unreadable.frame" };
+
 class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
-  readonly name = v.parse(Facilities.VO.MotionDetectorName, "bun_v1");
+  readonly name = v.parse(Facilities.VO.MotionDetectorName, "ffmpeg_v1");
 
   constructor(private readonly deps: Dependencies) {}
 
@@ -28,33 +42,34 @@ class MotionDetectorAdapter implements Facilities.Ports.MotionDetector {
 
     if (!(currentStream && previousStream)) return { detected: true, similarity: ZERO_SIMILARITY };
 
-    const preprocess = async (stream: ReadableStream) => {
-      const bytes = await new Response(stream).bytes();
+    const [currentPixels, previousPixels] = await Promise.all([
+      this.decode(currentStream),
+      this.decode(previousStream),
+    ]);
 
-      return new Bun.Image(bytes)
-        .resize(100, 100, { fit: "fill" })
-        .modulate({ saturation: 0 })
-        .webp({ quality: 100 })
-        .bytes();
-    };
+    const unchanged = currentPixels.filter(
+      (pixel, index) => Math.abs(pixel - previousPixels[index]!) < PIXEL_TOLERANCE,
+    ).length;
 
-    const currentPixels = await preprocess(currentStream);
-    const previousPixels = await preprocess(previousStream);
-
-    let pixelDifference = 0;
-    const len = Math.min(currentPixels.length, previousPixels.length);
-
-    for (let i = 0; i < len; i++) {
-      const diff = Math.abs(currentPixels[i]! - previousPixels[i]!);
-      pixelDifference += diff < 10 ? 0 : diff;
-    }
-
-    const similarity = new tools.RoundingDownStrategy().round((1 - pixelDifference / (len * 255)) * 100);
+    const similarity = new tools.RoundingDownStrategy().round((unchanged / PIXELS) * 100);
 
     return {
       detected: similarity < threshold,
       similarity: v.parse(Facilities.VO.MotionDetectionSimilarity, similarity),
     };
+  }
+
+  private async decode(frame: ReadableStream): Promise<Uint8Array> {
+    const decoder = Bun.spawn(
+      ["ffmpeg", "-i", "pipe:0", "-frames:v", "1", "-vf", FILTERS, "-f", "rawvideo", "pipe:1"],
+      { stdin: frame, stderr: "ignore" },
+    );
+
+    const pixels = await new Response(decoder.stdout).bytes();
+
+    if (pixels.length !== PIXELS) throw new Error(MotionDetectorError.UnreadableFrame);
+
+    return pixels;
   }
 }
 
