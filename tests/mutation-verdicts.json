@@ -1,0 +1,135 @@
+{
+  "schema_version": "1",
+  "verdicts": [
+    {
+      "review_key": "71389c7d4915ada5",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/FACILITY_CREATE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "9924ad486803be8e",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/FACILITY_DELETE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "2f1d871242d27b16",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_ALARM_SETTINGS_CREATE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "3e9fefc0b099b6bb",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_ALARM_SETTINGS_SIMILARITY_THRESHOLD_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "e0b127c8cc29e8b4",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_ARM_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "31df568da44443b1",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_DELETE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "a33039b09257ce72",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_DISARM_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "fe4c0fc2641fe012",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_FRAME_CAPTURE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "dd07f3ea4129fd57",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_FRAME_CAPTURE_INTERVAL_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "f4a7138e24f1e965",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_FRAME_RETENTION_DURATION_CHANGE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "4ffec7c2149016cd",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/LOCATION_REGISTER_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "cc6546978418f13c",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/MOTION_ALARM_DISMISS_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "d5fce37c0e63d7fb",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/MOTION_ALARM_ESCALATE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "5e289ed73b63c4fb",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/MOTION_ALARM_RAISE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "d20575b69bb77670",
+      "verdict": "equivalent",
+      "note": "modules/facilities/commands/MOTION_ALARM_RESOLVE_COMMAND.ts - command name constant is only referenced via the constant (schema literal and bus registration), its value is never observed"
+    },
+    {
+      "review_key": "a5e206eee1460b69",
+      "verdict": "equivalent",
+      "note": "modules/facilities/invariants/location-motion-alarm-present.ts - invariant is only used with .passes(), its message is never enforced"
+    },
+    {
+      "review_key": "304299abe9e78778",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/facility-id.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "9d822d06f05b1033",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/facility-name.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "8cbce96cf9451db0",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/frame-capture-interval-minutes.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "2cd2de8d89a69425",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/frame-retention-duration.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "460d151f667ef687",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/location-alarm-settings-id.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "fa551e6536324f89",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/location-id.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "ddbbe8e3706e9b09",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/location-name.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "0f97d07346febcd1",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/motion-alarm-id.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "c148911dd8e20fca",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/motion-detection-similarity.ts - v.brand name is a type-level label with no runtime effect"
+    },
+    {
+      "review_key": "ccf562d802603348",
+      "verdict": "equivalent",
+      "note": "modules/facilities/value-objects/motion-detector-name.ts - v.brand name is a type-level label with no runtime effect"
+    }
+  ]
+}
