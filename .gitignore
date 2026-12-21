@@ -2,7 +2,6 @@
 .env.production
 .env.staging
 .env.test
-.stryker-tmp
 fallow-viz.html
 infra/adapters/system/tmp/
 infra/build-info.json
