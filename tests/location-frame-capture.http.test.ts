@@ -498,12 +498,12 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       maxSide: 1024,
       strategy: "in_place",
       to: "webp",
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       input: expect.any(tools.FilePathAbsolute),
     });
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
       key: mocks.frameObjectKey,
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       path: expect.any(tools.FilePathAbsolute),
     });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedEvent]);
@@ -541,12 +541,12 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
       maxSide: 1024,
       strategy: "in_place",
       to: "webp",
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       input: expect.any(tools.FilePathAbsolute),
     });
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
       key: mocks.secondFrameObjectKey,
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       path: expect.any(tools.FilePathAbsolute),
     });
     expect(eventStoreSave).toHaveBeenCalledWith([mocks.GenericLocationFrameCapturedSecondEvent]);
@@ -581,7 +581,7 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     expect(response.status).toEqual(200);
     expect(remoteFileStoragePutFromPath).toHaveBeenCalledWith({
       key: mocks.secondWithinToleranceObjectKey,
-      // @ts-expect-error
+      // @ts-expect-error Asymmetric matcher
       path: expect.any(tools.FilePathAbsolute),
     });
     expect(eventStoreSave).toHaveBeenCalledWith([

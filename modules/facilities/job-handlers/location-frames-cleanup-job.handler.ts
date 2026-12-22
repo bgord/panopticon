@@ -40,7 +40,7 @@ export const LocationFramesCleanupJobHandler =
       await deps.Sleeper.wait(config.interval);
     }
 
-    if (!deleted.length) return;
+    if (deleted.length === 0) return;
 
     const event = bg.event(
       LocationFramesPurgedEvent,

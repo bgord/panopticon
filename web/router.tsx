@@ -29,7 +29,7 @@ export const rootRoute = createRootRouteWithContext<RouterContext>()({
       Avatar.getEtag(context.request),
     ]);
 
-    // @ts-expect-error
+    // @ts-expect-error Static page outside the router
     if (!(session && i18n)) throw redirect({ to: "/public/login.html" });
 
     return { session, i18n, avatarEtag };

@@ -24,9 +24,9 @@ export function ProfileAccountDelete() {
       data-bs="solid"
       data-bw="hairline"
       data-gap="5"
+      data-md-p="3"
       data-p="5"
       data-stack="y"
-      dta-md-p="3"
     >
       <div data-gap="3" data-main="between" data-stack="x">
         <div data-cross="center" data-gap="3" data-stack="x">

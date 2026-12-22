@@ -26,7 +26,7 @@ export function MotionAlarm(props: LocationMotionAlarmListItem) {
           {props.status}
         </div>
         <div data-color="neutral-400" data-fs="sm">
-          {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
+          {/* eslint-disable-next-line no-restricted-globals */}
           {new Date(props.raisedAt).toLocaleString()}
         </div>
 

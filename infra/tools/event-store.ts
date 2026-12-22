@@ -91,7 +91,8 @@ export function createEventStore(
 
           return rows;
         } catch (error: any) {
-          if (error.code === "SQLITE_CONSTRAINT_UNIQUE") throw new Error(tools.RevisionError.Mismatch);
+          if (error.code === "SQLITE_CONSTRAINT_UNIQUE")
+            throw new Error(tools.RevisionError.Mismatch, { cause: error });
           throw error;
         }
       });

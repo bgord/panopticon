@@ -18,7 +18,6 @@ export function Location() {
   const config = bg.useToggle({ name: "config" });
   const motionAlarms = bg.useToggle({ name: "motion-alarms" });
 
-  // biome-ignore lint: lint/correctness/useExhaustiveDependencies
   useEffect(() => {
     if (!locationFrames?.location.id) return;
     const source = new EventSource(`/api/sse/${locationFrames?.location.id}`);
@@ -37,6 +36,7 @@ export function Location() {
     });
 
     return () => source.close();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   if (!locationFrames) {
@@ -83,9 +83,10 @@ export function Location() {
         {locationFrames.frames.length > 0 && (
           <a
             href={`/api/digest/facilities/${locationFrames.location.facilityId}/locations/${locationFrames.location.id}/video`}
-            rel="noopener"
+            rel="noopener noreferrer"
             target="_blank"
           >
+            {/* eslint-disable-next-line bun/jsx-no-forbidden-nesting */}
             <button className="c-button" data-variant="with-icon" type="button">
               <VideoCamera height={20} width={20} />
             </button>
@@ -152,7 +153,7 @@ export function Location() {
         {locationFrames.frames.map((frame) => (
           <li data-gap="3" data-stack="y" key={frame.key}>
             <div data-fs="sm" suppressHydrationWarning>
-              {/* biome-ignore lint/style/noRestrictedGlobals: reason */}
+              {/* eslint-disable-next-line no-restricted-globals */}
               {new Date(frame.capturedAt).toLocaleString()}
             </div>
             <Frame frame={frame.key} />

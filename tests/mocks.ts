@@ -527,12 +527,12 @@ export const GenericLocationDeleteJob = {
 
 const user = {
   name: email,
-  email: email,
+  email,
   emailVerified: false,
   image: null,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   id: userId,
 } satisfies User;
@@ -542,20 +542,20 @@ const anotherUser = {
   email: anotherEmail,
   emailVerified: false,
   image: null,
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   id: anotherUserId,
 } satisfies User;
 
 const session: Session = {
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   expiresAt: new Date(),
   token: "wyNm82TTSvBtxXSh1mb7lZJ4WF557tv4",
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   ipAddress: "",
   userAgent: "Mozilla/5.0",
@@ -564,12 +564,12 @@ const session: Session = {
 };
 
 const anotherSession: Session = {
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   expiresAt: new Date(),
   token: "XFgejTtN28QI8cDEmE9Yb09yxRwQuGj0",
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   createdAt: new Date(),
-  // biome-ignore lint: lint/style/noRestrictedGlobals
+  // eslint-disable-next-line no-restricted-globals
   updatedAt: new Date(),
   ipAddress: "",
   userAgent: "Mozilla/5.0",
@@ -598,7 +598,7 @@ export const facility: Facilities.VO.FacilitySnapshot = {
 export const location: Facilities.VO.LocationSnapshot = {
   id: locationId,
   revision: revision.value,
-  facilityId: facilityId,
+  facilityId,
   creatorId: userId,
   name: locationName,
   status: Facilities.VO.LocationStatusEnum.disarmed,
@@ -690,7 +690,7 @@ export const stream = () => new ReadableStream({ start: (controller) => controll
 
 export const SendEmailJobMotionDetected = {
   id: expectAnyId,
-  correlationId: correlationId,
+  correlationId,
   createdAt: T0.ms,
   name: "SEND_EMAIL_JOB",
   revision: revision.value,
@@ -704,7 +704,7 @@ export const SendEmailJobMotionDetected = {
 
 export const SendEmailJobMotionAlarmEscalated = {
   id: expectAnyId,
-  correlationId: correlationId,
+  correlationId,
   createdAt: T0.ms,
   name: "SEND_EMAIL_JOB",
   revision: revision.value,

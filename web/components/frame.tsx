@@ -10,7 +10,7 @@ export function Frame(props: Props) {
     <a
       className="c-link"
       href={`/api/digest?key=${encodeURIComponent(frame)}`}
-      rel="noopener"
+      rel="noopener noreferrer"
       target="_blank"
       {...rest}
     >

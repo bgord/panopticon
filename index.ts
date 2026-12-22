@@ -47,6 +47,7 @@ void (async function main() {
     },
   });
 
+  // eslint-disable-next-line react-hooks/rules-of-hooks
   ApiClient.useServer((request) => server.fetch(request, app));
 
   new bg.GracefulShutdown(di.Adapters.System).applyTo(app);

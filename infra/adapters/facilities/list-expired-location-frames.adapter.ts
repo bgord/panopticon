@@ -32,7 +32,7 @@ class ListExpiredLocationFramesQueryDrizzle implements Facilities.Queries.ListEx
         and(
           eq(Schema.locationFrames.locationId, locationId),
           lte(Schema.locationFrames.capturedAt, cutoff),
-          protectedKeys.length ? notInArray(Schema.locationFrames.key, protectedKeys) : undefined,
+          protectedKeys.length > 0 ? notInArray(Schema.locationFrames.key, protectedKeys) : undefined,
         ),
       )
       .limit(limit);
