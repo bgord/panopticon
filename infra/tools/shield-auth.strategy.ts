@@ -29,7 +29,11 @@ export function createShieldAuth(Env: EnvironmentResultType, deps: Dependencies)
     secret: Env.BETTER_AUTH_SECRET,
     baseURL: Env.BETTER_AUTH_URL,
     database: drizzleAdapter(db, { provider: "sqlite", usePlural: true }),
-    advanced: { database: { generateId: () => crypto.randomUUID() }, useSecureCookies: production },
+    advanced: {
+      database: { generateId: () => crypto.randomUUID() },
+      useSecureCookies: production,
+      ipAddress: { ipAddressHeaders: ["x-real-ip"] },
+    },
     session: { expiresIn: tools.Duration.Days(30).seconds, updateAge: tools.Duration.Days(1).seconds },
     rateLimit: { enabled: true, window: tools.Duration.Minutes(5).seconds, max: 100 },
     user: {
