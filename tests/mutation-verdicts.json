@@ -80,56 +80,6 @@
       "review_key": "f18d598022dfdd64",
       "verdict": "equivalent",
       "note": "modules/facilities/invariants/location-motion-alarm-present.ts - invariant is only used with .passes(), its message is never enforced"
-    },
-    {
-      "review_key": "304299abe9e78778",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/facility-id.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "298f49d8856ac69b",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/facility-name.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "5e546a73a8ff4afb",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/frame-capture-interval-minutes.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "700561a121d81cc8",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/frame-retention-duration.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "460d151f667ef687",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/location-alarm-settings-id.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "fa551e6536324f89",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/location-id.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "42bb26a90dd25a9f",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/location-name.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "0f97d07346febcd1",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/motion-alarm-id.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "5e1c0ba8862339dd",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/motion-detection-similarity.ts - v.brand name is a type-level label with no runtime effect"
-    },
-    {
-      "review_key": "a000e0db4c43b699",
-      "verdict": "equivalent",
-      "note": "modules/facilities/value-objects/motion-detector-name.ts - v.brand name is a type-level label with no runtime effect"
     }
   ]
 }
