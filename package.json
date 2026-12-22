@@ -16,9 +16,9 @@
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@bgord/bun": "1.24.31",
+    "@bgord/bun": "1.25.0",
     "@bgord/design": "1.8.0",
-    "@bgord/ui": "0.10.27",
+    "@bgord/ui": "0.10.28",
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
