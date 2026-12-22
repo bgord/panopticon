@@ -10,6 +10,7 @@ type Dependencies = {
   CommitConfig: bg.StaticConfigPort<bg.CommitShaValueType>;
   RemoteFileStorage: bg.RemoteFileStoragePort;
   Sleeper: bg.SleeperPort;
+  Logger: bg.LoggerPort;
   Mailer: bg.MailerPort;
   ListExpiredLocationFramesQuery: Facilities.Queries.ListExpiredLocationFrames;
   ListLocationFrameKeysQuery: Facilities.Queries.ListLocationFrameKeys;
@@ -40,26 +41,32 @@ export async function createJobQueue(
   });
   await new bg.JobRecovererSqliteAdapter({ db: store.db }).recover();
 
+  const JobHandler = new bg.HandlerWithLoggerStrategy(deps);
+
   const registry = new bg.JobRegistryAdapter<AcceptedJob>({
     [Facilities.Jobs.LOCATION_FRAMES_CLEANUP_JOB]: {
       schema: Facilities.Jobs.LocationFramesCleanupJobSchema,
       retry,
-      handler: Facilities.JobHandlers.LocationFramesCleanupJobHandler(
-        { limit: tools.Int.positive(100), batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
-        deps,
+      handler: JobHandler.handle(
+        Facilities.JobHandlers.LocationFramesCleanupJobHandler(
+          { limit: tools.Int.positive(100), batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
+          deps,
+        ),
       ),
     },
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
-      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
+      handler: JobHandler.handle(bg.System.JobHandlers.SendEmailJobHandler(deps)),
     },
     [Facilities.Jobs.LOCATION_DELETE_JOB]: {
       schema: Facilities.Jobs.LocationDeleteJobSchema,
       retry,
-      handler: Facilities.JobHandlers.LocationDeleteJobHandler(
-        { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
-        deps,
+      handler: JobHandler.handle(
+        Facilities.JobHandlers.LocationDeleteJobHandler(
+          { batch: tools.Int.positive(5), interval: tools.Duration.Ms(100) },
+          deps,
+        ),
       ),
     },
   });
