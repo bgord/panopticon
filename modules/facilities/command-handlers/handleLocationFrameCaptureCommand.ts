@@ -49,14 +49,16 @@ export const handleLocationFrameCaptureCommand =
     await deps.TemporaryFile.cleanup(final.getFilename());
 
     try {
-      location.captureFrame(
+      const current = await deps.LocationRepo.load(command.payload.locationId);
+
+      current.captureFrame(
         command.payload.ingestionKeyHash,
         command.payload.timestamp,
         key,
         object.etag.get(),
       );
 
-      await deps.LocationRepo.save(location);
+      await deps.LocationRepo.save(current);
     } catch (error) {
       await deps.RemoteFileStorage.delete(key);
       throw error;

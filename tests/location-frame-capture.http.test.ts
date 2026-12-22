@@ -188,6 +188,33 @@ describe("POST /api/ingest/facilities/:facilityId/locations/:locationId/frame-ca
     expect(temporaryFileCleanup).toHaveBeenCalledWith(temporary);
   });
 
+  test("LocationIsArmed - disarmed during upload", async () => {
+    using remoteFileStorageDelete = spyOn(di.Adapters.System.RemoteFileStorage, "delete");
+    using eventStoreSave = spyOn(di.Tools.EventStore, "save");
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Adapters.System.ImageInfo, "inspect").mockResolvedValue(inspection));
+    spies.use(spyOn(di.Tools.EventStore, "findLast").mockResolvedValue(null));
+    spies.use(
+      spyOn(di.Tools.EventStore, "find")
+        .mockResolvedValueOnce([mocks.GenericLocationRegisteredEvent, mocks.GenericLocationArmedEvent])
+        .mockResolvedValueOnce([
+          mocks.GenericLocationRegisteredEvent,
+          mocks.GenericLocationArmedEvent,
+          mocks.GenericLocationDisarmedEvent,
+        ]),
+    );
+
+    const response = await server.request(
+      url,
+      { method: "POST", headers: { ...mocks.correlationIdAndRevisionHeaders(2) }, body: form },
+      mocks.ip,
+    );
+
+    await testcases.assertErrorResponse(response, 403, "location.is.armed");
+    expect(remoteFileStorageDelete).toHaveBeenCalledWith(mocks.frameObjectKey);
+    expect(eventStoreSave).not.toHaveBeenCalled();
+  });
+
   test("LocationIsArmed - deleted", async () => {
     using temporaryFileWrite = spyOn(di.Adapters.System.TemporaryFile, "write");
     using temporaryFileCleanup = spyOn(di.Adapters.System.TemporaryFile, "cleanup");
