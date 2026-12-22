@@ -6,7 +6,6 @@ fallow-viz.html
 infra/adapters/system/tmp/
 infra/build-info.json
 jobs.db*
-meta.json
 node_modules/
 output/
 public/*.js
