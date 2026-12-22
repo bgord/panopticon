@@ -1,12 +1,12 @@
-import { Cookies, useLanguage, useSupportedLanguages, useTranslations } from "@bgord/ui";
+import { Cookies, useLanguage, useTranslations } from "@bgord/ui";
 import { useRouter } from "@tanstack/react-router";
+import { SupportedLanguages } from "../../modules/supported-languages";
 import { rootRoute } from "../router";
 import { Select } from "./select";
 
 export function LanguageSelector() {
   const router = useRouter();
   const language = useLanguage();
-  const supportedLanguages = useSupportedLanguages();
   const t = useTranslations();
 
   return (
@@ -17,7 +17,7 @@ export function LanguageSelector() {
         await router.invalidate({ filter: (r) => r.routeId === rootRoute.id, sync: true });
       }}
     >
-      {Object.keys(supportedLanguages).map((language) => (
+      {SupportedLanguages.map((language) => (
         <option key={language} value={language}>
           {t(`profile.change_language.${language}.value`)}
         </option>
