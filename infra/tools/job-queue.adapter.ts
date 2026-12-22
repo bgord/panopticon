@@ -57,7 +57,7 @@ export async function createJobQueue(
     [bg.System.Jobs.SEND_EMAIL_JOB]: {
       schema: bg.System.Jobs.SendEmailJobSchema,
       retry,
-      handler: JobHandler.handle(bg.System.JobHandlers.SendEmailJobHandler(deps)),
+      handler: bg.System.JobHandlers.SendEmailJobHandler(deps),
     },
     [Facilities.Jobs.LOCATION_DELETE_JOB]: {
       schema: Facilities.Jobs.LocationDeleteJobSchema,
