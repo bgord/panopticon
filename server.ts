@@ -18,7 +18,7 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
   const CacheRepository = new bg.CacheRepositoryInMemoryAdapter({ type: "infinite" }, deps);
   const CacheResolver = new bg.CacheResolverReadThroughStrategy({ CacheRepository });
 
-  const redactor = new bg.RedactorMask(bg.RedactorMask.DEFAULT_KEYS);
+  const redactor = new bg.RedactorErrorStackHide();
 
   const origin = [localhost, host];
 
