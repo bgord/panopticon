@@ -4,7 +4,6 @@
   "private": true,
   "author": "Bartosz Gordon",
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
     "@playwright/test": "1.66.1",
     "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
