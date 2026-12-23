@@ -16,7 +16,7 @@
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@bgord/bun": "1.25.1",
+    "@bgord/bun": "1.26.0",
     "@bgord/design": "1.8.0",
     "@bgord/ui": "0.10.31",
     "@tanstack/react-router": "1.171.0",

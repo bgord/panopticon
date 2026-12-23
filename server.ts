@@ -87,7 +87,6 @@ export function createServer({ Env, Adapters, Tools }: BootstrapType) {
       {
         resolver: new bg.SubjectRequestResolver([new bg.SubjectSegmentParamStrategy("locationId")], deps),
         registry: Tools.SseRegistry,
-        HashContent: Tools.HashContent,
       },
     ).handle(),
   );
