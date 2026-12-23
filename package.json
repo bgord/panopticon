@@ -18,7 +18,7 @@
   "dependencies": {
     "@bgord/bun": "1.26.0",
     "@bgord/design": "1.8.0",
-    "@bgord/ui": "0.10.31",
+    "@bgord/ui": "0.10.32",
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
