@@ -18,9 +18,7 @@ export const LocationFrameGet =
     const head = await deps.RemoteFileStorage.head(key);
     if (!head.exists) return new Response(null, { status: 404 });
 
-    const ifNoneMatchHeader = headers.get("if-none-match");
-
-    if (ifNoneMatchHeader && bg.Hash.fromString(ifNoneMatchHeader).matches(head.etag)) {
+    if (headers.get("if-none-match") === head.etag.get()) {
       return bg.CacheFileMustRevalidate.notModified(head);
     }
 

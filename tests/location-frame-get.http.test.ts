@@ -84,4 +84,20 @@ describe("GET /api/digest", async () => {
     expect(response.headers.get("Last-Modified")).toEqual(mocks.T0Date);
     expect(response.headers.get("Cache-Control")).toEqual("private, max-age=0, must-revalidate");
   });
+
+  test("happy path - unrecognized if-none-match", async () => {
+    using spies = new DisposableStack();
+    spies.use(spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValue(mocks.auth));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "head").mockResolvedValue(mocks.head));
+    spies.use(spyOn(di.Adapters.System.RemoteFileStorage, "getStream").mockResolvedValue(mocks.stream()));
+
+    const response = await server.request(
+      url,
+      { method: "GET", headers: { "If-None-Match": 'W/"abc"' } },
+      mocks.ip,
+    );
+
+    expect(response.status).toEqual(200);
+    expect(response.headers.get("ETag")).toEqual(mocks.head.etag.get());
+  });
 });
