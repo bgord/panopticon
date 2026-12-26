@@ -16,14 +16,14 @@
     "typescript": "7.1.2"
   },
   "dependencies": {
-    "@bgord/bun": "1.26.0",
+    "@bgord/bun": "1.26.1",
     "@bgord/design": "1.8.0",
-    "@bgord/ui": "0.10.32",
+    "@bgord/ui": "0.10.33",
     "@tanstack/react-router": "1.171.0",
     "better-auth": "1.7.31",
     "drizzle-orm": "0.45.4",
     "iconoir-react": "7.12.2",
-    "nodemailer": "10.6.7",
+    "nodemailer": "11.1.0",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

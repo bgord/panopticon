@@ -39,7 +39,7 @@ Run the tests
 
 Generate production master key
 
-Master key fils hould include 64 hex characters
+Master key file should include 64 hex characters
 
 ```
 bun run bgord-scripts/secrets-encrypt.ts --master-key /run/master-key.txt --input /project/path/.env.production --output /project/path/infra/secrets.enc
