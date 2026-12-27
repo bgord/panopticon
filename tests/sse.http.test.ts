@@ -19,15 +19,19 @@ describe("GET /api/sse/:locationId", async () => {
     await testcases.assertAuthResponse(response);
   });
 
-  test("happy path - SseRegistry receives LOCATION_FRAME_CAPTURED_EVENT from EventBus", async () => {
-    using sseRegistryEmit = spyOn(di.Tools.SseRegistry, "emit");
+  test.each([
+    mocks.GenericLocationFrameCapturedEvent,
+    mocks.GenericMotionAlarmRaisedEvent,
+    mocks.GenericMotionAlarmEscalatedEvent,
+  ])("happy path - subscriber receives $name", async (event) => {
+    using _ = spyOn(di.Tools.Auth.config.api, "getSession").mockResolvedValueOnce(mocks.auth);
+    const response = await server.request(url, { method: "GET" }, mocks.ip);
+    const reader = response.body!.pipeThrough(new TextDecoderStream()).getReader();
 
-    await bg.CorrelationStorage.run(mocks.correlationId, async () =>
-      di.Tools.EventBus.emit(mocks.GenericLocationFrameCapturedEvent),
-    );
+    await bg.CorrelationStorage.run(mocks.correlationId, async () => di.Tools.EventBus.emit(event));
+    const message = await reader.read();
+    await reader.cancel();
 
-    const identity = await di.Tools.HashContent.hash(mocks.locationId);
-
-    expect(sseRegistryEmit).toHaveBeenCalledWith(identity.get(), mocks.GenericLocationFrameCapturedEvent);
+    expect(message.value).toContain(`event: ${event.name}`);
   });
 });
