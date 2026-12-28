@@ -7,7 +7,7 @@
       "dependencies": {
         "@bgord/bun": "1.26.1",
         "@bgord/design": "1.8.0",
-        "@bgord/ui": "0.10.33",
+        "@bgord/ui": "0.11.1",
         "@tanstack/react-router": "1.172.1",
         "better-auth": "1.7.32",
         "drizzle-orm": "0.45.4",
@@ -55,7 +55,7 @@
 
     "@bgord/tools": ["@bgord/tools@1.8.1", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-7/RSQLFSmlQBAjp5nW3qgFMIz/TUjRQp6sM+emGJxCzUc1wTtkdzJLiYQlvqVPtuOc42crK6UQA1uVYRgYlVkw=="],
 
-    "@bgord/ui": ["@bgord/ui@0.10.33", "", { "dependencies": { "tinykeys": "4.0.1" }, "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-AARY9j99DeDDk8oJr+LYHaK+ooaOrdrteA1vv/Akte8Gd/8y0FNHHJfx0m5ALfMU0VW4Q3QAgBnmR3pNCAqJkQ=="],
+    "@bgord/ui": ["@bgord/ui@0.11.1", "", { "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-UM4WGEibPsBVkjNU7IEomkQ492aB6EfWbVX64V/TNaNcGAPYmJjFVHnIdo83XRMg/xAR3b2Zg27i0t7eCxlmAA=="],
 
     "@drizzle-team/brocli": ["@drizzle-team/brocli@0.10.2", "", {}, "sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w=="],
 
@@ -296,8 +296,6 @@
     "source-map": ["source-map@0.6.1", "", {}, "sha512-UjgapumWlbMhkBgzT7Ykc5YXUT46F0iKu8SGXq0bcwP5dz/h0Plj6enJqjz1Zbq2l5WaqYnrVbwWOWMyF3F47g=="],
 
     "source-map-support": ["source-map-support@0.5.21", "", { "dependencies": { "buffer-from": "^1.0.0", "source-map": "^0.6.0" } }, "sha512-uBHU3L3czsIyYXKX88fdrGovxdSCoTGDRZ6SYXtSRxLZUzHg5P/66Ht6uoUlHu9EZod+inXhKo3qQgwXUT/y1w=="],
-
-    "tinykeys": ["tinykeys@4.0.1", "", {}, "sha512-rClxhLQl+I5UMB5Ny7sfnZqDNa51u7h7h4gJV2UWslwADHEw75IuVPCnWrpO/otM7jHrHpwcZdRHd+//SiI55A=="],
 
     "tsx": ["tsx@4.23.15", "", { "dependencies": { "esbuild": "~0.28.0" }, "optionalDependencies": { "fsevents": "~2.3.3" }, "bin": { "tsx": "dist/cli.mjs" } }, "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw=="],
 
