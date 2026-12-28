@@ -19,10 +19,6 @@ step_start "Build directory create"
 mkdir -p $OUTPUT_DIRECTORY
 step_end "Build directory create"
 
-step_start "Packages install"
-bun install --production --no-save --exact
-step_end "Packages install"
-
 step_start "scripts/server-backup-production.sh copy"
 cp scripts/server-backup-production.sh $OUTPUT_DIRECTORY
 step_end "scripts/server-backup-production.sh copy"
