@@ -50,7 +50,7 @@ step_end "Temporary file directory directory create"
 ./bgord-scripts/web-build-bun.sh
 
 step_start "App compile"
-bun compile ./index.ts --outfile "$OUTPUT_DIRECTORY/server"
+bun compile ./index.ts --no-compile-function-source --outfile "$OUTPUT_DIRECTORY/server"
 step_end "App compile"
 
 ./bgord-scripts/css-purge.sh
