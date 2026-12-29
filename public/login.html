@@ -93,6 +93,7 @@
 
     <script>
       const form = document.querySelector("#login");
+      const error = form.querySelector('[data-when="error"]');
       form.dataset.status = "initial";
 
       form.addEventListener("submit", async (event) => {
@@ -113,16 +114,17 @@
             credentials: "include",
           });
 
-          form.dataset.status = response.ok ? "success" : "error";
-
           if (response.ok) {
             form.reset();
             form.dataset.status = "success";
             location.replace("/");
           } else {
+            error.textContent =
+              response.status === 401 ? "Invalid email or password" : "Something went wrong";
             form.dataset.status = "error";
           }
         } catch {
+          error.textContent = "Something went wrong";
           form.dataset.status = "error";
         }
       });
