@@ -5,7 +5,7 @@
     "": {
       "name": "panopticon",
       "dependencies": {
-        "@bgord/bun": "1.26.1",
+        "@bgord/bun": "1.26.2",
         "@bgord/design": "1.8.0",
         "@bgord/ui": "0.11.1",
         "@tanstack/react-router": "1.172.1",
@@ -49,11 +49,11 @@
 
     "@better-fetch/fetch": ["@better-fetch/fetch@1.3.3", "", {}, "sha512-U6SlDt/GUWtK2JAxS/NhdoYTEim+EL1G5byz2TUj83KjLZBUpYzb5SmX0aXaCnbGkAjFKnV/o/0+cyXMbEcqqg=="],
 
-    "@bgord/bun": ["@bgord/bun@1.26.1", "", { "dependencies": { "@bgord/tools": "1.8.1", "@hono/bun": "1.0.3", "hono": "5.0.5" }, "peerDependencies": { "better-auth": "1.7.31", "nodemailer": "11.1.0" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-vqrroJO1NMIBm3yokm/1X4C8a1iP1CF9Xzij+pyo9P1dYyj/WJWEd29bupD18RJZXyAADc+bO5QPGDnNZWejew=="],
+    "@bgord/bun": ["@bgord/bun@1.26.2", "", { "dependencies": { "@bgord/tools": "1.8.2", "@hono/bun": "1.0.3", "hono": "5.0.6" }, "peerDependencies": { "better-auth": "1.7.32", "nodemailer": "11.1.0" }, "optionalPeers": ["better-auth", "nodemailer"] }, "sha512-RZhgEMhjVjJXmPmGoDY3VgNQOEnsZevvZG4ksfEj5SzzbG+cLeRZ5pYpT6x4kLTKtmgG4HF3dGEVQ8gaTexaGw=="],
 
     "@bgord/design": ["@bgord/design@1.8.0", "", { "bin": { "bgord-css-purge": "dist/css-purge.js" } }, "sha512-97Nr5fXdR1K1aDD899ofHCbrk671KFDy1cLvtC06Awjj8y7pUZWdUNuZvmlFx6AezXoWMsfoA1EmU+vE8oFt0g=="],
 
-    "@bgord/tools": ["@bgord/tools@1.8.1", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-7/RSQLFSmlQBAjp5nW3qgFMIz/TUjRQp6sM+emGJxCzUc1wTtkdzJLiYQlvqVPtuOc42crK6UQA1uVYRgYlVkw=="],
+    "@bgord/tools": ["@bgord/tools@1.8.2", "", { "dependencies": { "valibot": "1.6.0" } }, "sha512-8u2Wh5sGnIBlxRJBQTrBrXAok2B0sVhUDHr/R9l0I7ffeSmCYymBz2v/WBHm+4S1KDIs5jVzyYStHFKVdtdy3Q=="],
 
     "@bgord/ui": ["@bgord/ui@0.11.1", "", { "peerDependencies": { "react": "19.3.1", "react-dom": "19.3.1" } }, "sha512-UM4WGEibPsBVkjNU7IEomkQ492aB6EfWbVX64V/TNaNcGAPYmJjFVHnIdo83XRMg/xAR3b2Zg27i0t7eCxlmAA=="],
 
@@ -233,7 +233,7 @@
 
     "get-tsconfig": ["get-tsconfig@4.14.3", "", { "dependencies": { "resolve-pkg-maps": "^1.0.0" } }, "sha512-++QEw4DIY7WGoukz+/+A/8dGYPT9l9yIadnmSgZ8Rjr3YVSVDipQSO9CdnJo9ePqFqUUqh+wk9uIaoiAwsiPkA=="],
 
-    "hono": ["hono@5.0.5", "", {}, "sha512-mvf36xYOsOlniL5LK7y1wyFKoF3YjoMDn82/IXNgTsYy9XXkpgr3/sfasrgo+ezNMwFjdS9uTOIjiHvtSztumw=="],
+    "hono": ["hono@5.0.6", "", {}, "sha512-1mYlei4WmYX7vg/+hN1Ok4MLmC2U6quQBOG4xBfwVIuAzmfWMckdF8N7oNqRNZrsGLF7iuhMvvxt660gf/C5SQ=="],
 
     "iconoir-react": ["iconoir-react@7.12.2", "", { "peerDependencies": { "react": "18 || 19" } }, "sha512-BDOIt6qcGY4pgJ+5et2ZjuWEbVKwnpRyTLq7viN3bF+BzpxVWCNDBkMd8iVeHx+QglqciiS8ftgU5Ddvz0Rn6A=="],
 
