@@ -317,8 +317,7 @@ infra/
 │       ├── sleeper.adapter.ts
 │       ├── temporary-file.adapter.ts
 │       ├── timekeeper.adapter.ts
-│       ├── timeout-runner.adapter.ts
-│       └── tmp
+│       └── timeout-runner.adapter.ts
 ├── bootstrap.ts
 ├── config.ts
 ├── db.ts
